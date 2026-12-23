@@ -66,7 +66,7 @@
 "custom_controls.error.incompatible" = "ปุ่มควบคุมชุดนี้ (รหัส %d) ยังใช้กับตัวรันเชอร์เวอร์ชันนี้ไม่ได้";
 "custom_controls.hint" = "แตะค้างตรงไหนก็ได้บนหน้าจอเพื่อดูตัวเลือกเพิ่มเติม";
 
-"init.migrateDir" = "ไดเรกทอรีข้อมูลของ Amethyst ย้ายไปที่ %@ แล้ว ข้อมูลเดิมของคุณทั้งหมดถูกย้ายไปยังตำแหน่งใหม่เรียบร้อย";
+"init.migrateDir" = "ไดเรกทอรีข้อมูลของ Neko Launcher ย้ายไปที่ %@ แล้ว ข้อมูลเดิมของคุณทั้งหมดถูกย้ายไปยังตำแหน่งใหม่เรียบร้อย";
 
 "java.error.missing_main_class" = "%@ ไม่มี Main class ถ้านี่คือม็อด ให้ย้ายไปไว้ในโฟลเดอร์ “mods” ของอินสแตนซ์ที่เลือกอยู่";
 "java.error.missing_runtime" = "%@ ต้องใช้ Java %d ขึ้นไปถึงจะรันได้ โปรดติดตั้งแล้วเลือกใน จัดการ Runtime (Manage Runtimes)";
@@ -78,7 +78,7 @@
 "launcher.menu.execute_jar" = "เรียกใช้ไฟล์ .jar";
 
 "launcher.wait_jit.title" = "กำลังรอ JIT";
-"launcher.wait_jit.message" = "Amethyst จำเป็นต้องใช้ JIT (Just-in-time) เพื่อให้ Java ทำงานได้เต็มประสิทธิภาพ";
+"launcher.wait_jit.message" = "Neko Launcher จำเป็นต้องใช้ JIT (Just-in-time) เพื่อให้ Java ทำงานได้เต็มประสิทธิภาพ";
 "launcher.wait_jit_trollstore.message" = "ถ้ายังเห็นข้อความนี้อยู่ ให้ลองเปิดใช้งาน URL Scheme ใน TrollStore ดู";
 
 "login.error.username.outOfRange" = "ชื่อผู้ใช้ต้องยาวอย่างน้อย 3 ตัวอักษร และไม่เกิน 16 ตัวอักษร";
@@ -100,14 +100,14 @@
 "login.option.microsoft" = "บัญชี Microsoft";
 "login.option.local" = "บัญชีภายในเครื่อง (Local)";
 
-"login.warn.title.legacy_device" = "Amethyst เวอร์ชันถัดไปจะเลิกรองรับอุปกรณ์นี้";
+"login.warn.title.legacy_device" = "Neko Launcher เวอร์ชันถัดไปจะเลิกรองรับอุปกรณ์นี้";
 "login.warn.message.legacy_device" = "การอัปเดตหลักครั้งถัดไปต้องใช้อุปกรณ์ที่รัน iOS 14 ขึ้นไปได้";
-"login.warn.title.legacy_ios" = "Amethyst เวอร์ชันถัดไปต้องอัปเดต iOS ก่อน";
+"login.warn.title.legacy_ios" = "Neko Launcher เวอร์ชันถัดไปต้องอัปเดต iOS ก่อน";
 "login.warn.message.legacy_ios" = "การอัปเดตหลักครั้งถัดไปต้องใช้อุปกรณ์ที่รัน iOS 14 หรือใหม่กว่า";
 "login.warn.title.limited_ram" = "อุปกรณ์นี้มี RAM จำกัด";
 "login.warn.message.limited_ram" = "แนะนำให้เปิดใช้งานการจัดการ RAM อัตโนมัติไว้ เพื่อลดปัญหาเกมค้างหรือหลุด";
-"login.warn.title.ios19_jitdead" = "Amethyst ไม่รองรับ iOS 26 ขึ้นไป";
-"login.warn.message.ios19_jitdead" = "เนื่องจาก iOS มีการเปลี่ยนแปลงที่บล็อกการเปิดใช้งาน JIT ทำให้ Amethyst ใช้งานไม่ได้ในตอนนี้ และต้องใช้เวลาศึกษาเพิ่มเติมเพื่อหาทางแก้\n\nกด ตกลง เพื่อปิดแอป";
+"login.warn.title.ios19_jitdead" = "Neko Launcher ไม่รองรับ iOS 26 ขึ้นไป";
+"login.warn.message.ios19_jitdead" = "เนื่องจาก iOS มีการเปลี่ยนแปลงที่บล็อกการเปิดใช้งาน JIT ทำให้ Neko Launcher ใช้งานไม่ได้ในตอนนี้ และต้องใช้เวลาศึกษาเพิ่มเติมเพื่อหาทางแก้\n\nกด ตกลง เพื่อปิดแอป";
 
 "login.warn.title.demomode" = "บัญชีของคุณอยู่ในโหมด Demo";
 "login.warn.message.demomode" = "โหมด Demo มาแทนที่โหมดออฟไลน์และโหมด Local เดิม ช่วยให้คุณล็อกอินด้วยบัญชี Microsoft ที่ไม่มีเกมได้ และเล่นเดโมของ Java Edition (ตั้งแต่เวอร์ชัน 1.3.1 ขึ้นไป) ส่วนเวอร์ชันเก่ากว่านั้นจะเล่นได้แบบเต็ม เพราะตัวรันเชอร์ทางการไม่ได้จำกัดไว้ ดูรายละเอียดเพิ่มเติมเกี่ยวกับการเปลี่ยนผ่านจากโหมดออฟไลน์ได้ที่เว็บไซต์ของเรา";
@@ -154,9 +154,9 @@
 "preference.title.debug_logging" = "บันทึก Log ดีบัก";
 "preference.detail.debug_logging" = "บันทึกการตั้งค่าและการทำงานภายในลงใน latestlog.txt ช่วยให้นักพัฒนาไล่หาปัญหาได้ง่ายขึ้น แต่อาจทำให้เกมช้าลงเพราะเขียนไฟล์ log บ่อยขึ้น";
 "preference.title.appicon" = "ไอคอนแอป";
-"preference.detail.appicon" = "เลือกไอคอนหน้าโฮมของ Amethyst ได้หลายแบบ";
-"preference.title.appicon-default" = "Amethyst สว่าง (ดั้งเดิม)";
-"preference.title.appicon-dark" = "Amethyst มืด (ดั้งเดิม)";
+"preference.detail.appicon" = "เลือกไอคอนหน้าโฮมของ Neko Launcher ได้หลายแบบ";
+"preference.title.appicon-default" = "Neko Launcher สว่าง (ดั้งเดิม)";
+"preference.title.appicon-dark" = "Neko Launcher มืด (ดั้งเดิม)";
 "preference.title.appicon-development" = "ภาพร่างสำหรับการพัฒนา";
 "preference.title.hidden_sidebar" = "ซ่อนแถบข้างเมนูหลักโดยค่าเริ่มต้น";
 "preference.detail.hidden_sidebar" = "ซ่อนแถบข้างของเมนูหลักไว้เป็นค่าเริ่มต้น รวมถึงตอนหมุนหน้าจอด้วย";
@@ -269,7 +269,7 @@
 "preference.title.fullscreen_airplay" = "AirPlay แบบเต็มจอ";
 "preference.detail.fullscreen_airplay" = "แสดงหน้าต่างเกมแบบเต็มจอบนจอภายนอก แทนที่จะสะท้อนหน้าจอทั้งหมด";
 "preference.title.silence_other_audio" = "หยุดเสียงแอปอื่นตอนเปิดเกม";
-"preference.detail.silence_other_audio" = "เปิดใช้งานเพื่อให้ Amethyst หยุดเสียงจากแอปอื่นชั่วคราว เช่น แอปเพลง ตอนเปิดเกม";
+"preference.detail.silence_other_audio" = "เปิดใช้งานเพื่อให้ Neko Launcher หยุดเสียงจากแอปอื่นชั่วคราว เช่น แอปเพลง ตอนเปิดเกม";
 "preference.title.silence_with_switch" = "ปิดเสียงตามสวิตช์ Silent Mode";
 "preference.detail.silence_with_switch" = "เปิดใช้งานเพื่อปิดเสียงเกมเมื่อเปิดโหมด Silent Mode ไม่กระทบหูฟังและลำโพงภายนอก";
 "preference.title.allow_microphone" = "อนุญาตใช้ไมโครโฟน";

@@ -1,14 +1,10 @@
-**THIS REPOSITORY HAS BEEN ARCHIVED! GO CHECK OUT TAYLEN'S REPO! https://github.com/Taylen-chud/Amethyst-iOS**
+**Neko Launcher** is an unofficial iOS launcher for Minecraft Java Edition, based on the GPL-3.0-licensed Amethyst-iOS-25 source. It includes Java 25 support, renderer options, touch and mouse controls, and a Vietnamese interface.
 
-**All versions of iOS (14 and later), now work, including every version of iOS 26 and iOS 27 beta, with proper TXM logic!**
+This project is an independent community build. Please report issues here rather than to the upstream Amethyst developers. The source retains the upstream license and third-party notices; see [LICENSE](LICENSE).
 
-**Mojang is moving the windowing and keyboard system from GLFW to SDL3, and I need help in order to make Amethyst use this. If anyone is able to assist, there is a post about it in Issues like always.**
+The iOS app bundle identifier is `io.github.dphi77015max.neko`. The development workflow builds unsigned sideload IPA and TrollStore tIPA artifacts on macOS GitHub Actions. These artifacts are not App Store-signed.
 
-**All the new versions of Minecraft work as of right now, however the newest snapshots don't. This is because of SDL3, which I am working on. The keyboard is fixed! It is currently recommended to use Zinc renderer (Mesa 25 via MoltenVK) for best performance, or LTW renderer if you are playing 1.21.1 and below. If you want to use Vulkan, launch the game with MobileGlues or Zinc and change your Preferred Graphics Api to Vulkan.**
-
-This is a build of AngelAuraAmethyst iOS which has been customized to be able to launch Minecraft 26.x.x. This includes the snapshots. Do note that this is completely unofficial. Don't bother the Amethyst devs if something breaks. Instead, post an issue here and i'll look into it. Huge shoutout to @Ynnyny and @DuyAnh662 once again for helping with code and rendering stuff under the hood. Keyboard is now working thanks to @T1k-T1k and @DuyAnh662. @T1k-T1k also made compiling possible. Huge thanks to both of them. This build bundles a custom lwjgl version and Java 25. It also does not include slimmed versions. Builds are only published in Releases and not in Actions. Builds in Actions are never intended to be used until they become releases. Most older Minecraft versions that use Java 21 will launch with this by selecting Java 25 as the Java version. All versions that use Java 8 work without any special configuration. Versions that use Java 17 do not currently work. Instead, you can install normal Amethyst alongside this version because of different bundle identifiers.
-
-Compiling does work, and is supported, but is still not recommended. The build process now automatically uses the custom lwjgl.jar from the project root. The lwjgl.jar at the root is a modified version of lwjgl 3.3.3 that provides compatibility with lwjgl 3.4.1 API calls.
+Builds require macOS, Xcode, the iOS SDK, Java 8, GNU Make, `wget`, and `ldid`. The build process uses the custom `lwjgl.jar` from the project root, a modified LWJGL 3.3.3 build that provides compatibility with LWJGL 3.4.1 API calls. Run `gmake dsym package PLATFORM=2` from the project root.
 
 Thanks to vibecodest for their source code!
 ## Third party components and their licenses

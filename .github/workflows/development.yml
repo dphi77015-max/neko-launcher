@@ -1,4 +1,4 @@
-name: Development build
+name: Neko Launcher iOS build
 
 on:
   pull_request:
@@ -47,7 +47,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: depends/
-          key: amethyst-jres-v1
+          key: neko-launcher-jres-v1
 
       # resolve and inject core environmental paths and flags directly into the global execution scope
       - name: Resolve env (paths, SDK)
@@ -98,8 +98,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: org.angelauramc.amethyst-ios-trollstore
-          path: artifacts/org.angelauramc.amethyst-*-ios-trollstore.tipa
+          name: neko-launcher-ios-trollstore
+          path: artifacts/io.github.dphi77015max.neko-*-ios-trollstore.tipa
           retention-days: 30
           if-no-files-found: warn
           compression-level: 0
@@ -108,8 +108,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: org.angelauramc.amethyst-ios-trollstore-slimmed
-          path: artifacts/org.angelauramc.amethyst.slimmed-*-ios-trollstore.tipa
+          name: neko-launcher-ios-trollstore-slimmed
+          path: artifacts/io.github.dphi77015max.neko.slimmed-*-ios-trollstore.tipa
           retention-days: 30
           if-no-files-found: warn
           compression-level: 0
@@ -118,8 +118,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: org.angelauramc.amethyst-ios
-          path: artifacts/org.angelauramc.amethyst-*-ios.ipa
+          name: neko-launcher-ios
+          path: artifacts/io.github.dphi77015max.neko-*-ios.ipa
           retention-days: 30
           if-no-files-found: warn
           compression-level: 0
@@ -128,17 +128,17 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: org.angelauramc.amethyst-ios-slimmed
-          path: artifacts/org.angelauramc.amethyst.slimmed-*-ios.ipa
+          name: neko-launcher-ios-slimmed
+          path: artifacts/io.github.dphi77015max.neko.slimmed-*-ios.ipa
           retention-days: 30
           if-no-files-found: warn
           compression-level: 0
 
-      - name: Upload AngelAuraAmethyst.dSYM
+      - name: Upload Neko Launcher dSYM
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: AngelAuraAmethyst.dSYM
+          name: Neko-Launcher.dSYM
           path: artifacts/AngelAuraAmethyst.dSYM
           retention-days: 14
           if-no-files-found: warn
