@@ -1,0 +1,92 @@
+name: Neko Launcher iOS full build
+
+on:
+  push:
+    branches: [neko-dev-20261223]
+    paths:
+      - '.github/workflows/development.yml'
+      - 'Makefile'
+      - 'Natives/**'
+      - 'JavaApp/**'
+      - 'scripts/**'
+      - '.gitmodules'
+      - 'renderer-repo/**'
+      - 'entitlements.*.xml'
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Standard macOS runner
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-15, macos-26-intel, macos-15-intel]
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate localization syntax
+        run: python3 scripts/task191_validate_strings.py
+
+  build:
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: '8'
+      - name: Check iOS SDK and install build tools
+        run: |
+          xcodebuild -version
+          swiftc --version
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          test "${sdk%%.*}" -ge 26
+          echo "SDKPATH=$(xcrun --sdk iphoneos --show-sdk-path)" >> "$GITHUB_ENV"
+          brew install make wget ldid meson ninja bison pkg-config
+          echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/neko-python"
+          "$RUNNER_TEMP/neko-python/bin/pip" install mako pyyaml packaging
+          echo "$RUNNER_TEMP/neko-python/bin" >> "$GITHUB_PATH"
+      - name: Download and verify upstream JREs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archives="$RUNNER_TEMP/neko-jre-archives"
+          mkdir -p "$archives"
+          gh release download jre-runtimes-20261108 --repo Witch-Launcher/JDK-Java_iOS \
+            --pattern 'jre*-ios-aarch64.tar.xz' --dir "$archives"
+          python3 scripts/unpack-ci-jres.py "$archives" depends
+      - name: Build unslimmed iOS package
+        run: |
+          set -o pipefail
+          gmake -j2 JOBS=2 package PLATFORM=2 BOOTJDK="$JAVA_HOME/bin" SLIMMED=0 SLIMMED_ONLY=0 \
+            2>&1 | tee "$RUNNER_TEMP/neko-build.log"
+      - name: Verify packaged IPA
+        run: |
+          mkdir -p delivery
+          mv artifacts/io.github.dphi77015max.neko-*-ios.ipa delivery/NekoLauncher-Full.ipa
+          python3 scripts/verify-full-ipa.py delivery/NekoLauncher-Full.ipa
+          git rev-parse HEAD > delivery/COMMIT
+          (cd delivery && shasum -a 256 NekoLauncher-Full.ipa > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NekoLauncher-Full
+          path: delivery/
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: neko-build-logs
+          path: ${{ runner.temp }}/neko-build.log
+          if-no-files-found: ignore

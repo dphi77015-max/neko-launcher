@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Reject incomplete Neko sideload packages on the macOS build runner."""
+from pathlib import Path, PurePosixPath
+import plistlib
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import zipfile
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def verify(ipa, directory):
+    with zipfile.ZipFile(ipa) as archive:
+        require(archive.testzip() is None, "IPA contains a corrupt ZIP member")
+        paths = [PurePosixPath(info.filename) for info in archive.infolist()]
+        require(all(not path.is_absolute() and ".." not in path.parts for path in paths),
+                "IPA contains an unsafe ZIP path")
+        require(len(paths) == len(set(paths)), "IPA contains duplicate ZIP paths")
+    # ditto preserves app-bundle symlinks and executable modes.
+    subprocess.run(["ditto", "-x", "-k", str(ipa), str(directory)], check=True)
+    apps = list((directory / "Payload").glob("*.app"))
+    require(len(apps) == 1, "Expected a single application in Payload")
+    app, = apps
+    for path in app.rglob("*"):
+        if path.is_symlink():
+            require(path.resolve().is_relative_to(app), f"Symlink escapes app bundle: {path}")
+    info = plistlib.loads((app / "Info.plist").read_bytes())
+    require(info["CFBundleIdentifier"] == "io.github.dphi77015max.neko", "Unexpected bundle ID")
+    require(info["CFBundleDisplayName"] == "Neko Launcher", "Unexpected app display name")
+    executable = app / info["CFBundleExecutable"]
+    helper = app / "PlugIns/PrismaJITHelper.appex"
+    helper_info = plistlib.loads((helper / "Info.plist").read_bytes())
+    runtimes = app / "java_runtimes"
+    framework_binaries = [
+        "libgl4eszl2.dylib", "libnggl4es.dylib", "libtinygl4angle.dylib",
+        "libmobileglues.dylib", "libltw.dylib", "libOSMesa.8.dylib",
+        "libMoltenVK.dylib", "libPrismaJITCoordinator.dylib",
+        "libEGL.framework/libEGL", "libGLESv2.framework/libGLESv2",
+        "liblwjgl.dylib", "libSDL3.dylib",
+    ]
+    binaries = [executable, helper / helper_info["CFBundleExecutable"], helper / "PrismaJITDirect"]
+    binaries += [app / "Frameworks" / binary for binary in framework_binaries]
+    for version in (8, 17, 21, 25):
+        runtime = runtimes / f"java-{version}-openjdk"
+        require((runtime / "release").is_file(), f"Missing Java {version} release metadata")
+        jvms = list(runtime.glob("lib/**/libjvm.dylib"))
+        require(bool(jvms), f"Missing Java {version} JVM")
+        binaries.extend(jvms)
+
+    for binary in binaries:
+        subprocess.run(["lipo", "-verify_arch", "arm64", str(binary)], check=True)
+        build = subprocess.check_output(["xcrun", "vtool", "-arch", "arm64", "-show-build", str(binary)],
+                                        text=True)
+        require("platform IOS\n" in build or "LC_VERSION_MIN_IPHONEOS" in build,
+                f"Expected iPhoneOS binary: {binary.relative_to(app)}")
+        subprocess.run(["otool", "-arch", "arm64", "-L", str(binary)], check=True)
+
+    entitlements = plistlib.loads(subprocess.check_output(["ldid", "-e", str(executable)]))
+    require(entitlements.get("get-task-allow") is True, "Missing sideload debug entitlement")
+    for relative in ("Assets.car", "AppIcon60x60@2x.png", "vi.lproj/Localizable.strings",
+                     "libs/launcher.jar", "libs/lwjgl-333/lwjgl.jar", "libs/lwjgl-341/lwjgl.jar",
+                     "Base.lproj/LaunchScreen.storyboardc/Info.plist"):
+        require((app / relative).is_file(), f"Missing bundle resource: {relative}")
+    print(f"Verified structural package checks for {ipa.name} ({ipa.stat().st_size} bytes)")
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory() as temporary_directory:
+        verify(Path(sys.argv[1]).resolve(), Path(temporary_directory))
