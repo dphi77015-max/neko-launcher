@@ -59,16 +59,17 @@ jobs:
       - name: Package IPA and TrollStore TIPA
         run: |
           export BOOTJDK="$JAVA_HOME/bin"
-          export SLIMMED=1
-          make -o native -o dep_mg package PLATFORM=2
-          make -o native -o dep_mg package PLATFORM=2 TROLLSTORE_JIT_ENT=1
+          export SLIMMED_ONLY=1
+          mkdir -p artifacts/java_runtimes
+          make -o native -o dep_mg -o jre package PLATFORM=2 JOBS=2
+          make -o native -o dep_mg -o jre package PLATFORM=2 JOBS=2 TROLLSTORE_JIT_ENT=1
           for ipa in artifacts/*.ipa artifacts/*.tipa; do
             test -s "$ipa"
             unzip -tq "$ipa"
           done
       - uses: actions/upload-artifact@v5
         with:
-          name: neko-launcher-linux-ios
+          name: neko-launcher-linux-ios-slimmed
           path: |
             artifacts/*.ipa
             artifacts/*.tipa
