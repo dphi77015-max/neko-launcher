@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "Az Neko Launcher a helyi hálózatot használja az AltServer- és LAN-kiszolgálók megtalálásához és kommunikációhoz, valamint a Terracottán keresztüli többjátékos mód engedélyezéséhez (HMCL/FCL/ZL2 kompatibilis).";
+"NSMicrophoneUsageDescription" = "Az Neko Launcher a mikrofont használja a hangcsevegő-modok támogatásához.";

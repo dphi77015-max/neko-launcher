@@ -1,0 +1,407 @@
+---
+// Prisma Ⅱ（二代）宣传首页 —— Task493：MD3 全站重建。
+// 视觉：Material Design 3（website/src/styles/md3.css，纯 CSS 零外链，
+// 明暗双主题），与一代 iOS 27 液态玻璃站明确区分（一代站原样保留）。
+// 功能保留：
+// ① 公告数据构建期经 scripts/sync-announcements.mjs 从仓库 main 同步
+//    （src/data/announcements.json 单一事实源），置顶优先 + 日期倒序渲染；
+// ② 下载区自动识别最新正式版（GitHub Releases API + 1h localStorage 缓存
+//    + 过期缓存兜底 + 403/429 限流同路处理），原 Task261/291 检测链路
+//    改绑到 MD3 新 DOM（#dl-tag / #nav-cta / #hero-ver / 镜像芯片），
+//    回退标签沿用构建期注入 PUBLIC_LATEST_TAG 的 FALLBACK_TAG 机制。
+import '../styles/md3.css';
+import announcements from '../data/announcements.json';
+
+const REPO = 'https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2';
+const GEN1_SITE = 'https://gsjsjzhznsz.github.io/Prisma-Minecraft-iOS-Launcher/';
+const BASE = '/Prisma-Minecraft-iOS-Launcher2';
+
+// 构建期兜底标签：website.yml 在 npm build 前用 GITHUB_TOKEN 服务端探测
+// 最新“非预发布”发行版注入 PUBLIC_LATEST_TAG（另加 schedule 每日刷新），
+// 探测失败回落静态兜底值——机制与一代站一致。
+const ame291EnvTag = (import.meta.env.PUBLIC_LATEST_TAG || '').trim();
+const ame291TagOk = /^v?\d+(\.\d+)*(-[A-Za-z0-9.]+)?$/.test(ame291EnvTag);
+const FALLBACK_TAG = ame291TagOk
+  ? (ame291EnvTag.charAt(0) === 'v' ? ame291EnvTag : 'v' + ame291EnvTag)
+  : 'v6.5.0';
+const FALLBACK_TAG_SHORT = FALLBACK_TAG.replace(/^v/, '');
+
+const releaseUrl = (tag) => `${REPO}/releases/tag/${tag}`;
+const RELEASES_LATEST = `${REPO}/releases/latest`;
+const assetUrl = (tag, name) => `${REPO}/releases/download/${tag}/${name}`;
+const IPA = (tag) => assetUrl(tag, `com.prisma-devs.prisma-${tag.replace(/^v/, '')}-ios.ipa`);
+const TIPA = (tag) => assetUrl(tag, `com.prisma-devs.prisma-${tag.replace(/^v/, '')}-ios-trollstore.tipa`);
+
+// 国内 GitHub 下载加速源（前缀拼接型；可用性随网络环境波动，页面同时
+// 保留 GitHub 直达与多个镜像，用户可自行选用）。
+const GH_MIRRORS = [
+  { name: 'ghfast.top', prefix: 'https://ghfast.top/' },
+  { name: 'gh-proxy.com', prefix: 'https://gh-proxy.com/' },
+  { name: 'ghproxy.net', prefix: 'https://ghproxy.net/' },
+];
+
+// 公告：置顶优先 + 日期倒序（与启动器内公告同源）
+const pinned = [...announcements.announcements].sort(
+  (a, b) => (b.pin === true ? 1 : 0) - (a.pin === true ? 1 : 0) || b.date.localeCompare(a.date)
+);
+
+// 二代新功能卡片（8 张）
+const features = [
+  {
+    icon: '🎨', tone: '',
+    title: 'MD3 全新界面',
+    body: '整站换装 Material Design 3：动态三色令牌（primary / secondary / tertiary）、surface 容器色阶、12/16/28px 圆角与高程体系，跟随系统明暗主题——与一代的液态玻璃风格彻底区分。',
+  },
+  {
+    icon: '🧩', tone: 't2',
+    title: '渲染器插件仓库一键安装',
+    body: '渲染器插件仓库内置一键下载安装：MobileGlues 2.0.22 与 Zink 26.3.1（Mesa OSMesa 前端复活补丁）并存可选，不替换、不内置任何一档；sha256 指纹校验 + 三镜像下载基址；插件装载失败自动回退内置 Mesa25，会话不崩。',
+  },
+  {
+    icon: '⚡', tone: 't3',
+    title: '内置 MobileGL 渲染器',
+    body: 'MobileGL 随包内置，无需安装即可选用；高级后端收敛为 DirectVulkan / DirectGLES 两项，直连档 FSR 1.0 超分全档位联动，经 Metal 呈现层拦截放大（EASU + RCAS 完整链路），加载区块期最流畅。',
+  },
+  {
+    icon: '🗂️', tone: 't2',
+    title: '单根数据架构自动迁移',
+    body: '升级后首次启动自动完成单根收编：旧 .minecraft 与旧容器实例数据（mods / saves 等）自动搬迁进 minecraft/ 目录，七步迁移按位补跑、注册表重写失败不再被 marker 掩埋，冲突归档（ame495_migrated_archive）可追溯可救援、绝不覆盖。',
+  },
+  {
+    icon: '🔌', tone: '',
+    title: '插件系统',
+    body: 'JS 插件开放界面类（换肤/元素拖拽）、统计类（启动统计）、联网类（Modrinth 热门榜）等扩展；权限模型分层——安全权限默认授予，高危权限需插件详情页手动授权。',
+  },
+  {
+    icon: '🎮', tone: 't3',
+    title: '控件编辑器与布局仓库',
+    body: '内置控件编辑器：拖动、缩放、加按钮/抽屉/摇杆，改完保存为新布局；布局仓库提供官方 / 手柄 / 社区三分类，v7 布局 schema 校验后导入即用，也可一键回传提交官方仓库。',
+  },
+  {
+    icon: '🌐', tone: 't2',
+    title: '内置联机与 AI 助手',
+    body: 'Terracotta（EasyTier 内核）内置联机：房间码 / 玩家列表 / 端口状态面板全自动化；AI 助手对话随问随答，提供商可配置、会话历史与系统提示词全部本地存储。',
+  },
+  {
+    icon: '🔬', tone: '',
+    title: '全链自研诊断',
+    body: 'fatal trace / hs_err / JVM 日志三件套自动留存；主线程启动看门狗逐帧点名卡点模组；渲染与输入探针矩阵覆盖全链路，latestlog.txt 一键反馈即成闭环。',
+  },
+];
+
+// 文档中心入口（6 卡）
+const docsCards = [
+  {
+    icon: '🧩', tone: '', title: '渲染器插件制作与上架指南',
+    body: 'zip 结构、manifest 字段表、index.json 登记与官方仓库提交流程。',
+    href: `${BASE}/docs/renderer-plugin.html`,
+  },
+  {
+    icon: '📜', tone: 't2', title: '插件（JS）制作指南',
+    body: 'manifest 字段、权限注册表（安全/高危）、JS API 示例与上架步骤。',
+    href: `${BASE}/docs/plugin.html`,
+  },
+  {
+    icon: '🎮', tone: 't3', title: '控件布局制作指南',
+    body: 'v7 布局 schema、按钮字段表、dynamicX/Y 表达式与导入/提交方式，附官方仓库投稿 PR 检查清单。',
+    href: `${BASE}/docs/controls.html`,
+  },
+  {
+    icon: '🗂️', tone: 't2', title: 'APP 文件架构说明',
+    body: 'POJAV_HOME 单根布局、Task493 迁移步骤位图与冲突归档解读。',
+    href: `${BASE}/docs/file-architecture.html`,
+  },
+  {
+    icon: '🛟', tone: 't3', title: '问题解决',
+    body: '渲染 / 输入 / 安装 / 排障四类高频问题（共 44 条），含插件加载失败排查、模组“消失”搬迁、刘海安全区与容器 UUID 科普，崩溃反馈与自动回退说明。',
+    href: `${BASE}/docs/troubleshooting.html`,
+  },
+  {
+    icon: '📚', tone: '', title: '文档中心总览',
+    body: '全部文档入口、阅读路线与站点导航，从这里开始探索二代。',
+    href: `${BASE}/docs/`,
+  },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prisma Ⅱ —— iOS Minecraft Java 版启动器 · Material Design 3 全新界面</title>
+    <meta name="description" content="Prisma Ⅱ：iOS 平台 Minecraft Java 版启动器（二代）。Material Design 3 全新界面、渲染器插件仓库一键安装（MobileGlues 2.0.22 与 Zink 26.3.1 并存）、内置 MobileGL 渲染器、单根数据架构自动迁移、JS 插件系统、控件布局仓库、内置联机与 AI 助手、全链自研诊断。" />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${BASE}/favicon.png`} />
+    <link rel="icon" type="image/png" sizes="16x16" href={`${BASE}/icon-16.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${BASE}/icon-180.png`} />
+  </head>
+  <body data-build-tag={FALLBACK_TAG}>
+
+    <!-- ① Top App Bar -->
+    <header class="top-app-bar">
+      <div class="bar-inner">
+        <a class="brand" href="#top">
+          <img src={`${BASE}/icon-32.png`} alt="Prisma Ⅱ 图标" />
+          Prisma Ⅱ
+        </a>
+        <nav class="topnav" aria-label="站内导航">
+          <a href="#features">特性</a>
+          <a href="#docs">文档</a>
+          <a href="#tour">视觉巡礼</a>
+          <a href="#announcements">公告</a>
+          <a href="#gen1">一代</a>
+          <a class="cta" href="#download"><span id="nav-cta">下载 {FALLBACK_TAG_SHORT}</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+
+      <!-- ② Hero -->
+      <section class="hero wrap">
+        <span class="badge">🅑 Beta <span class="ver" id="hero-ver">{FALLBACK_TAG}</span> · 二代公测进行中</span>
+        <h1 class="md-display">Prisma <span class="ii">Ⅱ</span></h1>
+        <p class="lead">
+          二代启动器 · Material Design 3 全新界面。渲染器插件仓库、内置 MobileGL、
+          单根数据架构、JS 插件系统、控件布局仓库、内置联机与 AI 助手——
+          为 iPhone 与 iPad 打造的 Minecraft Java 版启动器。
+        </p>
+        <div class="actions">
+          <a class="btn filled" href="#download">⬇ 前往下载</a>
+          <a class="btn tonal" href={`${BASE}/docs/`}>📖 阅读文档</a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="stat"><b>MD3</b><span>Material Design 3 全新界面</span></div>
+          <div class="stat"><b>2.0.22</b><span>MobileGlues 插件档</span></div>
+          <div class="stat"><b>26.3.1</b><span>Zink 插件档</span></div>
+          <div class="stat"><b>单根</b><span>minecraft/ 数据架构</span></div>
+        </div>
+
+        <!-- 服务地区声明横幅（保留一代语义） -->
+        <div class="region-notice">
+          <b>⚠️ 服务地区声明</b><br />
+          服务地区：本站与发行版不对中国大陆开放。Prisma Ⅱ 为社区项目，与 Mojang Studios、
+          Microsoft 及网易（中国大陆地区代理方）均无关联，未在中国大陆地区进行分发或提供服务。
+        </div>
+      </section>
+
+      <!-- ③ 二代新功能 -->
+      <section id="features" class="block wrap">
+        <div class="sec-head">
+          <span class="kicker">Gen 2 Features</span>
+          <h2 class="md-headline">二代新功能</h2>
+          <p class="sub">八个方向，全部来自一代装机的真实反馈闭环——二代不是换皮，是整条链路的重建。</p>
+        </div>
+        <div class="grid">
+          {features.map((f) => (
+            <div class="card elevated l">
+              <div class={`icon-chip ${f.tone}`}>{f.icon}</div>
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ④ 视觉巡礼 -->
+      <section id="tour" class="block wrap">
+        <div class="sec-head">
+          <span class="kicker">Visual Tour</span>
+          <h2 class="md-headline">视觉巡礼</h2>
+          <p class="sub">两种节奏，同一场 Prisma 视觉巡礼：大屏放映版逐页讲解，竖屏滑动版一屏一景随手翻。均为全屏独立页面，点开即看。</p>
+        </div>
+        <div class="grid wide">
+          <div class="card elevated l">
+            <div class="icon-chip">🎞️</div>
+            <h3>放映模式（PPT）</h3>
+            <p>逐页放映的完整介绍：界面、渲染、联机、下载与诊断全家桶，适合投屏 / 平板横屏浏览。方向键或点击翻页。</p>
+            <div><a class="btn tonal" href={`${BASE}/showcase.html`} target="_blank" rel="noopener">打开放映版 →</a></div>
+          </div>
+          <div class="card elevated l">
+            <div class="icon-chip t3">📱</div>
+            <h3>竖屏滑动模式</h3>
+            <p>为手机竖屏设计的滑动式介绍：一屏一景上下滑动，地铁上也能刷完的 Prisma 全景。</p>
+            <div><a class="btn tonal" href={`${BASE}/scrolly.html`} target="_blank" rel="noopener">打开滑动版 →</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⑤ 文档中心入口 -->
+      <section id="docs" class="block wrap">
+        <div class="sec-head">
+          <span class="kicker">Documentation</span>
+          <h2 class="md-headline">文档中心</h2>
+          <p class="sub">制作指南、架构说明与排障手册全部就绪——做完人、玩好人、修好人各取所需。</p>
+        </div>
+        <div class="grid">
+          {docsCards.map((d) => (
+            <a class="card elevated" href={d.href} style="text-decoration:none;color:inherit;">
+              <div class={`icon-chip ${d.tone}`}>{d.icon}</div>
+              <h3>{d.title}</h3>
+              <p>{d.body}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- ⑥ 公告区 -->
+      <section id="announcements" class="block wrap">
+        <div class="sec-head">
+          <span class="kicker">Announcements</span>
+          <h2 class="md-headline">公告</h2>
+          <p class="sub">与启动器内公告同源（仓库 announcements.json 单一事实源），构建时自动同步。</p>
+        </div>
+        <div class="ann-list">
+          {pinned.slice(0, 6).map((a) => (
+            <div class="ann">
+              {a.pin === true && <span class="pin">置顶</span>}
+              <div style="min-width:0">
+                <h4>{a.title}</h4>
+                <p>{a.summary}</p>
+              </div>
+              <span class="date">{a.date}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ⑦ 下载区 -->
+      <section id="download" class="block wrap">
+        <div class="dl-card">
+          <span class="kicker" style="color:inherit;">Download</span>
+          <h2 class="md-headline">下载 Prisma Ⅱ</h2>
+          <p class="tag-line">
+            当前展示：<b id="dl-tag">{FALLBACK_TAG}</b>
+            （页面自动识别最新正式版，识别失败时回退此构建期版本）
+          </p>
+          <div class="row">
+            <a class="btn inverse-filled" id="dl-latest-btn" href={RELEASES_LATEST}>⬇ 前往下载（最新版）</a>
+            <a class="btn inverse-tonal" id="dl-ipa-btn" href={IPA(FALLBACK_TAG)}>IPA（AltStore / SideStore / 爱思）</a>
+            <a class="btn inverse-tonal" id="dl-tipa-btn" href={TIPA(FALLBACK_TAG)}>TIPA（TrollStore）</a>
+            <a class="btn inverse-tonal" id="dl-release-btn" href={RELEASES_LATEST}>GitHub Releases</a>
+          </div>
+          <div class="row" id="mirror-row" style="margin-top:14px;">
+            {GH_MIRRORS.map((m) => (
+              <a class="btn inverse-tonal" data-mirror={m.prefix} href={m.prefix + IPA(FALLBACK_TAG)} style="font-size:13px;padding:9px 18px;">
+                {m.name} · IPA
+              </a>
+            ))}
+            {GH_MIRRORS.map((m) => (
+              <a class="btn inverse-tonal" data-mirror={m.prefix} data-mirror-asset="tipa" href={m.prefix + TIPA(FALLBACK_TAG)} style="font-size:13px;padding:9px 18px;">
+                {m.name} · TIPA
+              </a>
+            ))}
+          </div>
+          <p class="tag-line" style="margin-top:16px;font-size:12.5px;">
+            镜像为第三方公共加速服务，可用性随网络环境波动；无法访问时请改用 GitHub 直达或更换网络。<br />
+            iOS 15+ · iPadOS 支持 · 首次启动游戏需开启 JIT · 旧版数据自动迁移。
+          </p>
+        </div>
+      </section>
+
+      <!-- ⑧ 一代区 -->
+      <section id="gen1" class="block wrap">
+        <div class="gen1-card">
+          <div class="g1-icon">🧭</div>
+          <div class="g1-body">
+            <span class="g1-badge">一代已停止维护</span>
+            <h3>一代 Prisma 已停止维护，新功能与新版本都在二代</h3>
+            <p>
+              一代宣传页与其设计将原样保留作为历史存档；后续的全部新功能、新渲染器、
+              插件与控件仓库、数据架构迁移都在二代 Prisma Ⅱ 上推进。仍有一代装机？
+              现在就升级——旧 .minecraft 数据会在二代首次启动时自动收编，无需手动搬档。
+            </p>
+          </div>
+          <a class="btn tonal" href={GEN1_SITE} target="_blank" rel="noopener">访问一代宣传页 →</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ⑨ Footer -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-links">
+          <a href={REPO} target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href={`${REPO}/releases`} target="_blank" rel="noopener">Releases</a>
+          <a href={`${BASE}/docs/`}>文档中心</a>
+          <a href={`${BASE}/showcase.html`}>视觉巡礼 · 放映版</a>
+          <a href={`${BASE}/scrolly.html`}>视觉巡礼 · 滑动版</a>
+          <a href={GEN1_SITE} target="_blank" rel="noopener">一代站点</a>
+        </div>
+        <p class="fine">
+          © 2026 Prisma Devs · Prisma Ⅱ 基于 PojavLauncher（iOS）与 Amethyst 社区成果构建，感谢所有上游贡献者<br />
+          本页面由 Astro 构建 · Material Design 3 视觉 · 公告与仓库同步
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // ★ 自动识别最新正式发行版（Task261 检测链路 · Task493 二代改绑）。
+      // GitHub Releases API + 1h localStorage 缓存；失败静默回退构建期版本
+      // —— 国内网络无代理时 API 常不可达，页面主体此时仍展示构建期版本
+      // 与加速源链接，零阻断。加固项（Task291）：
+      //   ① API 挂了不再丢自己的缓存——过期缓存照样上（老版本也比错版本强），
+      //      只有连缓存都没有才停在构建期兜底标签；
+      //   ② 显式校验 prerelease/draft（/releases/latest 理论上已排除，双保险）；
+      //   ③ 403/429（限流）与网络错误同路处理，不重试轰炸；
+      //   ④ 导航 CTA 与 hero 徽章版本文案随检测结果一并更新。
+      (function () {
+        var REPO_API = 'https://api.github.com/repos/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/releases/latest';
+        var KEY = 'prisma2-latest-release';
+        var TAG_RE = /^v?\d+(\.\d+)*(-\S+)?$/;
+        var BUILD_TAG = (document.body && document.body.getAttribute('data-build-tag')) || 'v6.5.0';
+        var REPO_DL = 'https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/releases/download/';
+        function tag(v) { return v && typeof v === 'string' && TAG_RE.test(v) ? (v.charAt(0) === 'v' ? v : 'v' + v) : null; }
+        function ipa(t) { return REPO_DL + t + '/com.prisma-devs.prisma-' + t.slice(1) + '-ios.ipa'; }
+        function tipa(t) { return REPO_DL + t + '/com.prisma-devs.prisma-' + t.slice(1) + '-ios-trollstore.tipa'; }
+        function rel(t) { return 'https://github.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/releases/tag/' + t; }
+        function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+        function apply(t) {
+          setText('dl-tag', t);
+          setText('hero-ver', t + ' Beta');
+          setText('nav-cta', '下载 ' + t.slice(1));
+          var map = { 'dl-ipa-btn': ipa(t), 'dl-tipa-btn': tipa(t), 'dl-release-btn': rel(t) };
+          Object.keys(map).forEach(function (id) {
+            var el = document.getElementById(id); if (el) el.href = map[id];
+          });
+          var row = document.getElementById('mirror-row');
+          if (row) {
+            row.querySelectorAll('[data-mirror]').forEach(function (chip) {
+              var asset = chip.getAttribute('data-mirror-asset') === 'tipa' ? tipa(t) : ipa(t);
+              chip.href = chip.getAttribute('data-mirror') + asset;
+            });
+          }
+        }
+        function readCache() {
+          try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+        }
+        // 回退链：过期缓存 → 构建期兜底标签（静态链接本就指向它，此处仅对齐文案）
+        function fallbackAfterFailure() {
+          var cached = readCache();
+          var stale = cached && tag(cached.tag);
+          if (stale) { apply(stale); return; }
+          apply(BUILD_TAG);
+        }
+        var cached = readCache();
+        if (cached && cached.ts && (Date.now() - cached.ts < 3600 * 1000) && tag(cached.tag)) {
+          apply(tag(cached.tag));
+          return;
+        }
+        fetch(REPO_API, { headers: { Accept: 'application/vnd.github+json' } })
+          .then(function (r) {
+            // 403/429 = 限流（共享出口 IP 常态）：走回退链，不打重试
+            if (r.status === 403 || r.status === 429) return null;
+            return r.ok ? r.json() : null;
+          })
+          .then(function (j) {
+            var t = j && !j.draft && !j.prerelease && tag(j.tag_name);
+            if (!t) { fallbackAfterFailure(); return; }
+            try { localStorage.setItem(KEY, JSON.stringify({ ts: Date.now(), tag: t })); } catch (e) {}
+            apply(t);
+          })
+          .catch(fallbackAfterFailure);
+      })();
+    </script>
+  </body>
+</html>

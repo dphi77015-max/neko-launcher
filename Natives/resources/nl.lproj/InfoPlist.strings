@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "Neko Launcher gebruikt het lokale netwerk om AltServer- en LAN-servers te vinden en ermee te communiceren, en multiplayer via Terracotta mogelijk te maken (compatibel met HMCL/FCL/ZL2).";
+"NSMicrophoneUsageDescription" = "Neko Launcher gebruikt de microfoon om spraakchat-mods te ondersteunen.";
