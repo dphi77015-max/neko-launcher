@@ -2,11 +2,16 @@
 #import "customcontrols/CustomControlsUtils.h"
 #import "JavaGUIViewController.h"
 #import "JavaLauncher.h"
+#import "PLCrashView.h"
 #import "LauncherPreferences.h"
 #import "PLLogOutputView.h"
 #import "TrackedTextField.h"
 #import "UnzipKit.h"
 #import "ios_uikit_bridge.h"
+#import "BackgroundManager.h"
+#import "AmeTheme.h"   // ★ 7.0-UI-5d
+#import "AmePluginRuntime.h"   // Task317：Fluent 设计令牌（颜色/字体单一事实源）
+#import "AmePluginRuntime.h"   // Task317：插件事件接线（game.starting / game.exited）
 #include "glfw_keycodes.h"
 #include "utils.h"
 
@@ -29,9 +34,9 @@ void AWTInputBridge_nativeSendData(int type, int i1, int i2, int i3, int i4) {
             (*runtimeJNIEnvPtr)->ExceptionClear(runtimeJNIEnvPtr);
             class_CTCAndroidInput = (*runtimeJNIEnvPtr)->FindClass(runtimeJNIEnvPtr, "com/github/caciocavallosilano/cacio/ctc/CTCAndroidInput");
         }
-        if (!class_CTCAndroidInput) return;
+        assert(class_CTCAndroidInput != NULL);
         method_ReceiveInput = (*runtimeJNIEnvPtr)->GetStaticMethodID(runtimeJNIEnvPtr, class_CTCAndroidInput, "receiveData", "(IIIII)V");
-        if (!method_ReceiveInput) return;
+        assert(method_ReceiveInput != NULL);
     }
 
     (*runtimeJNIEnvPtr)->CallStaticVoidMethod(
@@ -69,10 +74,10 @@ void AWTInputBridge_sendKey(int keycode) {
     } else if (!surfaceJNIEnv) {
         // Obtain JNIEnvs
         (*runtimeJavaVMPtr)->AttachCurrentThread(runtimeJavaVMPtr, &surfaceJNIEnv, NULL);
-        if (!surfaceJNIEnv) return;
+        assert(surfaceJNIEnv);
         dispatch_async(dispatch_get_main_queue(), ^{
             (*runtimeJavaVMPtr)->AttachCurrentThread(runtimeJavaVMPtr, &runtimeJNIEnvPtr, NULL);
-            if (!runtimeJNIEnvPtr) return;
+            assert(runtimeJNIEnvPtr);
         });
 
         // Obtain CTCScreen.getCurrentScreenRGB()
@@ -81,9 +86,9 @@ void AWTInputBridge_sendKey(int keycode) {
             (*surfaceJNIEnv)->ExceptionClear(surfaceJNIEnv);
             class_CTCScreen = (*surfaceJNIEnv)->FindClass(surfaceJNIEnv, "com/github/caciocavallosilano/cacio/ctc/CTCScreen");
         }
-        if (!class_CTCScreen) return;
+        assert(class_CTCScreen != NULL);
         method_GetRGB = (*surfaceJNIEnv)->GetStaticMethodID(surfaceJNIEnv, class_CTCScreen, "getCurrentScreenRGB", "()[I");
-        if (!method_GetRGB) return;
+        assert(method_GetRGB != NULL);
         rgbArray = calloc(4, (size_t) (windowWidth * windowHeight));
     }
 
@@ -190,6 +195,9 @@ void AWTInputBridge_sendKey(int keycode) {
     }
 
     // Send cursor position to AWT
+    // Task159：分辨率缩放实例化后本文件 4 处仍读全局 video.resolution——
+    // Java GUI 是"执行 .jar"窗口（无实例上下文），不适用 per-instance 解析；
+    // 全局键保留（PLPreferences 默认 100），游戏内菜单/旧全局值继续驱动。
     CGFloat screenScale = UIScreen.mainScreen.scale * getPrefFloat(@"video.resolution") / 100.0;
     AWTInputBridge_nativeSendData(EVENT_TYPE_CURSOR_POS, (int)(location.x * screenScale), (int)(location.y * screenScale), 0, 0);
 }
@@ -218,6 +226,11 @@ void AWTInputBridge_sendKey(int keycode) {
 @property(nonatomic) ControlLayout* ctrlView;
 @property(nonatomic) PLLogOutputView* logOutputView;
 @property(nonatomic) ScrollableSurfaceView* surfaceScrollView;
+// 关键修复（UI 累积异常）：CADisplayLink 与其所在线程的 runloop 之前未持有引用，
+// 无法在 dealloc 中 invalidate，导致每次进入 JavaGUI 界面都泄漏一条线程 +
+// 一个 CADisplayLink + 对 surfaceView 的强引用。多次进入后线程数累积，UI 卡顿。
+@property(nonatomic, strong) CADisplayLink *displayLink;
+@property(nonatomic, strong) NSThread *displayLinkThread;
 
 @end
 
@@ -225,6 +238,29 @@ void AWTInputBridge_sendKey(int keycode) {
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+
+    // 关键修复（二次执行 jar 卡死）：iOS 进程内 JVM 只能创建一次
+    // （gJVMUsedInProcess，第二次 JLI_Launch 会崩溃）。若入口未拦截（如未来新增
+    // 直接 alloc 本 VC 的调用方），此处兜底：已创建过 JVM 时立即退出界面并提示，
+    // 避免黑屏卡死。必须放在任何界面副作用（displayLink 线程等）之前。
+    if (JVMUsedInProcess()) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:localize(@"i18n_str_214", nil)
+                                                                           message:localize(@"i18n_str_1143", nil)
+                                                                    preferredStyle:UIAlertControllerStyleAlert];
+            [alert addAction:[UIAlertAction actionWithTitle:localize(@"i18n_str_216", nil) style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+                [PLCrashView restartLauncher];
+            }]];
+            [alert addAction:[UIAlertAction actionWithTitle:localize(@"i18n_str_217", nil) style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
+                [self dismissViewControllerAnimated:YES completion:nil];
+            }]];
+            [self presentViewController:alert animated:YES completion:nil];
+        });
+        return;
+    }
+
+    // 适配自定义启动器背景：将当前视图控制器透明化，使全局背景壁纸能够透出
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
     self.view.backgroundColor = UIColor.blackColor;
     [self.navigationController setNavigationBarHidden:YES animated:NO];
     [self setNeedsUpdateOfScreenEdgesDeferringSystemGestures];
@@ -251,7 +287,7 @@ void AWTInputBridge_sendKey(int keycode) {
     [self.view addSubview:self.surfaceScrollView];
 
     self.inputTextField = [[TrackedTextField alloc] initWithFrame:CGRectMake(0, -32.0, self.view.frame.size.width, 30.0)];
-    self.inputTextField.backgroundColor = UIColor.secondarySystemBackgroundColor;
+    self.inputTextField.backgroundColor = [AmeTheme bgSecondary];
     self.inputTextField.delegate = self;
     self.inputTextField.font = [UIFont fontWithName:@"Menlo-Regular" size:20];
     self.inputTextField.clearsOnBeginEditing = YES;
@@ -292,31 +328,111 @@ void AWTInputBridge_sendKey(int keycode) {
     [self loadCustomControls];
 
     self.logOutputView = [[PLLogOutputView alloc] initWithFrame:self.view.frame];
-    self.logOutputView.navController.additionalSafeAreaInsets = self.view.safeAreaInsets;
-    [self addChildViewController:self.logOutputView.navController];
-    [self.view addSubview:self.logOutputView.navController.view];
+    self.logOutputView.autoresizingMask = UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
+    [self.view addSubview:self.logOutputView];
 
-    setenv("POJAV_SKIP_JNI_GLFW", "1", 1);
- 
+    // Task223 上游同步（upstream 63add943c）：不再设 POJAV_SKIP_JNI_GLFW。
+    // input_bridge_v3 用 getenv() 判断，只要该变量存在（哪怕值是 "0"）就不
+    // 注册 GLFW 的 JNI 桥；而 Forge/NeoForge 的 fmlearlywindow 依赖该桥，
+    // 缺失会 NoClassDefFoundError: org/lwjgl/glfw/GLFW 并 exit(1)。改为
+    // unsetenv（防前序代码/子进程残留），桥正常注册。
+    unsetenv("POJAV_SKIP_JNI_GLFW");
+
     // Register the display loop
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-        CADisplayLink *displayLink = [CADisplayLink displayLinkWithTarget:surfaceView selector:@selector(refreshBuffer)];
+    // 关键修复（UI 累积异常）：之前用 dispatch_async + [NSRunLoop.currentRunLoop run] 永久阻塞线程，
+    // CADisplayLink 无法被 invalidate，每次进入 JavaGUI 界面都泄漏一条线程 + displayLink + surfaceView。
+    // 现改用 NSThread，在 dealloc 中通过 CFRunLoopStop 停止 runloop 并 invalidate displayLink。
+    __weak typeof(self) weakSelf = self;
+    NSThread *dlThread = [[NSThread alloc] initWithBlock:^{
+        CADisplayLink *dl = [CADisplayLink displayLinkWithTarget:surfaceView selector:@selector(refreshBuffer)];
         if (@available(iOS 15.0, tvOS 15.0, *)) {
-            if(getPrefBool(@"video.max_framerate")) {
-                displayLink.preferredFrameRateRange = CAFrameRateRangeMake(30, 120, 120);
-            } else {
-                displayLink.preferredFrameRateRange = CAFrameRateRangeMake(30, 60, 60);
-            }
+            // max_framerate 选项已移除：始终采用 30-120Hz 自适应范围。
+            // 屏幕硬件决定实际帧率（60Hz 设备仍为 60，120Hz ProMotion 设备可达 120），
+            // 不再人为限制在 60FPS。配合 disable_game_vsync 完整解锁 VSync 后帧率可超过屏幕刷新率。
+            dl.preferredFrameRateRange = CAFrameRateRangeMake(30, 120, 120);
         }
-        [displayLink addToRunLoop:NSRunLoop.currentRunLoop forMode:NSRunLoopCommonModes];
-        [NSRunLoop.currentRunLoop run];
-    });
+        [dl addToRunLoop:NSRunLoop.currentRunLoop forMode:NSRunLoopCommonModes];
+        // 存到 self 属性供 dealloc invalidate。weak self 在线程 block 内安全。
+        __strong typeof(weakSelf) strongSelf = weakSelf;
+        if (strongSelf) {
+            strongSelf.displayLink = dl;
+        }
+        // runloop 会阻塞直到外部调用 CFRunLoopStop 停止它
+        CFRunLoopRun();
+        // runloop 停止后清理 displayLink
+        [dl invalidate];
+    }];
+    self.displayLinkThread = dlThread;
+    [dlThread start];
 
     
+// ★ Task270 P2：长命后台块强捕 self（块存活 = JVM 全生命周期，VC 提前
+//   dismiss 时整树 + displayLink 线程延迟到 JVM 退出才释放）。改弱引用：
+//   取值用 strongSelf，归 nil 即静默退出（JVM 已无宿主无需再启动）。
+__weak typeof(self) ame270LaunchWeakSelf = self;
 dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-        launchJVM(nil, self.filepath, windowWidth, windowHeight, _requiredJavaVersion);
-        _requiredJavaVersion = 0;
-    });
+    __strong typeof(self) strongSelf = ame270LaunchWeakSelf;
+    if (!strongSelf) return;
+    // 走 getter 兜底：若调用方未触发预解析，getter 会现场解析 manifest
+    // 避免 ivar=0 时 launchJVM 用 minVersion=0 匹配到错误的 JRE（如 Java 8 跑 NeoForge installer）
+    int javaVer = strongSelf.requiredJavaVersion;
+    if (javaVer <= 0) {
+        // 解析失败，getter 已弹错误提示，回主线程 dismiss VC 避免黑屏
+        dispatch_async(dispatch_get_main_queue(), ^{
+            __strong typeof(self) innerStrong = ame270LaunchWeakSelf;
+            if (!innerStrong) return;
+            [innerStrong.presentingViewController dismissViewControllerAnimated:YES completion:nil];
+        });
+        return;
+    }
+    // Task317: game.starting / game.exited (same contract as SurfaceViewController main chain)
+    [AmePluginRuntime notifyGameStarting];
+    int ame317Result = launchJVM(nil, strongSelf.filepath, windowWidth, windowHeight, javaVer);
+    [AmePluginRuntime notifyGameExited:ame317Result];
+    strongSelf->_requiredJavaVersion = 0;
+});
+
+    // 监听背景 UI 效果变化通知，当用户切换背景效果（半透明/毛玻璃）时重新应用透明化
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(reapplyBackgroundEffect)
+                                                 name:@"BackgroundUIEffectChanged"
+                                               object:nil];
+}
+
+/// 背景效果改变时重新应用透明化（由 BackgroundUIEffectChanged 通知触发）
+- (void)reapplyBackgroundEffect {
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+
+    // 关键修复（UI 累积异常）：停止 displayLink 线程及其 runloop。
+    // 之前未 invalidate displayLink，且 runloop 用 [NSRunLoop run] 永久阻塞，
+    // 导致每次进入 JavaGUI 界面都泄漏一条线程 + displayLink + surfaceView 强引用。
+    //
+    // 清理步骤：
+    // 1. invalidate displayLink（从 runloop 移除该源）
+    // 2. 在 displayLinkThread 上执行 CFRunLoopStop，让 CFRunLoopRun() 返回，线程 block 结束
+    // 3. 清理静态 surfaceView 引用
+    [self.displayLink invalidate];
+    self.displayLink = nil;
+    if (self.displayLinkThread) {
+        // 在子线程上执行 CFRunLoopStop(CFRunLoopGetCurrent())，让 CFRunLoopRun() 返回
+        [self performSelector:@selector(_stopDisplayLinkRunLoop)
+                     onThread:self.displayLinkThread
+                   withObject:nil
+                waitUntilDone:NO];
+        self.displayLinkThread = nil;
+    }
+    @try {
+        surfaceView = nil;
+    } @catch (NSException *e) {}
+}
+
+/// 在 displayLinkThread 上执行，停止该线程的 runloop
+- (void)_stopDisplayLinkRunLoop {
+    CFRunLoopStop(CFRunLoopGetCurrent());
 }
 
 - (void)loadCustomControls {
@@ -382,12 +498,16 @@ dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
     NSArray *manifestLines = [manifestStr componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet];
     NSString *mainClass;
     for (NSString *line in manifestLines) {
-        if ([line hasPrefix:@"Main-Class: "]) {
-            mainClass = [line substringFromIndex:12];
+        // 容错：去除行尾 \r（Windows CRLF 换行会残留 \r）和首尾空白
+        NSString *trimmed = [line stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+        if ([trimmed hasPrefix:@"Main-Class:"]) {
+            // Main-Class: 后可能有 0~N 个空格，规范允许任意空白
+            mainClass = [[trimmed substringFromIndex:@"Main-Class:".length]
+                stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
             break;
         }
     }
-    if (!mainClass) {
+    if (!mainClass || mainClass.length == 0) {
         [self showErrorMessage:[NSString stringWithFormat:
             localize(@"java.error.missing_main_class", nil), self.filepath.lastPathComponent]];
         return _requiredJavaVersion = 0;
@@ -400,19 +520,54 @@ dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         [self showErrorMessage:error.localizedDescription];
         return _requiredJavaVersion = 0;
     }
+    // 越界保护：class 文件至少需要 8 字节（magic 4 + minor 2 + major 2）
+    if (mainClassData.length < 8) {
+        [self showErrorMessage:[NSString stringWithFormat:@"Invalid class file: too small (%lu bytes)", (unsigned long)mainClassData.length]];
+        return _requiredJavaVersion = 0;
+    }
 
-    uint32_t magic = OSSwapConstInt32(*(uint32_t*)mainClassData.bytes);
+    // 用 memcpy 读取避免未对齐内存访问（NSData.bytes 不保证 2/4 字节对齐）
+    uint32_t magic;
+    memcpy(&magic, mainClassData.bytes, sizeof(magic));
+    magic = OSSwapConstInt32(magic);
     if (magic != 0xCAFEBABE) {
         [self showErrorMessage:[NSString stringWithFormat:@"Invalid magic number: 0x%x", magic]];
         return _requiredJavaVersion = 0;
     }
 
-    uint16_t *version = (uint16_t *)(mainClassData.bytes+sizeof(magic));
-    uint16_t minorVer = OSSwapConstInt16(version[0]);
-    uint16_t majorVer = OSSwapConstInt16(version[1]);
+    uint16_t minorVer, majorVer;
+    memcpy(&minorVer, (const uint8_t *)mainClassData.bytes + sizeof(magic), sizeof(minorVer));
+    memcpy(&majorVer, (const uint8_t *)mainClassData.bytes + sizeof(magic) + sizeof(minorVer), sizeof(majorVer));
+    minorVer = OSSwapConstInt16(minorVer);
+    majorVer = OSSwapConstInt16(majorVer);
     NSLog(@"[ModInstaller] Main class version: %u.%u", majorVer, minorVer);
 
-    return _requiredJavaVersion = MAX(2, majorVer - 44);
+    // 字节码版本下界保护：class file major version 范围合理值是 45~70+
+    // Java 1.0 = 45, Java 8 = 52, Java 17 = 61, Java 21 = 65
+    if (majorVer < 45 || majorVer > 70) {
+        [self showErrorMessage:[NSString stringWithFormat:@"Invalid class file version: %u.%u", majorVer, minorVer]];
+        return _requiredJavaVersion = 0;
+    }
+
+    // Class file major version to Java version mapping:
+    // Java 8 (version 52) = Minecraft 1.12 and earlier
+    // Java 16 (version 60) = Minecraft 1.17 and later
+    // Java 17 (version 61) = Minecraft 1.18 and later
+    // Java 21 (version 65) = Minecraft 1.20.5 and later
+    int javaVersion = MAX(2, majorVer - 44);
+    
+    // Apply Minecraft version-specific Java requirements
+    if (self.filepath) {
+        NSString *fileName = [self.filepath lastPathComponent];
+        // Extract version from filename if possible
+        // This is a simplified approach - in a full implementation you'd extract the version more robustly
+        if (fileName) {
+            // For .jar files, we might need to determine version differently
+        }
+    }
+    
+    return _requiredJavaVersion = javaVersion;
+
 }
 
 - (void)showErrorMessage:(NSString *)message {

@@ -1,14 +1,18 @@
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
-#import "WFWorkflowProgressView.h"
-#import "LauncherNavigationController.h"
+#import "AmeNativeMenu.h"       // ★ Task240：菜单全面系统原生 UIMenu 化
 #import "LauncherPreferences.h"
+#import "PLMirrorCenter.h"   // Task218: download-source label token
 #import "LauncherPrefManageJREViewController.h"
 #import "NSFileManager+NRFileManager.h"
 #import "UIKit+hook.h"
 #import "ios_uikit_bridge.h"
 #import "utils.h"
+#import "BackgroundManager.h"
+#import "AmeTheme.h"   // ★ 7.0-UI-5c：Fluent 设计令牌（颜色/字体单一事实源）
+#import "DownloadTaskManager.h"
+#import "DownloadTaskItem.h"
+#import "PLTaskStages.h"
 
-#include <dlfcn.h>
 #include <lzma.h>
 #include <objc/runtime.h>
 
@@ -29,26 +33,51 @@ typedef struct {
     char unused3[6+2+32+32+8+8+155+12];
 } TarHeader;
 
-static WFWorkflowProgressView* currentProgressView;
+// redesign-download-ui Phase 4 Task 4.3：移除 WFWorkflowProgressView（私有框架），
+// 运行时导入进度改由 DownloadTaskManager 统一任务驱动（rawTask = totalProgress，支持取消）
+static NSString *currentImportTaskId;
 
 @interface LauncherPrefManageJREViewController ()<UIContextMenuInteractionDelegate, UIDocumentPickerDelegate>
 @property(nonatomic) NSMutableDictionary<NSNumber *, NSMutableArray *> *javaRuntimes;
 @property(nonatomic) NSMutableArray<NSNumber *> *sortedJavaVersions;
 @property(nonatomic) NSArray<NSString *> *selectedRTTags;
 @property(nonatomic) NSMutableDictionary<NSString *, NSString *> *selectedRuntimes;
-@property(nonatomic) UIMenu* currentMenu;
 @property(nonatomic, weak) NSIndexPath* installingIndexPath;
 @end
 
 @implementation LauncherPrefManageJREViewController
 
 + (LauncherPrefManageJREViewController *)currentInstance {
-    UISplitViewController *splitVC = (id)currentVC();
-    LauncherNavigationController *nav = (id)splitVC.viewControllers[1];
-    if (![nav.topViewController isKindOfClass:LauncherPrefManageJREViewController.class]) {
+    // 修复 #41: currentVC() 不一定是 UISplitViewController（在设置子页面里它会返回
+    // 当前可见 VC 本身），直接强转并访问 viewControllers 会触发
+    // "unrecognized selector viewControllers" 崩溃。这里做严格类型校验。
+    UIViewController *current = currentVC();
+    if (!current) return nil;
+
+    // 常见路径：当前 VC 是 LauncherPrefManageJREViewController 自身（在导航栈顶）
+    if ([current isKindOfClass:LauncherPrefManageJREViewController.class]) {
+        return (LauncherPrefManageJREViewController *)current;
+    }
+
+    // 走 splitVC 路径：先尝试从 current 往上找 splitVC
+    // Task432：旧壳 LauncherNavigationController 分支随类退役一并摘除
+    UISplitViewController *splitVC = nil;
+    if ([current isKindOfClass:UISplitViewController.class]) {
+        splitVC = (UISplitViewController *)current;
+    } else {
+        splitVC = current.splitViewController;
+    }
+    if (![splitVC isKindOfClass:UISplitViewController.class] || splitVC.viewControllers.count < 2) {
         return nil;
     }
-    return (id)nav.topViewController;
+    UIViewController *secondary = splitVC.viewControllers[1];
+    if ([secondary isKindOfClass:UINavigationController.class]) {
+        UIViewController *top = ((UINavigationController *)secondary).topViewController;
+        if ([top isKindOfClass:LauncherPrefManageJREViewController.class]) {
+            return (LauncherPrefManageJREViewController *)top;
+        }
+    }
+    return nil;
 }
 
 - (void)viewDidLoad
@@ -61,12 +90,26 @@ static WFWorkflowProgressView* currentProgressView;
     self.tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStyleInsetGrouped];
     self.tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeInteractive;
 
+    // 适配自定义启动器背景：透明化 tableView + 导航栏毛玻璃
+    if (self.navigationController) {
+        [[BackgroundManager sharedManager] applyEffectToNavigationBar:self.navigationController.navigationBar];
+    }
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+    // 修复：使用 Automatic 让系统自动为半透明导航栏添加顶部 contentInset，
+    // 避免第一栏（"1.16及更早版本"）被导航栏覆盖。配合 edgesForExtendedLayout=All
+    // 保留导航栏毛玻璃穿透效果，内容起始位置自动下移到导航栏下方。
+    self.tableView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentAutomatic;
+    self.extendedLayoutIncludesOpaqueBars = YES;
+    self.edgesForExtendedLayout = UIRectEdgeAll;
+
     self.javaRuntimes = @{
-        @(DEFAULT_JRE): @[@"preference.manage_runtime.default.1165", @"preference.manage_runtime.default.117", @"launcher.menu.execute_jar"]
+        // Task159：1.17+ 预选下新增 "26.0 及更高版本"（tag 1_26_newer，26.x 官方
+        // javaVersion.majorVersion=25 → 预选行右侧显示 Java 25）
+        @(DEFAULT_JRE): @[@"preference.manage_runtime.default.1165", @"preference.manage_runtime.default.117", @"preference.manage_runtime.default.126", @"launcher.menu.execute_jar"]
     }.mutableCopy;
     self.sortedJavaVersions = @[@(DEFAULT_JRE)].mutableCopy;
 
-    self.selectedRTTags = @[@"1_16_5_older", @"1_17_newer", @"execute_jar"];
+    self.selectedRTTags = @[@"1_16_5_older", @"1_17_newer", @"1_26_newer", @"execute_jar"];
     self.selectedRuntimes = getPrefObject(@"java.java_homes");
 
     NSString *internalPath = [NSString stringWithFormat:@"%@/java_runtimes", NSBundle.mainBundle.bundlePath];
@@ -74,14 +117,33 @@ static WFWorkflowProgressView* currentProgressView;
     [self listJREInPath:internalPath markInternal:YES];
     [self listJREInPath:externalPath markInternal:NO];
 
-    // Load WFWorkflowProgressView
-    dlopen("/System/Library/PrivateFrameworks/WorkflowUIServices.framework/WorkflowUIServices", RTLD_GLOBAL);
+    // 监听背景效果变化通知：切换毛玻璃↔半透明或调整透明度时，
+    // 重新透明化当前 VC 并 reload cell，让每个 cell 重新应用 applyEffectToCell:
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(reapplyBackgroundEffect)
+                                                 name:@"BackgroundUIEffectChanged"
+                                               object:nil];
+}
+
+/// 背景效果变化时重新应用透明化处理，确保 cell 在切换毛玻璃↔半透明后视觉一致
+- (void)reapplyBackgroundEffect {
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+    if (self.navigationController) {
+        [[BackgroundManager sharedManager] applyEffectToNavigationBar:self.navigationController.navigationBar];
+    }
+    [self.tableView reloadData];
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 + (void)actionCancelImportRuntime {
-    UISplitViewController *splitVC = (id)currentVC();
-    LauncherNavigationController *nav = (id)splitVC.viewControllers[1];
-    [nav.progressViewMain.observedProgress cancel];
+    // redesign-download-ui Phase 4 Task 4.3：取消统一任务管理器中的运行时导入任务，
+    // rawTask 即 totalProgress（NSProgress），取消后 extractTarXZ 循环按 cancelled 路径清理
+    if (currentImportTaskId) {
+        [[DownloadTaskManager sharedManager] cancelTaskWithId:currentImportTaskId];
+    }
 }
 
 - (void)actionImportRuntime {
@@ -93,53 +155,94 @@ static WFWorkflowProgressView* currentProgressView;
 }
 
 - (void)documentPicker:(UIDocumentPickerViewController *)controller didPickDocumentAtURL:(NSURL *)url {
-    LauncherNavigationController *nav = (id)self.navigationController;
-    [nav setInteractionEnabled:NO forDownloading:NO];
-
-    [url startAccessingSecurityScopedResource];
+    // Task432：旧壳 LauncherNavigationController 交互锁（setInteractionEnabled:forDownloading:）
+    //   随类退役摘除——统一进度页/下载任务态接管交互面。
+    if (![url.lastPathComponent hasSuffix:@".tar.xz"] || url.lastPathComponent.length <= 7) return;
+    BOOL scoped = [url startAccessingSecurityScopedResource];
     NSUInteger xzSize = [NSFileManager.defaultManager attributesOfItemAtPath:url.path error:nil].fileSize;
 
     NSProgress *totalProgress = [NSProgress progressWithTotalUnitCount:xzSize];
     NSProgress *fileProgress = [NSProgress progressWithTotalUnitCount:0];
-    nav.progressViewMain.observedProgress = totalProgress;
-    nav.progressViewSub.observedProgress = fileProgress;
+
+    // redesign-download-ui Phase 4 Task 4.3：运行时导入注册为统一下载任务，
+    // 单阶段 + autoPresentDetail 自动弹出统一进度页；rawTask = totalProgress 支持取消
+    NSString *runtimeName = [url.lastPathComponent substringToIndex:url.lastPathComponent.length - 7];
+    if ([runtimeName hasPrefix:@"."]) {
+        if (scoped) [url stopAccessingSecurityScopedResource];
+        showDialog(localize(@"Error", nil), localize(@"neko.jre.archive_invalid", @"Invalid Java runtime archive."));
+        return;
+    }
+    // Task218：来源标签收敛到 PLMirrorCenter（显示层专用 token；路由一律走候选链）。
+    NSString *source = [PLMirrorCenter legacySourceTokenForType:PLMirrorResourceTypeGameFile];
+    DownloadTaskItem *taskItem = [[DownloadTaskManager sharedManager]
+        registerTaskWithResourceType:DownloadTaskResourceTypeJavaRuntime
+                        resourceName:runtimeName
+                         displayName:[NSString stringWithFormat:localize(@"i18n_str_364", nil), runtimeName]
+                      downloadSource:source
+                             rawTask:totalProgress
+                      supportsResume:NO
+                             iconURL:nil];
+    if (taskItem) {
+        taskItem.downloadURL = url.absoluteString;
+        [[DownloadTaskManager sharedManager] setTaskWithId:taskItem.taskId stages:PLTaskStagesSingleFile()];
+        taskItem.autoPresentDetail = YES;
+        [[DownloadTaskManager sharedManager] setTaskWithId:taskItem.taskId state:DownloadTaskStateDownloading];
+        [[DownloadTaskManager sharedManager] updateTaskWithId:taskItem.taskId stageAtIndex:0 status:PLTaskStageStatusRunning];
+        [[DownloadTaskManager sharedManager] updateTaskWithId:taskItem.taskId stageAtIndex:0 progress:-1 message:localize(@"i18n_str_365", nil)];
+        currentImportTaskId = taskItem.taskId;
+    }
+    NSString *taskId = taskItem.taskId;
+    DownloadTaskManager *manager = [DownloadTaskManager sharedManager];
 
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
 
-        NSString *outPath = [NSString stringWithFormat:@"%s/java_runtimes/%@", getenv("POJAV_HOME"),
-            [url.path substringToIndex:url.path.length-7].lastPathComponent];
+        NSString *outPath = [NSString stringWithFormat:@"%s/java_runtimes/%@", getenv("POJAV_HOME"), runtimeName];
         NSString *error = [LauncherPrefManageJREViewController extractTarXZ:url.path
         to:outPath progress:totalProgress fileProgress:fileProgress
         fileCallback:^(NSString* name) {
-            NSString *completedSize = [NSByteCountFormatter stringFromByteCount:fileProgress.completedUnitCount countStyle:NSByteCountFormatterCountStyleMemory];
-            NSString *totalSize = [NSByteCountFormatter stringFromByteCount:fileProgress.totalUnitCount countStyle:NSByteCountFormatterCountStyleMemory];
-            nav.progressText.text = [NSString stringWithFormat:@"(%@ / %@) %@", completedSize, totalSize, name];
-            currentProgressView.fractionCompleted = totalProgress.fractionCompleted;
+            // fileCallback 在 extractTarXZ 内部（后台线程）调用，
+            // manager 上报线程安全；进度文案带当前文件名
+            double fraction = totalProgress.fractionCompleted;
+            NSString *displayText = [NSString stringWithFormat:localize(@"i18n_str_366", nil), name];
+            [manager updateTaskWithId:taskId
+                              progress:fraction
+                          totalBytes:(int64_t)xzSize
+                       downloadedBytes:(int64_t)(xzSize * fraction)];
+            [manager updateTaskWithId:taskId stageAtIndex:0 progress:fraction message:displayText];
         }];
-        [url stopAccessingSecurityScopedResource];
+        if (scoped) [url stopAccessingSecurityScopedResource];
 
         if (error) {
-            showDialog(localize(@"Error", nil), error);
+            dispatch_async(dispatch_get_main_queue(), ^{
+                showDialog(localize(@"Error", nil), error);
+            });
         }
 
         dispatch_async(dispatch_get_main_queue(), ^{
             LauncherPrefManageJREViewController *vc = LauncherPrefManageJREViewController.currentInstance;
-            currentProgressView = nil;
 
-            if ((error || totalProgress.cancelled) && vc.installingIndexPath) {
-                [vc removeRuntimeAtIndexPath:vc.installingIndexPath];
-            } else {
-                NSNumber *version = self.sortedJavaVersions[vc.installingIndexPath.section];
-                NSString *name = self.javaRuntimes[version][vc.installingIndexPath.row];
-                objc_setAssociatedObject(name, @"installing", @(NO), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            // 任务收尾：成功/失败/取消上报到统一任务管理器
+            if (taskId) {
+                if (error) {
+                    [manager updateTaskWithId:taskId stageAtIndex:0 status:PLTaskStageStatusFailed];
+                    [manager updateTaskWithId:taskId error:[NSError errorWithDomain:@"RuntimeImport" code:-1 userInfo:@{NSLocalizedDescriptionKey: error}]];
+                    [manager setTaskWithId:taskId state:DownloadTaskStateFailed];
+                } else if (totalProgress.cancelled) {
+                    [manager setTaskWithId:taskId state:DownloadTaskStateCancelled];
+                } else {
+                    [manager updateTaskWithId:taskId stageAtIndex:0 status:PLTaskStageStatusCompleted];
+                    [manager setTaskWithId:taskId state:DownloadTaskStateCompleted];
+                }
+                currentImportTaskId = nil;
             }
-            vc.installingIndexPath = nil;
+
+            if (!error && !totalProgress.cancelled) {
+                [vc addRuntimePath:outPath markInternal:NO];
+            }
             [vc.tableView reloadData];
 
-            [nav setInteractionEnabled:YES forDownloading:NO];
-            nav.progressViewMain.observedProgress = nil;
-            nav.progressViewSub.observedProgress = nil;
-            nav.progressText.text = @"";
+            // Task432：原 [nav setInteractionEnabled:YES forDownloading:NO]（旧壳导航
+            //   交互锁恢复）随类退役摘除——统一进度页任务态已收口交互面。
         });
     });
 }
@@ -150,12 +253,45 @@ static WFWorkflowProgressView* currentProgressView;
     return self.sortedJavaVersions.count;
 }
 
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    NSNumber *version = self.sortedJavaVersions[section];
+// ★ Task287：改私有 helper（原 UITableViewDataSource 方法已删）——
+//   iPadOS 27 下与 viewForHeaderInSection 并存时系统会把 title 再灌进
+//   header 默认 content（ProfileSettings 同族双写病历，IMG_0434）。
+//   本页 header 走 header.textLabel 自写路径，系统层不再有标题可灌。
+- (NSString *)ame287_jreSectionTitle:(NSInteger)section {
     switch (self.sortedJavaVersions[section].intValue) {
         case DEFAULT_JRE: return localize(@"preference.manage_runtime.header.default", nil);
         case INVALID_JRE: return localize(@"preference.manage_runtime.header.invalid", nil);
         default: return [NSString stringWithFormat:@"Java %@", self.sortedJavaVersions[section]];
+    }
+}
+
+/// section header：透明背景，与界面背景一致（可看到背景图）。
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    NSString *title = [self ame287_jreSectionTitle:section];
+    UITableViewHeaderFooterView *header = [tableView dequeueReusableHeaderFooterViewWithIdentifier:@"JRESectionHeader"];
+    if (!header) {
+        header = [[UITableViewHeaderFooterView alloc] initWithReuseIdentifier:@"JRESectionHeader"];
+    }
+    header.textLabel.text = title;
+    return header;
+}
+
+/// section header 透明化：不套毛玻璃，与界面背景融为一体。
+/// 有自定义背景时用白色文字 + 阴影保证可读性；无背景时用系统默认色。
+- (void)tableView:(UITableView *)tableView willDisplayHeaderView:(UIView *)view forSection:(NSInteger)section {
+    if (![view isKindOfClass:[UITableViewHeaderFooterView class]]) return;
+    UITableViewHeaderFooterView *header = (UITableViewHeaderFooterView *)view;
+
+    // 透明背景：不再使用毛玻璃，可看到背景图
+    header.backgroundView = nil;
+    if ([[BackgroundManager sharedManager] hasBackground]) {
+        header.textLabel.textColor = [AmeTheme textPrimary];
+        // Task160：去文字阴影（重影修复，与启动器设置页同口径）
+        header.textLabel.shadowColor = nil;
+        header.textLabel.shadowOffset = CGSizeZero;
+    } else {
+        header.textLabel.textColor = [AmeTheme textPrimary];
+        header.textLabel.shadowColor = nil;
     }
 }
 
@@ -164,6 +300,8 @@ static WFWorkflowProgressView* currentProgressView;
         case DEFAULT_JRE: return localize(@"preference.manage_runtime.footer.default", nil);
         case 8: return localize(@"preference.manage_runtime.footer.java8", nil);
         case 17: return localize(@"preference.manage_runtime.footer.java17", nil);
+        // Task159：Java 25 section footer（26.0+ 默认版本说明，与新预选行配套）
+        case 25: return localize(@"preference.manage_runtime.footer.java25", nil);
         default: return nil;
     }
 }
@@ -188,8 +326,14 @@ static WFWorkflowProgressView* currentProgressView;
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     }
     cell.textLabel.text = localize(self.javaRuntimes[@DEFAULT_JRE][indexPath.row], nil);
-    cell.detailTextLabel.text = [NSString stringWithFormat:@"Java %@",
-        ((NSDictionary *)self.selectedRuntimes[@"0"])[self.selectedRTTags[indexPath.row]]];
+    // Task159：新 tag 1_26_newer 在存量设备偏好文件里无键（getObject 不做深合并）
+    // ——未配置显示“自动”（getSelectedJavaHome 的 minVersion 搜索语义），首次点选后落值
+    NSString *ame159_picked = ((NSDictionary *)self.selectedRuntimes[@"0"])[self.selectedRTTags[indexPath.row]];
+    cell.detailTextLabel.text = ame159_picked
+        ? [NSString stringWithFormat:@"Java %@", ame159_picked]
+        : localize(@"preference.auto", nil);
+    // 适配自定义启动器背景：cell 应用毛玻璃/半透明效果，避免默认 systemBackgroundColor 遮挡背景
+    [[BackgroundManager sharedManager] applyEffectToCell:cell];
     return cell;
 }
 
@@ -211,15 +355,11 @@ static WFWorkflowProgressView* currentProgressView;
     if (isInstalling) {
         self.installingIndexPath = indexPath;
 
-        LauncherNavigationController *nav = (id)self.navigationController;
-        if (!currentProgressView) {
-            currentProgressView = [[NSClassFromString(@"WFWorkflowProgressView") alloc] initWithFrame:CGRectMake(0, 0, 30, 30)];
-            currentProgressView.resolvedTintColor = self.view.tintColor;
-            [currentProgressView addTarget:LauncherPrefManageJREViewController.class
-                action:@selector(actionCancelImportRuntime) forControlEvents:UIControlEventPrimaryActionTriggered];
-        }
-
-        cell.accessoryView = currentProgressView;
+        // redesign-download-ui Phase 4 Task 4.3：进度展示移至统一进度页，
+        // cell 内仅显示菊花指示器
+        UIActivityIndicatorView *spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
+        [spinner startAnimating];
+        cell.accessoryView = spinner;
     } else {
         cell.accessoryView = nil;
     }
@@ -246,6 +386,10 @@ static WFWorkflowProgressView* currentProgressView;
         });
     });
 
+    // 适配自定义启动器背景：cell 应用毛玻璃/半透明效果，避免默认 systemBackgroundColor 遮挡背景
+    // 注意：applyEffectToCell: 只重置 backgroundView/backgroundColor/contentView.backgroundColor，
+    // 不影响 accessoryView（progressView）和 accessoryType（checkmark）
+    [[BackgroundManager sharedManager] applyEffectToCell:cell];
     return cell;
 }
 
@@ -287,55 +431,51 @@ static WFWorkflowProgressView* currentProgressView;
 
 - (void)tableView:(UITableView *)tableView openPickerAtIndexPath:(NSIndexPath *)indexPath minVersion:(NSInteger)minVer {
     UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-    //NSDictionary *item = self.prefContents[indexPath.section][indexPath.row];
 
-    NSMutableArray *menuItems = [NSMutableArray new];
+    // 收集可选的 Java 版本
+    NSMutableArray<NSString *> *versionTitles = [NSMutableArray new];
+    NSMutableArray<NSNumber *> *versionNumbers = [NSMutableArray new];
     for (int i = 1; i < self.sortedJavaVersions.count; i++) {
         if (self.sortedJavaVersions[i].intValue < minVer ||
             self.sortedJavaVersions[i].intValue == INVALID_JRE) {
             continue;
         }
-        NSString *version = [self tableView:tableView titleForHeaderInSection:i];
-        [menuItems addObject:[UIAction
-            actionWithTitle:version
-            image:nil
-            identifier:nil
-            handler:^(UIAction *action) {
-                cell.detailTextLabel.text = version;
-                ((NSMutableDictionary *)self.selectedRuntimes[@"0"])[self.selectedRTTags[indexPath.row]] = self.sortedJavaVersions[i].stringValue;
-                setPrefObject(@"java.java_homes", self.selectedRuntimes);
-            }]];
+        NSString *version = [self ame287_jreSectionTitle:i];
+        [versionTitles addObject:version];
+        [versionNumbers addObject:self.sortedJavaVersions[i]];
     }
 
-    cell.detailTextLabel.interactions = [NSArray new];
-
-    if (menuItems.count == 0) {
-        [menuItems addObject:[UIAction
-            actionWithTitle:localize(@"None", nil)
-            image:nil
-            identifier:nil
-            handler:^(UIAction *action){}]];
+    // ★ Task240：iPhone/iPad 统一走系统原生 UIMenu（旧 iPhone actionSheet
+    // + iPad 私有 _presentMenuAtLocation/_UIContextMenuStyle 双轨退役；
+    // iOS 26 自动原生液态玻璃）。
+    NSMutableArray<NSDictionary *> *ame240_items = [NSMutableArray array];
+    if (versionTitles.count == 0) {
+        [ame240_items addObject:@{ @"title": localize(@"None", nil) }];
+    } else {
+        for (int i = 0; i < versionTitles.count; i++) {
+            NSString *version = versionTitles[i];
+            NSNumber *verNum = versionNumbers[i];
+            // 当前选中项前加 ✓ 标记
+            NSString *title = version;
+            if ([cell.detailTextLabel.text isEqualToString:version]) {
+                title = [NSString stringWithFormat:@"✓ %@", version];
+            }
+            [ame240_items addObject:@{
+                @"title": title,
+                @"handler": ^{
+                    cell.detailTextLabel.text = version;
+                    ((NSMutableDictionary *)self.selectedRuntimes[@"0"])[self.selectedRTTags[indexPath.row]] = verNum.stringValue;
+                    setPrefObject(@"java.java_homes", self.selectedRuntimes);
+                    // Task270 (M4)：菜单改选只写数据不动 cell 会导致勾选态/✓ 标记与
+                    // java.java_homes 脱钩（重进页面才恢复），reloadData 同步
+                    [self.tableView reloadData];
+                },
+            }];
+        }
     }
-
-    self.currentMenu = [UIMenu menuWithTitle:cell.textLabel.text children:menuItems];
-    UIContextMenuInteraction *interaction = [[UIContextMenuInteraction alloc] initWithDelegate:self];
-    [cell.detailTextLabel addInteraction:interaction];
-    [interaction _presentMenuAtLocation:CGPointZero];
-}
-
-- (UIContextMenuConfiguration *)contextMenuInteraction:(UIContextMenuInteraction *)interaction configurationForMenuAtLocation:(CGPoint)location
-{
-    return [UIContextMenuConfiguration configurationWithIdentifier:nil previewProvider:nil actionProvider:^UIMenu * _Nullable(NSArray<UIMenuElement *> * _Nonnull suggestedActions) {
-        return self.currentMenu;
-    }];
-}
-
-- (_UIContextMenuStyle *)_contextMenuInteraction:(UIContextMenuInteraction *)interaction
-styleForMenuWithConfiguration:(UIContextMenuConfiguration *)configuration
-{
-    _UIContextMenuStyle *style = [_UIContextMenuStyle defaultStyle];
-    style.preferredLayout = 3; // _UIContextMenuLayoutCompactMenu
-    return style;
+    [AmeNativeMenu ame240_presentMenuWithTitle:cell.textLabel.text
+                                     dictItems:ame240_items
+                                    sourceView:cell ?: self.view];
 }
 
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
@@ -370,7 +510,7 @@ styleForMenuWithConfiguration:(UIContextMenuConfiguration *)configuration
     NSNumber *version = self.sortedJavaVersions[indexPath.section];
     NSString *name = self.javaRuntimes[version][indexPath.row];
     BOOL isInternal = [objc_getAssociatedObject(name, @"internalJRE") boolValue];
-    BOOL isInstalling = [objc_getAssociatedObject(name, @"installing") boolValue] && currentProgressView.fractionCompleted > 0.0f;
+    BOOL isInstalling = [objc_getAssociatedObject(name, @"installing") boolValue];
     if (isInternal || isInstalling) {
         return UITableViewCellEditingStyleNone;
     } else {
@@ -426,7 +566,8 @@ styleForMenuWithConfiguration:(UIContextMenuConfiguration *)configuration
 }
 
 - (void)removeRuntimeAtIndexPath:(NSIndexPath *)indexPath {
-    UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
+    // Task270 (M4)：弃用 cellForRowAtIndexPath+accessoryType 判"删的是否选中项"
+    // （cell 不在可见区时返回 nil → 条件恒 NO，selectedRuntimes 残留死名），改纯数据判定
     NSNumber *version = self.sortedJavaVersions[indexPath.section];
     NSString *name = self.javaRuntimes[version][indexPath.row];
 
@@ -435,11 +576,51 @@ styleForMenuWithConfiguration:(UIContextMenuConfiguration *)configuration
         [self.javaRuntimes removeObjectForKey:version];
         [self.selectedRuntimes removeObjectForKey:version.stringValue];
         [self.sortedJavaVersions removeObject:version];
-    } else if (cell.accessoryType == UITableViewCellAccessoryCheckmark) {
+    } else if ([self.selectedRuntimes[version.stringValue] isEqualToString:name]) {
         self.selectedRuntimes[version.stringValue] = self.javaRuntimes[version][0];
     }
 
+    // Task270 (M4)：删除后全量引用清扫（java.java_homes 里凡指向被删 runtime 的
+    // 选择一律清除，防 getSelectedJavaHome 读到悬挂引用）
+    [self ame270_sweepReferencesToRemovedRuntime:name deletedVersion:version];
+
     setPrefObject(@"java.java_homes", self.selectedRuntimes);
+}
+
+// Task270 (M4)：删运行时后的 java.java_homes 全键引用清扫。
+// ① 顶层版本组键（值=运行时名）凡仍指向被删 runtime：组内尚有运行时回落第一个
+//    （与上方重指语义一致），组已空则整键删除；
+// ② "0" tag 表里指向被删空版本组的 tag 键同步删除（tag 删键后
+//    getSelectedJavaHome 走 minVersion 搜索自动回落到已装运行时，即"自动"语义）。
+- (void)ame270_sweepReferencesToRemovedRuntime:(NSString *)name deletedVersion:(NSNumber *)version {
+    NSMutableArray<NSString *> *staleGroupKeys = [NSMutableArray array];
+    for (NSString *key in self.selectedRuntimes) {
+        if ([key isEqualToString:@"0"]) continue;
+        if ([self.selectedRuntimes[key] isEqualToString:name]) {
+            [staleGroupKeys addObject:key];
+        }
+    }
+    for (NSString *key in staleGroupKeys) {
+        NSArray *remaining = self.javaRuntimes[@(key.integerValue)];
+        if (remaining.count > 0) {
+            self.selectedRuntimes[key] = remaining.firstObject;
+        } else {
+            [self.selectedRuntimes removeObjectForKey:key];
+        }
+    }
+
+    if (self.javaRuntimes[version] != nil) return; // 版本组未被删空，tag 表无需处理
+    NSMutableDictionary *tagMap = (NSMutableDictionary *)self.selectedRuntimes[@"0"];
+    if (![tagMap isKindOfClass:[NSMutableDictionary class]]) return;
+    NSMutableArray<NSString *> *deadTags = [NSMutableArray array];
+    for (NSString *tag in tagMap) {
+        if ([tagMap[tag] isEqualToString:version.stringValue]) {
+            [deadTags addObject:tag];
+        }
+    }
+    for (NSString *tag in deadTags) {
+        [tagMap removeObjectForKey:tag];
+    }
 }
 
 - (void)listJREInPath:(NSString *)path markInternal:(BOOL)markInternal {
@@ -468,10 +649,11 @@ styleForMenuWithConfiguration:(UIContextMenuConfiguration *)configuration
 
     NSMutableDictionary *dict = [NSMutableDictionary new];
     for (NSString *line in [content componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet]) {
-        if (line.length > 0) {
-            NSArray *keyValue = [[line substringToIndex:line.length-1] componentsSeparatedByString:@"=\""];
-            dict[keyValue[0]] = keyValue[1];
-        }
+        NSRange separator = [line rangeOfString:@"=\""];
+        if (separator.location == NSNotFound || separator.location == 0 ||
+            NSMaxRange(separator) >= line.length || ![line hasSuffix:@"\""]) continue;
+        dict[[line substringToIndex:separator.location]] =
+            [line substringWithRange:NSMakeRange(NSMaxRange(separator), line.length - NSMaxRange(separator) - 1)];
     }
     return dict;
 }
@@ -482,20 +664,14 @@ styleForMenuWithConfiguration:(UIContextMenuConfiguration *)configuration
     if (dict[@"Error"]) {
         return dict[@"Error"];
     } else if (![dict[@"OS_ARCH"] isEqualToString:@"aarch64"]) {
-        return [NSString stringWithFormat:@"Wrong runtime architecture: %@ (need aarch64)", dict[@"OS_ARCH"]];
+        return [NSString stringWithFormat:localize(@"neko.jre.wrong_arch", nil), dict[@"OS_ARCH"] ?: @"—"];
     } else if (![dict[@"OS_NAME"] isEqualToString:@"Darwin"]) {
-        return [NSString stringWithFormat:@"Wrong runtime platform: %@ (need Darwin)", dict[@"OS_NAME"]];
+        return [NSString stringWithFormat:localize(@"neko.jre.wrong_os", nil), dict[@"OS_NAME"] ?: @"—"];
     }
 
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [self.currentInstance addRuntimePath:path markInternal:NO];
-        [self.currentInstance.tableView reloadData];
-    });
-
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [self.currentInstance.tableView scrollToRowAtIndexPath:self.currentInstance.installingIndexPath
-            atScrollPosition:UITableViewScrollPositionBottom animated:YES];
-    });
+    if (![dict[@"JAVA_VERSION"] length]) {
+        return localize(@"neko.jre.archive_invalid", @"Invalid Java runtime archive.");
+    }
     return nil;
 }
 
@@ -516,141 +692,192 @@ styleForMenuWithConfiguration:(UIContextMenuConfiguration *)configuration
     }
 }
 
+// The staging tree is private to this import. Never follow archive-created links
+// when creating a member, and keep symlink targets inside the runtime directory.
+static NSString *runtimeArchivePath(NSString *root, NSString *relative, BOOL allowParent) {
+    if (!relative.length || [relative hasPrefix:@"/"]) return nil;
+    NSString *path = root;
+    NSFileManager *files = NSFileManager.defaultManager;
+    for (NSString *component in [relative componentsSeparatedByString:@"/"]) {
+        if (!component.length || [component isEqualToString:@"."]) continue;
+        if ([component isEqualToString:@".."]) {
+            if (!allowParent || [path isEqualToString:root]) return nil;
+            path = path.stringByDeletingLastPathComponent;
+            continue;
+        }
+        path = [path stringByAppendingPathComponent:component];
+        if ([files destinationOfSymbolicLinkAtPath:path error:nil]) return nil;
+    }
+    return path;
+}
+
+static NSString *runtimeTarString(const char *value, size_t size) {
+    return [[NSString alloc] initWithBytes:value length:strnlen(value, size) encoding:NSUTF8StringEncoding];
+}
+
 // Reference: https://github.com/xz-mirror/xz/blob/master/doc/examples/02_decompress.c
 + (NSString *)extractTarXZ:(NSString *)inPath to:(NSString *)outPath progress:(NSProgress *)progress fileProgress:(NSProgress *)fileProgress fileCallback:(void(^)(NSString* name))fileCallback {
-    NSString *installingDir = [outPath stringByAppendingPathComponent:@".installing"];
-    [NSFileManager.defaultManager createDirectoryAtPath:installingDir withIntermediateDirectories:YES attributes:nil error:nil];
-
-    NSInputStream *inFile = [NSInputStream inputStreamWithFileAtPath:inPath];
-    [inFile open];
-
-    NSString *msg = nil;
-    lzma_stream strm = LZMA_STREAM_INIT;
-    lzma_action action = LZMA_RUN;
-    uint8_t inbuf[BUFSIZ], outbuf[512];
-
-    lzma_ret ret = lzma_stream_decoder(&strm, UINT64_MAX, LZMA_CONCATENATED);
-    if (ret != LZMA_OK) {
-        return [self lzmaErrorDescriptionForCode:ret];
+    NSFileManager *files = NSFileManager.defaultManager;
+    NSString *invalid = localize(@"neko.jre.archive_invalid", @"Invalid Java runtime archive.");
+    NSError *error = nil;
+    NSString *parent = outPath.stringByDeletingLastPathComponent;
+    if (![files createDirectoryAtPath:parent withIntermediateDirectories:YES attributes:nil error:&error]) {
+        return error.localizedDescription;
+    }
+    NSString *staging = [parent stringByAppendingPathComponent:
+        [NSString stringWithFormat:@".runtime-%@", NSUUID.UUID.UUIDString]];
+    if (![files createDirectoryAtPath:staging withIntermediateDirectories:NO attributes:nil error:&error]) {
+        return error.localizedDescription;
     }
 
-    strm.next_in = NULL;
-    strm.avail_in = 0;
-    strm.next_out = outbuf;
-    strm.avail_out = sizeof(outbuf);
-
-    TarHeader currFileHeader;
-    NSString *currFileName;
-    NSOutputStream *currFileOut;
-    NSUInteger currFileOff, currFileSize;
+    lzma_stream decoder = LZMA_STREAM_INIT;
+    lzma_ret result = lzma_stream_decoder(&decoder, 128 * 1024 * 1024, LZMA_CONCATENATED);
+    if (result != LZMA_OK) {
+        [files removeItemAtPath:staging error:nil];
+        return [self lzmaErrorDescriptionForCode:result];
+    }
+    NSInputStream *input = [NSInputStream inputStreamWithFileAtPath:inPath];
+    [input open];
+    uint8_t inputBuffer[BUFSIZ];
+    uint8_t block[512];
+    decoder.next_out = block;
+    decoder.avail_out = sizeof(block);
+    BOOL finishedReading = NO;
+    NSUInteger endBlocks = 0;
+    NSUInteger lastReported = 0;
+    NSString *message = nil;
+    NSString *name = nil;
+    NSOutputStream *output = nil;
+    unsigned long long remaining = 0;
+    NSMutableSet<NSString *> *members = [NSMutableSet set];
 
     while (!progress.cancelled) {
-        if (strm.avail_in == 0 && inFile.hasBytesAvailable) {
-            strm.next_in = inbuf;
-            strm.avail_in = [inFile read:inbuf maxLength:sizeof(inbuf)];
-
-            if (strm.avail_in == -1) {
-                msg = inFile.streamError.localizedDescription;
+        if (decoder.avail_in == 0 && !finishedReading) {
+            NSInteger bytes = [input read:inputBuffer maxLength:sizeof(inputBuffer)];
+            if (bytes < 0) {
+                message = input.streamError.localizedDescription ?: invalid;
                 break;
             }
-
-            if (!inFile.hasBytesAvailable) {
-                action = LZMA_FINISH;
-            }
+            decoder.next_in = inputBuffer;
+            decoder.avail_in = bytes;
+            finishedReading = bytes == 0;
+        }
+        result = lzma_code(&decoder, finishedReading ? LZMA_FINISH : LZMA_RUN);
+        if (result != LZMA_OK && result != LZMA_STREAM_END) {
+            message = [self lzmaErrorDescriptionForCode:result];
+            break;
         }
 
-        ret = lzma_code(&strm, action);
-        if (strm.avail_out == 0 || ret == LZMA_STREAM_END) {
-            if (currFileOut) {
-                size_t remaining = currFileSize - currFileOff;
-                size_t write_size = MIN(sizeof(outbuf), remaining);
-                currFileOff += write_size;
-                // Avoid overloading the main queue
-                if (currFileOff % 102400 == 0) {
-                    dispatch_async(dispatch_get_main_queue(), ^{
-                        fileProgress.completedUnitCount = currFileOff;
-                        fileCallback(currFileName);
-                    });
-                }
-                if ([currFileOut write:outbuf maxLength:write_size] != write_size) {
-                    msg = [NSString stringWithFormat:@"%s: %@", currFileHeader.name, currFileOut.streamError];
+        if (!decoder.avail_out) {
+            if (remaining) {
+                NSUInteger count = MIN(sizeof(block), remaining);
+                if ([output write:block maxLength:count] != count) {
+                    message = output.streamError.localizedDescription ?: invalid;
                     break;
-                } else if (currFileOff >= currFileSize) {
-                    [currFileOut close];
-                    currFileOut = nil;
-                    if ([currFileName isEqualToString:@"./release"]) {
-                        msg = [LauncherPrefManageJREViewController validateRuntimeInfo:outPath];
-                        if (msg) goto cleanup;
-                    }
                 }
+                remaining -= count;
+                if (!remaining) {
+                    [output close];
+                    output = nil;
+                }
+            } else if (memcmp(block, (uint8_t[512]){0}, sizeof(block)) == 0) {
+                endBlocks++;
             } else {
-                memcpy(&currFileHeader, outbuf, sizeof(outbuf));
-                if (currFileHeader.name[0] == '\0') {
-                    // EOF
+                TarHeader header;
+                memcpy(&header, block, sizeof(header));
+                name = runtimeTarString(header.name, sizeof(header.name));
+                NSString *path = runtimeArchivePath(staging, name, NO);
+                if (endBlocks || !path || [members containsObject:path] ||
+                    ([path isEqualToString:staging] && header.typeflag != '5')) {
+                    message = invalid;
                     break;
                 }
-                NSString *absPath = [NSString stringWithFormat:@"%@/%s", outPath, currFileHeader.name];
-                NSError *error = nil;
-                switch (currFileHeader.typeflag) {
-                    case '0':
-                    case '\0': { // File
-                        currFileName = @(currFileHeader.name);
-                        currFileOff = fileProgress.completedUnitCount = 0;
-                        currFileSize = fileProgress.totalUnitCount = strtol(currFileHeader.size, NULL, 8);
-                        NSLog(@"[RuntimeUnpack] Extracting %@", currFileName);
-                        dispatch_async(dispatch_get_main_queue(), ^{
-                            fileCallback(currFileName);
-                        });
-
-                        currFileOut = [NSOutputStream outputStreamToFileAtPath:absPath append:NO];
-                        [currFileOut open];
-                    } break;
-                    case '2': { // Symlink
-                        symlink(currFileHeader.linkname, currFileHeader.name);
-                        //NSLog(@"%s -> %s", currFileHeader.name, currFileHeader.linkname);
-                    } break;
-                    case '5': { // Folder
-                        [NSFileManager.defaultManager createDirectoryAtPath:absPath withIntermediateDirectories:YES attributes:nil error:&error];
-                        if (error) {
-                            msg = [NSString stringWithFormat:@"%s: %@", currFileHeader.name, error];
-                            goto cleanup;
-                        }
-                    } break;
-                    default: // Ignore everything else
-                        if (currFileHeader.typeflag < '0' && currFileHeader.typeflag > '7'
-                        && (currFileHeader.typeflag != 'x' && currFileHeader.typeflag != 'g')) {
-                            msg = [NSString stringWithFormat:@"Invalid typeflag %c", currFileHeader.typeflag];
-                            goto cleanup;
-                        }
-                        NSLog(@"[RuntimeUnpack] Skipped %s (typeflag %c)", currFileHeader.name, currFileHeader.typeflag);
+                [members addObject:path];
+                if (header.typeflag == '5') {
+                    if (![files createDirectoryAtPath:path withIntermediateDirectories:YES attributes:nil error:&error]) {
+                        message = error.localizedDescription;
                         break;
+                    }
+                } else if (header.typeflag == '2') {
+                    NSString *link = runtimeTarString(header.linkname, sizeof(header.linkname));
+                    NSString *relativeParent = [path.stringByDeletingLastPathComponent substringFromIndex:staging.length];
+                    NSString *relativeBase = [relativeParent hasPrefix:@"/"] ? [relativeParent substringFromIndex:1] : relativeParent;
+                    BOOL sawName = NO;
+                    BOOL unsafeLink = NO;
+                    for (NSString *component in [link componentsSeparatedByString:@"/"]) {
+                        if ([component isEqualToString:@".."]) {
+                            if (sawName) unsafeLink = YES;
+                        } else if (component.length && ![component isEqualToString:@"."]) {
+                            sawName = YES;
+                        }
+                    }
+                    NSString *target = [relativeBase stringByAppendingPathComponent:link ?: @""];
+                    if (!link.length || [link hasPrefix:@"/"] || unsafeLink ||
+                        !runtimeArchivePath(staging, target, YES) ||
+                        ![files createSymbolicLinkAtPath:path withDestinationPath:link error:&error]) {
+                        message = error.localizedDescription ?: invalid;
+                        break;
+                    }
+                } else if (header.typeflag == '0' || header.typeflag == '\0') {
+                    char size[sizeof(header.size) + 1] = {0};
+                    memcpy(size, header.size, sizeof(header.size));
+                    char *end;
+                    remaining = strtoull(size, &end, 8);
+                    if (end == size || (*end != '\0' && *end != ' ') || remaining > INT64_MAX) {
+                        message = invalid;
+                        break;
+                    }
+                    output = [NSOutputStream outputStreamToFileAtPath:path append:NO];
+                    [output open];
+                    if (output.streamStatus == NSStreamStatusError || !output) {
+                        message = output.streamError.localizedDescription ?: invalid;
+                        break;
+                    }
+                    if (!remaining) {
+                        [output close];
+                        output = nil;
+                    }
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        fileProgress.totalUnitCount = 0;
+                        fileCallback(name);
+                    });
+                } else {
+                    message = invalid;
+                    break;
                 }
             }
-
-            strm.next_out = outbuf;
-            strm.avail_out = sizeof(outbuf);
-
-            progress.completedUnitCount = strm.total_in;
+            decoder.next_out = block;
+            decoder.avail_out = sizeof(block);
         }
 
-        if (ret == LZMA_STREAM_END) {
+        if (result == LZMA_STREAM_END) {
+            if (remaining || endBlocks < 2 || decoder.avail_out != sizeof(block)) message = invalid;
             break;
-        } else if (ret != LZMA_OK) {
-            msg = [self lzmaErrorDescriptionForCode:ret];
-            break;
+        }
+        NSUInteger consumed = (NSUInteger)decoder.total_in;
+        if (consumed - lastReported >= 102400) {
+            lastReported = consumed;
+            dispatch_async(dispatch_get_main_queue(), ^{ progress.completedUnitCount = consumed; });
         }
     }
 
-cleanup:
-    if (msg || progress.cancelled) {
-        [NSFileManager.defaultManager removeItemAtPath:outPath error:nil];
-    } else {
-        [NSFileManager.defaultManager removeItemAtPath:installingDir error:nil];
+    lzma_end(&decoder);
+    [input close];
+    [output close];
+    if (!message && !progress.cancelled) {
+        message = [self validateRuntimeInfo:staging];
+        if (!message) {
+            if (![files moveItemAtPath:staging toPath:outPath error:&error]) {
+                message = error.localizedDescription;
+            } else {
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    progress.completedUnitCount = progress.totalUnitCount;
+                });
+            }
+        }
     }
-    lzma_end(&strm);
-    [inFile close];
-    [currFileOut close];
-    return msg;
+    [files removeItemAtPath:staging error:nil];
+    return message;
 }
 
 @end

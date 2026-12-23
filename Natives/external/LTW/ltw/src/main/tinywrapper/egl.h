@@ -93,9 +93,15 @@ typedef struct {
     char** extra_extensions_array;
 } context_t;
 
+/*
+ * iOS 移植：用 pthread_key_t 替代 thread_local（Angel Aura Amethyst）
+ * - ltw_get_current_context / ltw_set_current_context 在 egl.c 中实现
+ * - current_context 宏让 LTW 现有代码无需改动即可使用
+ */
 extern context_t *ltw_get_current_context(void);
 extern void ltw_set_current_context(context_t *ctx);
 #define current_context ltw_get_current_context()
+
 extern void init_egl();
 extern GLenum get_textarget_query_param(GLenum target);
 

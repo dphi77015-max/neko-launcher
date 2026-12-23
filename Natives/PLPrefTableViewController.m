@@ -1,19 +1,25 @@
 #import <Foundation/Foundation.h>
+#import "AmeNativeMenu.h"       // ★ Task240：菜单全面系统原生 UIMenu 化
 #import <objc/runtime.h>
 
 #import "DBNumberedSlider.h"
-#import "LauncherNavigationController.h"
-#import "LauncherMenuViewController.h"
 #import "LauncherPreferences.h"
 #import "PLPrefTableViewController.h"
+#import "BackgroundManager.h"
+#import "AmeTheme.h"   // ★ 7.0-UI-5c：Fluent 设计令牌（颜色/字体单一事实源）
 #import "UIKit+hook.h"
 
 #import "ios_uikit_bridge.h"
 #import "utils.h"
 
-@interface PLPrefTableViewController()<UIContextMenuInteractionDelegate>{}
+@interface PLPrefTableViewController()<UIContextMenuInteractionDelegate>{
+    NSString *_currentSearchText;
+}
 @property(nonatomic) UIMenu* currentMenu;
 @property(nonatomic) UIBarButtonItem *helpBtn;
+@property(nonatomic, strong) UISearchController *searchController;
+/// 搜索结果：filteredSections[0] 为扁平化的所有匹配项（忽略 section 归属）
+@property(nonatomic, strong) NSArray<NSDictionary *> *filteredItems;
 
 @end
 
@@ -40,6 +46,79 @@
         // Display one singe section if prefSection is unspecified
         self.prefSectionsVisibility = (id)@[@YES];
     }
+
+    // 搜索栏初始化（仅当 searchEnabled=YES 时启用，子类负责设置）
+    if (self.searchEnabled) {
+        self.searchController = [[UISearchController alloc] initWithSearchResultsController:nil];
+        self.searchController.searchResultsUpdater = self;
+        self.searchController.obscuresBackgroundDuringPresentation = NO;
+        self.searchController.searchBar.placeholder = localize(@"i18n_str_844", nil);
+        self.searchController.searchBar.autocapitalizationType = UITextAutocapitalizationTypeNone;
+        self.searchController.searchBar.autocorrectionType = UITextAutocorrectionTypeNo;
+        self.tableView.tableHeaderView = self.searchController.searchBar;
+        self.definesPresentationContext = YES;
+        _currentSearchText = @"";
+    }
+
+    // 适配自定义启动器背景：将当前视图控制器透明化，让全局背景（图片/视频）能够透出显示。
+    // 放在 tableView 重新创建之后调用，确保 makeViewControllerTransparent 处理的是最终的 tableView。
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+
+    // 监听背景 UI 效果变化通知：当用户在背景设置中切换毛玻璃/半透明或调整透明度时，
+    // 重新调用 makeViewControllerTransparent 以应用最新的视觉效果，保证背景始终正确透出。
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(reapplyBackgroundEffect)
+                                                 name:@"BackgroundUIEffectChanged"
+                                               object:nil];
+}
+
+- (NSString *)currentSearchText {
+    return _currentSearchText ?: @"";
+}
+
+#pragma mark - Search
+
+- (void)updateSearchResultsForSearchController:(UISearchController *)searchController {
+    NSString *query = [searchController.searchBar.text stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    _currentSearchText = query ?: @"";
+
+    if (query.length == 0) {
+        self.filteredItems = nil;
+        [self.tableView reloadData];
+        return;
+    }
+
+    // 扁平化所有 prefContents 中的设置项，按 title/key/icon/localizedTitle 模糊匹配
+    NSMutableArray *results = [NSMutableArray array];
+    NSString *lowerQuery = query.lowercaseString;
+    for (int s = 0; s < self.prefContents.count; s++) {
+        NSArray *section = self.prefContents[s];
+        // 第 0 项是 section 头，跳过
+        for (int r = (self.prefSections ? 1 : 0); r < section.count; r++) {
+            NSDictionary *item = section[r];
+            NSString *title = item[@"title"];
+            if (!title) {
+                title = [NSString stringWithFormat:@"preference.title.%@", item[@"key"]];
+            }
+            NSString *localizedTitle = localize(title, nil);
+            NSString *key = item[@"key"] ?: @"";
+            NSString *icon = item[@"icon"] ?: @"";
+            // 匹配本地化标题、key、icon 名、原文标题
+            if ([localizedTitle.lowercaseString containsString:lowerQuery] ||
+                [key.lowercaseString containsString:lowerQuery] ||
+                [icon.lowercaseString containsString:lowerQuery] ||
+                [title.lowercaseString containsString:lowerQuery]) {
+                // 记录原始 section 和 row，便于点击时定位
+                NSMutableDictionary *matched = [item mutableCopy];
+                matched[@"__origSection"] = @(s);
+                matched[@"__origRow"] = @(r);
+                matched[@"__localizedTitle"] = localizedTitle;
+                [results addObject:matched];
+            }
+        }
+    }
+    self.filteredItems = results;
+    [self.tableView reloadData];
 }
 
 - (UIBarButtonItem *)drawHelpButton {
@@ -54,7 +133,7 @@
 
     // Put navigation buttons back in place if we're first of the navigation controller
     if (self.hasDetail && self.navigationController) {
-        self.navigationItem.rightBarButtonItems = @[[sidebarViewController drawAccountButton], [self drawHelpButton]];
+        self.navigationItem.rightBarButtonItems = @[[self drawHelpButton]];
     }
 
     // Scan for child pane cells and reload them
@@ -81,10 +160,16 @@
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    // 搜索结果为单一扁平 section
+    if (self.filteredItems) return 1;
     return self.prefSectionsVisibility.count;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    // 搜索结果模式
+    if (self.filteredItems) {
+        return self.filteredItems.count;
+    }
     if (self.prefSectionsVisibility[section].boolValue) {
         return self.prefContents[section].count;
     }
@@ -92,6 +177,36 @@
 }
 
 - (UITableViewCell *)tableView:(nonnull UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    // 搜索结果模式：使用扁平化的 filteredItems
+    if (self.filteredItems) {
+        NSDictionary *item = self.filteredItems[indexPath.row];
+        NSString *cellID = @"searchResultCell";
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellID];
+        if (cell == nil) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellID];
+            cell.textLabel.adjustsFontSizeToFitWidth = YES;
+            // Task160：回归原生单行（numberOfLines=0 时标题换行第二行会压到
+            // detailTextLabel 上，用户实测"选项文字重叠两次"的布局半因）；
+            // 长标题由 adjustsFontSizeToFitWidth 缩字，不再跨行侵入小字区
+            cell.textLabel.numberOfLines = 1;
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            cell.selectionStyle = UITableViewCellSelectionStyleDefault;
+        }
+        cell.textLabel.text = item[@"__localizedTitle"];
+        // 副标题显示所属 section
+        NSNumber *origSection = item[@"__origSection"];
+        if (origSection && self.prefSections && origSection.intValue < (int)self.prefSections.count) {
+            NSString *sectionKey = self.prefSections[origSection.intValue];
+            cell.detailTextLabel.text = localize(([NSString stringWithFormat:@"preference.section.%@", sectionKey]), nil);
+        } else {
+            cell.detailTextLabel.text = nil;
+        }
+        cell.imageView.image = [UIImage systemImageNamed:item[@"icon"]];
+        cell.imageView.tintColor = [item[@"destructive"] boolValue] ? [AmeTheme statusDanger] : nil;
+        cell.userInteractionEnabled = YES;
+        return cell;
+    }
+
     NSDictionary *item = self.prefContents[indexPath.section][indexPath.row];
 
     NSString *cellID;
@@ -108,10 +223,11 @@
     if (cell == nil) {
         cell = [[UITableViewCell alloc] initWithStyle:cellStyle reuseIdentifier:cellID];
         cell.textLabel.adjustsFontSizeToFitWidth = YES;
-        cell.textLabel.numberOfLines = 0;
-        cell.textLabel.lineBreakMode = NSLineBreakByWordWrapping;
-        cell.detailTextLabel.numberOfLines = 0;
-        cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
+        // Task160：textLabel/detailTextLabel 回归原生单行（同上：多行标题
+        // 换行后压到灰色小字上，修复"文字重叠"）；颜色用系统默认，
+        // 浅色模式 = 黑色标题 + 灰色小字（原生语义）
+        cell.textLabel.numberOfLines = 1;
+        cell.detailTextLabel.numberOfLines = 1;
     }
     // Reset cell properties, as it could be reused
     cell.accessoryType = UITableViewCellAccessoryNone;
@@ -139,7 +255,7 @@
 
     // Set general properties
     BOOL destructive = [item[@"destructive"] boolValue];
-    cell.imageView.tintColor = destructive ? UIColor.systemRedColor : nil;
+    cell.imageView.tintColor = destructive ? [AmeTheme statusDanger] : nil;
     cell.imageView.image = [UIImage systemImageNamed:item[@"icon"]];
     
     if (cellStyle != UITableViewCellStyleValue1) {
@@ -166,14 +282,20 @@
     self.typeButton = ^void(UITableViewCell *cell, NSString *section, NSString *key, NSDictionary *item) {
         BOOL destructive = [item[@"destructive"] boolValue];
         cell.selectionStyle = UITableViewCellSelectionStyleGray;
-        cell.textLabel.textColor = destructive ? UIColor.systemRedColor : weakSelf.view.tintColor;
+        cell.textLabel.textColor = destructive ? [AmeTheme statusDanger] : weakSelf.view.tintColor;
     };
 
     self.typeChildPane = ^void(UITableViewCell *cell, NSString *section, NSString *key, NSDictionary *item) {
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         cell.selectionStyle = UITableViewCellSelectionStyleGray;
         id value = weakSelf.getPreference(section, key);
-        cell.detailTextLabel.text = [value isKindOfClass:[NSString class]] ? value : [value description];
+        if ([value isKindOfClass:[NSString class]]) {
+            cell.detailTextLabel.text = value;
+        } else if ([value isKindOfClass:[NSNumber class]]) {
+            cell.detailTextLabel.text = [value boolValue] ? @"YES" : @"NO";
+        } else {
+            cell.detailTextLabel.text = [value description];
+        }
     };
 
     self.typeTextField = ^void(UITableViewCell *cell, NSString *section, NSString *key, NSDictionary *item) {
@@ -200,7 +322,31 @@
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         cell.selectionStyle = UITableViewCellSelectionStyleGray;
         id value = weakSelf.getPreference(section, key);
-        cell.detailTextLabel.text = [value isKindOfClass:[NSString class]] ? value : [value description];
+        // Task 132：存储值命中 pickKeys 时，行右侧显示对应 pickList 本地化
+        // 标签（Task121 注释声称的行为至此真正落地——此前 reloadData 后
+        // 显示的是原始存储值）。未命中（动态键列表/复合映射行等）回落旧
+        // 显示路径，零行为回归。数字存储值按 stringValue 比对（与 ✓ 标记
+        // 的 ame121_curs 同款口径）。
+        NSArray *ame132_pickKeys = item[@"pickKeys"];
+        NSArray *ame132_pickList = item[@"pickList"];
+        if (ame132_pickKeys != nil && ame132_pickList != nil && value != nil) {
+            NSString *ame132_s = [value isKindOfClass:[NSString class]]
+                ? value : [value stringValue];
+            if ([ame132_s isKindOfClass:[NSString class]]) {
+                NSUInteger ame132_idx = [ame132_pickKeys indexOfObject:ame132_s];
+                if (ame132_idx != NSNotFound && ame132_idx < ame132_pickList.count) {
+                    cell.detailTextLabel.text = ame132_pickList[ame132_idx];
+                    return;
+                }
+            }
+        }
+        if ([value isKindOfClass:[NSString class]]) {
+            cell.detailTextLabel.text = value;
+        } else if ([value isKindOfClass:[NSNumber class]]) {
+            cell.detailTextLabel.text = [value boolValue] ? @"YES" : @"NO";
+        } else {
+            cell.detailTextLabel.text = [value description];
+        }
     };
 
     self.typeSlider = ^void(UITableViewCell *cell, NSString *section, NSString *key, NSDictionary *item) {
@@ -220,9 +366,7 @@
         if (customSwitchValue == nil) {
             [view setOn:[weakSelf.getPreference(section, key) boolValue] animated:NO];
         } else {
-            id prefValue = weakSelf.getPreference(section, key);
-            NSString *prefStr = [prefValue isKindOfClass:[NSString class]] ? prefValue : [prefValue description];
-            [view setOn:[prefStr isEqualToString:customSwitchValue[1]] animated:NO];
+            [view setOn:[weakSelf.getPreference(section, key) isEqualToString:customSwitchValue[1]] animated:NO];
         }
         [view addTarget:weakSelf action:@selector(switchChanged:) forControlEvents:UIControlEventValueChanged];
         cell.accessoryView = view;
@@ -230,9 +374,8 @@
 }
 
 - (void)showAlertOnView:(UIView *)view title:(NSString *)title message:(NSString *)message {
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:title message:message preferredStyle:UIAlertControllerStyleActionSheet];
-    alert.popoverPresentationController.sourceView = view;
-    alert.popoverPresentationController.sourceRect = view.bounds;
+    // ★ Task240：纯提示弹窗（非菜单）→ 改用居中 Alert 形态。
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:title message:message preferredStyle:UIAlertControllerStyleAlert];
     UIAlertAction *ok = [UIAlertAction actionWithTitle:localize(@"OK", nil) style:UIAlertActionStyleCancel handler:nil];
     [alert addAction:ok];
     [self presentViewController:alert animated:YES completion:nil];
@@ -253,6 +396,8 @@
         }
 
         NSString *message = localize(([NSString stringWithFormat:@"preference.warn.%@", key]), nil);
+        // ★ Task250：动态键缺席回落键本身 → 不弹警告（宁缺不显键名）。
+        if ([message isEqualToString:[NSString stringWithFormat:@"preference.warn.%@", key]]) return;
         [self showAlertOnView:view title:localize(@"Warning", nil) message:message];
     }
 }
@@ -294,6 +439,36 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [tableView deselectRowAtIndexPath:indexPath animated:NO];
+
+    // 搜索结果模式：跳转到原始 section 并展开该 section
+    if (self.filteredItems) {
+        NSDictionary *item = self.filteredItems[indexPath.row];
+        NSNumber *origSection = item[@"__origSection"];
+        NSNumber *origRow = item[@"__origRow"];
+        if (!origSection || !origRow) return;
+
+        // 关闭搜索并恢复原始布局
+        // 注意：UISearchController 没有 setActive:animated:，用 active 属性替代
+        self.searchController.active = NO;
+        self.filteredItems = nil;
+        _currentSearchText = @"";
+
+        // 展开对应 section
+        if (origSection.intValue < (int)self.prefSectionsVisibility.count) {
+            self.prefSectionsVisibility[origSection.intValue] = @YES;
+        }
+        [self.tableView reloadData];
+
+        // 跳转到该项并触发原始点击行为
+        NSIndexPath *origIndexPath = [NSIndexPath indexPathForRow:origRow.intValue inSection:origSection.intValue];
+        [self.tableView scrollToRowAtIndexPath:origIndexPath atScrollPosition:UITableViewScrollPositionMiddle animated:YES];
+        // 延迟触发，等滚动完成
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [self tableView:tableView didSelectRowAtIndexPath:origIndexPath];
+        });
+        return;
+    }
+
     if (indexPath.row == 0 && self.prefSections) {
         self.prefSectionsVisibility[indexPath.section] = @(![self.prefSectionsVisibility[indexPath.section] boolValue]);
         [tableView reloadSections:[NSIndexSet indexSetWithIndex:indexPath.section] withRowAnimation:UITableViewRowAnimationFade];
@@ -339,6 +514,9 @@
     }
 }
 
+// Task 129e：以下 UIContextMenuInteraction 代理方法随旧 iPad"紧凑菜单"分支一并
+// 退役（openPickerAtIndexPath 已统一悬浮 actionSheet/popover）。保留方法体以
+// 最小化改动面——无任何代码路径再创建 UIContextMenuInteraction，不会被执行。
 - (UIContextMenuConfiguration *)contextMenuInteraction:(UIContextMenuInteraction *)interaction configurationForMenuAtLocation:(CGPoint)location
 {
     return [UIContextMenuConfiguration configurationWithIdentifier:nil previewProvider:nil actionProvider:^UIMenu * _Nullable(NSArray<UIMenuElement *> * _Nonnull suggestedActions) {
@@ -360,34 +538,68 @@
     NSString *message = nil;
     if ([item[@"hasDetail"] boolValue]) {
         message = localize(([NSString stringWithFormat:@"preference.detail.%@", item[@"key"]]), nil);
+        // ★ Task250（反馈 9 i18n：不要留键名）：动态拼键缺席时 localize 回落
+        //   返回键本身——结构上根除“键名上屏”：回落值 == 键 → 标题置 nil
+        // （UIMenu 无标题形态），宁缺标题不显键名。
+        if ([message isEqualToString:[NSString stringWithFormat:@"preference.detail.%@", item[@"key"]]]) {
+            message = nil;
+        }
     }
 
     NSArray *pickKeys = item[@"pickKeys"];
     NSArray *pickList = item[@"pickList"];
-    NSMutableArray<UIAction *> *menuItems = [[NSMutableArray alloc] init];
+
+    // Task 129e：统一悬浮选择器（用户实测反馈："像 FSR、下载源等可打开的悬浮
+    // 设置项变成了二级菜单入口，导致无法切换"）。
+    // 旧 iPad 分支用 UIContextMenuInteraction + _presentMenuAtLocation:（私有
+    // API）呈现"紧凑菜单"——观感是锚定在 cell 上的二级小菜单，且在 iPadOS 27
+    // 上该私有入口已不可靠（点按无反应 = 无法切换）。Task120 合并 MobileGL 三
+    // 后端为单一 pick 行（用户唯一要求的合并）后，pick 行成为切换后端/FSR 档位
+    // /下载源的唯一途径，此缺陷升级为阻断项。
+    // 修复：iPhone 与 iPad 一律用 UIAlertController actionSheet——iPhone 从底部
+    // 弹出全宽选择器；iPad 经 popoverPresentationController 锚定在行旁，呈现为
+    // 标准悬浮面板（与设置页其余浮层一致）。✓ 选中标记沿用 Task121 的存储值
+    // 比较与本地化标签回写。
+    // ★ Task240：pick 行换装系统原生 UIMenu（iPhone/iPad 一致；iOS 26
+    // 自动原生液态玻璃；旧 actionSheet/popover 双轨退役）。✓ 选中标记
+    // 沿用 Task121 的存储值比较与本地化标签回写。
+    NSMutableArray<NSDictionary *> *ame240_items = [NSMutableArray array];
+    // Task 121：✓ 选中标记改按【存储值】比较——Task120 起 pick 行右侧
+    // 显示本地化标签而非原始存储值，按 cell 文本比较会永远失配。
+    id ame121_cur = self.getPreference(self.prefSections[indexPath.section], item[@"key"]);
+    NSString *ame121_curs = [ame121_cur isKindOfClass:NSString.class]
+        ? ame121_cur : [ame121_cur stringValue];
     for (int i = 0; i < pickList.count; i++) {
-        [menuItems addObject:[UIAction
-            actionWithTitle:pickList[i]
-            image:nil identifier:nil
-            handler:^(UIAction *action) {
-                cell.detailTextLabel.text = pickKeys[i];
-                self.setPreference(self.prefSections[indexPath.section], item[@"key"], pickKeys[i]);
+        NSString *title = pickList[i];
+        NSString *value = pickKeys[i];
+        // 在标题前加 ✓ 标记当前选中项，让用户能直观看到当前值
+        if ([ame121_curs isEqualToString:value]) {
+            title = [NSString stringWithFormat:@"✓ %@", title];
+        }
+        [ame240_items addObject:@{
+            @"title": title,
+            @"handler": ^{
+                // Task 121：选中后 cell 右侧显示本地化标签（存储值不变）。
+                cell.detailTextLabel.text = pickList[i];
+                self.setPreference(self.prefSections[indexPath.section], item[@"key"], value);
                 void(^invokeAction)(NSString *) = item[@"action"];
                 if (invokeAction) {
-                    invokeAction(pickKeys[i]);
+                    invokeAction(value);
                 }
-            }]];
-        id detailText = cell.detailTextLabel.text;
-        NSString *detailStr = [detailText isKindOfClass:[NSString class]] ? detailText : [detailText description];
-        if ([detailStr isEqualToString:pickKeys[i]]) {
-            menuItems.lastObject.state = UIMenuElementStateOn;
-        }
+            },
+        }];
     }
-
-    self.currentMenu = [UIMenu menuWithTitle:message children:menuItems];
-    UIContextMenuInteraction *interaction = [[UIContextMenuInteraction alloc] initWithDelegate:self];
-    cell.detailTextLabel.interactions = @[interaction];
-    [interaction _presentMenuAtLocation:CGPointZero];
+    // Task 134：附加动作机制随三个浮窗行回归二级页面而退役（唯一使用者
+    // 已在 Task 134 恢复 typeChildPane；机制代码移除，l10n 键
+    // preference.pickextra.* 同步清理）。
+    // Task 131：诊断日志保留（取证锚点延续）。“呈现收口”（沿 presented
+    // 链上溯再 present）随 UIMenu 呈现自然消亡：上下文菜单不走
+    // presentViewController，不存在“点了没反应”的静默拒绝面。
+    NSLog(@"[PLPrefTable] Task131/240: pick opened as native UIMenu: %@.%@ (%lu options)",
+          self.prefSections[indexPath.section], item[@"key"], (unsigned long)pickList.count);
+    [AmeNativeMenu ame240_presentMenuWithTitle:message
+                                     dictItems:ame240_items
+                                    sourceView:cell ?: self.view];
 }
 
 - (void)tableView:(UITableView *)tableView invokeActionWithPromptAtIndexPath:(NSIndexPath *)indexPath {
@@ -423,9 +635,12 @@
         invokeAction();
     }
 
-    UIView *view = [self.tableView cellForRowAtIndexPath:indexPath];
-    NSString *title = localize(([NSString stringWithFormat:@"preference.title.done.%@", key]), nil);
-    [self showAlertOnView:view title:title message:nil];
+    // 对于typeButton类型的操作，不显示done提示
+    if (item[@"type"] != self.typeButton) {
+        UIView *view = [self.tableView cellForRowAtIndexPath:indexPath];
+        NSString *title = localize(([NSString stringWithFormat:@"preference.title.done.%@", key]), nil);
+        [self showAlertOnView:view title:title message:nil];
+    }
 }
 
 #pragma mark UITextField
@@ -436,6 +651,17 @@
     NSString *key = objc_getAssociatedObject(sender, @"key");
 
     self.setPreference(section, key, sender.text);
+}
+
+/// 重新应用背景效果：当 BackgroundUIEffectChanged 通知到达时调用，
+/// 通过 BackgroundManager 重新设置当前视图控制器的透明度/毛玻璃效果，
+/// 确保 tableView 背景透明、全局背景能够正常透出。
+- (void)reapplyBackgroundEffect {
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 @end

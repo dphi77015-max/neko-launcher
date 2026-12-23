@@ -1,161 +1,129 @@
-name: Neko Launcher iOS build
+name: Neko Launcher iOS full build
 
 on:
-  pull_request:
-    types: [opened, reopened]
-    branches: ['Amethyst-iOS-J25Exp', 'main', 'neko-prisma']
   push:
-    branches: ['Amethyst-iOS-J25Exp', 'main', 'neko-prisma']
+    branches: [neko-dev-20261223]
+    paths:
+      - '.github/workflows/development.yml'
+      - 'Makefile'
+      - 'Natives/**'
+      - 'JavaApp/**'
+      - 'scripts/**'
+      - '.gitmodules'
+      - 'renderer-repo/**'
+      - 'entitlements.*.xml'
   workflow_dispatch:
     inputs:
       runner:
-        description: macOS build host
+        description: Standard macOS runner
         type: choice
-        default: macos-26-intel
-        options:
-          - macos-26-intel
-          - macos-26
-          - macos-15-intel
-          - macos-15
+        default: macos-26
+        options: [macos-26, macos-15, macos-26-intel, macos-15-intel]
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    name: Development build
-    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
-    timeout-minutes: 45
+  preflight:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-        with:
-          submodules: recursive
-
-      - name: Setup JDK 8 (Zulu)
-        uses: actions/setup-java@v5
-        id: setup-java
-        with:
-          distribution: 'zulu'
-          java-version: '8'
-
-      - name: Install brew dependencies
+      - uses: actions/checkout@v5
+      - name: Validate localization syntax
+        run: python3 scripts/task191_validate_strings.py
+      - name: Verify checked-in renderer packages
+        run: python3 scripts/verify-renderer-catalog.py
+      - name: Verify runtime provenance and apply the Prisma FFM patch
         env:
-          HOMEBREW_NO_REQUIRE_TAP_TRUST: 1
+          GH_TOKEN: ${{ github.token }}
         run: |
-          brew untap aws/tap 2>/dev/null || true
-          brew update
-          brew install make wget ldid
-          make_bin="$(brew --prefix make)/bin"
-          test -x "$make_bin/gmake"
-          echo "$make_bin" >> "$GITHUB_PATH"
+          bash scripts/fetch-ci-jres.sh "$RUNNER_TEMP/neko-jre-archives" depends
+          python3 scripts/patch_jre_upcall_mirror.py \
+            depends/java-21-openjdk/lib/server/libjvm.dylib \
+            depends/java-25-openjdk/lib/server/libjvm.dylib
 
-      - name: Cache iOS JREs
-        id: cache-jres
-        uses: actions/cache@v5
-        with:
-          path: depends/
-          key: neko-launcher-jres-v2-${{ runner.arch }}
-
-      - name: Resolve env (paths, SDK)
+  linux-swift-probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check the Linux Swift distribution for the iOS target
         run: |
-          echo "SDKPATH=$(xcrun --sdk iphoneos --show-sdk-path)" >> "$GITHUB_ENV"
-          echo "RUNNER=0" >> "$GITHUB_ENV"
-
-      - name: Verify tools
-        run: |
-          gmake --version | head -1
-          ldid -V 2>&1 | head -1 || true
-          cmake --version | head -1
-          wget --version | head -1
-          xcrun --sdk iphoneos --show-sdk-version
-          echo "SDKPATH=$SDKPATH"
-
-      - name: Build sideload IPA & TrollStore tIPA
-        shell: bash
-        run: |
-          set -o pipefail
-          if [ -f Natives/JavaLauncher.m ] && ! grep -q '#import <mach/mach.h>' Natives/JavaLauncher.m; then
-            { echo '#import <mach/mach.h>'; cat Natives/JavaLauncher.m; } > Natives/JavaLauncher.m.tmp
-            mv Natives/JavaLauncher.m.tmp Natives/JavaLauncher.m
+          swiftc --version
+          printf 'let probe = 1\n' > "$RUNNER_TEMP/neko-ios-probe.swift"
+          if swiftc -typecheck -target arm64-apple-ios26.0 "$RUNNER_TEMP/neko-ios-probe.swift"; then
+            echo "The compiler can load the iOS Swift standard library."
+          else
+            echo "::notice::The stock Ubuntu runner cannot type-check the iOS Swift target. This job produces no IPA."
           fi
 
-          JDK_BASE_PATH="${{ steps.setup-java.outputs.path }}"
-          export PATH="$JDK_BASE_PATH/bin:$PATH"
-          export JAVA_HOME="$JDK_BASE_PATH"
-          export BOOTJDK="$JDK_BASE_PATH/bin"
-          export SLIMMED=1
-
-          export CODE_SIGNING_ALLOWED=NO
-          export CODE_SIGNING_REQUIRED=NO
-          export CODE_SIGN_IDENTITY=""
-
-          export CFLAGS="-Wno-error=implicit-function-declaration ${CFLAGS:-}"
-          export CXXFLAGS="-Wno-error=implicit-function-declaration ${CXXFLAGS:-}"
-
-          gmake -j"$(sysctl -n hw.ncpu)" dsym package PLATFORM=2 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
-            2> >(grep -v "vtool warning: code signature will be invalid" >&2)
-
-          gmake -j"$(sysctl -n hw.ncpu)" dsym package PLATFORM=2 TROLLSTORE_JIT_ENT=1 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
-            2> >(grep -v "vtool warning: code signature will be invalid" >&2)
-
-      - name: List artifacts
-        if: always()
-        run: ls -la artifacts/ || true
-
-      - name: Upload TrollStore tIPA (full)
-        if: always()
-        uses: actions/upload-artifact@v5
+  signing-policy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
         with:
-          name: neko-launcher-ios-trollstore
-          path: artifacts/io.github.dphi77015max.neko-*-ios-trollstore.tipa
-          retention-days: 30
-          if-no-files-found: warn
-          compression-level: 0
+          persist-credentials: false
+      - name: Require iOS library signature validation
+        run: |
+          if grep -q 'dyld_bypass_validation[.]m' Natives/CMakeLists.txt; then
+            echo "::error::IPA packaging is blocked while the launcher compiles a library signature validation bypass."
+            exit 1
+          fi
 
-      - name: Upload TrollStore tIPA (slimmed)
-        if: always()
-        uses: actions/upload-artifact@v5
+  build:
+    needs: [preflight, signing-policy]
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v5
         with:
-          name: neko-launcher-ios-trollstore-slimmed
-          path: artifacts/io.github.dphi77015max.neko.slimmed-*-ios-trollstore.tipa
-          retention-days: 30
-          if-no-files-found: warn
-          compression-level: 0
-
-      - name: Upload regular IPA (full)
-        if: always()
-        uses: actions/upload-artifact@v5
+          persist-credentials: false
+          submodules: recursive
+      - uses: actions/setup-java@v5
         with:
-          name: neko-launcher-ios
-          path: artifacts/io.github.dphi77015max.neko-*-ios.ipa
-          retention-days: 30
-          if-no-files-found: warn
-          compression-level: 0
-
-      - name: Upload regular IPA (slimmed)
-        if: always()
-        uses: actions/upload-artifact@v5
+          distribution: zulu
+          java-version: '8'
+      - name: Check iOS SDK and install build tools
+        run: |
+          xcodebuild -version
+          swiftc --version
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          test "${sdk%%.*}" -ge 26
+          echo "SDKPATH=$(xcrun --sdk iphoneos --show-sdk-path)" >> "$GITHUB_ENV"
+          brew install make wget ldid meson ninja bison pkg-config
+          echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/neko-python"
+          "$RUNNER_TEMP/neko-python/bin/pip" install mako pyyaml packaging
+          echo "$RUNNER_TEMP/neko-python/bin" >> "$GITHUB_PATH"
+      - name: Archive exact launcher sources and submodules
+        run: |
+          set -o pipefail
+          mkdir -p delivery
+          git ls-files --recurse-submodules -z | tar --null -T - -czf delivery/NekoLauncher-Source.tar.gz
+      - name: Download and verify upstream JREs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/fetch-ci-jres.sh "$RUNNER_TEMP/neko-jre-archives" depends
+      - name: Build unslimmed iOS package
+        run: |
+          set -o pipefail
+          gmake -j2 JOBS=2 package PLATFORM=2 BOOTJDK="$JAVA_HOME/bin" SLIMMED=0 SLIMMED_ONLY=0 \
+            2>&1 | tee "$RUNNER_TEMP/neko-build.log"
+      - name: Verify packaged IPA
+        run: |
+          mkdir -p delivery
+          mv artifacts/io.github.dphi77015max.neko-*-ios.ipa delivery/NekoLauncher-Full.ipa
+          python3 scripts/verify-full-ipa.py delivery/NekoLauncher-Full.ipa
+          git rev-parse HEAD > delivery/COMMIT
+          (cd delivery && shasum -a 256 NekoLauncher-Full.ipa NekoLauncher-Source.tar.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
         with:
-          name: neko-launcher-ios-slimmed
-          path: artifacts/io.github.dphi77015max.neko.slimmed-*-ios.ipa
-          retention-days: 30
-          if-no-files-found: warn
+          name: NekoLauncher-Full
+          path: delivery/
+          if-no-files-found: error
           compression-level: 0
-
-      - name: Upload Neko Launcher dSYM
-        if: always()
-        uses: actions/upload-artifact@v5
-        with:
-          name: Neko-Launcher.dSYM
-          path: artifacts/AngelAuraAmethyst.dSYM
-          retention-days: 14
-          if-no-files-found: warn
-          compression-level: 0
-
-      - name: Upload build logs on failure
+      - uses: actions/upload-artifact@v4
         if: failure()
-        uses: actions/upload-artifact@v5
         with:
-          name: build-logs
-          path: |
-            Natives/build/CMakeFiles/CMakeOutput.log
-            Natives/build/CMakeFiles/CMakeError.log
+          name: neko-build-logs
+          path: ${{ runner.temp }}/neko-build.log
           if-no-files-found: ignore

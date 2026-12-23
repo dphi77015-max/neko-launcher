@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "A Neko Launcher usa a rede local para encontrar e se comunicar com o AltServer e servidores LAN, e ativar o multijogador via Terracotta (compatível com HMCL/FCL/ZL2).";
+"NSMicrophoneUsageDescription" = "A Neko Launcher usa o microfone para suportar mods de chat de voz.";

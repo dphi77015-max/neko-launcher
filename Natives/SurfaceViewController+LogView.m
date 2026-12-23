@@ -5,9 +5,11 @@
 
 - (void)initCategory_LogView {
     self.logOutputView = [[PLLogOutputView alloc] initWithFrame:self.view.frame];
-    self.logOutputView.navController.additionalSafeAreaInsets = self.view.safeAreaInsets;
-    [self addChildViewController:self.logOutputView.navController];
-    [self.rootView addSubview:self.logOutputView.navController.view];
+    [self.rootView addSubview:self.logOutputView];
+}
+
+- (void)viewWillTransitionToSize_LogView:(CGRect)frame {
+    self.logOutputView.frame = frame;
 }
 
 @end

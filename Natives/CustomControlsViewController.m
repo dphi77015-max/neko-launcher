@@ -1,8 +1,11 @@
 #import "CustomControlsViewController.h"
+#import "ZL2ControlRepoViewController.h"   // ★Task436：A4 迁移改名同步（ControlRepo → ZL2ControlRepo）
 #import "DBNumberedSlider.h"
 #import "FileListViewController.h"
 #import "LauncherPreferences.h"
 #import "ios_uikit_bridge.h"
+#import "AmeTheme.h"   // ★ 7.0-UI-5d：Fluent 设计令牌（颜色/字体单一事实源）
+#import "ZL2ControlLayoutEditorViewController.h"   // ★ Task429（工位 3-d）：拖拽编辑布局入口
 
 #import "customcontrols/ControlDrawer.h"
 #import "customcontrols/ControlJoystick.h"
@@ -21,11 +24,26 @@
 @property(nonatomic) NSString* currentFileName;
 @property(nonatomic) CGRect selectedPoint;
 @property(nonatomic) UINavigationBar* navigationBar;
+@property(nonatomic, strong) NSUndoManager* task62_undoManager;
 
 @end
 
 @implementation CustomControlsViewController
 #define isInGame [self.presentingViewController respondsToSelector:@selector(loadCustomControls)]
+
+// Task 62：私有撤销管理器。UIViewController 默认的 undoManager 是窗口级共享
+// 对象，寿命长于本编辑器——编辑器销毁后，共享管理器里残留的撤销调用
+// （doAddButton/doRemoveButton/doUpdateButton…）指向已释放的 self，一旦触发
+// 撤销就是对野指针发消息的同族 “unrecognized selector” 闪退。改为编辑器私有
+// 实例后，撤销记录随编辑器一起释放，永远不会越过编辑器生命周期；编辑期间
+// 的摇动撤销仍经响应链取到本 getter，行为不变。
+- (NSUndoManager *)undoManager
+{
+    if (self.task62_undoManager == nil) {
+        self.task62_undoManager = [[NSUndoManager alloc] init];
+    }
+    return self.task62_undoManager;
+}
 
 - (void)viewDidLoad
 {
@@ -43,12 +61,12 @@
     guideLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     guideLabel.numberOfLines = 0;
     guideLabel.textAlignment = NSTextAlignmentCenter;
-    guideLabel.textColor = UIColor.whiteColor;
+    guideLabel.textColor = [AmeTheme textPrimary]; // Task91：写死白色改主题主文字色
     guideLabel.text = localize(@"custom_controls.hint", nil);
     [self.view addSubview:guideLabel]; 
 
     self.ctrlView = [[ControlLayout alloc] initWithFrame:getSafeArea(self.view.frame)];
-    self.ctrlView.layer.borderColor = UIColor.labelColor.CGColor;
+    self.ctrlView.layer.borderColor = [AmeTheme textPrimary].CGColor;
     [self.view addSubview:self.ctrlView];
 
     // Prepare the navigation bar for safe area customization
@@ -161,6 +179,10 @@
 }
 
 - (void)loadControlFile:(NSString *)file {
+    // Task191：布局切换 = 语义边界，undo 栈必须清空。旧栈的 invocation
+    // 携带旧布局的 button/properties/index，重放会把悬垂对象插进新字典
+    //（insertObject nil 崩溃的候选路径），且"跨布局撤销"本身无意义。
+    [self.undoManager removeAllActions];
     [self.ctrlView loadControlFile:file];
     for (ControlButton *button in self.ctrlView.subviews) {
         [button addGestureRecognizer:[[UITapGestureRecognizer alloc]
@@ -221,11 +243,23 @@
         UIMenuItem *actionExit = [[UIMenuItem alloc] initWithTitle:localize(@"custom_controls.control_menu.exit", nil) action:@selector(actionMenuExit)];
         UIMenuItem *actionSave = [[UIMenuItem alloc] initWithTitle:localize(@"custom_controls.control_menu.save", nil) action:@selector(actionMenuSave)];
         UIMenuItem *actionLoad = [[UIMenuItem alloc] initWithTitle:localize(@"custom_controls.control_menu.load", nil) action:@selector(actionMenuLoad)];
+        UIMenuItem *actionRestoreDefault = [[UIMenuItem alloc] initWithTitle:localize(@"custom_controls.control_menu.restore_default", nil) action:@selector(actionMenuRestoreDefault)];
         UIMenuItem *actionSafeArea = [[UIMenuItem alloc] initWithTitle:localize(@"custom_controls.control_menu.safe_area", nil) action:@selector(actionMenuSafeArea)];
         UIMenuItem *actionAddButton = [[UIMenuItem alloc] initWithTitle:localize(@"custom_controls.control_menu.add_button", nil) action:@selector(actionMenuAddButton)];
         UIMenuItem *actionAddDrawer = [[UIMenuItem alloc] initWithTitle:localize(@"custom_controls.control_menu.add_drawer", nil) action:@selector(actionMenuAddDrawer)];
         UIMenuItem *actionAddJoystick = [[UIMenuItem alloc] initWithTitle:localize(@"custom_controls.control_menu.add_joystick", nil) action:@selector(actionMenuAddJoystick)];
-        [menuController setMenuItems:@[actionExit, actionSave, actionLoad, actionSafeArea, actionAddButton, actionAddDrawer, actionAddJoystick]];
+        // Task188：FCL 式控件仓库入口（下载社区布局到 controlmap 后用“加载”应用）
+        UIMenuItem *actionRepo = [[UIMenuItem alloc] initWithTitle:localize(@"custom_controls.control_menu.repo", nil) action:@selector(actionMenuRepo)];
+        // ★ Task429（工位 3-d）：拖拽编辑布局入口——同一长按菜单语言，打开
+        //   拖拽编辑器（8pt 吸附网格/等比缩放/层管理/样式预设）快捷通道，
+        //   喂当前正在编辑的文件名（另存副本后 currentFileName 可能与
+        //   control.default_ctrl 偏好分叉，拖拽编辑器跟随 currentFileName）。
+        UIMenuItem *actionDragEdit = [[UIMenuItem alloc] initWithTitle:localize(@"ame429.j.entry.drag_edit", @"拖拽编辑布局") action:@selector(ame429_openDragEditEditor)];
+        // ★ Task230（反馈 #13）：编辑器上传入口——把当前正在编辑的布局
+        //   直接送进上传流程（仓库页入口选已安装布局，这里免选、带着
+        //   currentFileName 预填）。
+        UIMenuItem *actionUpload = [[UIMenuItem alloc] initWithTitle:localize(@"ame230.repo.upload_editor", nil) action:@selector(actionMenuUpload)];
+        [menuController setMenuItems:@[actionExit, actionSave, actionLoad, actionRestoreDefault, actionSafeArea, actionAddButton, actionAddDrawer, actionAddJoystick, actionRepo, actionDragEdit, actionUpload]];
 
         CGPoint point = [sender locationInView:sender.view];
         self.selectedPoint = CGRectMake(point.x, point.y, 1.0, 1.0);
@@ -304,6 +338,31 @@
     [self actionMenuSaveWithExit:NO];
 }
 
+/// Task 64（恢复默认控件）：编辑器内的“恢复默认”入口。
+/// 重建出厂布局后直接在画布上热加载 default.json，并把默认布局指针复位
+/// （与游戏内菜单 actionRestoreDefaultControls 共用 restoreDefaultCustomControl）。
+- (void)actionMenuRestoreDefault {
+    UIAlertController *controller = [UIAlertController alertControllerWithTitle:localize(@"custom_controls.control_menu.restore_default", nil)
+        message:localize(@"game.menu.restore_default_controls.confirm", nil)
+        preferredStyle:UIAlertControllerStyleAlert];
+    [controller addAction:[UIAlertAction actionWithTitle:localize(@"Cancel", nil) style:UIAlertActionStyleCancel handler:nil]];
+    [controller addAction:[UIAlertAction actionWithTitle:localize(@"OK", nil) style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
+        NSString *error = restoreDefaultCustomControl();
+        if (error) {
+            showDialog(localize(@"Error", nil), error);
+            return;
+        }
+        // 清空撤销栈（旧布局的撤销记录指向已不存在的控件树）
+        [self.undoManager removeAllActions];
+        // 画布热加载出厂默认布局，同步编辑器当前文件名与默认布局指针
+        self.currentFileName = @"default";
+        [self loadControlFile:@"default.json"];
+        self.setDefaultCtrl(@"default.json");
+        NSLog(@"[CustomControls] Task64 editor restore applied, canvas reloaded with default.json");
+    }]];
+    [self presentViewController:controller animated:YES completion:nil];
+}
+
 - (void)actionOpenFilePicker:(void (^)(NSString *name))handler {
     FileListViewController *vc = [[FileListViewController alloc] init];
     vc.listPath = [NSString stringWithFormat:@"%s/controlmap", getenv("POJAV_HOME")];
@@ -326,6 +385,37 @@
         [self loadControlFile:name];
         self.setDefaultCtrl(name);
     }];
+}
+
+// Task188（FCL 式控件仓库）：打开仓库浏览页（推入导航栈，页表呈现）。
+// 下载的布局落入 controlmap/<id>.json，随后经既有“加载”菜单应用——
+// 与本地布局同一套生命周期（编辑/保存/设为默认），仓库只做分发。
+- (void)actionMenuRepo {
+    ZL2ControlRepoViewController *repo = [[ZL2ControlRepoViewController alloc] init];
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:repo];
+    nav.modalPresentationStyle = UIModalPresentationPageSheet;
+    [self presentViewController:nav animated:YES completion:nil];
+}
+
+/// ★ Task230（反馈 #13）：编辑器上传入口——当前布局直接进上传流程。
+///   不在此处强制弹保存框（保存菜单近在咫尺，双弹冲突）；上传读取的是
+///   controlmap/<file>.json 的最后一次保存内容。
+- (void)actionMenuUpload {
+    NSString *ame230_pre = self.currentFileName.length > 0
+        ? [NSString stringWithFormat:@"%@.json", self.currentFileName] : nil;
+    [ZL2ControlRepoViewController ame230_presentUploadFlowFrom:self preselect:ame230_pre];
+}
+
+/// ★ Task429（工位 3-d）：拖拽编辑布局入口——以 OverFullScreen 直接呈现
+///   ZL2ControlLayoutEditorViewController（其自带判例 Task62：不包导航容器），
+///   喂当前正在编辑的布局名（currentFileName；空/nil = 拖拽编辑器按
+///   control.default_ctrl 偏好回落）。isControlModifiable 入场/离场总闸由
+///   拖拽编辑器 viewDidLoad/viewWillDisappear 自理，本页零介入。
+- (void)ame429_openDragEditEditor {
+    [self setButtonMenuVisibleForView:nil];
+    NSString *ame429_feedName = self.currentFileName.length > 0 ? self.currentFileName : nil;
+    [ZL2ControlLayoutEditorViewController ame429_presentFromViewController:self
+                                                            layoutFileName:ame429_feedName];
 }
 
 - (void)actionMenuSafeArea {
@@ -460,6 +550,9 @@
     if (![self.currentGesture isKindOfClass:[UILongPressGestureRecognizer class]]) {
         vc.targetButton = (ControlButton *)self.currentGesture.view;
     }
+    // Task 62：注入编辑器弱引用，取代对 presentingViewController 的盲转型
+    // （后者在编辑器被容器包裹时是容器本身，不是编辑器）。
+    vc.controlsEditor = self;
     [self presentViewController:vc animated:YES completion:nil];
 }
 
@@ -650,7 +743,7 @@ CGFloat currentY;
         (self.view.frame.size.width - MAX(tempW, tempH))/2,
         (self.view.frame.size.height - MIN(tempW, tempH))/2,
         MAX(tempW, tempH), MIN(tempW, tempH));
-    blurView.layer.cornerRadius = 10.0;
+    blurView.layer.cornerRadius = [AmeTheme radiusXL];   // 7.0-UI-5d：浮层 10 → Fluent xLarge 12
     blurView.clipsToBounds = YES;
     [self.view addSubview:blurView];
 
@@ -756,8 +849,31 @@ CGFloat currentY;
         self.pickerMapping.delegate = self;
         self.pickerMapping.dataSource = self;
         [self.pickerMapping reloadAllComponents];
+        // Task192：仓库布局按钮的 keycodes 防护（"仓库里面的控件崩溃"根修）。
+        // 病历（956ea9b 装机 latestlog.1，符号化 dSYM+IPA 反汇编定位）：
+        //   NSInvalidArgumentException '-[__NSArrayM insertObject:atIndex:]:
+        //   object cannot be nil'——崩点 = 下方 didSelectRow 的下标赋值
+        //   properties[@"keycodes"][i] = keyValueMap[选中行]。
+        // 两个入口洞：
+        //   ① 仓库布局 JSON 的 keycodes 值不在 initKeycodeTable 表内 →
+        //      indexOfObject = NSNotFound → selectRow:NSNotFound → 组件无有效
+        //      选中行 → selectedRowInComponent 越界 → keyValueMap[越界] = nil
+        //      → 下标赋 nil → 崩溃（line 823 的程序化 didSelect 在菜单打开
+        //      瞬间就会触发，即"点开仓库控件就崩"）；
+        //   ② keycodes 数组不足 4 项（简单按钮常见 1-2 项）→ 读 [i] 越界 nil
+        //      → indexOfObject:nil 另一种异常。
+        // 修复：选中行钳位（NSNotFound→0）+ keycodes 不足 4 项补零。
+        if (![self.targetButton.properties[@"keycodes"] isKindOfClass:[NSArray class]]) {
+            self.targetButton.properties[@"keycodes"] = [NSMutableArray arrayWithArray:@[@0, @0, @0, @0]];
+        } else if ([self.targetButton.properties[@"keycodes"] count] < 4) {
+            NSMutableArray *ame192_padded = [NSMutableArray arrayWithArray:self.targetButton.properties[@"keycodes"]];
+            while (ame192_padded.count < 4) [ame192_padded addObject:@0];
+            self.targetButton.properties[@"keycodes"] = ame192_padded;
+        }
         for (int i = 0; i < 4; i++) {
-            [self.pickerMapping selectRow:[self.keyValueMap indexOfObject:self.targetButton.properties[@"keycodes"][i]] inComponent:i animated:NO];
+            NSUInteger ame192_idx = [self.keyValueMap indexOfObject:self.targetButton.properties[@"keycodes"][i]];
+            if (ame192_idx == NSNotFound) ame192_idx = 0;   // 未知键码 → 首行（免崩）
+            [self.pickerMapping selectRow:ame192_idx inComponent:i animated:NO];
         }
         [self pickerView:self.pickerMapping didSelectRow:0 inComponent:0];
 
@@ -920,8 +1036,33 @@ CGFloat currentY;
         }
     }
 
-    [(CustomControlsViewController *)self.presentingViewController
-        doUpdateButton:self.targetButton from:self.oldProperties to:newProperties];
+    // Task 62：不再对 presentingViewController 盲转型（编辑器被 UINavigationController
+    // 包裹时它是容器本身 → “unrecognized selector doUpdateButton:from:to:” 闪退，
+    // 即本轮日志实锤的崩溃）。优先用呈现时注入的 controlsEditor 弱引用；
+    // 兼容旧呈现结构时沿呈现链向上找（含容器的子节点）；都找不到则降级为
+    // “属性已直接生效、跳过撤销注册”，绝不让保存路径崩溃。
+    CustomControlsViewController *editor = self.controlsEditor;
+    if (editor == nil) {
+        for (UIViewController *vc = self.presentingViewController; vc != nil && editor == nil; vc = vc.presentingViewController) {
+            if ([vc isKindOfClass:CustomControlsViewController.class]) {
+                editor = (CustomControlsViewController *)vc;
+                break;
+            }
+            for (UIViewController *child in vc.childViewControllers) {
+                if ([child isKindOfClass:CustomControlsViewController.class]) {
+                    editor = (CustomControlsViewController *)child;
+                    break;
+                }
+            }
+        }
+    }
+    if (editor != nil) {
+        [editor doUpdateButton:self.targetButton from:self.oldProperties to:newProperties];
+    } else {
+        // 兜底：属性在编辑过程中已直接写入 button.properties，编辑本身不丢失，
+        // 仅跳过撤销注册与布局数据同步的额外登记。
+        NSLog(@"[CustomControls] Task62: editor not found in presentation chain -- edit applied without undo registration");
+    }
     self.oldProperties = nil;
     [self dismissViewControllerAnimated:YES completion:nil];
 }
@@ -972,8 +1113,24 @@ CGFloat currentY;
         self.keyCodeMap[[pickerView selectedRowInComponent:3]]
     ];
 
+    // Task192：下标赋值双守卫（崩点本体，见 viewDidLoad 同名注释）——
+    // 值 nil（选中行越界/keyValueMap 短表）或 keycodes 非可变数组时跳过
+    // 写入并打锚点日志，宁可丢一次编辑也不要崩溃。
     for (int i = 0; i < 4; i++) {
-        self.targetButton.properties[@"keycodes"][i] = self.keyValueMap[[self.pickerMapping selectedRowInComponent:i]];
+        NSInteger ame192_row = [self.pickerMapping selectedRowInComponent:i];
+        id ame192_val = (ame192_row >= 0 && ame192_row < (NSInteger)self.keyValueMap.count)
+            ? self.keyValueMap[ame192_row] : nil;
+        id ame192_arr = self.targetButton.properties[@"keycodes"];
+        if (ame192_val == nil || ![ame192_arr isKindOfClass:[NSMutableArray class]]) {
+            static int s_ame192_skipped = 0;
+            if (s_ame192_skipped < 4) {
+                ++s_ame192_skipped;
+                NSLog(@"[CustomControls] Task192: keycode write skipped (comp=%d row=%ld val=%ld arr=%@) -- repo layout guard",
+                      i, (long)ame192_row, (long)(!!ame192_val), [ame192_arr class]);
+            }
+            continue;
+        }
+        ((NSMutableArray *)ame192_arr)[i] = ame192_val;
     }
 }
 

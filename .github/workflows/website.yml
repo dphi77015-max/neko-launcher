@@ -1,0 +1,76 @@
+# ★ Task259（清单 9）：启动器介绍站（Astro）发布到 GitHub Pages。
+# 触发：website/** 变更或手动；公告在构建期经 scripts/sync-announcements.mjs
+# 与仓库 main 的 announcements.json 单一事实源同步。
+name: Deploy website (GitHub Pages)
+
+# ★ Task493：二代 MD3 站点恢复 push 部署（Pages 由工作流部署）。
+#   本站已重建为二代 MD3 版（base /Prisma-Minecraft-iOS-Launcher2），
+#   push 到仓库且 website/** 变更即自动部署；手动 dispatch 与每日
+#   schedule 刷新（Task291 公告/最新版标签保鲜）并存。
+on:
+  push:
+    paths:
+      - 'website/**'
+  workflow_dispatch:
+  # Task291: daily rebuild keeps the build-time latest-release tag and
+  # announcements fresh even when main is quiet.
+  schedule:
+    - cron: '30 21 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      # Task291: detect the latest STABLE release (non-prerelease, non-draft)
+      # server-side with gh (authenticated 1000 req/h, immune to the
+      # client-side rate-limit pain) and bake it into the Astro build as
+      # PUBLIC_LATEST_TAG. index.astro falls back to the static v6.5.0
+      # when detection fails. The old static v6.5.5 was a prerelease beta
+      # -- root cause of the site advertising a beta as the stable pick.
+      - name: Detect latest stable release tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=$(gh release list -R "$GITHUB_REPOSITORY" --limit 100 \
+            --json tagName,isDraft,isPrerelease \
+            --jq '[.[] | select(.isDraft == false and .isPrerelease == false)][0].tagName' 2>/dev/null || true)
+          if [ -n "$TAG" ]; then
+            echo "PUBLIC_LATEST_TAG=$TAG" >> "$GITHUB_ENV"
+            echo "Baked latest stable release tag: $TAG"
+          else
+            echo "Detection failed; Astro falls back to the baked static v6.5.0"
+          fi
+      - name: Install & build
+        working-directory: website
+        run: |
+          npm ci || npm install --no-fund --no-audit
+          npm run build
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,10 +1,14 @@
 #import "AFNetworking.h"
 #import "ForgeInstallViewController.h"
-#import "LauncherNavigationController.h"
-#import "WFWorkflowProgressView.h"
+#import "LauncherPreferences.h"
 #import "ios_uikit_bridge.h"
 #import "utils.h"
-#include <dlfcn.h>
+#import "BackgroundManager.h"
+#import "DownloadTaskManager.h"
+#import "DownloadTaskItem.h"
+#import "PLTaskStages.h"
+
+NSString * const ForgeInstallerFlowErrorDomain = @"ForgeInstallerFlowErrorDomain";
 
 @interface ForgeVersionCell : UITableViewCell
 @property (nonatomic, strong) UILabel *versionLabel;
@@ -63,7 +67,8 @@
     self = [super initWithReuseIdentifier:reuseIdentifier];
     if (self) {
         UIView *containerView = [[UIView alloc] init];
-        containerView.backgroundColor = [UIColor systemGroupedBackgroundColor];
+        // 适配自定义启动器背景：透明背景让底层毛玻璃透出
+        containerView.backgroundColor = [UIColor clearColor];
         containerView.translatesAutoresizingMaskIntoConstraints = NO;
         [self.contentView addSubview:containerView];
         
@@ -129,8 +134,10 @@
 @property(nonatomic, strong) UISearchController *searchController;
 @property(nonatomic, strong) NSString *searchText;
 @property(atomic) AFURLSessionManager *afManager;
-@property(nonatomic) WFWorkflowProgressView *progressView;
+// redesign-download-ui Phase 4 Task 4.2：移除 WFWorkflowProgressView（私有框架，审核风险），
+// installer jar 下载进度改由 DownloadTaskManager 统一任务驱动
 @property(nonatomic, strong) NSString *currentVendor;
+@property(nonatomic, strong) NSString *installerTaskId;
 
 @property(nonatomic) NSDictionary *endpoints;
 @property(nonatomic) NSMutableArray<NSNumber *> *visibilityList;
@@ -147,40 +154,42 @@
 @property(nonatomic, strong) NSTimer *searchDebounceTimer;
 @property(nonatomic, strong) NSMutableDictionary<NSString *, NSString *> *displayNameCache;
 @property(nonatomic, strong) dispatch_queue_t searchQueue;
+
+// Scheme selection
+@property(nonatomic, copy) NSString *selectedVersionString;
 @end
 
 @implementation ForgeInstallViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
+
+    // FCL 风格：适配自定义启动器背景，应用毛玻璃到导航栏 + 透明化视图
     if (self.navigationController) {
-        self.navigationController.navigationBar.translucent = NO;
-        UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
-        [appearance configureWithOpaqueBackground];
-        appearance.backgroundColor = [UIColor systemBackgroundColor];
-        self.navigationController.navigationBar.standardAppearance = appearance;
-        self.navigationController.navigationBar.compactAppearance = appearance;
-        self.navigationController.navigationBar.scrollEdgeAppearance = appearance;
+        [[BackgroundManager sharedManager] applyEffectToNavigationBar:self.navigationController.navigationBar];
     }
-    
+    [[BackgroundManager sharedManager] makeViewControllerTransparent:self];
+
     if (@available(iOS 15.0, *)) {
         self.tableView.sectionHeaderTopPadding = 0;
     }
-    
-    self.tableView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentAutomatic;
-    
-    self.extendedLayoutIncludesOpaqueBars = NO;
-    self.edgesForExtendedLayout = UIRectEdgeNone;
+
+    // 使用 Never 而非 Automatic：Automatic 会自动为导航栏/状态栏添加顶部 contentInset，
+    // 在透明导航栏下形成可见的"空白条"。配合 edgesForExtendedLayout = UIRectEdgeAll
+    // 让 tableView 延伸到导航栏下方，与毛玻璃导航栏视觉融合。
+    self.tableView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
+
+    self.extendedLayoutIncludesOpaqueBars = YES;
+    self.edgesForExtendedLayout = UIRectEdgeAll;
     
     [self.tableView registerClass:[ForgeVersionCell class] forCellReuseIdentifier:@"ForgeVersionCell"];
     [self.tableView registerClass:[MinecraftVersionHeaderView class] forHeaderFooterViewReuseIdentifier:@"MinecraftVersionHeader"];
     
     UISegmentedControl *segment = [[UISegmentedControl alloc] initWithItems:@[@"Forge", @"NeoForge"]];
-    segment.selectedSegmentIndex = 0;
+    segment.selectedSegmentIndex = self.isNeoForge ? 1 : 0;
     [segment addTarget:self action:@selector(segmentChanged:) forControlEvents:UIControlEventValueChanged];
     self.navigationItem.titleView = segment;
-    self.currentVendor = @"Forge";
+    self.currentVendor = self.isNeoForge ? @"NeoForge" : @"Forge";
 
     self.searchController = [[UISearchController alloc] initWithSearchResultsController:nil];
     self.searchController.searchResultsUpdater = (id<UISearchResultsUpdating>)self;
@@ -194,11 +203,6 @@
     [self.refreshControl addTarget:self action:@selector(refreshVersions) forControlEvents:UIControlEventValueChanged];
     [self.tableView addSubview:self.refreshControl];
 
-    dlopen("/System/Library/PrivateFrameworks/WorkflowUIServices.framework/WorkflowUIServices", RTLD_GLOBAL);
-    self.progressView = [[NSClassFromString(@"WFWorkflowProgressView") alloc] initWithFrame:CGRectMake(0, 0, 30, 30)];
-    self.progressView.resolvedTintColor = self.view.tintColor;
-    [self.progressView addTarget:self action:@selector(actionCancelDownload) forControlEvents:UIControlEventTouchUpInside];
-
     self.endpoints = @{
         @"Forge": @{
             @"installer": @"https://maven.minecraftforge.net/net/minecraftforge/forge/%1$@/forge-%1$@-installer.jar",
@@ -206,7 +210,7 @@
         },
         @"NeoForge": @{
             @"installer": @"https://maven.neoforged.net/releases/net/neoforged/neoforge/%1$@/neoforge-%1$@-installer.jar",
-            @"metadata": @"https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml"
+            @"metadata": @"https://maven.neoforged.net/api/maven/versions/releases/net/neoforged/neoforge"
         }
     };
     
@@ -220,8 +224,32 @@
     
     self.displayNameCache = [NSMutableDictionary new];
     self.searchQueue = dispatch_queue_create("com.amethyst.forge.search", DISPATCH_QUEUE_SERIAL);
-    
-    [self loadMetadataFromVendor:@"Forge"];
+
+    if (self.presetVersionString.length > 0) {
+        // 由上游（LoaderSelectionViewController）已选好版本，跳过版本列表加载，直接进入方案选择
+        self.selectedVersionString = self.presetVersionString;
+        // 切换到就绪状态，避免列表显示 Loading...
+        self.isDataLoading = NO;
+        [self.tableView reloadData];
+        // weakSelf 防御：用户在 dispatch_async 期间快速返回（pop VC）时避免 present 作用于已不在栈中的 VC
+        __weak typeof(self) weakSelf = self;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            __strong typeof(weakSelf) strongSelf = weakSelf;
+            if (strongSelf && [strongSelf.navigationController.viewControllers containsObject:strongSelf]) {
+                [strongSelf presentSchemeSelection];
+            }
+        });
+    } else {
+        [self loadMetadataFromVendor:self.currentVendor];
+    }
+}
+
+- (void)presentSchemeSelection {
+    if (!self.selectedVersionString) return;
+    ForgeInstallSchemeViewController *schemeVC = [[ForgeInstallSchemeViewController alloc] init];
+    schemeVC.delegate = self;
+    schemeVC.modalPresentationStyle = UIModalPresentationOverFullScreen;
+    [self presentViewController:schemeVC animated:YES completion:nil];
 }
 
 - (void)dealloc {
@@ -230,26 +258,39 @@
 }
 
 - (void)actionCancelDownload {
-
     if (self.currentDownloadIndexPath) {
         [self resetCellAppearance:self.currentDownloadIndexPath];
         self.currentDownloadIndexPath = nil;
     }
-    
     [self.afManager invalidateSessionCancelingTasks:YES resetSession:NO];
+    // redesign-download-ui Phase 4：同步取消统一任务管理器中的 installer 下载任务
+    if (self.installerTaskId) {
+        [[DownloadTaskManager sharedManager] cancelTaskWithId:self.installerTaskId];
+        self.installerTaskId = nil;
+    }
     showDialog(@"Download Cancelled", @"The download has been cancelled.");
 }
 
 - (void)resetCellAppearance:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
     if (!cell) return;
-    
     cell.accessoryView = nil;
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 }
 
 - (void)actionClose {
-    [self.navigationController dismissViewControllerAnimated:YES completion:nil];
+    if (self.completionHandler) {
+        NSError *cancelError = [NSError errorWithDomain:ForgeInstallerFlowErrorDomain
+                                                   code:ForgeInstallerFlowErrorCodeCancelled
+                                               userInfo:@{NSLocalizedDescriptionKey: localize(@"i18n_str_1135", nil)}];
+        self.completionHandler(NO, nil, cancelError);
+    }
+    // 兼容两种呈现方式：push 到中间内容区时用 pop，模态呈现时用 dismiss
+    if (self.navigationController.viewControllers.count > 1) {
+        [self.navigationController popViewControllerAnimated:YES];
+    } else {
+        [self.navigationController dismissViewControllerAnimated:YES completion:nil];
+    }
 }
 
 - (void)segmentChanged:(UISegmentedControl *)segment {
@@ -266,7 +307,6 @@
 }
 
 - (void)refreshVersions {
-
     [self loadMetadataFromVendor:self.currentVendor];
 }
 
@@ -287,22 +327,294 @@
         [self.tableView reloadData];
     });
     
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-        NSURL *url = [[NSURL alloc] initWithString:self.endpoints[vendor][@"metadata"]];
-        NSXMLParser *parser = [[NSXMLParser alloc] initWithContentsOfURL:url];
-        parser.delegate = self;
-        
-        self.currentVersionValue = [NSMutableString new];
-        
-        if (![parser parse]) {
-            dispatch_async(dispatch_get_main_queue(), ^{
-                self.isDataLoading = NO;
-                [self.refreshControl endRefreshing];
-                showDialog(localize(@"Error", nil), parser.parserError.localizedDescription);
-                [self actionClose];
-            });
-        }
-    });
+    if ([vendor isEqualToString:@"NeoForge"]) {
+        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+            NSString *downloadSource = getPrefObject(@"general.download_source");
+            BOOL useBMCLAPI = [downloadSource isEqualToString:@"bmclapi"];
+
+            // 内部方法：从指定源获取版本列表
+            void (^fetchFromSource)(BOOL) = ^(BOOL useBMCL) {
+                NSString *neoURLString = useBMCL ?
+                    @"https://bmclapi2.bangbang93.com/neoforge/meta/api/maven/details/releases/net/neoforged/neoforge" :
+                    @"https://maven.neoforged.net/api/maven/versions/releases/net/neoforged/neoforge";
+                NSString *legacyURLString = useBMCL ?
+                    @"https://bmclapi2.bangbang93.com/neoforge/meta/api/maven/details/releases/net/neoforged/forge" :
+                    @"https://maven.neoforged.net/api/maven/versions/releases/net/neoforged/forge";
+
+                dispatch_group_t group = dispatch_group_create();
+                NSMutableArray *allVersions = [NSMutableArray new];
+                NSLock *versionsLock = [[NSLock alloc] init];
+
+                dispatch_group_enter(group);
+                NSURL *neoURL = [NSURL URLWithString:neoURLString];
+                NSURLSessionDataTask *neoTask = [[NSURLSession sharedSession] dataTaskWithURL:neoURL completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+                    if (!error && data) {
+                        NSDictionary *json = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+                        if (json) {
+                            if (useBMCL) {
+                                NSArray *files = json[@"files"];
+                                if ([files isKindOfClass:[NSArray class]]) {
+                                    [versionsLock lock];
+                                    for (NSDictionary *file in files) {
+                                        if (![file isKindOfClass:[NSDictionary class]]) continue;
+                                        NSString *type = file[@"type"];
+                                        NSString *name = file[@"name"];
+                                        if ([type isEqualToString:@"DIRECTORY"] && name && ![name.lowercaseString containsString:@"maven"]) {
+                                            [allVersions addObject:name];
+                                        }
+                                    }
+                                    [versionsLock unlock];
+                                }
+                            } else {
+                                NSArray *versions = json[@"versions"];
+                                if ([versions isKindOfClass:[NSArray class]]) {
+                                    [versionsLock lock];
+                                    [allVersions addObjectsFromArray:versions];
+                                    [versionsLock unlock];
+                                }
+                            }
+                        }
+                    } else {
+                        NSLog(@"[NeoForge] Fetch %@ failed: %@", useBMCL ? @"BMCLAPI" : @"official", error.localizedDescription ?: @"no data");
+                    }
+                    dispatch_group_leave(group);
+                }];
+                [neoTask resume];
+
+                dispatch_group_enter(group);
+                NSURL *legacyURL = [NSURL URLWithString:legacyURLString];
+                NSURLSessionDataTask *legacyTask = [[NSURLSession sharedSession] dataTaskWithURL:legacyURL completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+                    if (!error && data) {
+                        NSDictionary *json = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
+                        if (json) {
+                            if (useBMCL) {
+                                NSArray *files = json[@"files"];
+                                if ([files isKindOfClass:[NSArray class]]) {
+                                    [versionsLock lock];
+                                    for (NSDictionary *file in files) {
+                                        if (![file isKindOfClass:[NSDictionary class]]) continue;
+                                        NSString *type = file[@"type"];
+                                        NSString *name = file[@"name"];
+                                        if ([type isEqualToString:@"DIRECTORY"] && name && ![name.lowercaseString containsString:@"maven"]) {
+                                            [allVersions addObject:name];
+                                        }
+                                    }
+                                    [versionsLock unlock];
+                                }
+                            } else {
+                                NSArray *versions = json[@"versions"];
+                                if ([versions isKindOfClass:[NSArray class]]) {
+                                    [versionsLock lock];
+                                    [allVersions addObjectsFromArray:versions];
+                                    [versionsLock unlock];
+                                }
+                            }
+                        }
+                    } else {
+                        NSLog(@"[NeoForge] Fetch legacy %@ failed: %@", useBMCL ? @"BMCLAPI" : @"official", error.localizedDescription ?: @"no data");
+                    }
+                    dispatch_group_leave(group);
+                }];
+                [legacyTask resume];
+
+                dispatch_group_wait(group, DISPATCH_TIME_FOREVER);
+
+                if (allVersions.count > 0) {
+                    for (NSString *version in allVersions) {
+                        [self addVersionToList:version];
+                    }
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        [self finalizeVersionList];
+                    });
+                } else {
+                    if (useBMCL == useBMCLAPI) {
+                        NSLog(@"[NeoForge] Primary source (%@) failed, falling back to %@", useBMCLAPI ? @"BMCLAPI" : @"official", useBMCLAPI ? @"official" : @"BMCLAPI");
+                        fetchFromSource(!useBMCLAPI);
+                    } else {
+                        dispatch_async(dispatch_get_main_queue(), ^{
+                            self.isDataLoading = NO;
+                            [self.refreshControl endRefreshing];
+                            showDialog(localize(@"Error", nil), localize(@"i18n_str_1318", nil));
+                            [self actionClose];
+                        });
+                    }
+                }
+            };
+
+            fetchFromSource(useBMCLAPI);
+        });
+    } else {
+        // Forge 分支
+        //
+        // 性能优化（参考 ZL2 / PCL2）：
+        //   1. 当 gameVersion 已指定时（DownloadViewController 传入），优先使用 BMCLAPI 按版本
+        //      JSON 接口 /forge/minecraft/<mcVersion>，只返回该 MC 版本的 Forge 列表，数据量极小
+        //      （几十 KB vs 全量 maven-metadata.xml 的几 MB），解析为 JSON 也比 NSXMLParser 快。
+        //   2. 全量 maven-metadata.xml 流程保留作为 fallback（gameVersion 为空或快速路径失败时），
+        //      并改为"主源优先"串行回退：先等主源（用户偏好源），主源拿到有效 XML 立即解析返回；
+        //      主源失败/无匹配再请求备用源，避免之前 dispatch_group_wait 同步等双源最多 90s 的慢路径。
+        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+            NSString *downloadSource = getPrefObject(@"general.download_source");
+            BOOL useBMCLAPI = [downloadSource isEqualToString:@"bmclapi"];
+            NSString *userAgent = @"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15";
+
+            // 收尾：成功则 finalize，失败则提示并关闭
+            void (^finishSuccess)(void) = ^{
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [self finalizeVersionList];
+                });
+            };
+            void (^finishFailure)(NSString *) = ^(NSString *reason) {
+                NSLog(@"[Forge] All sources failed: %@. versionList.count=%lu",
+                      reason ?: @"unknown", (unsigned long)self.versionList.count);
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    self.isDataLoading = NO;
+                    [self.refreshControl endRefreshing];
+                    showDialog(localize(@"Error", nil), localize(@"i18n_str_1319", nil));
+                    [self actionClose];
+                });
+            };
+
+            // ========== 快速路径：BMCLAPI 按版本 JSON 接口 ==========
+            // 接口：https://bmclapi2.bangbang93.com/forge/minecraft/<mcVersion>
+            // 返回：[{ "version": "47.2.0", "branch": null, "modified": "...", "files": [...] }, ...]
+            // 每条对应一个 Forge 版本，version 即 Forge 版本号，拼接成 <mcVersion>-<version> 喂给 addVersionToList
+            if (self.gameVersion.length > 0) {
+                NSString *mcVersion = self.gameVersion;
+                NSString *encodedMC = [mcVersion stringByReplacingOccurrencesOfString:@"-" withString:@"_"];
+                NSString *bmclJSONURL = [NSString stringWithFormat:@"https://bmclapi2.bangbang93.com/forge/minecraft/%@", encodedMC];
+
+                __block NSData *jsonData = nil;
+                __block NSError *jsonError = nil;
+                dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+                NSMutableURLRequest *jsonReq = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:bmclJSONURL]];
+                jsonReq.timeoutInterval = 20.0;
+                [jsonReq setValue:userAgent forHTTPHeaderField:@"User-Agent"];
+                NSURLSessionDataTask *jsonTask = [[NSURLSession sharedSession] dataTaskWithRequest:jsonReq completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+                    jsonData = data;
+                    jsonError = error;
+                    dispatch_semaphore_signal(sem);
+                }];
+                [jsonTask resume];
+                dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, 25 * NSEC_PER_SEC));
+
+                if (jsonData && !jsonError) {
+                    NSArray *tokens = [NSJSONSerialization JSONObjectWithData:jsonData options:0 error:nil];
+                    if ([tokens isKindOfClass:[NSArray class]] && tokens.count > 0) {
+                        NSMutableArray *collected = [NSMutableArray new];
+                        for (NSDictionary *token in tokens) {
+                            if (![token isKindOfClass:[NSDictionary class]]) continue;
+                            NSString *ver = token[@"version"];
+                            id branchRaw = token[@"branch"];
+                            // branch 可能为 NSNull（JSON null），需排除后再当字符串用
+                            NSString *branch = [branchRaw isKindOfClass:[NSString class]] ? branchRaw : nil;
+                            if (!ver || ![ver isKindOfClass:[NSString class]] || ver.length == 0) continue;
+                            // 拼成 Forge 标准命名 <mcVersion>-<version>[-<branch>]
+                            NSString *fullVersion = branch.length > 0
+                                ? [NSString stringWithFormat:@"%@-%@-%@", mcVersion, ver, branch]
+                                : [NSString stringWithFormat:@"%@-%@", mcVersion, ver];
+                            [collected addObject:fullVersion];
+                        }
+                        if (collected.count > 0) {
+                            for (NSString *v in collected) {
+                                [self addVersionToList:v];
+                            }
+                            NSLog(@"[Forge] Fast path success: BMCLAPI JSON fetched %@ versions (MC %@)", @(collected.count), mcVersion);
+                            finishSuccess();
+                            return;
+                        }
+                    }
+                }
+                NSLog(@"[Forge] Fast path failed (data=%@ error=%@), falling back to full maven-metadata.xml",
+                      jsonData ? [NSString stringWithFormat:@"%luB", (unsigned long)jsonData.length] : @"nil",
+                      jsonError.localizedDescription ?: @"nil");
+            }
+
+            // ========== fallback：全量 maven-metadata.xml（主源优先 + 串行回退）==========
+            NSString *bmclURLString = @"https://bmclapi2.bangbang93.com/maven/net/minecraftforge/forge/maven-metadata.xml";
+            NSString *officialURLString = @"https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml";
+
+            // 校验响应是 XML 而非 HTML 错误页（BMCLAPI 限流 429 / 5xx 时可能返回 HTML）
+            BOOL (^isValidXML)(NSData *) = ^(NSData *data) {
+                if (!data || data.length == 0) return NO;
+                NSUInteger previewLen = MIN(256, data.length);
+                NSString *preview = [[NSString alloc] initWithData:[data subdataWithRange:NSMakeRange(0, previewLen)] encoding:NSUTF8StringEncoding];
+                if (!preview) return NO;
+                NSString *lower = preview.lowercaseString;
+                if ([lower containsString:@"<html"] || [lower containsString:@"<!doctype"] || [lower containsString:@"<head"]) {
+                    return NO;
+                }
+                if (![preview containsString:@"<metadata"]) return NO;
+                return YES;
+            };
+
+            // 同步拉取单个源（带超时），返回 data 或 nil
+            NSData *(^fetchSource)(NSString *) = ^NSData *(NSString *urlString) {
+                __block NSData *result = nil;
+                dispatch_semaphore_t s = dispatch_semaphore_create(0);
+                NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:urlString]];
+                req.timeoutInterval = 30.0;
+                [req setValue:userAgent forHTTPHeaderField:@"User-Agent"];
+                NSURLSessionDataTask *task = [[NSURLSession sharedSession] dataTaskWithRequest:req completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+                    if (data && !error) result = data;
+                    dispatch_semaphore_signal(s);
+                }];
+                [task resume];
+                dispatch_semaphore_wait(s, dispatch_time(DISPATCH_TIME_NOW, 35 * NSEC_PER_SEC));
+                return result;
+            };
+
+            // 解析指定数据并收集匹配 gameVersion 的 Forge 版本
+            BOOL (^parseAndCollect)(NSData *) = ^(NSData *data) {
+                if (!isValidXML(data)) return NO;
+                NSXMLParser *parser = [[NSXMLParser alloc] initWithData:data];
+                parser.delegate = self;
+                self.currentVersionValue = [NSMutableString new];
+                BOOL parseOK = [parser parse];
+                if (parseOK && self.versionList.count > 0) {
+                    return YES;
+                }
+                NSLog(@"[Forge] Parse returned no matching versions (parseOK=%d, parserError=%@)",
+                      parseOK, parser.parserError.localizedDescription ?: @"none");
+                return NO;
+            };
+
+            // 主源优先：拉主源 → 解析；失败/无匹配再拉备用源解析
+            NSString *primaryURL = useBMCLAPI ? bmclURLString : officialURLString;
+            NSString *secondaryURL = useBMCLAPI ? officialURLString : bmclURLString;
+            NSString *primaryName = useBMCLAPI ? @"BMCLAPI" : @"official";
+            NSString *secondaryName = useBMCLAPI ? @"official" : @"BMCLAPI";
+
+            BOOL success = NO;
+            NSData *primaryData = fetchSource(primaryURL);
+            if (primaryData) {
+                success = parseAndCollect(primaryData);
+                if (success) {
+                    NSLog(@"[Forge] Loaded versions from primary source (%@)", primaryName);
+                }
+            }
+
+            NSData *secondaryData = nil;
+            if (!success && self.versionList.count == 0) {
+                NSLog(@"[Forge] Primary source (%@) failed/empty, falling back to %@", primaryName, secondaryName);
+                secondaryData = fetchSource(secondaryURL);
+                if (secondaryData) {
+                    success = parseAndCollect(secondaryData);
+                    if (success) {
+                        NSLog(@"[Forge] Loaded versions from fallback source (%@)", secondaryName);
+                    }
+                }
+            }
+
+            if (success && self.versionList.count > 0) {
+                finishSuccess();
+            } else {
+                finishFailure([NSString stringWithFormat:@"primary(%@)=%@, secondary(%@)=%@",
+                               primaryName, primaryData ? [NSString stringWithFormat:@"%luB", (unsigned long)primaryData.length] : @"nil",
+                               secondaryName, secondaryData ? [NSString stringWithFormat:@"%luB", (unsigned long)secondaryData.length] : @"nil"]);
+            }
+        });
+    }
 }
 
 - (void)switchToLoadingState {
@@ -323,14 +635,10 @@
 #pragma mark - Search Results Updating
 
 - (void)updateSearchResultsForSearchController:(UISearchController *)searchController {
-    if (self.isDataLoading) {
-        return;
-    }
+    if (self.isDataLoading) return;
     
     NSString *searchText = searchController.searchBar.text;
-    
     [self.searchDebounceTimer invalidate];
-    
     self.searchDebounceTimer = [NSTimer scheduledTimerWithTimeInterval:0.15
                                                                  target:self
                                                                selector:@selector(performSearch:)
@@ -349,7 +657,6 @@
             [self.filteredForgeList addObject:[forgeVersions mutableCopy]];
         }
         [self.dataLock unlock];
-        
         dispatch_async(dispatch_get_main_queue(), ^{
             [self.tableView reloadData];
         });
@@ -358,10 +665,8 @@
     
     dispatch_async(self.searchQueue, ^{
         [self.dataLock lock];
-        
         NSArray *forgeListSnapshot = [self.forgeList copy];
         NSString *vendor = [self.currentVendor copy];
-        
         [self.dataLock unlock];
         
         NSMutableArray *newFilteredList = [NSMutableArray new];
@@ -373,14 +678,12 @@
             
             for (NSString *version in sectionVersions) {
                 NSString *displayName = [self getCachedDisplayName:version forVendor:vendor];
-                
                 if ([displayName localizedCaseInsensitiveContainsString:searchText]) {
                     [filteredSectionVersions addObject:version];
                 }
             }
             
             [newFilteredList addObject:filteredSectionVersions];
-            
             if (filteredSectionVersions.count > 0) {
                 [sectionsWithResults addIndex:i];
             }
@@ -388,53 +691,26 @@
         
         dispatch_async(dispatch_get_main_queue(), ^{
             [self.dataLock lock];
-            
-            NSArray *oldFilteredList = [self.filteredForgeList copy];
-            
             [self.filteredForgeList removeAllObjects];
             [self.filteredForgeList addObjectsFromArray:newFilteredList];
-            
             [sectionsWithResults enumerateIndexesUsingBlock:^(NSUInteger idx, BOOL *stop) {
                 if (idx < self.visibilityList.count) {
                     self.visibilityList[idx] = @YES;
                 }
             }];
-            
             [self.dataLock unlock];
-            
-            if (![self isFilteredList:oldFilteredList equalTo:newFilteredList]) {
-                [self.tableView reloadData];
-            }
+            [self.tableView reloadData];
         });
     });
 }
 
-- (BOOL)isFilteredList:(NSArray *)list1 equalTo:(NSArray *)list2 {
-    if (list1.count != list2.count) return NO;
-    
-    for (NSUInteger i = 0; i < list1.count; i++) {
-        NSArray *section1 = list1[i];
-        NSArray *section2 = list2[i];
-        if (![section1 isEqualToArray:section2]) {
-            return NO;
-        }
-    }
-    
-    return YES;
-}
-
 - (NSString *)getCachedDisplayName:(NSString *)version forVendor:(NSString *)vendor {
     NSString *cacheKey = [NSString stringWithFormat:@"%@_%@", vendor, version];
-    
     NSString *cached = self.displayNameCache[cacheKey];
-    if (cached) {
-        return cached;
-    }
+    if (cached) return cached;
     
-    // Compute and cache
     NSString *displayName = [self getDisplayName:version];
     self.displayNameCache[cacheKey] = displayName;
-    
     return displayName;
 }
 
@@ -442,29 +718,21 @@
 
 - (NSString *)getDisplayName:(NSString *)version {
     if ([self.currentVendor isEqualToString:@"NeoForge"]) {
-
         NSString *mcVersion = [self extractMinecraftVersionFromNeoForgeVersion:version];
-        
         if (![mcVersion isEqualToString:@"Unknown"]) {
-
             if ([self isSnapshotVersion:mcVersion] || [mcVersion containsString:@"w"]) {
-                return [NSString stringWithFormat:@"NeoForge %@ (Snapshot %@)", 
-                        version, mcVersion];
+                return [NSString stringWithFormat:@"NeoForge %@ (Snapshot %@)", version, mcVersion];
             } else {
-                return [NSString stringWithFormat:@"NeoForge %@ (Minecraft %@)", 
-                        version, mcVersion];
+                return [NSString stringWithFormat:@"NeoForge %@ (Minecraft %@)", version, mcVersion];
             }
         } else {
             return [NSString stringWithFormat:@"NeoForge %@", version];
         }
     } else {
-
         NSString *mcVersion = [self extractMinecraftVersionFromForgeVersion:version];
         NSRange hyphenRange = [version rangeOfString:@"-"];
-        
         if (hyphenRange.location != NSNotFound && ![mcVersion isEqualToString:@"Unknown"]) {
             NSString *forgeVersion = [version substringFromIndex:hyphenRange.location + 1];
-            
             if ([self isSnapshotVersion:mcVersion]) {
                 return [NSString stringWithFormat:@"Forge %@ (Snapshot %@)", forgeVersion, mcVersion];
             } else {
@@ -477,70 +745,96 @@
 }
 
 - (NSString *)extractMinecraftVersionFromForgeVersion:(NSString *)version {
-
     NSRange hyphenRange = [version rangeOfString:@"-"];
     if (hyphenRange.location != NSNotFound) {
         NSString *mcPortion = [version substringToIndex:hyphenRange.location];
-        
         if ([self isSnapshotVersion:mcPortion]) {
             return mcPortion;
         }
-        
-        NSRegularExpression *mcRegex = [NSRegularExpression 
-            regularExpressionWithPattern:@"^1\\.[0-9]+(\\.[0-9]+)?$" 
-            options:0 error:nil];
-            
+        // Task185：正则扩展——旧 "^1\\." 只认旧纪元，26.x 起复合版本首段
+        // 无 "1." 前缀（"26.3-66.0.5" → "26.3"），原被误判 "Unknown"。
+        // 数字点分形态全接受（复合版本的首段按定义就是 MC 版本号）。
+        NSRegularExpression *mcRegex = [NSRegularExpression regularExpressionWithPattern:@"^\\d+(\\.\\d+)*$" options:0 error:nil];
         NSRange fullRange = NSMakeRange(0, mcPortion.length);
         if ([mcRegex firstMatchInString:mcPortion options:0 range:fullRange]) {
             return mcPortion;
         }
     }
-    
     return @"Unknown";
 }
 
 - (NSString *)extractMinecraftVersionFromNeoForgeVersion:(NSString *)version {
-    /* NeoForge versioning: [MC version without 1.].[NeoForge version][-beta/alpha]
-       Example: "21.4.114-beta" for Minecraft 1.21.4
-       Special case: "0.25w14craftmine.5-beta" contains snapshot "25w14craftmine" */
-    
+    // 1.20.1 special versions: 1.20.1-47.1.3 -> 1.20.1
+    // 同时覆盖 47.x.y 系列（1.20.1 NeoForge release 版本号，不含 "1.20.1" 子串）
+    if ([version containsString:@"1.20.1"] || [version hasPrefix:@"47."]) {
+        return @"1.20.1";
+    }
+
+    // 0.x special snapshots: 0.25w14craftmine.3 -> 25w14craftmine
+    if ([version hasPrefix:@"0."]) {
+        NSString *part = [version substringFromIndex:2];
+        NSRange hyphenRange = [part rangeOfString:@"-"];
+        if (hyphenRange.location != NSNotFound) {
+            part = [part substringToIndex:hyphenRange.location];
+        }
+        NSRange lastDot = [part rangeOfString:@"." options:NSBackwardsSearch];
+        if (lastDot.location != NSNotFound) {
+            part = [part substringToIndex:lastDot.location];
+        }
+        // 仅当 part 匹配快照版本号格式（如 25w14craftmine）才返回，避免误判
+        NSRegularExpression *snapshotRegex = [NSRegularExpression regularExpressionWithPattern:@"^\\d{2}w\\d{2}[a-z]+"
+                                                                                       options:0
+                                                                                         error:nil];
+        if ([snapshotRegex firstMatchInString:part options:0 range:NSMakeRange(0, part.length)]) {
+            return part;
+        }
+        return @"Unknown";
+    }
+
     NSString *cleanVersion = version;
     NSRange hyphenRange = [version rangeOfString:@"-"];
     if (hyphenRange.location != NSNotFound) {
         cleanVersion = [version substringToIndex:hyphenRange.location];
     }
-    
-    NSRegularExpression *snapshotRegex = [NSRegularExpression 
-        regularExpressionWithPattern:@"(\\d{2}w\\d{2}[a-z]*)" 
-        options:NSRegularExpressionCaseInsensitive error:nil];
-    
-    NSTextCheckingResult *snapshotMatch = [snapshotRegex firstMatchInString:cleanVersion options:0 range:NSMakeRange(0, cleanVersion.length)];
-    if (snapshotMatch) {
-        NSString *snapshotVersion = [cleanVersion substringWithRange:snapshotMatch.range];
-        return snapshotVersion; // Return snapshot version directly
-    }
-    
+
     NSArray *components = [cleanVersion componentsSeparatedByString:@"."];
     if (components.count >= 2) {
-        NSString *majorComponent = components[0];
-        NSString *minorComponent = components[1];
-        
-        if ([self isNumeric:majorComponent] && [self isNumeric:minorComponent]) {
-            NSString *mcVersion = [NSString stringWithFormat:@"1.%@.%@", majorComponent, minorComponent];
-            return mcVersion;
+        NSString *major = components[0];
+        NSString *minor = components[1];
+        NSCharacterSet *nonNumbers = [[NSCharacterSet decimalDigitCharacterSet] invertedSet];
+        BOOL majorIsNum = [major rangeOfCharacterFromSet:nonNumbers].location == NSNotFound;
+        BOOL minorIsNum = [minor rangeOfCharacterFromSet:nonNumbers].location == NSNotFound;
+
+        if (majorIsNum && minorIsNum) {
+            NSInteger majorVal = [major integerValue];
+            // Task185：26.x 新纪元修正。NeoForge 版本 = <MC 版本> + <build>，
+            // MC 版本号本身从 26 起去掉 "1." 前缀：
+            //   21.1.5      → MC 1.21.1（旧纪元，前缀 "1."）
+            //   20.2.88     → MC 1.20.2（同上）
+            //   26.3.7      → MC 26.3（新纪元，无前缀）
+            //   26.1.2.71   → MC 26.1.2（新纪元，四分量）
+            //   26.3.0.5    → MC 26.3.0（新纪元，四分量）
+            // 统一规则：去掉最后一个点分量（build 号），余下即 MC 版本；
+            // major ≤ 25 补 "1." 前缀，major ≥ 26 直接用。旧代码固定取
+            // 前两段拼 "1.%@.%@"，26.x 全部解析成 "1.26.3" = 找不到的根源。
+            if (components.count >= 3) {
+                NSArray *mcParts = [components subarrayWithRange:NSMakeRange(0, components.count - 1)];
+                NSString *mcVersion = [mcParts componentsJoinedByString:@"."];
+                return (majorVal >= 26) ? mcVersion
+                                        : [NSString stringWithFormat:@"1.%@", mcVersion];
+            }
+            // 两分量形态（罕见）：直接用前两段
+            return (majorVal >= 26) ? [NSString stringWithFormat:@"%@.%@", major, minor]
+                                    : [NSString stringWithFormat:@"1.%@.%@", major, minor];
         }
     }
-    
-    NSRegularExpression *versionRegex = [NSRegularExpression 
-        regularExpressionWithPattern:@"(\\d+\\.\\d+)" 
-        options:0 error:nil];
-    
-    NSTextCheckingResult *match = [versionRegex firstMatchInString:version options:0 range:NSMakeRange(0, version.length)];
+
+    NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:@"(\\d+\\.\\d+)" options:0 error:nil];
+    NSTextCheckingResult *match = [regex firstMatchInString:version options:0 range:NSMakeRange(0, version.length)];
     if (match) {
-        NSString *extractedPart = [version substringWithRange:match.range];
-        return [NSString stringWithFormat:@"1.%@", extractedPart];
+        return [NSString stringWithFormat:@"1.%@", [version substringWithRange:match.range]];
     }
-    
+
     return @"Unknown";
 }
 
@@ -559,7 +853,7 @@
     } else if ([version containsString:@"alpha"] || [version containsString:@"-alpha"]) {
         return [UIColor systemRedColor];
     } else {
-        return [UIColor systemBlueColor]; // Release version
+        return [UIColor systemBlueColor];
     }
 }
 
@@ -577,7 +871,6 @@
 
 - (BOOL)isNumeric:(NSString *)string {
     if (!string || string.length == 0) return NO;
-    
     NSCharacterSet *nonNumbers = [[NSCharacterSet decimalDigitCharacterSet] invertedSet];
     return [string rangeOfCharacterFromSet:nonNumbers].location == NSNotFound;
 }
@@ -585,35 +878,24 @@
 #pragma mark - UITableViewDataSource
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-
-    if (self.isDataLoading) {
-        return 0;
-    }
-    
+    if (self.isDataLoading) return 0;
     [self.dataLock lock];
     NSInteger count = self.versionList.count;
     [self.dataLock unlock];
-    
     return count;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-
-    if (self.isDataLoading) {
-        return 0;
-    }
+    if (self.isDataLoading) return 0;
     
     [self.dataLock lock];
-    
     if (section >= self.visibilityList.count) {
         [self.dataLock unlock];
         return 0;
     }
     
     NSInteger rows = 0;
-    
     if (self.visibilityList[section].boolValue) {
-
         if (self.searchController.isActive) {
             if (section < self.filteredForgeList.count) {
                 rows = self.filteredForgeList[section].count;
@@ -624,7 +906,6 @@
             }
         }
     }
-    
     [self.dataLock unlock];
     return rows;
 }
@@ -641,20 +922,20 @@
     }
     
     [self.dataLock lock];
-    
     if (section >= self.versionList.count || self.versionList.count == 0) {
         [self.dataLock unlock];
-
         headerView.titleLabel.text = @"Loading...";
         headerView.isExpanded = NO;
         headerView.expandCollapseButton.tag = section;
-
         [headerView.expandCollapseButton removeTarget:nil action:NULL forControlEvents:UIControlEventTouchUpInside];
         return headerView;
     }
     
     NSString *mcVersion = self.versionList[section];
-    if ([mcVersion hasPrefix:@"1."]) {
+    // Task185：26.x 新纪元分区头也带 Minecraft 前缀（旧代码只认 "1." 开头）
+    BOOL ame185_numericHead = mcVersion.length > 0 &&
+        [[NSCharacterSet decimalDigitCharacterSet] characterIsMember:[mcVersion characterAtIndex:0]];
+    if ([mcVersion hasPrefix:@"1."] || ame185_numericHead) {
         headerView.titleLabel.text = [NSString stringWithFormat:@"Minecraft %@", mcVersion];
     } else {
         headerView.titleLabel.text = mcVersion;
@@ -665,32 +946,22 @@
     } else {
         headerView.isExpanded = NO;
     }
-    
     [self.dataLock unlock];
     
     headerView.expandCollapseButton.tag = section;
-    
     [headerView.expandCollapseButton addTarget:self action:@selector(toggleSection:) forControlEvents:UIControlEventTouchUpInside];
     
     return headerView;
 }
 
 - (void)toggleSection:(UIButton *)sender {
-
-    if (self.isDataLoading) {
-        return;
-    }
-    
+    if (self.isDataLoading) return;
     NSInteger section = sender.tag;
     
     [self.dataLock lock];
-    
     if (section >= 0 && section < self.visibilityList.count && self.versionList.count > section) {
-
-    self.visibilityList[section] = @(!self.visibilityList[section].boolValue);
-        
+        self.visibilityList[section] = @(!self.visibilityList[section].boolValue);
         [self.dataLock unlock];
-        
         [self.tableView reloadSections:[NSIndexSet indexSetWithIndex:section] withRowAnimation:UITableViewRowAnimationFade];
     } else {
         [self.dataLock unlock];
@@ -698,11 +969,11 @@
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-    return 60.0; 
+    return 60.0;
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    return 56.0; 
+    return 56.0;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -716,9 +987,7 @@
     }
     
     [self.dataLock lock];
-    
     BOOL outOfBounds = NO;
-    
     if (self.searchController.isActive) {
         outOfBounds = (indexPath.section >= self.filteredForgeList.count || 
                       (indexPath.section < self.filteredForgeList.count && 
@@ -740,13 +1009,10 @@
     NSString *version = self.searchController.isActive ? 
         self.filteredForgeList[indexPath.section][indexPath.row] : 
         self.forgeList[indexPath.section][indexPath.row];
-    
     version = [version copy];
     NSString *vendor = [self.currentVendor copy];
-    
     [self.dataLock unlock];
     
-    // Use cached display name for better performance
     NSString *displayName = [self getCachedDisplayName:version forVendor:vendor];
     cell.versionLabel.text = displayName;
     
@@ -763,12 +1029,9 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     
-    if (self.isDataLoading) {
-        return;
-    }
+    if (self.isDataLoading) return;
     
     [self.dataLock lock];
-    
     BOOL outOfBounds = NO;
     if (self.searchController.isActive) {
         outOfBounds = (indexPath.section >= self.filteredForgeList.count || 
@@ -785,81 +1048,254 @@
         return;
     }
     
-    NSString *versionString = self.searchController.isActive ? 
-        self.filteredForgeList[indexPath.section][indexPath.row] : 
+    NSString *versionString = self.searchController.isActive ?
+        self.filteredForgeList[indexPath.section][indexPath.row] :
         self.forgeList[indexPath.section][indexPath.row];
-    
     versionString = [versionString copy];
-    
     [self.dataLock unlock];
-    
+
+    self.selectedVersionString = versionString;
+
+    ForgeInstallSchemeViewController *schemeVC = [[ForgeInstallSchemeViewController alloc] init];
+    schemeVC.delegate = self;
+    schemeVC.modalPresentationStyle = UIModalPresentationOverFullScreen;
+    [self presentViewController:schemeVC animated:YES completion:nil];
+}
+
+#pragma mark - ForgeInstallSchemeViewControllerDelegate
+
+- (void)schemeViewController:(ForgeInstallSchemeViewController *)controller didSelectScheme:(NSInteger)scheme {
+    if (scheme < 0) {
+        // 用户点关闭按钮取消，回调失败避免上游永久阻塞
+        if (self.completionHandler) {
+            NSError *cancelError = [NSError errorWithDomain:ForgeInstallerFlowErrorDomain
+                                                       code:ForgeInstallerFlowErrorCodeCancelled
+                                                   userInfo:@{NSLocalizedDescriptionKey: localize(@"i18n_str_1138", nil)}];
+            self.completionHandler(NO, nil, cancelError);
+        }
+        return;
+    }
+    if (scheme == 0) {
+        // 原版方案在 iOS 上对 Forge 1.13+/NeoForge 不可用（processors 需要 fork/exec）
+        // 弹窗告知用户风险，让用户决定是否继续或改用直装方案
+        if ([self isOriginalSchemeIncompatible]) {
+            UIAlertController *alert = [UIAlertController
+                alertControllerWithTitle:localize(@"i18n_str_1139", nil)
+                                 message:localize(@"i18n_str_1140", nil)
+                          preferredStyle:UIAlertControllerStyleAlert];
+            [alert addAction:[UIAlertAction actionWithTitle:localize(@"i18n_str_1141", nil)
+                                                      style:UIAlertActionStyleDefault
+                                                    handler:^(UIAlertAction *a) {
+                [self startDownloadWithScheme:1];
+            }]];
+            [alert addAction:[UIAlertAction actionWithTitle:localize(@"i18n_str_1142", nil)
+                                                      style:UIAlertActionStyleDestructive
+                                                    handler:^(UIAlertAction *a) {
+                [self startDownloadWithScheme:0];
+            }]];
+            [self presentViewController:alert animated:YES completion:nil];
+            return;
+        }
+        [self startDownloadWithScheme:0];
+    } else if (scheme == 1) {
+        [self startDownloadWithScheme:1];
+    }
+}
+
+/// 判断原版方案（运行 installer.jar）对当前选中的版本是否不可用
+/// NeoForge 全版本、Forge 1.13+ 的 installer.jar 内含 processors，需要 fork/exec 子进程
+- (BOOL)isOriginalSchemeIncompatible {
+    if ([self.currentVendor isEqualToString:@"NeoForge"]) {
+        return YES;  // 所有 NeoForge 版本都依赖 processors
+    }
+    // Forge：检查 MC 版本是否 1.13+
+    // versionString 形如 "1.20.1-47.3.0"、"1.12.2-14.23.5.2860"
+    NSString *version = self.selectedVersionString;
+    if (![version hasPrefix:@"1."]) {
+        // 非 "1." 开头的版本号（纯 loader 版本）通常对应 1.13+ 的新格式
+        return YES;
+    }
+    NSArray *parts = [version componentsSeparatedByString:@"."];
+    if (parts.count >= 2) {
+        NSInteger minor = [parts[1] integerValue];
+        if (minor >= 13) return YES;
+    }
+    return NO;
+}
+
+- (void)startDownloadWithScheme:(NSInteger)scheme {
+    NSString *versionString = self.selectedVersionString;
+    if (!versionString) return;
+
+    // 修复 Forge installer 下载 404（参考 ZL2 ForgeVersions.getDownloadUrl 的
+    // "<inherit>-<fileVersion>" 复合格式规则）：
+    // ModLoaderInstallViewController 传入的 presetVersionString 是纯 Forge 版本号
+    // （如 "47.2.0"），而官方 maven / BMCLAPI 的 installer 路径必须是复合格式
+    // "<mcVersion>-<forgeVersion>"（如 "1.20.1-47.2.0"），缺失前缀时 URL 必然 404。
+    // 此处检测前缀缺失时补全；NeoForge 不适用（其 maven 路径本就是纯版本号格式）。
+    if ([self.currentVendor isEqualToString:@"Forge"] && self.gameVersion.length > 0) {
+        NSString *compoundPrefix = [NSString stringWithFormat:@"%@-", self.gameVersion];
+        if (![versionString hasPrefix:compoundPrefix] &&
+            ![versionString hasPrefix:self.gameVersion]) {
+            versionString = [compoundPrefix stringByAppendingString:versionString];
+            // 回写：后续直装（ForgeDirectInstaller 解析 inheritsFrom）与
+            // completion 回调均使用复合格式
+            self.selectedVersionString = versionString;
+        }
+    }
+
+    self.selectedScheme = scheme;
+    NSIndexPath *indexPath = [self indexPathForVersionString:versionString];
     self.currentDownloadIndexPath = indexPath;
-    
-    tableView.allowsSelection = NO;
+    self.tableView.allowsSelection = NO;
     [self switchToLoadingState];
-    self.progressView.fractionCompleted = 0;
 
-    ForgeVersionCell *cell = (ForgeVersionCell *)[tableView cellForRowAtIndexPath:indexPath];
-    cell.accessoryView = self.progressView;
-    cell.accessoryType = UITableViewCellAccessoryNone;
-
-    NSString *jarURL = [NSString stringWithFormat:self.endpoints[self.currentVendor][@"installer"], versionString];
-    NSString *outPath = [NSTemporaryDirectory() stringByAppendingPathComponent:@"tmp.jar"];
+    NSString *jarURL;
+    NSString *downloadSource = getPrefObject(@"general.download_source");
+    BOOL useBMCLAPI = [downloadSource isEqualToString:@"bmclapi"];
+    if ([self.currentVendor isEqualToString:@"NeoForge"] && ([versionString containsString:@"1.20.1"] || [versionString hasPrefix:@"47."])) {
+        if (useBMCLAPI) {
+            jarURL = [NSString stringWithFormat:@"https://bmclapi2.bangbang93.com/maven/net/neoforged/forge/%@/forge-%@-installer.jar", versionString, versionString];
+        } else {
+            jarURL = [NSString stringWithFormat:@"https://maven.neoforged.net/releases/net/neoforged/forge/%@/forge-%@-installer.jar", versionString, versionString];
+        }
+    } else if ([self.currentVendor isEqualToString:@"NeoForge"]) {
+        if (useBMCLAPI) {
+            jarURL = [NSString stringWithFormat:@"https://bmclapi2.bangbang93.com/maven/net/neoforged/neoforge/%@/neoforge-%@-installer.jar", versionString, versionString];
+        } else {
+            jarURL = [NSString stringWithFormat:self.endpoints[self.currentVendor][@"installer"], versionString];
+        }
+    } else {
+        // Forge：参考 ZL2 BMCLAPI 镜像替换规则
+        // （https://maven.minecraftforge.net → https://bmclapi2.bangbang93.com/maven），
+        // 用户偏好 BMCLAPI 时走镜像下载，避免国内直连官方 maven 失败
+        if (useBMCLAPI) {
+            jarURL = [NSString stringWithFormat:@"https://bmclapi2.bangbang93.com/maven/net/minecraftforge/forge/%@/forge-%@-installer.jar", versionString, versionString];
+        } else {
+            jarURL = [NSString stringWithFormat:self.endpoints[self.currentVendor][@"installer"], versionString];
+        }
+    }
+    NSString *outPath = [NSTemporaryDirectory() stringByAppendingPathComponent:
+                         [NSString stringWithFormat:@"%@-installer-%@.jar",
+                          self.currentVendor,
+                          [[NSProcessInfo processInfo] globallyUniqueString]]];
     NSDebugLog(@"[%@ Installer] Downloading %@", self.currentVendor, jarURL);
 
+    // redesign-download-ui Phase 4 Task 4.2：installer jar 下载注册为统一下载任务，
+    // PLTaskStagesSingleFile 单阶段 + autoPresentDetail 自动弹出统一进度页
+    NSString *taskName = [NSString stringWithFormat:@"%@-installer-%@", self.currentVendor, versionString];
+    NSString *source = downloadSource ?: @"official";
+    DownloadTaskItem *taskItem = [[DownloadTaskManager sharedManager]
+        registerTaskWithResourceType:DownloadTaskResourceTypeModloader
+                        resourceName:taskName
+                         displayName:[NSString stringWithFormat:@"%@ Installer %@", self.currentVendor, versionString]
+                      downloadSource:source
+                             rawTask:nil
+                      supportsResume:NO
+                             iconURL:nil];
+    if (taskItem) {
+        taskItem.downloadURL = jarURL;
+        [[DownloadTaskManager sharedManager] setTaskWithId:taskItem.taskId stages:PLTaskStagesSingleFile()];
+        taskItem.autoPresentDetail = YES;
+        [[DownloadTaskManager sharedManager] setTaskWithId:taskItem.taskId state:DownloadTaskStateDownloading];
+        [[DownloadTaskManager sharedManager] updateTaskWithId:taskItem.taskId stageAtIndex:0 status:PLTaskStageStatusRunning];
+        self.installerTaskId = taskItem.taskId;
+    }
+    NSString *taskId = self.installerTaskId;
+    DownloadTaskManager *manager = [DownloadTaskManager sharedManager];
+
     self.afManager = [AFURLSessionManager new];
+    // rawTask 挂接 AF 下载任务：统一进度页的取消/暂停按钮可作用于该 task
     NSURLRequest *request = [NSURLRequest requestWithURL:[NSURL URLWithString:jarURL]];
     NSURLSessionDownloadTask *downloadTask = [self.afManager downloadTaskWithRequest:request progress:^(NSProgress * _Nonnull progress){
         dispatch_async(dispatch_get_main_queue(), ^{
-            self.progressView.fractionCompleted = progress.fractionCompleted;
+            if (!taskId) return;
+            [manager updateTaskWithId:taskId
+                              progress:progress.fractionCompleted
+                          totalBytes:progress.totalUnitCount
+                       downloadedBytes:progress.completedUnitCount];
+            [manager updateTaskWithId:taskId stageAtIndex:0 progress:progress.fractionCompleted message:nil];
         });
     } destination:^NSURL *(NSURL *targetPath, NSURLResponse *response) {
         [NSFileManager.defaultManager removeItemAtPath:outPath error:nil];
         return [NSURL fileURLWithPath:outPath];
     } completionHandler:^(NSURLResponse *response, NSURL *filePath, NSError *error) {
         dispatch_async(dispatch_get_main_queue(), ^{
-            tableView.allowsSelection = YES;
-            [self resetCellAppearance:indexPath];
+            self.tableView.allowsSelection = YES;
+            if (self.currentDownloadIndexPath) {
+                [self resetCellAppearance:self.currentDownloadIndexPath];
+            }
             self.currentDownloadIndexPath = nil;
-            
+
             if (error) {
+                if (taskId) {
+                    if (error.code == NSURLErrorCancelled) {
+                        [manager setTaskWithId:taskId state:DownloadTaskStateCancelled];
+                    } else {
+                        [manager updateTaskWithId:taskId stageAtIndex:0 status:PLTaskStageStatusFailed];
+                        [manager updateTaskWithId:taskId error:error];
+                        [manager setTaskWithId:taskId state:DownloadTaskStateFailed];
+                    }
+                    self.installerTaskId = nil;
+                }
                 if (error.code != NSURLErrorCancelled) {
                     NSDebugLog(@"Error: %@", error);
                     showDialog(localize(@"Error", nil), error.localizedDescription);
                 }
                 [self switchToReadyState];
+                if (self.completionHandler) {
+                    self.completionHandler(NO, nil, error);
+                }
                 return;
             }
-            
-            showDialog(@"Download Complete", 
-                      [NSString stringWithFormat:@"%@ installer will now run. After installation completes, you will need to restart the app.", self.currentVendor]);
-            
-            LauncherNavigationController *navVC = (id)((UISplitViewController *)self.presentingViewController).viewControllers[1];
-            
-            // Dismiss search controller first if it's active, then dismiss main view controller
-            if (self.searchController.isActive) {
-                [self.searchController dismissViewControllerAnimated:NO completion:^{
-                    [self dismissViewControllerAnimated:YES completion:^{
-                        [navVC enterModInstallerWithPath:outPath hitEnterAfterWindowShown:YES];
-                    }];
-                }];
-            } else {
-                [self dismissViewControllerAnimated:YES completion:^{
-                    [navVC enterModInstallerWithPath:outPath hitEnterAfterWindowShown:YES];
-                }];
+
+            if (taskId) {
+                [manager updateTaskWithId:taskId stageAtIndex:0 status:PLTaskStageStatusCompleted];
+                [manager setTaskWithId:taskId state:DownloadTaskStateCompleted];
+                self.installerTaskId = nil;
             }
+
+            NSString *profileName = [NSString stringWithFormat:@"%@-%@", self.currentVendor, versionString];
+
+            if (self.completionHandler) {
+                // 将安装方案和文件路径一起打包，避免外部依赖 weak 引用的生命周期
+                NSDictionary *result = @{
+                    @"filePath": outPath,
+                    @"selectedScheme": @(self.selectedScheme)
+                };
+                self.completionHandler(YES, profileName, result);
+            }
+
+            [self switchToReadyState];
         });
     }];
-    
+
+    if (taskItem) {
+        taskItem.rawTask = downloadTask;
+    }
+
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         [downloadTask resume];
     });
 }
 
-- (void)addVersionToList:(NSString *)version {
-    if (version.length == 0) {
-        return;
+- (NSIndexPath *)indexPathForVersionString:(NSString *)versionString {
+    [self.dataLock lock];
+    for (NSUInteger section = 0; section < self.forgeList.count; section++) {
+        NSArray *versions = self.forgeList[section];
+        for (NSUInteger row = 0; row < versions.count; row++) {
+            if ([versions[row] isEqualToString:versionString]) {
+                [self.dataLock unlock];
+                return [NSIndexPath indexPathForRow:row inSection:section];
+            }
+        }
     }
+    [self.dataLock unlock];
+    return nil;
+}
+
+- (void)addVersionToList:(NSString *)version {
+    if (version.length == 0) return;
     
     [self.dataLock lock];
     
@@ -879,9 +1315,22 @@
         }
         
         NSString *minecraftVersion = [self extractMinecraftVersionFromNeoForgeVersion:version];
-        
         if ([minecraftVersion isEqualToString:@"Unknown"]) {
             NSLog(@"[ForgeInstall] Skipping NeoForge version with unknown MC version: %@", version);
+            [self.dataLock unlock];
+            return;
+        }
+        
+        // 当 gameVersion 已设置时（例如由 DownloadViewController 传入），仅加载对应 MC 版本的加载器版本
+        // 避免一次性把所有 MC 版本的 Forge/NeoForge 全部加载出来
+        // Task185：过滤器换共享等价匹配器（病历见 utils.h
+        // ame185_loaderVersionMatchesGameVersion）。旧逻辑比对提取器输出，
+        // 而 26.x 新纪元提取器会把 26.3.x 解析成 "1.26.3"、把 26.1.2.71
+        // 按首两段解析成 "1.26.1"——与 gameVersion "26.3"/"26.1.2" 永不
+        // 相等 → 全部条目被跳过 = "大于 26 的版本 NeoForge 找不到"。匹配器
+        // 直接在原始版本串上做双向候选集等价判定，新旧纪元 + legacy 全兼容。
+        if (self.gameVersion.length > 0 && !ame185_loaderVersionMatchesGameVersion(version, self.gameVersion)) {
+            NSLog(@"[ForgeInstall] Skipping NeoForge version (gameVersion filter): %@ (MC %@ != %@)", version, minecraftVersion, self.gameVersion);
             [self.dataLock unlock];
             return;
         }
@@ -896,14 +1345,13 @@
         
         if (sectionIndex == NSNotFound) {
             [self.versionList addObject:minecraftVersion];
-            [self.visibilityList addObject:@NO]; // Start collapsed
+            [self.visibilityList addObject:@NO];
             [self.forgeList addObject:[NSMutableArray new]];
             sectionIndex = self.versionList.count - 1;
         }
         
         if (![self.forgeList[sectionIndex] containsObject:version]) {
             [self.forgeList[sectionIndex] addObject:version];
-            NSLog(@"[ForgeInstall] Added NeoForge %@ to %@ section", version, minecraftVersion);
         }
     } else {
         if (![version containsString:@"-"]) {
@@ -928,10 +1376,20 @@
         NSRange hyphenRange = [version rangeOfString:@"-"];
         if (hyphenRange.location == NSNotFound) {
             [self.dataLock unlock];
-        return;
-    }
+            return;
+        }
     
         NSString *minecraftVersion = [version substringToIndex:hyphenRange.location];
+        
+        // 当 gameVersion 已设置时（例如由 DownloadViewController 传入），仅加载对应 MC 版本的加载器版本
+        // 避免一次性把所有 MC 版本的 Forge 全部加载出来
+        // Task185：同 NeoForge 分支——过滤器换共享等价匹配器（复合版本
+        // "26.3-66.0.5" / "1.20.1-47.2.0" 全兼容，含跨纪元等价形态）。
+        if (self.gameVersion.length > 0 && !ame185_loaderVersionMatchesGameVersion(version, self.gameVersion)) {
+            NSLog(@"[ForgeInstall] Skipping Forge version (gameVersion filter): %@ (MC %@ != %@)", version, minecraftVersion, self.gameVersion);
+            [self.dataLock unlock];
+            return;
+        }
         
         NSUInteger sectionIndex = NSNotFound;
         for (NSUInteger i = 0; i < self.versionList.count; i++) {
@@ -944,13 +1402,12 @@
         if (sectionIndex == NSNotFound) {
             [self.versionList addObject:minecraftVersion];
             [self.visibilityList addObject:@NO];
-        [self.forgeList addObject:[NSMutableArray new]];
+            [self.forgeList addObject:[NSMutableArray new]];
             sectionIndex = self.versionList.count - 1;
         }
         
         if (![self.forgeList[sectionIndex] containsObject:version]) {
             [self.forgeList[sectionIndex] addObject:version];
-            NSLog(@"[ForgeInstall] Added Forge %@ to %@ section", version, minecraftVersion);
         }
     }
     
@@ -959,105 +1416,139 @@
 
 #pragma mark - NSXMLParserDelegate
 
-- (void)parserDidEndDocument:(NSXMLParser *)parser {
-        dispatch_async(dispatch_get_main_queue(), ^{
-
-        [self.dataLock lock];
+- (void)finalizeVersionList {
+    [self.dataLock lock];
+    
+    NSString *vendor = self.currentVendor;
+    NSMutableArray<NSNumber *> *indices = [NSMutableArray new];
+    for (NSInteger i = 0; i < self.versionList.count; i++) {
+        [indices addObject:@(i)];
+    }
+    
+    // 完善版本排序逻辑
+    [indices sortUsingComparator:^NSComparisonResult(NSNumber *a, NSNumber *b) {
+        NSString *va = self.versionList[a.integerValue];
+        NSString *vb = self.versionList[b.integerValue];
         
-        NSString *vendor = self.currentVendor;
-
-        NSMutableArray<NSNumber *> *indices = [NSMutableArray new];
-        for (NSInteger i = 0; i < self.versionList.count; i++) {
-            [indices addObject:@(i)];
+        // 快照版本排在后面
+        BOOL vaIsSnapshot = [self isSnapshotVersion:va];
+        BOOL vbIsSnapshot = [self isSnapshotVersion:vb];
+        if (vaIsSnapshot != vbIsSnapshot) {
+            return vaIsSnapshot ? NSOrderedDescending : NSOrderedAscending;
         }
-        [indices sortUsingComparator:^NSComparisonResult(NSNumber *a, NSNumber *b) {
-            NSString *va = self.versionList[a.integerValue];
-            NSString *vb = self.versionList[b.integerValue];
-            BOOL vaIsSnapshot = [self isSnapshotVersion:va];
-            BOOL vbIsSnapshot = [self isSnapshotVersion:vb];
-            if (vaIsSnapshot != vbIsSnapshot) {
+        
+        // 按版本号降序排列（新版本在前）
+        NSArray *pa = [va componentsSeparatedByString:@"."];
+        NSArray *pb = [vb componentsSeparatedByString:@"."];
+        NSInteger aMajor = pa.count > 0 ? [pa[0] integerValue] : 0;
+        NSInteger bMajor = pb.count > 0 ? [pb[0] integerValue] : 0;
+        if (aMajor != bMajor) return (aMajor < bMajor) ? NSOrderedDescending : NSOrderedAscending;
+        
+        NSInteger aMinor = pa.count > 1 ? [pa[1] integerValue] : 0;
+        NSInteger bMinor = pb.count > 1 ? [pb[1] integerValue] : 0;
+        if (aMinor != bMinor) return (aMinor < bMinor) ? NSOrderedDescending : NSOrderedAscending;
+        
+        NSInteger aPatch = pa.count > 2 ? [pa[2] integerValue] : 0;
+        NSInteger bPatch = pb.count > 2 ? [pb[2] integerValue] : 0;
+        if (aPatch != bPatch) return (aPatch < bPatch) ? NSOrderedDescending : NSOrderedAscending;
+        
+        return NSOrderedSame;
+    }];
 
+    NSMutableArray *newVisibility = [NSMutableArray new];
+    NSMutableArray *newVersionList = [NSMutableArray new];
+    NSMutableArray *newForgeList = [NSMutableArray new];
+    for (NSNumber *idx in indices) {
+        // 修复：防止越界
+        NSInteger index = idx.integerValue;
+        if (index < self.visibilityList.count && index < self.versionList.count && index < self.forgeList.count) {
+            [newVisibility addObject:self.visibilityList[index]];
+            [newVersionList addObject:self.versionList[index]];
+            [newForgeList addObject:self.forgeList[index]];
+        }
+    }
+    self.visibilityList = newVisibility;
+    self.versionList = newVersionList;
+    self.forgeList = newForgeList;
+
+    // 修复：自动展开分区。原实现所有 visibilityList 默认为 NO（折叠），用户只看到
+    // MC 版本标题但看不到任何 Forge 版本，误以为"加载不出任何版本"。
+    // 策略：若指定了 gameVersion，展开匹配该版本的分区；否则展开第一个分区。
+    // 分区数 <= 5 时全部展开（常见场景，避免用户逐个点击）。
+    if (self.versionList.count > 0) {
+        BOOL expandAll = (self.versionList.count <= 5);
+        BOOL foundMatchingSection = NO;
+        for (NSUInteger i = 0; i < self.versionList.count; i++) {
+            if (expandAll) {
+                self.visibilityList[i] = @YES;
+            } else if (self.gameVersion.length > 0 && [self.versionList[i] isEqualToString:self.gameVersion]) {
+                self.visibilityList[i] = @YES;
+                foundMatchingSection = YES;
             }
-            if (vaIsSnapshot && vbIsSnapshot) {
+        }
+        // 若未找到匹配 gameVersion 的分区，至少展开第一个（最新版本）
+        if (!expandAll && !foundMatchingSection) {
+            self.visibilityList[0] = @YES;
+        }
+    }
 
+    for (NSMutableArray<NSString *> *versions in self.forgeList) {
+        [versions sortUsingComparator:^NSComparisonResult(NSString *lhs, NSString *rhs) {
+            if ([vendor isEqualToString:@"Forge"]) {
+                NSRange dashL = [lhs rangeOfString:@"-"];
+                NSRange dashR = [rhs rangeOfString:@"-"];
+                NSString *lv = dashL.location != NSNotFound ? [lhs substringFromIndex:dashL.location + 1] : lhs;
+                NSString *rv = dashR.location != NSNotFound ? [rhs substringFromIndex:dashR.location + 1] : rhs;
+                NSArray *lp = [lv componentsSeparatedByString:@"."];
+                NSArray *rp = [rv componentsSeparatedByString:@"."];
+                NSInteger lA = lp.count > 0 ? [lp[0] integerValue] : 0;
+                NSInteger rA = rp.count > 0 ? [rp[0] integerValue] : 0;
+                if (lA != rA) return (lA < rA) ? NSOrderedDescending : NSOrderedAscending;
+                NSInteger lB = lp.count > 1 ? [lp[1] integerValue] : 0;
+                NSInteger rB = rp.count > 1 ? [rp[1] integerValue] : 0;
+                if (lB != rB) return (lB < rB) ? NSOrderedDescending : NSOrderedAscending;
+                NSInteger lC = lp.count > 2 ? [lp[2] integerValue] : 0;
+                NSInteger rC = rp.count > 2 ? [rp[2] integerValue] : 0;
+                if (lC != rC) return (lC < rC) ? NSOrderedDescending : NSOrderedAscending;
+                return NSOrderedSame;
+            } else {
+                BOOL lBeta = [lhs containsString:@"-beta"];
+                BOOL rBeta = [rhs containsString:@"-beta"];
+                NSString *lClean = [lhs stringByReplacingOccurrencesOfString:@"-beta" withString:@""];
+                NSString *rClean = [rhs stringByReplacingOccurrencesOfString:@"-beta" withString:@""];
+                NSArray *lc = [lClean componentsSeparatedByString:@"."];
+                NSArray *rc = [rClean componentsSeparatedByString:@"."];
+                NSInteger lBuild = lc.count > 2 ? [lc[2] integerValue] : 0;
+                NSInteger rBuild = rc.count > 2 ? [rc[2] integerValue] : 0;
+                if (lBuild != rBuild) return (lBuild < rBuild) ? NSOrderedDescending : NSOrderedAscending;
+                return NSOrderedSame;
             }
-
-            NSArray *pa = [va componentsSeparatedByString:@"."];
-            NSArray *pb = [vb componentsSeparatedByString:@"."];
-            NSInteger aMinor = pa.count > 1 ? [pa[1] integerValue] : 0;
-            NSInteger bMinor = pb.count > 1 ? [pb[1] integerValue] : 0;
-            if (aMinor != bMinor) return aMinor < bMinor ? NSOrderedDescending : NSOrderedAscending;
-            NSInteger aPatch = pa.count > 2 ? [pa[2] integerValue] : 0;
-            NSInteger bPatch = pb.count > 2 ? [pb[2] integerValue] : 0;
-            if (aPatch != bPatch) return aPatch < bPatch ? NSOrderedDescending : NSOrderedAscending;
-            return NSOrderedSame;
         }];
+    }
+    
+    [self.filteredForgeList removeAllObjects];
+    for (NSMutableArray *forgeVersions in self.forgeList) {
+        [self.filteredForgeList addObject:[forgeVersions mutableCopy]];
+    }
+    
+    [self.dataLock unlock];
+    
+    self.isDataLoading = NO;
+    [self switchToReadyState];
+    [self.tableView reloadData];
+    
+    if (self.versionList.count > 0) {
+        [self.tableView setContentOffset:CGPointZero animated:YES];
+    }
+}
 
-        NSMutableArray *newVisibility = [NSMutableArray new];
-        NSMutableArray *newVersionList = [NSMutableArray new];
-        NSMutableArray *newForgeList = [NSMutableArray new];
-        for (NSNumber *idx in indices) {
-            [newVisibility addObject:self.visibilityList[idx.integerValue]];
-            [newVersionList addObject:self.versionList[idx.integerValue]];
-            [newForgeList addObject:self.forgeList[idx.integerValue]];
-        }
-        self.visibilityList = newVisibility;
-        self.versionList = newVersionList;
-        self.forgeList = newForgeList;
-
-        for (NSMutableArray<NSString *> *versions in self.forgeList) {
-            [versions sortUsingComparator:^NSComparisonResult(NSString *lhs, NSString *rhs) {
-                if ([vendor isEqualToString:@"Forge"]) {
-
-                    NSRange dashL = [lhs rangeOfString:@"-"];
-                    NSRange dashR = [rhs rangeOfString:@"-"];
-                    NSString *lv = dashL.location != NSNotFound ? [lhs substringFromIndex:dashL.location + 1] : lhs;
-                    NSString *rv = dashR.location != NSNotFound ? [rhs substringFromIndex:dashR.location + 1] : rhs;
-                    NSArray *lp = [lv componentsSeparatedByString:@"."];
-                    NSArray *rp = [rv componentsSeparatedByString:@"."];
-                    NSInteger lA = lp.count > 0 ? [lp[0] integerValue] : 0;
-                    NSInteger rA = rp.count > 0 ? [rp[0] integerValue] : 0;
-                    if (lA != rA) return lA < rA ? NSOrderedDescending : NSOrderedAscending;
-                    NSInteger lB = lp.count > 1 ? [lp[1] integerValue] : 0;
-                    NSInteger rB = rp.count > 1 ? [rp[1] integerValue] : 0;
-                    if (lB != rB) return lB < rB ? NSOrderedDescending : NSOrderedAscending;
-                    NSInteger lC = lp.count > 2 ? [lp[2] integerValue] : 0;
-                    NSInteger rC = rp.count > 2 ? [rp[2] integerValue] : 0;
-                    if (lC != rC) return lC < rC ? NSOrderedDescending : NSOrderedAscending;
-                    return NSOrderedSame;
-                } else {
-
-                    BOOL lBeta = [lhs containsString:@"-beta"];
-                    BOOL rBeta = [rhs containsString:@"-beta"];
-                    NSString *lClean = [lhs stringByReplacingOccurrencesOfString:@"-beta" withString:@""];
-                    NSString *rClean = [rhs stringByReplacingOccurrencesOfString:@"-beta" withString:@""];
-                    NSArray *lc = [lClean componentsSeparatedByString:@"."];
-                    NSArray *rc = [rClean componentsSeparatedByString:@"."];
-                    NSInteger lBuild = lc.count > 2 ? [lc[2] integerValue] : 0;
-                    NSInteger rBuild = rc.count > 2 ? [rc[2] integerValue] : 0;
-                    if (lBuild != rBuild) return lBuild < rBuild ? NSOrderedDescending : NSOrderedAscending;
-
-                    return NSOrderedSame;
-                }
-            }];
-        }
-        
-        [self.filteredForgeList removeAllObjects];
-        for (NSMutableArray *forgeVersions in self.forgeList) {
-            [self.filteredForgeList addObject:[forgeVersions mutableCopy]];
-        }
-        
-        [self.dataLock unlock];
-        
-        self.isDataLoading = NO;
-
-        [self switchToReadyState];
-        [self.tableView reloadData];
-        
-        if (self.versionList.count > 0) {
-            [self.tableView setContentOffset:CGPointZero animated:YES];
-        }
-    });
+- (void)parserDidEndDocument:(NSXMLParser *)parser {
+    // 不在此触发 finalizeVersionList。
+    // Forge 分支已在 loadMetadataFromVendor: 中，等双源解析 + fallback 全部完成后再统一调用
+    // finalizeVersionList。若在此 dispatch_async，会在第一源（如 BMCLAPI 旧数据被 gameVersion
+    // 全过滤后 versionList 为空）解析完成时立即终结加载状态（isDataLoading=NO + switchToReadyState），
+    // 导致 fallback 到官方源的 30s 请求期间用户看到空列表 + Close 按钮，误以为"加载不出列表"。
+    // NeoForge 分支用 JSON 不走 NSXMLParser，不受影响。
 }
 
 - (void)parser:(NSXMLParser *)parser didStartElement:(NSString *)elementName namespaceURI:(NSString *)namespaceURI qualifiedName:(NSString *)qualifiedName attributes:(NSDictionary *)attributeDict {
@@ -1084,13 +1575,11 @@
 }
 
 - (void)parser:(NSXMLParser *)parser parseErrorOccurred:(NSError *)parseError {
-    dispatch_async(dispatch_get_main_queue(), ^{
-        self.isDataLoading = NO;
-        
-        [self.refreshControl endRefreshing];
-        showDialog(@"Error Loading Versions", parseError.localizedDescription);
-        [self switchToReadyState];
-    });
+    // 仅记录日志，不弹错误框。
+    // Forge 分支的双源 fallback 逻辑会在所有源都失败时统一弹出错误提示。
+    // 若在此弹框，BMCLAPI 返回 HTML 错误页（如 429 限流）导致解析失败时会立即弹框，
+    // 随后 fallback 到官方源成功，用户却已经看到错误提示，体验混乱。
+    NSLog(@"[ForgeInstall] XML parse error: %@", parseError.localizedDescription);
 }
 
 @end

@@ -4,7 +4,18 @@
  */
 package org.lwjgl.glfw;
 
-import android.util.*;
+// Task189（Forge 26.1.2 模块冲突根修）：原 import android.util.* —— Task156
+// 为解决 GLFW.class 的 ArrayMap 字段在 MC-BOOTSTRAP ModuleClassLoader 下不可
+// 见，曾把五个 android/util 存根同时编译进 lwjgl overlay（两 jar 均携带）。
+// Task188 拆掉 com.apple.ios.audio 双导出后，Forge Bootstrap 2.1.7 的模块
+// 解析在 android.util 上再次失败：
+//   java.lang.module.ResolutionException: Modules lwjgl and launcher
+//   export package android.util to module logging
+// 根修：存根迁至 lwjgl 私有包 org.lwjgl.ame（类逐字节原样，仅改包声明），
+// lwjgl 模块从此不再导出 android.util；launcher.jar 独占该包（其自动模块
+// 读取层内全部模块，ArrayMap 仍可经 lwjgl 模块解析）。keyAt() 等 ArrayMap
+// 专有 API 保持可用（零行为变更）。
+import org.lwjgl.ame.ArrayMap;
 
 import java.lang.annotation.Native;
 import java.lang.reflect.*;
@@ -513,6 +524,12 @@ public class GLFW
     public static long mainContext = 0;
 
     static {
+        // ★ Task261（⑧大型整合包"无输出"取证）：GLFW 桥探针 1/3 —— 类初始化
+        // 起/止打点。MC 窗口创建期首次触碰 GLFW 类即跑本块：此前卡死时
+        // "Backend library: LWJGL" 之前零输出，无法区分卡在类初始化还是
+        // glfwInit 还是首窗口创建；三探针把窗口创建期切成四段可观测区间。
+        System.out.println("[GLFWBridge] Task261: class init START (BUNDLE_PATH="
+            + System.getenv("BUNDLE_PATH") + ")");
         try {
             System.load(System.getenv("BUNDLE_PATH") + "/AngelAuraAmethyst");
         } catch (UnsatisfiedLinkError e) {
@@ -554,6 +571,8 @@ public class GLFW
         } catch (IllegalAccessException e) {
             // This will never happen since this is accessing itself
         }
+        System.out.println("[GLFWBridge] Task261: class init DONE (window "
+            + mGLFWWindowWidth + "x" + mGLFWWindowHeight + ")");
     }
 
     private static native long nglfwSetCharCallback(long window, long ptr);
@@ -790,10 +809,16 @@ public class GLFW
     static boolean isGLFWReady;
     public static boolean glfwInit() {
         if (!isGLFWReady) {
+            // ★ Task261（⑧取证）GLFW 桥探针 2/3：glfwInit 起/止（MC 窗口
+            // 创建期第一个 GLFW 调用；返回即成功，永不返回 = 卡在 native）。
+            long ame261_t0 = System.nanoTime();
+            System.out.println("[GLFWBridge] Task261: glfwInit() entered");
             mGLFWInitialTime = (double) System.nanoTime();
             long __functionAddress = Functions.Init;
             boolean isCalledFromLWJGLX = new Throwable().getStackTrace()[1].getClassName().equals("org.lwjgl.Sys");
             isGLFWReady = invokeI(!isCalledFromLWJGLX, __functionAddress) != 0;
+            System.out.println("[GLFWBridge] Task261: glfwInit() returned " + isGLFWReady
+                + " (" + (System.nanoTime() - ame261_t0) / 1000000 + "ms)");
         }
         return isGLFWReady;
     }
@@ -1012,8 +1037,14 @@ public class GLFW
         return invokePP(share, Functions.CreateContext);
     }
     public static long glfwCreateWindow(int width, int height, CharSequence title, long monitor, long share) {
+        // ★ Task261（⑧取证）GLFW 桥探针 3/3：首窗口创建起/止（成功后立即
+        // 转入 egl 上下文链，卡点在此与 egl_bridge 日志之间即可定位）。
+        System.out.println("[GLFWBridge] Task261: glfwCreateWindow(" + width + "x" + height
+            + ", title=" + title + ") entered");
         // Create an ACTUAL EGL context
         long ptr = nglfwCreateContext(share);
+        System.out.println("[GLFWBridge] Task261: glfwCreateWindow returned ptr=0x"
+            + Long.toHexString(ptr));
         //nativeEglMakeCurrent(ptr);
         GLFWWindowProperties win = new GLFWWindowProperties();
         // win.width = width;
@@ -1071,6 +1102,39 @@ public class GLFW
     public static void glfwShowWindow(long window) {
         nglfwSetShowingWindow(window);
     }
+
+    // ★ Task289：Neolectrum (wgpu_mc) EarlyWindow.takeOverForGame 调
+    //   GLFW.glfwHideWindow —— 装机实锤 NoSuchMethodError 崩溃
+    //   （crash report db8fcbcf：EarlyWindow.kt:150，MC 26.1.2 + NeoForge
+    //   26.1.2.122 + wgpu_mc 2612.0.8-android.36）。本 overlay 类整体替换
+    //   真 LWJGL 的 GLFW 绑定（JavaApp/Makefile 双版本 jar 合成链），缺一个
+    //   方法 = 运行期 NoSuchMethodError。iOS 单窗口语义下"隐藏窗口"无安全
+    //   实现（游戏面 = 主窗口内容层，真隐藏 = 黑屏），且 iOS 侧 early
+    //   loading screen 由启动器自身管理——按记日志 no-op 处理（glfwShow-
+    //   Window 原生桥语义不受影响，游戏窗口照常接管前台）。
+    //   同族窗口管理 API（focus/maximize/iconify/restore）一并补齐，防
+    //   wgpu/vanilla 后续调用点连环 NoSuchMethodError（均为单窗口语义下
+    //   无意义或由系统接管的操作，no-op 无副作用）。
+    public static void glfwHideWindow(long window) {
+        System.out.println("[GLFWBridge] Task289: glfwHideWindow(" + window + ") no-op (iOS single-window semantics)");
+    }
+
+    public static void glfwFocusWindow(@NativeType("GLFWwindow *") long window) {
+        // iOS 单窗口恒聚焦，no-op
+    }
+
+    public static void glfwMaximizeWindow(@NativeType("GLFWwindow *") long window) {
+        // iOS 单窗口无最大化概念，no-op
+    }
+
+    public static void glfwIconifyWindow(@NativeType("GLFWwindow *") long window) {
+        // iOS 单窗口不支持最小化，no-op
+    }
+
+    public static void glfwRestoreWindow(@NativeType("GLFWwindow *") long window) {
+        // iOS 单窗口无还原语义，no-op
+    }
+
     public static void glfwWindowHint(int hint, int value) {
         long __functionAddress = Functions.SetWindowHint;
         invokeV(hint, value, __functionAddress);
@@ -1098,7 +1162,21 @@ public class GLFW
     public static void glfwSetWindowIcon(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWimage const *") GLFWImage.Buffer images) {}
 
     public static void glfwPollEvents() {
-        for (Long ptr : mGLFWWindowMap.keySet()) callJV(ptr, Functions.PumpEvents);
+        if (mGLFWWindowMap.isEmpty()) {
+            // MC 26.x creates an SDL3 window, not a GLFW window, so
+            // mGLFWWindowMap is empty.  We must still pump the input
+            // queue or pojavPumpEvents() (which sets isInputReady and
+            // dispatches queued key / cursor / mouse events) is never
+            // called and all input is silently dropped.
+            callJV(0L, Functions.PumpEvents);
+        } else {
+            // ★ Task275 J-P3-8：每帧 keySet 增强 for 分配 ArrayIterator（ArrayMap
+            //   集合视图按低频访问设计）= 120fps 约 7200 临时对象/分钟。改 keyAt
+            //   直取零分配（GLFW.java:1075 同款口径）。
+            for (int ame275_i = 0; ame275_i < mGLFWWindowMap.size(); ame275_i++) {
+                callJV(mGLFWWindowMap.keyAt(ame275_i), Functions.PumpEvents);
+            }
+        }
         callV(Functions.RewindEvents);
     }
 
@@ -1143,7 +1221,20 @@ public class GLFW
         if (mode == GLFW_CURSOR) {
             switch (value) {
                 case GLFW_CURSOR_DISABLED:
-                    net.kdt.pojavlaunch.uikit.UIKit.updateMCGuiScale();
+                    // Task 162（Forge 存档闪退根修）：不再调用
+                    // net.kdt.pojavlaunch.uikit.UIKit.updateMCGuiScale()。
+                    // 装机日志实锤（bf91f41，1.20.1-forge-47.4.13 + Connector）：
+                    // 进存档 ReceivingLevelScreen 关闭 → MouseHandler 抓鼠标 →
+                    // 本方法 → UIKit（launcher.jar 独有类）→ Forge 的
+                    // MC-BOOTSTRAP 模块层（securejarhandler ModuleClassLoader，
+                    // 父链只有 boot/platform 层，launcher.jar 被 -DignoreList
+                    // 排除在模块层外）不可见 → NoClassDefFoundError
+                    // net/kdt/pojavlaunch/uikit/UIKit → Ticking screen 崩溃。
+                    // guiScale 的刷新职责已由 native 侧接管：
+                    // CallbackBridge_nativeSetGrabbing（GLFW 路径，Task 162 补齐）
+                    // 与 CallbackBridge_syncGrabStateFromSDL（SDL 路径，Task 63）
+                    // 都会调 refreshGuiScaleNatively() 直读 options.txt，
+                    // 算法与 Java 侧完全一致，且不依赖 JNIEnv/类可见性。
                     CallbackBridge.nativeSetGrabbing(true);
                     break;
                 default: CallbackBridge.nativeSetGrabbing(false);
@@ -1162,7 +1253,10 @@ public class GLFW
     }
 
     public static int glfwGetKey(@NativeType("GLFWwindow *") long window, int key) {
-        return keyDownBuffer.get(Math.max(0, key-31));
+        // 上界守卫：key 最大可达 GLFW_KEY_LAST(348)，减 31 后为 317，越出 keyDownBuffer 容量（合法下标 0..316）。
+        // 与 native 写侧守卫（input_bridge_v3.m kidx<317）对称。
+        int idx = Math.max(0, key - 31);
+        return idx < keyDownBuffer.capacity() ? keyDownBuffer.get(idx) : 0;
     }
 
     public static int glfwGetMouseButton(@NativeType("GLFWwindow *") long window, int button) {
@@ -1403,7 +1497,13 @@ public class GLFW
     @NativeType("int")
     public static boolean glfwExtensionSupported(@NativeType("char const *") CharSequence ext) {
         //return Arrays.stream(glGetString(GL_EXTENSIONS).split(" ")).anyMatch(ext::equals);
-        // Fast path, but will return true if one has the same prefix
-        return glGetString(GL_EXTENSIONS).contains(ext);
+        // ★ Task275 J-P3-6：contains 子串匹配对同前缀扩展名假阳性（mod 拿到假 true
+        //   调不存在的入口 = GL 错误/黑块，上游遗留）。空白分词精确匹配。
+        String ame275_exts = glGetString(GL_EXTENSIONS);
+        if (ame275_exts == null || ext == null) return false;
+        for (String ame275_tok : ame275_exts.split(" ")) {
+            if (ame275_tok.contentEquals(ext)) return true;
+        }
+        return false;
     }
 }

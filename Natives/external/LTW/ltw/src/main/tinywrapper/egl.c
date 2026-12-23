@@ -3,29 +3,33 @@
  * Copyright (c) 2025 artDev, SerpentSpirale, CADIndie.
  * For use under LGPL-3.0
  *
- * iOS port: replaced thread_local with pthread_key_t for platform compatibility.
+ * iOS 移植（Angel Aura Amethyst）：
+ *   - thread_local → pthread_key_t（避免 dylib TLS 初始化的潜在问题，更可靠）
+ *   - 添加 ltw_get_current_context / ltw_set_current_context 实现
+ *   - current_context 宏在 egl.h 中定义为 ltw_get_current_context()
  */
+#include <stdio.h>
 #include "egl.h"
 #include "unordered_map/int_hash.h"
 #include "string_utils.h"
 #include "env.h"
-#include <string.h>
 #include <pthread.h>
+#include <string.h>
 
 static pthread_key_t ltw_context_key;
 static pthread_once_t ltw_context_key_once = PTHREAD_ONCE_INIT;
 
-static void ltw_make_context_key(void) {
+static void ltw_context_key_init(void) {
     pthread_key_create(&ltw_context_key, NULL);
 }
 
 context_t *ltw_get_current_context(void) {
-    pthread_once(&ltw_context_key_once, ltw_make_context_key);
-    return pthread_getspecific(ltw_context_key);
+    pthread_once(&ltw_context_key_once, ltw_context_key_init);
+    return (context_t *) pthread_getspecific(ltw_context_key);
 }
 
 void ltw_set_current_context(context_t *ctx) {
-    pthread_once(&ltw_context_key_once, ltw_make_context_key);
+    pthread_once(&ltw_context_key_once, ltw_context_key_init);
     pthread_setspecific(ltw_context_key, ctx);
 }
 

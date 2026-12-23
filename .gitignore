@@ -1,6 +1,5 @@
 /packages
 /artifacts
-/build
 /JavaApp/.gradle
 /JavaApp/build
 /JavaApp/local_out
@@ -13,6 +12,13 @@ project.xcworkspace/
 /depends
 /Natives/config.h
 entitlements.codesign.xml
-/Compare
-/.rule/
-/sample/
+$null
+/temp
+/docs
+/AGENTS.md
+/worklog.md
+/worklog-archive.md
+.trae-html-share-packages/
+.trae/specs/
+ci_task83b_*.log
+__pycache__/

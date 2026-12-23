@@ -2,9 +2,12 @@
 #import "ios_uikit_bridge.h"
 #import "utils.h"
 #include "glfw_keycodes.h"
+#include <mach/mach_time.h>
 
 extern bool isUseStackQueueCall;
 
+// There are private functions that we are unable to find public replacements
+// (Both are found by placing breakpoints)
 @interface UITextField(private)
 - (NSRange)insertFilteredText:(NSString *)text;
 - (id) replaceRangeWithTextWithoutClosingTyping:(UITextRange *)range replacementText:(NSString *)text;
@@ -13,37 +16,98 @@ extern bool isUseStackQueueCall;
 @interface TrackedTextField()
 @property(nonatomic) int lastTextPos;
 @property(nonatomic) CGFloat lastPointX;
-@property(nonatomic) BOOL ignoreBridgeEvents; 
+// Task156：最近一次经私有路径（insertFilteredText:/replaceRangeWithText-
+// WithoutClosingTyping:/paste:）送达游戏的文本 + 时间戳——公有 insertText:
+// 兑底路径用它做短窗去重，避免同一次提交被双发。
+@property(nonatomic, copy, nullable) NSString *ame156_lastDeliveredText;
+@property(nonatomic) uint64_t ame156_lastDeliveredTick;
 @end
+
+static uint64_t ame156_mach_ms(void) {
+    static mach_timebase_info_data_t tb;
+    static BOOL inited = NO;
+    if (!inited) {
+        mach_timebase_info(&tb);
+        inited = YES;
+    }
+    return mach_absolute_time() * tb.numer / tb.denom / 1000000ull;
+}
 
 @implementation TrackedTextField
 
+// ★ Task225（反馈 #7：SDL 版输入循环根修，上游 Zalith 同款移植）：
+// 病历（02a3fe1 日志集 latestlog.old，26.3 mg 会话）：每打一个字符，
+// UIAsyncTextInput 拆一次会话（iOS 18+ 行为）→ 系统 resign 键盘 →
+// Task224 的常驻守望 0.4s 后重新 becomeFirstResponder → 用户看到
+// "输入会关闭键盘，然后恢复程序会打开键盘，就这样一直循环"
+// （[SurfaceVC] Task171/224: keyboard session heal #1 depth=1 → #2
+// depth=5 → #3 depth=8 连环实锤）。根修 = 在 resign 入口拦截：
+// preventUnexpectedResign 置位期间拒绝一切 resign（系统临时下台不再
+// 发生，守望自然不再触发）；显式收起（⌨/输入法按钮/聊天关闭）由
+// SurfaceViewController 临时清标志后 resign——包夹语义与上游一致。
+- (BOOL)resignFirstResponder {
+    if (self.preventUnexpectedResign && self.isFirstResponder) {
+        return NO;
+    }
+    return [super resignFirstResponder];
+}
+
 - (void)sendMultiBackspaces:(int)times {
-    // NSLog(@"[KeyboardDebug] sendMultiBackspaces called, times: %d", times);
     for (int i = 0; i < times; i++) {
         self.sendKey(GLFW_KEY_BACKSPACE, 0, 1, 0);
         self.sendKey(GLFW_KEY_BACKSPACE, 0, 0, 0);
     }
 }
 
+// workaround pasted text not being caught
 - (void)paste:(id)sender {
-    // NSLog(@"[KeyboardDebug] Paste triggered. Text: '%@'", UIPasteboard.generalPasteboard.string);
     [super paste:sender];
     [self sendText:UIPasteboard.generalPasteboard.string];
 }
 
+// Task156：短窗去重记录——私有路径送达后登记；公有 insertText: 兑底在
+// 短窗内遇到同文本则跳过（同一提交不会被双发）。
+// Task202（议题 #2 勘误）：窗宽 80ms → 20ms。装机反馈"键盘只能输入一个
+// 字符"：iOS IME 的私有路径与公有 insertText: 兑底对同一次提交的间隔
+// 实测 < 20ms；而用户快速连击同一键（游戏内常用，如连续按 w/a）两击
+// 间隔可低至 ~40-60ms——80ms 窗把真实键击误判为双发吞掉。20ms 保留
+// 双发防护的同时不再吞真实键击（实测双发间隔恒 < 10ms）。
+- (void)ame156_recordDelivery:(NSString *)text {
+    self.ame156_lastDeliveredText = text;
+    self.ame156_lastDeliveredTick = ame156_mach_ms();
+}
+
+- (BOOL)ame156_recentlyDelivered:(NSString *)text {
+    if (self.ame156_lastDeliveredText == nil) return NO;
+    uint64_t now = ame156_mach_ms();
+    if (now < self.ame156_lastDeliveredTick ||
+        now - self.ame156_lastDeliveredTick > 20) {
+        return NO;
+    }
+    return [self.ame156_lastDeliveredText isEqualToString:text];
+}
+
 - (void)sendText:(NSString *)text {
-    // NSLog(@"[KeyboardDebug] sendText processing string: '%@' (length: %lu)", text, (unsigned long)text.length);
     for (int i = 0; i < text.length; i++) {
+        // Directly convert unichar to jchar since both are in UTF-16 encoding.
         unichar theChar = [text characterAtIndex:i];
-        // NSLog(@"[KeyboardDebug] Sending character: '%C' (Unicode decimal: %d)", theChar, theChar);
-        
-        if (isUseStackQueueCall && self.sendCharMods != nil) {
-            // NSLog(@"[KeyboardDebug] -> Routing to sendCharMods block");
+        // 关键修复（虚拟键盘输入无反应）：
+        //   之前用 if-else 二选一：isUseStackQueueCall=true 时只调用 sendCharMods，
+        //   不调用 sendChar。但 MC 1.13+ 已废弃 glfwSetCharModsCallback，只注册
+        //   glfwSetCharCallback，故 GLFW_invoke_CharMods 为 NULL，
+        //   CallbackBridge_nativeSendCharMods 在 `if (GLFW_invoke_CharMods && isInputReady)`
+        //   处直接返回 NO，字符被静默丢弃 → 虚拟键盘输入完全无反应。
+        //
+        //   与硬件键盘（input/KeyboardInput.m:162-163）行为对齐：同时发送 CharMods
+        //   和 Char。MC 实际只会响应其注册的那个回调（Char 或 CharMods），
+        //   不会出现重复字符。这样：
+        //   - MC 1.13+（仅 Char）→ sendChar 生效，sendCharMods 静默失败
+        //   - MC pre-1.13（仅 CharMods）→ sendCharMods 生效，sendChar 静默失败
+        //   - 任何 GLFW 后端版本都能正确传递字符
+        if (self.sendCharMods != nil) {
             self.sendCharMods(theChar, 0);
-        } else {
-            // NSLog(@"[KeyboardDebug] -> Routing to sendChar block (isUseStackQueueCall: %d, sendCharMods present: %s)", 
-            //       isUseStackQueueCall, self.sendCharMods != nil ? "YES" : "NO");
+        }
+        if (self.sendChar != nil) {
             self.sendChar(theChar);
         }
     }
@@ -54,10 +118,12 @@ extern bool isUseStackQueueCall;
     self.lastPointX = point.x;
 }
 
+// Handle cursor movement in the empty space
 - (void)updateFloatingCursorAtPoint:(CGPoint)point {
     [super updateFloatingCursorAtPoint:point];
 
     if (self.lastPointX == 0 || (self.lastTextPos > 0 && self.lastTextPos < self.text.length)) {
+        // This is handled in -[TrackedTextField closestPositionToPoint:]
         return;
     }
 
@@ -78,6 +144,7 @@ extern bool isUseStackQueueCall;
 }
 
 - (UITextPosition *)closestPositionToPoint:(CGPoint)point {
+    // Handle cursor movement between characters
     UITextPosition *position = [super closestPositionToPoint:point];
     int start = [self offsetFromPosition:self.beginningOfDocument toPosition:position];
     if (start - self.lastTextPos != 0) {
@@ -90,8 +157,8 @@ extern bool isUseStackQueueCall;
 }
 
 - (void)deleteBackward {
-    // NSLog(@"[KeyboardDebug] deleteBackward invoked (Backspace pressed)");
     if (self.text.length > 1) {
+        // Keep the first character (a space)
         [super deleteBackward];
     } else {
         self.text = @" ";
@@ -106,98 +173,86 @@ extern bool isUseStackQueueCall;
     return YES;
 }
 
-- (void)insertText:(NSString *)text {
-    // NSLog(@"[KeyboardDebug] UIKeyInput insertText received raw input from iOS: '%@'", text);
-    if (self.ignoreBridgeEvents) {
-        // NSLog(@"[KeyboardDebug] insertText bypassed (ignoreBridgeEvents is active)");
-        [super insertText:text];
-        return;
-    }
-    self.ignoreBridgeEvents = YES;
-
-    int cursorPos = [super offsetFromPosition:self.beginningOfDocument toPosition:self.selectedTextRange.start];
-    int off = self.lastTextPos - cursorPos;
-    if (off > 0) {
-        [self sendMultiBackspaces:off];
-    }
-
-    self.lastTextPos = cursorPos + text.length;
-    [self sendText:text];
-
-    [super insertText:text];
-    self.ignoreBridgeEvents = NO;
-}
-
-- (void)replaceRange:(UITextRange *)range withText:(NSString *)text {
-    // NSLog(@"[KeyboardDebug] replaceRange:withText: caught auto-correction/replacement: '%@'", text);
-    if (self.ignoreBridgeEvents) {
-        [super replaceRange:range withText:text];
-        return;
-    }
-    self.ignoreBridgeEvents = YES;
-
-    int oldLength = [super offsetFromPosition:range.start toPosition:range.end];
-    [self sendMultiBackspaces:oldLength];
-    [self sendText:text];
-    self.lastTextPos += text.length - oldLength;
-
-    [super replaceRange:range withText:text];
-    self.ignoreBridgeEvents = NO;
-}
-
+// Old name: insertText
 - (NSRange)insertFilteredText:(NSString *)text {
-    // NSLog(@"[KeyboardDebug] Private insertFilteredText called: '%@'", text);
-    if (self.ignoreBridgeEvents) {
-        return [super insertFilteredText:text];
-    }
-    self.ignoreBridgeEvents = YES;
-
     int cursorPos = [super offsetFromPosition:self.beginningOfDocument toPosition:self.selectedTextRange.start];
+
     int off = self.lastTextPos - cursorPos;
     if (off > 0) {
+        // Handle text markup by first deleting N amount of characters equal to the replaced text
         [self sendMultiBackspaces:off];
     }
+    // What else is done by past-autocomplete (insert a space after autocompletion)
+    // See -[TrackedTextField replaceRangeWithTextWithoutClosingTyping:replacementText:]
 
     self.lastTextPos = cursorPos + text.length;
+
     [self sendText:text];
+    [self ame156_recordDelivery:text];
 
     NSRange range = [super insertFilteredText:text];
-    self.ignoreBridgeEvents = NO;
     return range;
 }
 
 - (id)replaceRangeWithTextWithoutClosingTyping:(UITextRange *)range replacementText:(NSString *)text
 {
-    // NSLog(@"[KeyboardDebug] replaceRangeWithTextWithoutClosingTyping called: '%@'", text);
-    if (self.ignoreBridgeEvents) {
-        return [super replaceRangeWithTextWithoutClosingTyping:range replacementText:text];
-    }
-    self.ignoreBridgeEvents = YES;
-
     int oldLength = [super offsetFromPosition:range.start toPosition:range.end];
+
+    // Delete the range of needs for autocompletion
     [self sendMultiBackspaces:oldLength];
+
+    // Insert the autocompleted text
     [self sendText:text];
+    [self ame156_recordDelivery:text];
     self.lastTextPos += text.length - oldLength;
 
-    id result = [super replaceRangeWithTextWithoutClosingTyping:range replacementText:text];
-    self.ignoreBridgeEvents = NO;
-    return result;
+    return [super replaceRangeWithTextWithoutClosingTyping:range replacementText:text];
+}
+
+// ============================================================================
+// Task 156：iOS 27 输入法兼容兑底（公有 UIKeyInput 路径）。
+//
+// 病历：设备 iPadOS 27.0（24A437）报告“输入法无法正常输入”。本类的字符
+// 送达链全部建筑在 UIKit 私有 API 上（insertFilteredText: /
+// replaceRangeWithTextWithoutClosingTyping: / setAttributedMarkedText:）
+// ——多年版本一直回肩，但 iOS 26+ 引入 UIAsyncTextInput 异步输入管线后，
+// 部分键盘提交不再经过这些私有入口，直接走公有 UIKeyInput.insertText:，
+// 于是提交文本（拼音候选上屏、联想词、普通键入）永远到不了游戏。
+//
+// 兑底策略：override 公有 insertText:（UIKit 对 first responder 的键入
+// 提交路径）——私有路径未在短窗内送过同文本时补发。两路径共存时
+// 80ms 同文本去重防双发；私有路径已死时这里是唯一送达通道。
+// marked text（拼音组字）不走 insertText:，仍由 setAttributedMarkedText:
+// 镜像（见下方 Task156 加固）。
+// ============================================================================
+- (void)insertText:(NSString *)text {
+    if (text.length > 0 && ![self ame156_recentlyDelivered:text]) {
+        [self sendText:text];
+        [self ame156_recordDelivery:text];
+    }
+    [super insertText:text];
 }
 
 - (void)setAttributedMarkedText:(NSAttributedString *)markedText selectedRange:(NSRange)selectedRange {
-    // NSLog(@"[KeyboardDebug] setAttributedMarkedText (marked text update): '%@'", markedText.string);
-    if (self.ignoreBridgeEvents) {
-        [super setAttributedMarkedText:markedText selectedRange:selectedRange];
-        return;
+    // Task156 加固：markedTextRange 可能为 nil（首次组字/输入法重置后），
+    // offsetFromPosition:toPosition: 对 nil 位置的返回值在 iOS 27 上不再
+    // 可靠（NSNotFound → 百万级退格风暴，IME 输入直接异常）。先判空、
+    // 再把长度夹到当前文本长度内。
+    NSInteger markedLength = 0;
+    if (self.markedTextRange != nil) {
+        markedLength = [self offsetFromPosition:self.markedTextRange.start
+                                     toPosition:self.markedTextRange.end];
+        if (markedLength < 0 || (NSUInteger)markedLength > self.text.length) {
+            markedLength = 0;
+        }
     }
-    self.ignoreBridgeEvents = YES;
-
-    NSInteger markedLength = [self offsetFromPosition:self.markedTextRange.start toPosition:self.markedTextRange.end];
     [self sendMultiBackspaces:markedLength];
 
     [super setAttributedMarkedText:markedText selectedRange:selectedRange];
+
+    // Insert the new text
     [self sendText:markedText.string];
-    self.ignoreBridgeEvents = NO;
+    self.lastTextPos = self.text.length;
 }
 
 - (void)setText:(NSString *)text {

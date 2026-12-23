@@ -4,6 +4,7 @@
  * For use under LGPL-3.0
  */
 
+#include <stdio.h>
 #include "unordered_map/unordered_map.h"
 #include "vgpu_shaderconv/shaderconv.h"
 #include "glsl_optimizer/src/code/c_wrapper.h"
@@ -187,6 +188,7 @@ void glShaderSource(GLuint shader, GLsizei count, const GLchar *const*string, co
     size_t offset = 0;
     for(GLsizei i = 0; i < count; i++) {
         memcpy(&target_string[offset], string[i], SRC_LEN(i));
+        offset += SRC_LEN(i);  /* iOS 移植修复：offset 必须递增，否则 count > 1 时后续段会覆盖前面段 */
     }
     target_string[target_length] = 0;
 
