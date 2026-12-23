@@ -7,11 +7,21 @@ on:
   push:
     branches: ['Amethyst-iOS-J25Exp', 'main', 'neko-prisma']
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS build host
+        type: choice
+        default: macos-26-intel
+        options:
+          - macos-26-intel
+          - macos-26
+          - macos-15-intel
+          - macos-15
 
 jobs:
   build:
     name: Development build
-    runs-on: macos-15-intel
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 45
     steps:
       - name: Checkout repository
@@ -33,17 +43,16 @@ jobs:
           brew untap aws/tap 2>/dev/null || true
           brew update
           brew install make wget ldid
-          sudo mkdir -p /usr/local/bin
-          GMAKE_BIN="$(brew --prefix make)/bin/gmake"
-          [ -x "$GMAKE_BIN" ] || GMAKE_BIN="/opt/homebrew/bin/gmake"
-          sudo ln -sf "$GMAKE_BIN" /usr/local/bin/gmake
+          make_bin="$(brew --prefix make)/bin"
+          test -x "$make_bin/gmake"
+          echo "$make_bin" >> "$GITHUB_PATH"
 
       - name: Cache iOS JREs
         id: cache-jres
         uses: actions/cache@v5
         with:
           path: depends/
-          key: neko-launcher-jres-v1
+          key: neko-launcher-jres-v2-${{ runner.arch }}
 
       - name: Resolve env (paths, SDK)
         run: |
@@ -69,7 +78,7 @@ jobs:
           fi
 
           JDK_BASE_PATH="${{ steps.setup-java.outputs.path }}"
-          export PATH="$JDK_BASE_PATH/bin:/opt/homebrew/bin:$PATH"
+          export PATH="$JDK_BASE_PATH/bin:$PATH"
           export JAVA_HOME="$JDK_BASE_PATH"
           export BOOTJDK="$JDK_BASE_PATH/bin"
           export SLIMMED=1
