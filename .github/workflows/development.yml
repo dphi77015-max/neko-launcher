@@ -54,7 +54,21 @@ jobs:
             echo "::notice::The stock Ubuntu runner cannot type-check the iOS Swift target. This job produces no IPA."
           fi
 
+  signing-policy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Require iOS library signature validation
+        run: |
+          if grep -q 'dyld_bypass_validation[.]m' Natives/CMakeLists.txt; then
+            echo "::error::IPA packaging is blocked while the launcher compiles a library signature validation bypass."
+            exit 1
+          fi
+
   build:
+    needs: [preflight, signing-policy]
     runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 90
     env:

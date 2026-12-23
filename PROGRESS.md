@@ -25,3 +25,11 @@
 - Giữ thông báo giấy phép JRE khi đóng gói và đưa LICENSE launcher vào bundle. Vẫn cần đối chiếu Corresponding Source của từng binary phân phối.
 - GitHub báo `neko-dev-20261223` và `main` không chung lịch sử. Commit nối lịch sử chỉ dùng để mở PR review, giữ nguyên cây Prisma và không thay đổi ref `main`.
 - Job thử Swift Ubuntu kiểm tra khả năng nạp thư viện chuẩn của target iOS 26. Run Linux slim trước đây chỉ xác minh launcher Amethyst không Swift, nên không dùng làm bản bàn giao.
+
+## Trạng thái bàn giao
+
+- PR nháp [#1](https://github.com/dphi77015-max/neko-launcher/pull/1) đã mở. Nhánh `main` vẫn ở `3f7b23c1`. Commit nối lịch sử `6b763288` có cây giống hệt cha Prisma.
+- [Actions preflight](https://github.com/dphi77015-max/neko-launcher/actions/runs/51464675512/job/159038494260) đã xác minh bốn JRE, ba ZIP renderer, cú pháp các bản dịch và áp dụng bản vá FFM cho Java 21/25.
+- [Thử Swift trên Ubuntu](https://github.com/dphi77015-max/neko-launcher/actions/runs/51465201690/job/159040284647) chạy Swift 6.4.3 và báo thiếu thư viện chuẩn cho target `arm64-apple-ios26.0`. Không tạo IPA trong job này.
+- [Runner macOS Intel](https://github.com/dphi77015-max/neko-launcher/actions/runs/51465201690/job/159040284653) đã nhận job. Lượt đóng gói bị dừng khi phát hiện đường khởi chạy Prisma đang dùng mã vô hiệu hoá xác thực chữ ký thư viện iOS, trái điều kiện giữ kiểm tra bảo mật. Workflow nay kiểm điều kiện này trước khi cấp job đóng gói. Chưa có IPA, tIPA hoặc SHA-256 của artifact bàn giao.
+- Kiểm cú pháp bản dịch chưa chứng minh Việt hoá toàn bộ. So khớp bảng Anh/Vi cho thấy 3.302 giá trị có dấu cách còn giống hệt tiếng Anh, gồm cả chuỗi trung tính như tên tính năng. Chưa chạy UI smoke, chuột OTG, trình kết xuất, JIT tự động hoặc Minecraft trên iPhone thật. Luồng chia sẻ log hiện có vẫn cần rà soát riêng về dữ liệu và điểm nhận.
