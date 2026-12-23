@@ -40,5 +40,5 @@ jobs:
           cmake -S Natives/external/MobileGlues/src/main/cpp -B Natives/build/mobileglues "${args[@]}" -DMACOS=1 -DSPIRV_CROSS_SHARED=ON
           cmake --build Natives/build/mobileglues -j2 --target mobileglues
           cp Natives/build/mobileglues/libmobileglues*.dylib Natives/build/
-          cmake -S Natives -B Natives/build "${args[@]}" -DCONFIG_BRANCH=linux-test -DCONFIG_COMMIT="$GITHUB_SHA" -DCONFIG_RELEASE=0
+          cmake -S Natives -B Natives/build "${args[@]}" -DCMAKE_C_FLAGS=-fptrauth-intrinsics -DCONFIG_BRANCH=linux-test -DCONFIG_COMMIT="$GITHUB_SHA" -DCONFIG_RELEASE=0
           cmake --build Natives/build -j2
