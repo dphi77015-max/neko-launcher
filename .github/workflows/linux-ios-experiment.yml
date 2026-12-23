@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   native:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
@@ -15,7 +15,7 @@ jobs:
       - name: Install LLVM
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-18 lld-18 llvm-18
+          sudo apt-get install -y clang-20 lld-20 llvm-20
       - name: Install iOS SDK
         run: |
           mkdir -p "$RUNNER_TEMP/ios-sdk"
@@ -24,7 +24,7 @@ jobs:
           sdk="$(find "$RUNNER_TEMP/ios-sdk" -type d -name 'iPhoneOS16.5.sdk' -print -quit)"
           test -d "$sdk/System/Library/Frameworks"
           echo "SDKPATH=$sdk" >> "$GITHUB_ENV"
-          echo "/usr/lib/llvm-18/bin" >> "$GITHUB_PATH"
+          echo "/usr/lib/llvm-20/bin" >> "$GITHUB_PATH"
       - name: Check linker with UIKit
         run: |
           printf '#import <UIKit/UIKit.h>\nint main(int argc, char **argv) { return UIApplicationMain(argc,argv,nil,nil); }\n' > "$RUNNER_TEMP/probe.m"
