@@ -1,0 +1,44 @@
+name: Linux iOS cross-build experiment
+on:
+  push:
+    branches: [diagnostic/linux-ios-build-20261223]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+      - name: Install LLVM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 lld-18 llvm-18
+      - name: Install iOS SDK
+        run: |
+          mkdir -p "$RUNNER_TEMP/ios-sdk"
+          curl --fail --location --retry 3 https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz -o "$RUNNER_TEMP/sdk.tar.xz"
+          tar -xJf "$RUNNER_TEMP/sdk.tar.xz" -C "$RUNNER_TEMP/ios-sdk"
+          sdk="$(find "$RUNNER_TEMP/ios-sdk" -type d -name 'iPhoneOS16.5.sdk' -print -quit)"
+          test -d "$sdk/System/Library/Frameworks"
+          echo "SDKPATH=$sdk" >> "$GITHUB_ENV"
+          echo "/usr/lib/llvm-18/bin" >> "$GITHUB_PATH"
+      - name: Check linker with UIKit
+        run: |
+          printf '#import <UIKit/UIKit.h>\nint main(int argc, char **argv) { return UIApplicationMain(argc,argv,nil,nil); }\n' > "$RUNNER_TEMP/probe.m"
+          clang --target=arm64-apple-ios16.0 -isysroot "$SDKPATH" -fuse-ld=lld -fobjc-arc "$RUNNER_TEMP/probe.m" -framework UIKit -framework Foundation -o "$RUNNER_TEMP/probe"
+          file "$RUNNER_TEMP/probe"
+          llvm-objdump --macho --private-headers "$RUNNER_TEMP/probe" | grep -A6 LC_BUILD_VERSION
+      - name: Compile MobileGlues and native launcher
+        run: |
+          export CC="clang --target=arm64-apple-ios16.0"
+          export CXX="clang++ --target=arm64-apple-ios16.0"
+          export LDFLAGS="-fuse-ld=lld -Wl,-syslibroot,$SDKPATH"
+          args=(-DCMAKE_SYSTEM_NAME=Darwin -DCMAKE_SYSTEM_PROCESSOR=aarch64 -DCMAKE_OSX_SYSROOT="$SDKPATH" -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=16.0 -DCMAKE_BUILD_TYPE=Release)
+          cmake -S Natives/external/MobileGlues/src/main/cpp -B Natives/build/mobileglues "${args[@]}" -DMACOS=1 -DSPIRV_CROSS_SHARED=ON
+          cmake --build Natives/build/mobileglues -j2 --target mobileglues
+          cp Natives/build/mobileglues/libmobileglues*.dylib Natives/build/
+          cmake -S Natives -B Natives/build "${args[@]}" -DCONFIG_BRANCH=linux-test -DCONFIG_COMMIT="$GITHUB_SHA" -DCONFIG_RELEASE=0
+          cmake --build Natives/build -j2
