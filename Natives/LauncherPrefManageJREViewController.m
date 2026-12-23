@@ -157,7 +157,8 @@ static NSString *currentImportTaskId;
 - (void)documentPicker:(UIDocumentPickerViewController *)controller didPickDocumentAtURL:(NSURL *)url {
     // Task432：旧壳 LauncherNavigationController 交互锁（setInteractionEnabled:forDownloading:）
     //   随类退役摘除——统一进度页/下载任务态接管交互面。
-    [url startAccessingSecurityScopedResource];
+    if (![url.lastPathComponent hasSuffix:@".tar.xz"] || url.lastPathComponent.length <= 7) return;
+    BOOL scoped = [url startAccessingSecurityScopedResource];
     NSUInteger xzSize = [NSFileManager.defaultManager attributesOfItemAtPath:url.path error:nil].fileSize;
 
     NSProgress *totalProgress = [NSProgress progressWithTotalUnitCount:xzSize];
@@ -165,7 +166,12 @@ static NSString *currentImportTaskId;
 
     // redesign-download-ui Phase 4 Task 4.3：运行时导入注册为统一下载任务，
     // 单阶段 + autoPresentDetail 自动弹出统一进度页；rawTask = totalProgress 支持取消
-    NSString *runtimeName = [url.path substringToIndex:url.path.length-7].lastPathComponent;
+    NSString *runtimeName = [url.lastPathComponent substringToIndex:url.lastPathComponent.length - 7];
+    if ([runtimeName hasPrefix:@"."]) {
+        if (scoped) [url stopAccessingSecurityScopedResource];
+        showDialog(localize(@"Error", nil), localize(@"neko.jre.archive_invalid", @"Invalid Java runtime archive."));
+        return;
+    }
     // Task218：来源标签收敛到 PLMirrorCenter（显示层专用 token；路由一律走候选链）。
     NSString *source = [PLMirrorCenter legacySourceTokenForType:PLMirrorResourceTypeGameFile];
     DownloadTaskItem *taskItem = [[DownloadTaskManager sharedManager]
@@ -204,7 +210,7 @@ static NSString *currentImportTaskId;
                        downloadedBytes:(int64_t)(xzSize * fraction)];
             [manager updateTaskWithId:taskId stageAtIndex:0 progress:fraction message:displayText];
         }];
-        [url stopAccessingSecurityScopedResource];
+        if (scoped) [url stopAccessingSecurityScopedResource];
 
         if (error) {
             dispatch_async(dispatch_get_main_queue(), ^{
@@ -230,14 +236,9 @@ static NSString *currentImportTaskId;
                 currentImportTaskId = nil;
             }
 
-            if ((error || totalProgress.cancelled) && vc.installingIndexPath) {
-                [vc removeRuntimeAtIndexPath:vc.installingIndexPath];
-            } else {
-                NSNumber *version = self.sortedJavaVersions[vc.installingIndexPath.section];
-                NSString *name = self.javaRuntimes[version][vc.installingIndexPath.row];
-                objc_setAssociatedObject(name, @"installing", @(NO), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            if (!error && !totalProgress.cancelled) {
+                [vc addRuntimePath:outPath markInternal:NO];
             }
-            vc.installingIndexPath = nil;
             [vc.tableView reloadData];
 
             // Task432：原 [nav setInteractionEnabled:YES forDownloading:NO]（旧壳导航
@@ -648,10 +649,11 @@ static NSString *currentImportTaskId;
 
     NSMutableDictionary *dict = [NSMutableDictionary new];
     for (NSString *line in [content componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet]) {
-        if (line.length > 0) {
-            NSArray *keyValue = [[line substringToIndex:line.length-1] componentsSeparatedByString:@"=\""];
-            dict[keyValue[0]] = keyValue[1];
-        }
+        NSRange separator = [line rangeOfString:@"=\""];
+        if (separator.location == NSNotFound || separator.location == 0 ||
+            NSMaxRange(separator) >= line.length || ![line hasSuffix:@"\""]) continue;
+        dict[[line substringToIndex:separator.location]] =
+            [line substringWithRange:NSMakeRange(NSMaxRange(separator), line.length - NSMaxRange(separator) - 1)];
     }
     return dict;
 }
@@ -662,20 +664,14 @@ static NSString *currentImportTaskId;
     if (dict[@"Error"]) {
         return dict[@"Error"];
     } else if (![dict[@"OS_ARCH"] isEqualToString:@"aarch64"]) {
-        return [NSString stringWithFormat:@"Wrong runtime architecture: %@ (need aarch64)", dict[@"OS_ARCH"]];
+        return [NSString stringWithFormat:localize(@"neko.jre.wrong_arch", nil), dict[@"OS_ARCH"] ?: @"—"];
     } else if (![dict[@"OS_NAME"] isEqualToString:@"Darwin"]) {
-        return [NSString stringWithFormat:@"Wrong runtime platform: %@ (need Darwin)", dict[@"OS_NAME"]];
+        return [NSString stringWithFormat:localize(@"neko.jre.wrong_os", nil), dict[@"OS_NAME"] ?: @"—"];
     }
 
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [self.currentInstance addRuntimePath:path markInternal:NO];
-        [self.currentInstance.tableView reloadData];
-    });
-
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [self.currentInstance.tableView scrollToRowAtIndexPath:self.currentInstance.installingIndexPath
-            atScrollPosition:UITableViewScrollPositionBottom animated:YES];
-    });
+    if (![dict[@"JAVA_VERSION"] length]) {
+        return localize(@"neko.jre.archive_invalid", @"Invalid Java runtime archive.");
+    }
     return nil;
 }
 
@@ -696,150 +692,192 @@ static NSString *currentImportTaskId;
     }
 }
 
+// The staging tree is private to this import. Never follow archive-created links
+// when creating a member, and keep symlink targets inside the runtime directory.
+static NSString *runtimeArchivePath(NSString *root, NSString *relative, BOOL allowParent) {
+    if (!relative.length || [relative hasPrefix:@"/"]) return nil;
+    NSString *path = root;
+    NSFileManager *files = NSFileManager.defaultManager;
+    for (NSString *component in [relative componentsSeparatedByString:@"/"]) {
+        if (!component.length || [component isEqualToString:@"."]) continue;
+        if ([component isEqualToString:@".."]) {
+            if (!allowParent || [path isEqualToString:root]) return nil;
+            path = path.stringByDeletingLastPathComponent;
+            continue;
+        }
+        path = [path stringByAppendingPathComponent:component];
+        if ([files destinationOfSymbolicLinkAtPath:path error:nil]) return nil;
+    }
+    return path;
+}
+
+static NSString *runtimeTarString(const char *value, size_t size) {
+    return [[NSString alloc] initWithBytes:value length:strnlen(value, size) encoding:NSUTF8StringEncoding];
+}
+
 // Reference: https://github.com/xz-mirror/xz/blob/master/doc/examples/02_decompress.c
 + (NSString *)extractTarXZ:(NSString *)inPath to:(NSString *)outPath progress:(NSProgress *)progress fileProgress:(NSProgress *)fileProgress fileCallback:(void(^)(NSString* name))fileCallback {
-    NSString *installingDir = [outPath stringByAppendingPathComponent:@".installing"];
-    [NSFileManager.defaultManager createDirectoryAtPath:installingDir withIntermediateDirectories:YES attributes:nil error:nil];
-
-    NSInputStream *inFile = [NSInputStream inputStreamWithFileAtPath:inPath];
-    [inFile open];
-
-    NSString *msg = nil;
-    lzma_stream strm = LZMA_STREAM_INIT;
-    lzma_action action = LZMA_RUN;
-    uint8_t inbuf[BUFSIZ], outbuf[512];
-
-    lzma_ret ret = lzma_stream_decoder(&strm, UINT64_MAX, LZMA_CONCATENATED);
-    if (ret != LZMA_OK) {
-        return [self lzmaErrorDescriptionForCode:ret];
+    NSFileManager *files = NSFileManager.defaultManager;
+    NSString *invalid = localize(@"neko.jre.archive_invalid", @"Invalid Java runtime archive.");
+    NSError *error = nil;
+    NSString *parent = outPath.stringByDeletingLastPathComponent;
+    if (![files createDirectoryAtPath:parent withIntermediateDirectories:YES attributes:nil error:&error]) {
+        return error.localizedDescription;
+    }
+    NSString *staging = [parent stringByAppendingPathComponent:
+        [NSString stringWithFormat:@".runtime-%@", NSUUID.UUID.UUIDString]];
+    if (![files createDirectoryAtPath:staging withIntermediateDirectories:NO attributes:nil error:&error]) {
+        return error.localizedDescription;
     }
 
-    strm.next_in = NULL;
-    strm.avail_in = 0;
-    strm.next_out = outbuf;
-    strm.avail_out = sizeof(outbuf);
-
-    TarHeader currFileHeader;
-    NSString *currFileName;
-    NSOutputStream *currFileOut;
-    NSUInteger currFileOff, currFileSize;
+    lzma_stream decoder = LZMA_STREAM_INIT;
+    lzma_ret result = lzma_stream_decoder(&decoder, 128 * 1024 * 1024, LZMA_CONCATENATED);
+    if (result != LZMA_OK) {
+        [files removeItemAtPath:staging error:nil];
+        return [self lzmaErrorDescriptionForCode:result];
+    }
+    NSInputStream *input = [NSInputStream inputStreamWithFileAtPath:inPath];
+    [input open];
+    uint8_t inputBuffer[BUFSIZ];
+    uint8_t block[512];
+    decoder.next_out = block;
+    decoder.avail_out = sizeof(block);
+    BOOL finishedReading = NO;
+    NSUInteger endBlocks = 0;
+    NSUInteger lastReported = 0;
+    NSString *message = nil;
+    NSString *name = nil;
+    NSOutputStream *output = nil;
+    unsigned long long remaining = 0;
+    NSMutableSet<NSString *> *members = [NSMutableSet set];
 
     while (!progress.cancelled) {
-        if (strm.avail_in == 0 && inFile.hasBytesAvailable) {
-            strm.next_in = inbuf;
-            strm.avail_in = [inFile read:inbuf maxLength:sizeof(inbuf)];
-
-            if (strm.avail_in == -1) {
-                msg = inFile.streamError.localizedDescription;
+        if (decoder.avail_in == 0 && !finishedReading) {
+            NSInteger bytes = [input read:inputBuffer maxLength:sizeof(inputBuffer)];
+            if (bytes < 0) {
+                message = input.streamError.localizedDescription ?: invalid;
                 break;
             }
-
-            if (!inFile.hasBytesAvailable) {
-                action = LZMA_FINISH;
-            }
+            decoder.next_in = inputBuffer;
+            decoder.avail_in = bytes;
+            finishedReading = bytes == 0;
+        }
+        result = lzma_code(&decoder, finishedReading ? LZMA_FINISH : LZMA_RUN);
+        if (result != LZMA_OK && result != LZMA_STREAM_END) {
+            message = [self lzmaErrorDescriptionForCode:result];
+            break;
         }
 
-        ret = lzma_code(&strm, action);
-        if (strm.avail_out == 0 || ret == LZMA_STREAM_END) {
-            if (currFileOut) {
-                size_t remaining = currFileSize - currFileOff;
-                size_t write_size = MIN(sizeof(outbuf), remaining);
-                currFileOff += write_size;
-                // Avoid overloading the main queue
-                if (currFileOff % 102400 == 0) {
-                    dispatch_async(dispatch_get_main_queue(), ^{
-                        fileProgress.completedUnitCount = currFileOff;
-                        fileCallback(currFileName);
-                    });
-                }
-                if ([currFileOut write:outbuf maxLength:write_size] != write_size) {
-                    msg = [NSString stringWithFormat:@"%s: %@", currFileHeader.name, currFileOut.streamError];
+        if (!decoder.avail_out) {
+            if (remaining) {
+                NSUInteger count = MIN(sizeof(block), remaining);
+                if ([output write:block maxLength:count] != count) {
+                    message = output.streamError.localizedDescription ?: invalid;
                     break;
-                } else if (currFileOff >= currFileSize) {
-                    [currFileOut close];
-                    currFileOut = nil;
-                    if ([currFileName isEqualToString:@"./release"]) {
-                        msg = [LauncherPrefManageJREViewController validateRuntimeInfo:outPath];
-                        if (msg) goto cleanup;
-                    }
                 }
+                remaining -= count;
+                if (!remaining) {
+                    [output close];
+                    output = nil;
+                }
+            } else if (memcmp(block, (uint8_t[512]){0}, sizeof(block)) == 0) {
+                endBlocks++;
             } else {
-                memcpy(&currFileHeader, outbuf, sizeof(outbuf));
-                if (currFileHeader.name[0] == '\0') {
-                    // EOF
+                TarHeader header;
+                memcpy(&header, block, sizeof(header));
+                name = runtimeTarString(header.name, sizeof(header.name));
+                NSString *path = runtimeArchivePath(staging, name, NO);
+                if (endBlocks || !path || [members containsObject:path] ||
+                    ([path isEqualToString:staging] && header.typeflag != '5')) {
+                    message = invalid;
                     break;
                 }
-                NSString *absPath = [NSString stringWithFormat:@"%@/%s", outPath, currFileHeader.name];
-                NSError *error = nil;
-                switch (currFileHeader.typeflag) {
-                    case '0':
-                    case '\0': { // File
-                        currFileName = @(currFileHeader.name);
-                        currFileOff = 0;
-                        currFileSize = strtol(currFileHeader.size, NULL, 8);
-                        // NSProgress 非线程安全，在主线程修改其计数
-                        dispatch_async(dispatch_get_main_queue(), ^{
-                            fileProgress.completedUnitCount = 0;
-                            fileProgress.totalUnitCount = currFileSize;
-                        });
-                        NSLog(@"[RuntimeUnpack] Extracting %@", currFileName);
-                        dispatch_async(dispatch_get_main_queue(), ^{
-                            fileCallback(currFileName);
-                        });
-
-                        currFileOut = [NSOutputStream outputStreamToFileAtPath:absPath append:NO];
-                        [currFileOut open];
-                    } break;
-                    case '2': { // Symlink
-                        symlink(currFileHeader.linkname, currFileHeader.name);
-                        //NSLog(@"%s -> %s", currFileHeader.name, currFileHeader.linkname);
-                    } break;
-                    case '5': { // Folder
-                        [NSFileManager.defaultManager createDirectoryAtPath:absPath withIntermediateDirectories:YES attributes:nil error:&error];
-                        if (error) {
-                            msg = [NSString stringWithFormat:@"%s: %@", currFileHeader.name, error];
-                            goto cleanup;
-                        }
-                    } break;
-                    default: // Ignore everything else
-                        if (currFileHeader.typeflag < '0' && currFileHeader.typeflag > '7'
-                        && (currFileHeader.typeflag != 'x' && currFileHeader.typeflag != 'g')) {
-                            msg = [NSString stringWithFormat:@"Invalid typeflag %c", currFileHeader.typeflag];
-                            goto cleanup;
-                        }
-                        NSLog(@"[RuntimeUnpack] Skipped %s (typeflag %c)", currFileHeader.name, currFileHeader.typeflag);
+                [members addObject:path];
+                if (header.typeflag == '5') {
+                    if (![files createDirectoryAtPath:path withIntermediateDirectories:YES attributes:nil error:&error]) {
+                        message = error.localizedDescription;
                         break;
+                    }
+                } else if (header.typeflag == '2') {
+                    NSString *link = runtimeTarString(header.linkname, sizeof(header.linkname));
+                    NSString *relativeParent = [path.stringByDeletingLastPathComponent substringFromIndex:staging.length];
+                    NSString *relativeBase = [relativeParent hasPrefix:@"/"] ? [relativeParent substringFromIndex:1] : relativeParent;
+                    BOOL sawName = NO;
+                    BOOL unsafeLink = NO;
+                    for (NSString *component in [link componentsSeparatedByString:@"/"]) {
+                        if ([component isEqualToString:@".."]) {
+                            if (sawName) unsafeLink = YES;
+                        } else if (component.length && ![component isEqualToString:@"."]) {
+                            sawName = YES;
+                        }
+                    }
+                    NSString *target = [relativeBase stringByAppendingPathComponent:link ?: @""];
+                    if (!link.length || [link hasPrefix:@"/"] || unsafeLink ||
+                        !runtimeArchivePath(staging, target, YES) ||
+                        ![files createSymbolicLinkAtPath:path withDestinationPath:link error:&error]) {
+                        message = error.localizedDescription ?: invalid;
+                        break;
+                    }
+                } else if (header.typeflag == '0' || header.typeflag == '\0') {
+                    char size[sizeof(header.size) + 1] = {0};
+                    memcpy(size, header.size, sizeof(header.size));
+                    char *end;
+                    remaining = strtoull(size, &end, 8);
+                    if (end == size || (*end != '\0' && *end != ' ') || remaining > INT64_MAX) {
+                        message = invalid;
+                        break;
+                    }
+                    output = [NSOutputStream outputStreamToFileAtPath:path append:NO];
+                    [output open];
+                    if (output.streamStatus == NSStreamStatusError || !output) {
+                        message = output.streamError.localizedDescription ?: invalid;
+                        break;
+                    }
+                    if (!remaining) {
+                        [output close];
+                        output = nil;
+                    }
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        fileProgress.totalUnitCount = 0;
+                        fileCallback(name);
+                    });
+                } else {
+                    message = invalid;
+                    break;
                 }
             }
-
-            strm.next_out = outbuf;
-            strm.avail_out = sizeof(outbuf);
-
-            // NSProgress 非线程安全，在主线程修改其计数
-            NSUInteger totalIn = (NSUInteger)strm.total_in;
-            dispatch_async(dispatch_get_main_queue(), ^{
-                progress.completedUnitCount = totalIn;
-            });
+            decoder.next_out = block;
+            decoder.avail_out = sizeof(block);
         }
 
-        if (ret == LZMA_STREAM_END) {
+        if (result == LZMA_STREAM_END) {
+            if (remaining || endBlocks < 2 || decoder.avail_out != sizeof(block)) message = invalid;
             break;
-        } else if (ret != LZMA_OK) {
-            msg = [self lzmaErrorDescriptionForCode:ret];
-            break;
+        }
+        NSUInteger consumed = (NSUInteger)decoder.total_in;
+        if (consumed - lastReported >= 102400) {
+            lastReported = consumed;
+            dispatch_async(dispatch_get_main_queue(), ^{ progress.completedUnitCount = consumed; });
         }
     }
 
-cleanup:
-    if (msg || progress.cancelled) {
-        [NSFileManager.defaultManager removeItemAtPath:outPath error:nil];
-    } else {
-        [NSFileManager.defaultManager removeItemAtPath:installingDir error:nil];
+    lzma_end(&decoder);
+    [input close];
+    [output close];
+    if (!message && !progress.cancelled) {
+        message = [self validateRuntimeInfo:staging];
+        if (!message) {
+            if (![files moveItemAtPath:staging toPath:outPath error:&error]) {
+                message = error.localizedDescription;
+            } else {
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    progress.completedUnitCount = progress.totalUnitCount;
+                });
+            }
+        }
     }
-    lzma_end(&strm);
-    [inFile close];
-    [currFileOut close];
-    return msg;
+    [files removeItemAtPath:staging error:nil];
+    return message;
 }
 
 @end

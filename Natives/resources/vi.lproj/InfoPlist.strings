@@ -1,2 +1,3 @@
 "NSLocalNetworkUsageDescription" = "Neko Launcher sử dụng mạng cục bộ để tìm kiếm và giao tiếp với AltServer cùng các máy chủ LAN, đồng thời bật chế độ nhiều người chơi qua Terracotta (tương thích HMCL/FCL/ZL2).";
 "NSMicrophoneUsageDescription" = "Neko Launcher sử dụng micrô để hỗ trợ mod trò chuyện thoại.";
+"NSPhotoLibraryAddUsageDescription" = "Neko Launcher cần quyền thêm ảnh để lưu hình ảnh bạn đã chọn.";

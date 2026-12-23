@@ -17,13 +17,9 @@
 
 #import <CommonCrypto/CommonDigest.h>
 
-// ★Task475 远程目录三通道（探测顺序即优先级；ghfast 前缀代理 = 国内加速面；
-//   插件仓库页 ame333 同族范式，基址指向仓内 renderer-repo/ 目录）。
-static NSString * const ame475_repoBaseOfficial = @"https://raw.githubusercontent.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/main/renderer-repo/";
-static NSString * const ame475_repoBaseJsdelivr = @"https://cdn.jsdelivr.net/gh/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2@main/renderer-repo/";
-static NSString * const ame475_repoBaseGhfast   = @"https://ghfast.top/https://raw.githubusercontent.com/Gsjsjzhznsz/Prisma-Minecraft-iOS-Launcher2/main/renderer-repo/";
-// jsdelivr 对 @main 分支引用按固定窗口缓存（Task340 判例）：拉取前先打
-// purge 端点预清缓存；失败不阻断（raw/ghfast 通道兜底）。
+// Downloads are checked against the catalog shipped in the app bundle.
+static NSString * const ame475_repoBaseOfficial = @"https://raw.githubusercontent.com/dphi77015-max/neko-launcher/55b139cfa4f308c310a523af7f59e0b8d3fc26b4/renderer-repo/";
+static NSString * const ame475_repoBaseJsdelivr = @"https://cdn.jsdelivr.net/gh/dphi77015-max/neko-launcher@55b139cfa4f308c310a523af7f59e0b8d3fc26b4/renderer-repo/";
 static NSString * const ame475_repoMirrorPrefKey = @"ame475.renderer.repo.mirror";
 
 // ═══ 动作卡 cell（插件仓库页 Ame431PluginRepoCardCell 同款接棒：自持实现
@@ -218,80 +214,57 @@ static NSString * const ame475_repoMirrorPrefKey = @"ame475.renderer.repo.mirror
     }
 }
 
-#pragma mark - 远程目录拉取（多镜像回退链 + jsdelivr purge 预清，ame333 同族）
+#pragma mark - Renderer catalog
 
-// ★Task494（P2-13）：镜像回退链抽公共——index 拉取与 zip 下载同构复用
-//   （粘性镜像优先 + official/ghfast/jsdelivr 三路回退；去重保序）。
-//   原实现仅 index 拉取有四路回退，zip 下载只打粘性镜像单次尝试。
 + (NSArray<NSString *> *)ame494_mirrorChainWithStickyBase:(NSString *)stickyBase {
-    NSMutableArray<NSString *> *ame494_chain = [NSMutableArray array];
-    if (stickyBase.length > 0) [ame494_chain addObject:stickyBase];
-    for (NSString *ame494_b in @[ame475_repoBaseOfficial, ame475_repoBaseGhfast, ame475_repoBaseJsdelivr]) {
-        if (![ame494_chain containsObject:ame494_b]) [ame494_chain addObject:ame494_b];
+    if ([stickyBase isEqualToString:ame475_repoBaseJsdelivr]) {
+        return @[ame475_repoBaseJsdelivr, ame475_repoBaseOfficial];
     }
-    return [ame494_chain copy];
+    return @[ame475_repoBaseOfficial, ame475_repoBaseJsdelivr];
 }
 
 - (void)ame475_fetchRemoteIndex {
-    NSString *ame475_base = [NSUserDefaults.standardUserDefaults stringForKey:ame475_repoMirrorPrefKey];
-    if (ame475_base.length == 0) ame475_base = ame475_repoBaseOfficial;
-    NSArray<NSString *> *ame494_chain = [self.class ame494_mirrorChainWithStickyBase:ame475_base];   // ★Task494 P2-13
-    __weak typeof(self) wself = self;
-    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-        NSString *ame475_index = nil;
-        NSString *ame475_usedBase = ame494_chain.firstObject ?: ame475_base;
-        for (NSString *ame475_b in ame494_chain) {
-            if (ame475_b.length == 0) continue;
-            NSURL *ame475_url = [NSURL URLWithString:[NSString stringWithFormat:@"%@index.json?cb=%lld",
-                ame475_b, (long long)([NSDate date].timeIntervalSince1970 * 1000.0)]];
-            if (!ame475_url) continue;
-            NSData *ame475_data = [NSData dataWithContentsOfURL:ame475_url];
-            if (ame475_data.length > 0) {
-                ame475_index = [[NSString alloc] initWithData:ame475_data encoding:NSUTF8StringEncoding];
-                ame475_usedBase = ame475_b;
-                NSLog(@"[Ame475] renderer repo index fetched via %@ (%@ B)", ame475_b, @(ame475_data.length));
-                break;
-            }
-        }
-        NSArray<NSDictionary *> *ame475_renderers = [wself.class ame475_parseIndex:ame475_index];
-        dispatch_async(dispatch_get_main_queue(), ^{
-            __strong typeof(wself) sself = wself;
-            if (!sself) return;
-            [sself.remoteItems removeAllObjects];
-            [sself.remoteItems addObjectsFromArray:ame475_renderers];
-            sself.remoteFetched = YES;
-            sself.remoteStatus = (ame475_renderers.count == 0)
-                ? localize(@"ame475.repo.fetch_failed", @"在线目录拉取失败（三镜像均不可达）")
-                : nil;
-            if (ame475_renderers.count > 0) {
-                // 镜像粘性记忆（成功的通道下次优先）
-                [NSUserDefaults.standardUserDefaults setObject:ame475_usedBase
-                                                        forKey:ame475_repoMirrorPrefKey];
-            }
-            [sself.table reloadData];
-        });
-    });
+    NSURL *url = [NSBundle.mainBundle URLForResource:@"renderer-catalog" withExtension:@"json"];
+    NSData *data = url ? [NSData dataWithContentsOfURL:url] : nil;
+    NSArray<NSDictionary *> *renderers = [self.class rendererCatalogFromData:data];
+    [self.remoteItems setArray:renderers];
+    self.remoteFetched = YES;
+    self.remoteStatus = renderers.count == 0
+        ? localize(@"neko.renderer.catalog_invalid", @"The bundled renderer catalog could not be read.")
+        : nil;
+    [self.table reloadData];
 }
 
-+ (NSArray<NSDictionary *> *)ame475_parseIndex:(NSString *)text {
-    if (text.length == 0) return @[];
-    NSData *ame475_data = [text dataUsingEncoding:NSUTF8StringEncoding];
-    id ame475_json = ame475_data ? [NSJSONSerialization JSONObjectWithData:ame475_data options:0 error:nil] : nil;
-    if (![ame475_json isKindOfClass:[NSDictionary class]]) return @[];
-    id ame475_list = ame475_json[@"renderers"];
-    if (![ame475_list isKindOfClass:[NSArray class]]) return @[];
-    NSMutableArray<NSDictionary *> *ame475_out = [NSMutableArray array];
-    for (id ame475_r in ame475_list) {
-        if (![ame475_r isKindOfClass:[NSDictionary class]]) continue;
-        NSString *ame475_id = ame475_r[@"id"];
-        NSString *ame475_file = ame475_r[@"file"];
-        NSString *ame475_sha = ame475_r[@"sha256"];
-        if (![ame475_id isKindOfClass:[NSString class]] || ame475_id.length == 0) continue;
-        if (![ame475_file isKindOfClass:[NSString class]] || ame475_file.length == 0) continue;
-        if (![ame475_sha isKindOfClass:[NSString class]] || ame475_sha.length != 64) continue;
-        [ame475_out addObject:ame475_r];
++ (NSArray<NSDictionary *> *)rendererCatalogFromData:(NSData *)data {
+    id catalog = data.length ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
+    if (![catalog isKindOfClass:NSDictionary.class] ||
+        ![catalog[@"schema"] isEqual:@1] ||
+        ![catalog[@"renderers"] isKindOfClass:NSArray.class]) return @[];
+
+    NSRegularExpression *package = [NSRegularExpression
+        regularExpressionWithPattern:@"^plugins/[a-zA-Z0-9][a-zA-Z0-9._-]*[.]zip\\z" options:0 error:nil];
+    NSCharacterSet *invalidDigest = [[NSCharacterSet characterSetWithCharactersInString:@"0123456789abcdef"] invertedSet];
+    NSMutableSet<NSString *> *ids = [NSMutableSet set];
+    NSMutableArray<NSDictionary *> *renderers = [NSMutableArray array];
+    for (id entry in catalog[@"renderers"]) {
+        if (![entry isKindOfClass:NSDictionary.class]) return @[];
+        for (NSString *key in @[@"id", @"name", @"version", @"file", @"sha256", @"summary"]) {
+            NSString *value = entry[key];
+            if (![value isKindOfClass:NSString.class] || value.length == 0) return @[];
+        }
+        NSString *identifier = entry[@"id"];
+        NSString *file = entry[@"file"];
+        NSString *digest = entry[@"sha256"];
+        NSNumber *size = entry[@"size"];
+        if ([ids containsObject:identifier] ||
+            ![package numberOfMatchesInString:file options:0 range:NSMakeRange(0, file.length)] ||
+            digest.length != 64 || [digest rangeOfCharacterFromSet:invalidDigest].location != NSNotFound ||
+            ![size isKindOfClass:NSNumber.class] || size.doubleValue <= 0 ||
+            size.doubleValue != size.unsignedLongLongValue) return @[];
+        [ids addObject:identifier];
+        [renderers addObject:entry];
     }
-    return ame475_out;
+    return renderers;
 }
 
 #pragma mark - 表格
@@ -326,10 +299,10 @@ static NSString * const ame475_repoMirrorPrefKey = @"ame475.renderer.repo.mirror
         NSDictionary *ame475_p = self.remoteItems[(NSUInteger)indexPath.row];
         NSString *ame475_pid = ame475_p[@"id"];
         NSString *ame475_title = [NSString stringWithFormat:@"%@  v%@",
-            ame475_p[@"name"] ?: ame475_pid, ame475_p[@"version"] ?: @"?"];
-        NSInteger ame475_sizeMB = [(ame475_p[@"size"] ?: @(0)) integerValue] / (1024 * 1024);
+            localize([@"neko.renderer.name." stringByAppendingString:ame475_pid], ame475_p[@"name"]), ame475_p[@"version"] ?: @"?"];
+        double ame475_sizeMB = [ame475_p[@"size"] doubleValue] / (1024 * 1024);
         NSString *ame475_sub = [NSString stringWithFormat:@"%@\n%@ · %.1f MB · sha256 ✓",
-            ame475_p[@"summary"] ?: @"",
+            localize([@"neko.renderer.summary." stringByAppendingString:ame475_pid], ame475_p[@"summary"]),
             localize(@"ame475.repo.official", @"官方件"), (double)ame475_sizeMB];
         [cell ame475_setTitles:ame475_title sub:ame475_sub];
 
@@ -434,7 +407,8 @@ static NSString * const ame475_repoMirrorPrefKey = @"ame475.renderer.repo.mirror
             NSLog(@"[Ame475] renderer package download %@ via %@ -> %@B", pid, ame475_b, ame475_data ? @(ame475_data.length) : @"0");
             if (!ame475_data.length) continue;   // 本镜像空包（网络不可达/404）→ 下一镜像
             NSString *ame475_gotSha = [wself.class ame475_sha256OfData:ame475_data];
-            if (![ame475_gotSha isEqualToString:ame475_sha]) {
+            if (ame475_data.length != [ame475_p[@"size"] unsignedLongLongValue] ||
+                ![ame475_gotSha isEqualToString:ame475_sha]) {
                 // sha 不符（CDN 缓存旧/仓库未同步）→ 换下一镜像再试
                 NSLog(@"[Ame475] renderer package sha mismatch for %@ via %@ (got %@ want %@)", pid, ame475_b, ame475_gotSha, ame475_sha);
                 ame475_code = AmePluginInstallErrShaMismatch;

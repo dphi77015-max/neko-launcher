@@ -1616,13 +1616,23 @@ static NSInteger ame283_lastLandscapeDev = 0;
     self.mouseDisconnectCallback = [[NSNotificationCenter defaultCenter] addObserverForName:GCMouseDidDisconnectNotification object:nil queue:[NSOperationQueue mainQueue] usingBlock:^(NSNotification *note) {
         GCMouse* mouse = note.object;
         mouse.mouseInput.mouseMovedHandler = nil;
+        mouse.mouseInput.leftButton.pressedChangedHandler = nil;
+        mouse.mouseInput.rightButton.pressedChangedHandler = nil;
+        mouse.mouseInput.middleButton.pressedChangedHandler = nil;
+        mouse.mouseInput.scroll.xAxis.valueChangedHandler = nil;
+        mouse.mouseInput.scroll.yAxis.valueChangedHandler = nil;
         [mouse.mouseInput.auxiliaryButtons makeObjectsPerformSelector:@selector(setPressedChangedHandler:) withObject:nil];
         __strong typeof(self) strongSelf = weakSelf;
         if (!strongSelf) return;
         [strongSelf setNeedsUpdateOfPrefersPointerLocked];
-        if (getPrefBool(@"controll.hardware_hide") && ![strongSelf ame139_modControlsHidden]) { strongSelf.ctrlView.hidden = NO; }
+        if (getPrefBool(@"control.hardware_hide") && GCMouse.mice.count == 0 &&
+            GCController.controllers.count == 0 && ![strongSelf ame139_modControlsHidden]) {
+            strongSelf.ctrlView.hidden = NO;
+        }
     }];
-    if (GCMouse.current != nil) { [self registerMouseCallbacks:GCMouse.current]; }
+    for (GCMouse *mouse in GCMouse.mice) {
+        [self registerMouseCallbacks:mouse];
+    }
 
     // Task270 P0：同上，块内弱引用化（virtualMouseEnabled 为全局变量直接写）。
     self.controllerConnectCallback = [[NSNotificationCenter defaultCenter] addObserverForName:GCControllerDidConnectNotification object:nil queue:[NSOperationQueue mainQueue] usingBlock:^(NSNotification *note) {

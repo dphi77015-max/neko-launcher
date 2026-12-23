@@ -4,9 +4,11 @@ import argparse
 import hashlib
 from pathlib import Path
 import re
+import shutil
 import struct
 import tarfile
 import tempfile
+from zipfile import ZipFile
 
 
 def check_ios_arm64(path):
@@ -30,7 +32,41 @@ def check_ios_arm64(path):
     raise ValueError(f"{path}: no iPhoneOS load command")
 
 
+# These are the exact pristine JVM hashes already required by
+# patch_jre_upcall_mirror.py in the Prisma base commit (55b139cf).
+PRISMA_JVMS = {
+    21: ("jre21-ios-arm64-20260708-release.tar.xz",
+         "88d7fb0eae4cece29197f0963bf420a1977603ca3c01dfcec082f1955ae4d956"),
+    25: ("jre25-ios-arm64-20260710-release.tar.xz",
+         "9234ae05e6f2856f8cab6dc7e4fe39f5d4416322c2bec5152b2195dad475ea6b"),
+}
+
+
+def use_pinned_prisma_jvm(archive, jvm, version):
+    inner, expected = PRISMA_JVMS[version]
+    with ZipFile(archive) as wrapper, wrapper.open(inner) as compressed:
+        with tarfile.open(fileobj=compressed, mode="r|xz") as runtime:
+            candidates = 0
+            with tempfile.TemporaryFile() as verified:
+                for member in runtime:
+                    if member.name not in ("./lib/server/libjvm.dylib", "lib/server/libjvm.dylib"):
+                        continue
+                    if not member.isfile() or member.size > 64 * 1024 * 1024 or candidates:
+                        raise ValueError(f"{archive.name}: unexpected JVM archive member")
+                    candidates += 1
+                    with runtime.extractfile(member) as original:
+                        shutil.copyfileobj(original, verified)
+                verified.seek(0)
+                actual = hashlib.file_digest(verified, "sha256").hexdigest()
+                if not candidates or actual != expected:
+                    raise ValueError(f"{archive.name}: libjvm SHA-256 {actual}, expected {expected}")
+                verified.seek(0)
+                with jvm.open("wb") as output:
+                    shutil.copyfileobj(verified, output)
+
+
 def stage_runtime(archive, digest, destination, version):
+
     with archive.open("rb") as stream:
         actual = hashlib.file_digest(stream, "sha256").hexdigest()
     if actual != digest:
@@ -55,6 +91,11 @@ def stage_runtime(archive, digest, destination, version):
         jvm = stage / "lib/server/libjvm.dylib"
         if version == 8 and not jvm.exists():
             jvm = stage / "lib/libjvm.dylib"
+        if version in PRISMA_JVMS:
+            if jvm.is_symlink() or not jvm.is_file():
+                raise ValueError(f"{archive.name}: expected a regular JVM binary")
+            use_pinned_prisma_jvm(archive.with_name(f"jre{version}-ios-aarch64.zip"), jvm, version)
+            (stage / ".witch-mirror-mapping").unlink(missing_ok=True)
         check_ios_arm64(jvm)
         with jvm.open("rb") as stream:
             jvm_digest = hashlib.file_digest(stream, "sha256").hexdigest()

@@ -4417,3 +4417,14 @@
 
 
 
+
+"neko.renderer.catalog_invalid" = "Không đọc được danh mục trình kết xuất đi kèm ứng dụng.";
+"neko.renderer.name.mobileglues" = "MobileGlues cho iOS";
+"neko.renderer.summary.mobileglues" = "MobileGlues hỗ trợ ANGLE, FSR 1 và tuỳ chỉnh độ phân giải.";
+"neko.renderer.name.zink26" = "Zink (Mesa 26.3.1)";
+"neko.renderer.summary.zink26" = "Chạy OpenGL qua Vulkan và MoltenVK. Gói này xuất hiện cạnh bản Zink có sẵn.";
+"neko.renderer.name.mobilegl2611" = "MobileGL (bản tháng 11)";
+"neko.renderer.summary.mobilegl2611" = "Bản MobileGL cũ dùng để kiểm tra tính tương thích.";
+"neko.jre.archive_invalid" = "Tệp nén Java runtime không hợp lệ.";
+"neko.jre.wrong_arch" = "Java runtime dành cho kiến trúc %@. Hãy chọn bản iOS arm64.";
+"neko.jre.wrong_os" = "Java runtime dành cho nền tảng %@. Hãy chọn bản iOS.";

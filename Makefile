@@ -1007,6 +1007,7 @@ payload: native dep_mg java jre assets dep_shader_shims dep_openal_shim dep_mith
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo17)
 	cp -R $(SOURCEDIR)/Natives/resources/en.lproj/LaunchScreen.storyboardc $(WORKINGDIR)/AngelAuraAmethyst.app/Base.lproj/ || exit 1
 	cp -R $(SOURCEDIR)/Natives/resources/* $(WORKINGDIR)/AngelAuraAmethyst.app/ || exit 1
+	cp $(SOURCEDIR)/renderer-repo/index.json $(WORKINGDIR)/AngelAuraAmethyst.app/renderer-catalog.json
 	# Task192：gl4es EGL 解析根修（4 字节二进制补丁）——proc_address 回退
 	# dlsym(RTLD_NEXT) 在 iOS 加载序下永远找不到先于 gl4es 加载的
 	# libEGL/libGLESv2 框架（它们是 gl4es 的依赖，加载在它之前）→ 构造器

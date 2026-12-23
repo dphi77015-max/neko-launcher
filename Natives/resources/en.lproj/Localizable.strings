@@ -4491,3 +4491,14 @@
 
 
 
+
+"neko.renderer.catalog_invalid" = "The bundled renderer catalog could not be read.";
+"neko.renderer.name.mobileglues" = "MobileGlues for iOS";
+"neko.renderer.summary.mobileglues" = "MobileGlues with ANGLE, FSR 1 and resolution settings.";
+"neko.renderer.name.zink26" = "Zink (Mesa 26.3.1)";
+"neko.renderer.summary.zink26" = "Runs OpenGL through Vulkan and MoltenVK. This package appears alongside the bundled Zink renderer.";
+"neko.renderer.name.mobilegl2611" = "MobileGL (November build)";
+"neko.renderer.summary.mobilegl2611" = "Earlier MobileGL build for compatibility testing.";
+"neko.jre.archive_invalid" = "Invalid Java runtime archive.";
+"neko.jre.wrong_arch" = "The runtime targets %@. Choose an arm64 iOS runtime.";
+"neko.jre.wrong_os" = "The runtime targets %@. Choose an iOS runtime.";

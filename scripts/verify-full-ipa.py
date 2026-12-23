@@ -62,7 +62,7 @@ def verify(ipa, directory):
     entitlements = plistlib.loads(subprocess.check_output(["ldid", "-e", str(executable)]))
     require(entitlements.get("get-task-allow") is True, "Missing sideload debug entitlement")
     for relative in ("Assets.car", "AppIcon60x60@2x.png", "vi.lproj/Localizable.strings",
-                     "libs/launcher.jar", "libs/lwjgl-333/lwjgl.jar", "libs/lwjgl-341/lwjgl.jar",
+                     "renderer-catalog.json", "libs/launcher.jar", "libs/lwjgl-333/lwjgl.jar", "libs/lwjgl-341/lwjgl.jar",
                      "Base.lproj/LaunchScreen.storyboardc/Info.plist"):
         require((app / relative).is_file(), f"Missing bundle resource: {relative}")
     print(f"Verified structural package checks for {ipa.name} ({ipa.stat().st_size} bytes)")

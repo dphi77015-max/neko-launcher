@@ -19,7 +19,7 @@ on:
   #   亦是「harness 与真机分叉」类病灶不再漏过的结构性保障；触发面窄 =
   #   日常推送不烧 macOS 时长）
   push:
-    branches: [main]
+    branches: [main, neko-dev-20261223]
     paths:
       - "Natives/Preview/**"
       - "Natives/BuildTag.h"        # ★Task421：代际角标常量（预览卡渲染面；tag 变更即重出冒烟截图 = CI 代际证据自动更新）
@@ -36,7 +36,7 @@ concurrency:
 jobs:
   smoke:
     name: UI Fluent smoke
-    runs-on: macos-13
+    runs-on: macos-26
     timeout-minutes: 50   # ★Task442（判例 N+29）：拥塞窗口四腿实测逼近 40min 上限——50min 兜底
 
     steps:

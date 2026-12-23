@@ -30,6 +30,16 @@ jobs:
       - uses: actions/checkout@v5
       - name: Validate localization syntax
         run: python3 scripts/task191_validate_strings.py
+      - name: Verify checked-in renderer packages
+        run: python3 scripts/verify-renderer-catalog.py
+      - name: Verify runtime provenance and apply the Prisma FFM patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/fetch-ci-jres.sh "$RUNNER_TEMP/neko-jre-archives" depends
+          python3 scripts/patch_jre_upcall_mirror.py \
+            depends/java-21-openjdk/lib/server/libjvm.dylib \
+            depends/java-25-openjdk/lib/server/libjvm.dylib
 
   build:
     runs-on: ${{ inputs.runner || 'macos-26' }}
@@ -57,15 +67,15 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/neko-python"
           "$RUNNER_TEMP/neko-python/bin/pip" install mako pyyaml packaging
           echo "$RUNNER_TEMP/neko-python/bin" >> "$GITHUB_PATH"
+      - name: Archive exact launcher sources and submodules
+        run: |
+          set -o pipefail
+          mkdir -p delivery
+          git ls-files --recurse-submodules -z | tar --null -T - -czf delivery/NekoLauncher-Source.tar.gz
       - name: Download and verify upstream JREs
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          archives="$RUNNER_TEMP/neko-jre-archives"
-          mkdir -p "$archives"
-          gh release download jre-runtimes-20261108 --repo Witch-Launcher/JDK-Java_iOS \
-            --pattern 'jre*-ios-aarch64.tar.xz' --dir "$archives"
-          python3 scripts/unpack-ci-jres.py "$archives" depends
+        run: bash scripts/fetch-ci-jres.sh "$RUNNER_TEMP/neko-jre-archives" depends
       - name: Build unslimmed iOS package
         run: |
           set -o pipefail
@@ -77,7 +87,7 @@ jobs:
           mv artifacts/io.github.dphi77015max.neko-*-ios.ipa delivery/NekoLauncher-Full.ipa
           python3 scripts/verify-full-ipa.py delivery/NekoLauncher-Full.ipa
           git rev-parse HEAD > delivery/COMMIT
-          (cd delivery && shasum -a 256 NekoLauncher-Full.ipa > SHA256SUMS)
+          (cd delivery && shasum -a 256 NekoLauncher-Full.ipa NekoLauncher-Source.tar.gz > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: NekoLauncher-Full
