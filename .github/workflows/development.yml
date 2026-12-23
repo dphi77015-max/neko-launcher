@@ -3,15 +3,15 @@ name: Neko Launcher iOS build
 on:
   pull_request:
     types: [opened, reopened]
-    branches: ['Amethyst-iOS-J25Exp', 'main']
+    branches: ['Amethyst-iOS-J25Exp', 'main', 'neko-prisma']
   push:
-    branches: ['Amethyst-iOS-J25Exp', 'main']
+    branches: ['Amethyst-iOS-J25Exp', 'main', 'neko-prisma']
   workflow_dispatch:
 
 jobs:
   build:
     name: Development build
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - name: Checkout repository
