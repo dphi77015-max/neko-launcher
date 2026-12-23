@@ -235,14 +235,12 @@ static BOOL ame306_spawnDerivable(void);
         if (pairingData.length) {
             NSDictionary *ame295_pairing = [NSPropertyListSerialization
                 propertyListWithData:pairingData options:0 format:NULL error:NULL];
-            if (!ame295_pairing) {
+            if (![ame295_pairing isKindOfClass:NSDictionary.class]) {
                 NSLog(@"[JIT] Task295 pairing sanity: NOT a plist (%zu bytes) -- rejecting (StikJIT cannot consume this file)",
                       (unsigned long)pairingData.length);
-                completion(NO, @"[pairing] not a plist -- re-import a real .mobiledevicepairing file");
+                completion(NO, localize(@"ame291.jit.pairing_invalid", nil));
                 return;
             }
-            NSLog(@"[JIT] Task295 pairing sanity: bytes=%zu plist-keys=%@",
-                  (unsigned long)pairingData.length, ame295_pairing.allKeys);
         }
         NSLog(@"[JIT] Task294 builtin track start (pid=%d, pairing=%zu bytes)", getpid(), (unsigned long)pairingData.length);
         __block BOOL delivered = NO;
@@ -457,6 +455,10 @@ static BOOL ame306_spawnDerivable(void);
         }
         UIActivityViewController *share = [[UIActivityViewController alloc]
             initWithActivityItems:@[URL] applicationActivities:nil];
+        share.completionWithItemsHandler = ^(__unused UIActivityType activity,
+            __unused BOOL completed, __unused NSArray *items, __unused NSError *activityError) {
+            [NSFileManager.defaultManager removeItemAtURL:URL.URLByDeletingLastPathComponent error:nil];
+        };
         share.popoverPresentationController.sourceView = [tableView cellForRowAtIndexPath:indexPath];
         [self presentViewController:share animated:YES completion:nil];
     } else if (indexPath.section == 2 && indexPath.row == 1) {

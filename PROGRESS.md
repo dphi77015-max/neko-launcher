@@ -18,3 +18,10 @@
 - Đối chiếu HynisJE theo audit và Neko main. Áp dụng phần dọn callback nút chuột khi ngắt kết nối từ main, bổ sung dọn callback cuộn, sửa tên preference và đăng ký chuột đã kết nối. Chưa kiểm chuột OTG thực tế.
 - Metadata chính thức Mojang yêu cầu Java 25 cho Minecraft 26.2. Fabric trả profile `fabric-loader-0.20.1-26.2` kế thừa `26.2` và dùng `KnotClient`. Đây là kiểm metadata, chưa chạy game.
 - UI smoke đã đổi runner từ macOS 13 sang macOS 26. Nguồn launcher và submodule được đóng gói cùng artifact khi build thành công.
+
+## Bảo vệ pairing và chuẩn bị PR
+
+- Tệp pairing mới lưu trong Application Support. Dùng iOS Data Protection, quyền file 0600 và đánh dấu loại khỏi backup. Duy trì đọc tệp cũ trong Documents. Xuất theo yêu cầu qua bản sao tạm có dọn sau khi đóng bảng chia sẻ. Giao diện JIT đã cập nhật tiếng Việt.
+- Giữ thông báo giấy phép JRE khi đóng gói và đưa LICENSE launcher vào bundle. Vẫn cần đối chiếu Corresponding Source của từng binary phân phối.
+- GitHub báo `neko-dev-20261223` và `main` không chung lịch sử. Commit nối lịch sử chỉ dùng để mở PR review, giữ nguyên cây Prisma và không thay đổi ref `main`.
+- Job thử Swift Ubuntu kiểm tra khả năng nạp thư viện chuẩn của target iOS 26. Run Linux slim trước đây chỉ xác minh launcher Amethyst không Swift, nên không dùng làm bản bàn giao.

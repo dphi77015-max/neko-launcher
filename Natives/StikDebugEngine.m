@@ -42,6 +42,7 @@ static NSString *const kAme291StikDebugErrorDomain = @"Prisma.StikDebug";
                            withIntermediateDirectories:YES
                                             attributes:nil
                                                  error:nil];
+    [directory setResourceValue:@YES forKey:NSURLIsExcludedFromBackupKey error:nil];
     return [[directory URLByAppendingPathComponent:@"pairingFile.plist"] path];
 }
 
@@ -77,22 +78,34 @@ static NSString *const kAme291StikDebugErrorDomain = @"Prisma.StikDebug";
     return YES;
 }
 
-- (BOOL)ame291_writePairingData:(NSData *)data error:(NSError **)error {
+- (BOOL)protectPairingFileAtPath:(NSString *)path error:(NSError **)error {
+    if (![NSFileManager.defaultManager setAttributes:@{
+        NSFilePosixPermissions: @0600,
+        NSFileProtectionKey: NSFileProtectionCompleteUntilFirstUserAuthentication
+    } ofItemAtPath:path error:error]) return NO;
+    NSURL *url = [NSURL fileURLWithPath:path];
+    return [url setResourceValue:@YES forKey:NSURLIsExcludedFromBackupKey error:error];
+}
+
+- (BOOL)writePairingData:(NSData *)data toPath:(NSString *)path error:(NSError **)error {
     if (![self ame291_validatePairingData:data error:error]) return NO;
-    if (![data writeToFile:self.pairingFilePath options:NSDataWritingAtomic error:error]) return NO;
-    [NSFileManager.defaultManager setAttributes:@{NSFilePosixPermissions: @0600}
-                                   ofItemAtPath:self.pairingFilePath error:nil];
-    return YES;
+    NSDataWritingOptions options = NSDataWritingAtomic | NSDataWritingFileProtectionCompleteUntilFirstUserAuthentication;
+    if (![data writeToFile:path options:options error:error]) return NO;
+    return [self protectPairingFileAtPath:path error:error];
 }
 
 - (BOOL)synchronizePairingFileFromDocuments:(NSError **)error {
     NSString *source = self.documentsPairingFilePath;
-    if (![NSFileManager.defaultManager fileExistsAtPath:source]) return self.hasPairingFile;
+    NSString *privatePath = self.pairingFilePath;
+    if (![NSFileManager.defaultManager fileExistsAtPath:source]) {
+        return self.hasPairingFile && [self protectPairingFileAtPath:privatePath error:error];
+    }
+    if (![self protectPairingFileAtPath:source error:error]) return NO;
     NSData *data = [NSData dataWithContentsOfFile:source options:0 error:error];
     if (![self ame291_validatePairingData:data error:error]) return NO;
-    NSData *current = [NSData dataWithContentsOfFile:self.pairingFilePath];
-    if ([current isEqualToData:data]) return YES;
-    return [self ame291_writePairingData:data error:error];
+    NSData *current = [NSData dataWithContentsOfFile:privatePath];
+    if ([current isEqualToData:data]) return [self protectPairingFileAtPath:privatePath error:error];
+    return [self writePairingData:data toPath:privatePath error:error];
 }
 
 - (BOOL)hasPairingFile {
@@ -103,12 +116,12 @@ static NSString *const kAme291StikDebugErrorDomain = @"Prisma.StikDebug";
     BOOL accessing = [URL startAccessingSecurityScopedResource];
     NSData *data = [NSData dataWithContentsOfURL:URL options:0 error:error];
     if (accessing) [URL stopAccessingSecurityScopedResource];
-    if (![self ame291_writePairingData:data error:error]) return NO;
-    if (![data writeToFile:self.documentsPairingFilePath
-                   options:NSDataWritingAtomic error:error]) return NO;
-    [NSFileManager.defaultManager setAttributes:@{NSFilePosixPermissions: @0600}
-                                   ofItemAtPath:self.documentsPairingFilePath error:nil];
-    return YES;
+    NSString *legacyPath = self.documentsPairingFilePath;
+    // Preserve manual imports already placed in Documents, while new installs
+    // use one private application-support file.
+    if ([NSFileManager.defaultManager fileExistsAtPath:legacyPath] &&
+        ![self writePairingData:data toPath:legacyPath error:error]) return NO;
+    return [self writePairingData:data toPath:self.pairingFilePath error:error];
 }
 
 - (BOOL)deletePairingFile:(NSError **)error {
@@ -123,9 +136,15 @@ static NSString *const kAme291StikDebugErrorDomain = @"Prisma.StikDebug";
     if (![self synchronizePairingFileFromDocuments:error] && !self.hasPairingFile) return nil;
     NSData *data = [NSData dataWithContentsOfFile:self.pairingFilePath options:0 error:error];
     if (![self ame291_validatePairingData:data error:error]) return nil;
-    if (![data writeToFile:self.documentsPairingFilePath
-                   options:NSDataWritingAtomic error:error]) return nil;
-    return [NSURL fileURLWithPath:self.documentsPairingFilePath];
+    NSString *directory = [NSTemporaryDirectory() stringByAppendingPathComponent:NSUUID.UUID.UUIDString];
+    if (![NSFileManager.defaultManager createDirectoryAtPath:directory
+        withIntermediateDirectories:NO attributes:@{NSFilePosixPermissions: @0700} error:error]) return nil;
+    NSString *path = [directory stringByAppendingPathComponent:@"pairingFile.plist"];
+    if (![self writePairingData:data toPath:path error:error]) {
+        [NSFileManager.defaultManager removeItemAtPath:directory error:nil];
+        return nil;
+    }
+    return [NSURL fileURLWithPath:path];
 }
 
 - (void)checkLocalDevVPNWithCompletion:(void (^)(BOOL connected))completion {

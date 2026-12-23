@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   preflight:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - name: Validate localization syntax
@@ -40,6 +40,19 @@ jobs:
           python3 scripts/patch_jre_upcall_mirror.py \
             depends/java-21-openjdk/lib/server/libjvm.dylib \
             depends/java-25-openjdk/lib/server/libjvm.dylib
+
+  linux-swift-probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check the Linux Swift distribution for the iOS target
+        run: |
+          swiftc --version
+          printf 'let probe = 1\n' > "$RUNNER_TEMP/neko-ios-probe.swift"
+          if swiftc -typecheck -target arm64-apple-ios26.0 "$RUNNER_TEMP/neko-ios-probe.swift"; then
+            echo "The compiler can load the iOS Swift standard library."
+          else
+            echo "::notice::The stock Ubuntu runner cannot type-check the iOS Swift target. This job produces no IPA."
+          fi
 
   build:
     runs-on: ${{ inputs.runner || 'macos-26' }}
