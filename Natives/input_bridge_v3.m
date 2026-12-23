@@ -16,6 +16,8 @@
 #include <libgen.h>
 #include <stdlib.h>
 #include <stdatomic.h>
+#include <sys/mman.h>
+#include <mach/vm_param.h>
 
 #include "jni.h"
 #include "glfw_keycodes.h"
