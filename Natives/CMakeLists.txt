@@ -270,3 +270,10 @@ set_target_properties(AngelAuraAmethyst PROPERTIES
   MACOSX_BUNDLE TRUE
   MACOSX_FRAMEWORK_IDENTIFIER org.cmake.ExecutableTarget
   MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_LIST_DIR}/Info.plist")
+
+# The Linux LLVM cross compiler needs explicit PAC instruction support for
+# fishhook's authenticated GOT entries; keep other sources at the baseline CPU.
+if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux")
+  set_source_files_properties(external/fishhook/fishhook.c PROPERTIES
+    COMPILE_OPTIONS "-Xclang;-target-feature;-Xclang;+pauth")
+endif()
