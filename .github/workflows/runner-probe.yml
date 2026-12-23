@@ -1,0 +1,13 @@
+name: Runner allocation probe
+on:
+  push:
+    branches:
+      - diagnostic/runner-probe-20261223
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: uname -sm
