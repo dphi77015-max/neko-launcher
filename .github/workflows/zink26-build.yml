@@ -17,7 +17,7 @@ permissions:
 jobs:
   build-zink26:
     name: dep_zink26 (Mesa 26.3.1 zink for iOS arm64)
-    runs-on: macos-15-intel
+    runs-on: macos-14
 
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
