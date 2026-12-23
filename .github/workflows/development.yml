@@ -30,7 +30,7 @@ jobs:
           - platform: 2
             platform_name: ios
 
-    runs-on: macos-latest
+    runs-on: macos-15-intel
 
     # 发布 nightly release 需要 contents: write
     permissions:
@@ -471,7 +471,7 @@ jobs:
   gates:
     name: Gate battery (task432, local full sweep)
     if: github.ref != 'refs/heads/neko-prisma'
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45   # 电池为 python 静态自检门集合，本地实测分钟级；45 分钟兜底
 
     steps:
@@ -504,7 +504,7 @@ jobs:
   smoke:
     name: UI Fluent smoke (syntax + bubblegum preview + shell, Task494)
     if: github.ref != 'refs/heads/neko-prisma'
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 50   # ★Task441 四腿扩容 25→40 + ★Task442 判例 N+29 拥塞兜底 40→50
 
     steps:
