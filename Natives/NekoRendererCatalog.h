@@ -11,6 +11,7 @@ static inline NSArray<NSArray<NSString *> *> *NekoRendererChoices(void) {
         @[@ RENDERER_NAME_LTW, @"preference.title.renderer.debug.ltw"],
         @[@ RENDERER_NAME_VK_ZINK, @"preference.title.renderer.debug.zink"],
         @[@ RENDERER_NAME_ZINK26, @"preference.title.renderer.zink26"],
+        @[@ RENDERER_NAME_GL4METAL, @"preference.title.renderer.gl4metal"],
         @[@ RENDERER_NAME_VULKAN, @"preference.title.renderer.debug.vulkan"],
     ];
 }

@@ -162,6 +162,7 @@ BOOL isRendererAvailable(NSString *renderer, int requiredJavaVersion) {
     BOOL angle = [renderer isEqualToString:@ RENDERER_NAME_MTL_ANGLE];
     if (requiredJavaVersion >= 25 && (legacyGL || angle)) return NO;
     if (legacyGL && requiredJavaVersion >= 17) return NO;
+    if (requiredJavaVersion >= 25 && [renderer isEqualToString:@ RENDERER_NAME_GL4METAL]) return NO;
 
     NSString *frameworks = NSBundle.mainBundle.privateFrameworksPath;
     if (frameworks.length == 0) return NO;

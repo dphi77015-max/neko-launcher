@@ -345,7 +345,11 @@ assets:
 	fi
 	echo '[Neko Launcher v$(VERSION)] assets - end'
 
-payload: native dep_mg java jre assets
+dep_gl4metal:
+	mkdir -p "$(WORKINGDIR)"
+	bash "$(SOURCEDIR)/scripts/build-gl4metal.sh" "$(WORKINGDIR)" "$(SDKPATH)"
+
+payload: native dep_mg java jre assets dep_gl4metal
 	echo '[Neko Launcher v$(VERSION)] payload - start'
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/AngelAuraAmethyst.app/libs)
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo)
@@ -353,6 +357,7 @@ payload: native dep_mg java jre assets
 	cp -R $(SOURCEDIR)/Natives/resources/en.lproj/LaunchScreen.storyboardc $(WORKINGDIR)/AngelAuraAmethyst.app/Base.lproj/ || exit 1
 	cp -R $(SOURCEDIR)/Natives/resources/* $(WORKINGDIR)/AngelAuraAmethyst.app/ || exit 1
 	cp "$(SOURCEDIR)/LICENSE" "$(WORKINGDIR)/AngelAuraAmethyst.app/LICENSE"
+	cp "$(WORKINGDIR)/gl4metal-source/LICENSE" "$(WORKINGDIR)/AngelAuraAmethyst.app/LICENSE-GL4Metal"
 	cp $(WORKINGDIR)/*.dylib $(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/ || exit 1
 	python3 "$(SOURCEDIR)/scripts/stage-zink26.py" "$(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks"
 	cp -R $(SOURCEDIR)/JavaApp/libs/others/* $(WORKINGDIR)/AngelAuraAmethyst.app/libs/ || exit 1

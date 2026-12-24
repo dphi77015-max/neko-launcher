@@ -410,3 +410,4 @@
 "controller_configurator.section.footer.controller_style" = "Show different controller button names in this configurator.";
 
 "preference.title.renderer.zink26" = "Zink (Mesa 26.3.1)";
+"preference.title.renderer.gl4metal" = "GL4Metal (OpenGL 3.3)";

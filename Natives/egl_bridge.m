@@ -19,6 +19,8 @@
 #include "ctxbridges/osmesa_internal.h"
 #include "utils.h"
 #include "ZinkConfig.h"
+#import <QuartzCore/CAMetalLayer.h>
+#include "ctxbridges/neko_metal_bridge.inc"
 
 int clientAPI;
 
@@ -58,6 +60,8 @@ int pojavInitOpenGL() {
         renderer = @ RENDERER_NAME_GL4ES;
         setenv("AMETHYST_RENDERER", renderer.UTF8String, 1);
         set_gl_bridge_tbl();
+    } else if ([renderer isEqualToString:@ RENDERER_NAME_GL4METAL]) {
+        setNekoMetalBridge();
     } else if ([renderer isEqualToString:@ RENDERER_NAME_MOBILEGLUES]) {
         renderer = @ RENDERER_NAME_MOBILEGLUES;
         setenv("AMETHYST_RENDERER", renderer.UTF8String, 1);

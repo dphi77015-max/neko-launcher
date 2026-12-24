@@ -7,3 +7,4 @@
 #define RENDERER_NAME_VK_ZINK "libOSMesa.8.dylib"
 #define RENDERER_NAME_ZINK26 "libOSMesa26.dylib"
 #define RENDERER_NAME_VULKAN "libMoltenVK.dylib"
+#define RENDERER_NAME_GL4METAL "libgl4metal.dylib"
