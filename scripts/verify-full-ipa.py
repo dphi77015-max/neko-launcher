@@ -65,7 +65,7 @@ def verify(ipa, directory):
             binaries.extend(libraries)
 
     for binary in binaries:
-        subprocess.run(["lipo", "-verify_arch", "arm64", str(binary)], check=True)
+        subprocess.run(["xcrun", "lipo", str(binary), "-verify_arch", "arm64"], check=True)
         build = subprocess.check_output(["xcrun", "vtool", "-arch", "arm64", "-show-build", str(binary)],
                                         text=True)
         require(re.search(r"(?im)^\s*platform\s+ios\s*$", build) or "LC_VERSION_MIN_IPHONEOS" in build,

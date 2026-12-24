@@ -151,6 +151,7 @@ jobs:
             LWJGL_SPNG="$RUNNER_TEMP/liblwjgl_spng.dylib" \
             2>&1 | tee "$RUNNER_TEMP/neko-build.log"
       - name: Verify packaged IPA
+        id: verify-ipa
         run: |
           mkdir -p delivery
           mv artifacts/io.github.dphi77015max.neko-*-ios.ipa delivery/NekoLauncher-Full.ipa
@@ -162,6 +163,14 @@ jobs:
           name: NekoLauncher-Full
           path: delivery/
           if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: failure() && steps.verify-ipa.outcome == 'failure'
+        with:
+          name: neko-ipa-verification-input
+          path: delivery/NekoLauncher-Full.ipa
+          if-no-files-found: ignore
+          retention-days: 1
           compression-level: 0
       - uses: actions/upload-artifact@v4
         if: failure()
