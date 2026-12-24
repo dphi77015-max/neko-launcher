@@ -1,0 +1,83 @@
+name: Neko Linux iOS verification
+on:
+  push:
+    branches: [neko-dev-20261223]
+    paths: ['.github/workflows/linux-ios-tests.yml']
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  historical-artifact:
+    name: Inspect the existing Linux-built IPA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download the artifact from the successful Linux build
+        run: |
+          gh run download 51374955743 --repo "$GITHUB_REPOSITORY" \
+            --name neko-launcher-linux-ios-slimmed --dir "$RUNNER_TEMP/linux-ipa"
+      - name: Verify archive integrity, arm64 executable and package scope
+        run: |
+          python3 - "$RUNNER_TEMP/linux-ipa" <<'PY'
+          import hashlib
+          import pathlib
+          import plistlib
+          import struct
+          import sys
+          import zipfile
+
+          directory = pathlib.Path(sys.argv[1])
+          packages = sorted((*directory.rglob("*.ipa"), *directory.rglob("*.tipa")))
+          assert {p.suffix for p in packages} == {".ipa", ".tipa"}, packages
+          for package in packages:
+              with package.open("rb") as stream:
+                  digest = hashlib.file_digest(stream, "sha256").hexdigest()
+              with zipfile.ZipFile(package) as bundle:
+                  assert bundle.testzip() is None, package
+                  paths = set(bundle.namelist())
+                  infos = [p for p in paths if p.startswith("Payload/")
+                           and p.count("/") == 2 and p.endswith(".app/Info.plist")]
+                  assert len(infos) == 1, infos
+                  info_path, = infos
+                  prefix = info_path.removesuffix("Info.plist")
+                  info = plistlib.loads(bundle.read(info_path))
+                  with bundle.open(prefix + info["CFBundleExecutable"]) as executable:
+                      magic, cpu, _, file_type = struct.unpack("<4I", executable.read(16))
+                  assert (magic, cpu, file_type) == (0xFEEDFACF, 0x0100000C, 2), package
+                  versions = [v for v in (8, 17, 21, 25)
+                              if prefix + f"java_runtimes/java-{v}-openjdk/release" in paths]
+                  helper = any(p.startswith(prefix + "PlugIns/PrismaJITHelper.appex/") for p in paths)
+                  coordinator = prefix + "Frameworks/libPrismaJITCoordinator.dylib" in paths
+                  print(f"{package.name}: {package.stat().st_size} bytes, SHA-256 {digest}")
+                  print(f"  ZIP CRC OK, arm64 executable OK, bundle ID {info['CFBundleIdentifier']}")
+                  print(f"  Bundled Java versions: {versions}; Prisma helper: {helper}; coordinator: {coordinator}")
+                  assert not versions and not helper and not coordinator, package
+          PY
+
+  prisma-tests:
+    name: Verify Prisma source and runtime dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Validate localization syntax and renderer archives
+        run: |
+          python3 scripts/task191_validate_strings.py
+          python3 scripts/verify-renderer-catalog.py
+      - name: Verify and stage JREs and check the FFM patch is idempotent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/fetch-ci-jres.sh "$RUNNER_TEMP/neko-jre-archives" "$RUNNER_TEMP/depends"
+          runtimes=("$RUNNER_TEMP"/depends/java-{21,25}-openjdk/lib/server/libjvm.dylib)
+          python3 scripts/patch_jre_upcall_mirror.py "${runtimes[@]}"
+          sha256sum "${runtimes[@]}" > "$RUNNER_TEMP/patched-sha256"
+          python3 scripts/patch_jre_upcall_mirror.py "${runtimes[@]}"
+          sha256sum -c "$RUNNER_TEMP/patched-sha256"
