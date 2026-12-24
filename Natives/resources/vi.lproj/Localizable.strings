@@ -426,3 +426,5 @@
 "jit.timed_out" = "Đã hết thời gian chờ JIT. Hãy kiểm tra LocalDevVPN và tệp ghép đôi hoặc bật JIT thủ công.";
 "jit.attach_failed" = "Trình hỗ trợ JIT chưa kết nối được. Hãy kiểm tra LocalDevVPN, tệp ghép đôi và chữ ký ứng dụng hoặc bật JIT thủ công.";
 "jit.external_failed" = "Không mở được công cụ JIT. Hãy mở công cụ đó và bật JIT cho Neko Launcher.";
+
+"preference.title.renderer.gl4es_zl2" = "GL4ES cổ điển (ZL2, đến Minecraft 1.21.4)";

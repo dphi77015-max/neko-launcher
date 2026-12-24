@@ -6,6 +6,7 @@ static inline NSArray<NSArray<NSString *> *> *NekoRendererChoices(void) {
     return @[
         @[@"auto", @"preference.title.renderer.debug.auto"],
         @[@ RENDERER_NAME_GL4ES, @"preference.title.renderer.debug.gl4es"],
+        @[@ RENDERER_NAME_GL4ES_ZL2, @"preference.title.renderer.gl4es_zl2"],
         @[@ RENDERER_NAME_MTL_ANGLE, @"preference.title.renderer.debug.angle"],
         @[@ RENDERER_NAME_ANGLE_METAL, @"preference.title.renderer.angle_metal"],
         @[@ RENDERER_NAME_MOBILEGLUES, @"preference.title.renderer.debug.mg"],

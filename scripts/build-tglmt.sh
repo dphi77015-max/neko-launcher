@@ -14,10 +14,12 @@ if [[ ! -d "$source_dir/.git" ]]; then
 fi
 test "$(git -C "$source_dir" rev-parse HEAD)" = "$revision"
 git -C "$source_dir" submodule update --init --recursive --depth=1
-patch="$root/renderer-sources/tglmt-bgra-present.patch"
-if ! git -C "$source_dir" apply --reverse --check "$patch" 2>/dev/null; then
-    git -C "$source_dir" apply "$patch"
-fi
+for file in tglmt-bgra-present.patch tglmt-ios-device.patch; do
+    patch="$root/renderer-sources/$file"
+    if ! git -C "$source_dir" apply --reverse --check "$patch" 2>/dev/null; then
+        git -C "$source_dir" apply "$patch"
+    fi
+done
 
 # The Darwin configuration uses the iPhoneOS SDK on both build hosts.
 if [[ $(uname -s) == Linux ]]; then

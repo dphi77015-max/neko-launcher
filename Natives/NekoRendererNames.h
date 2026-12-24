@@ -1,6 +1,7 @@
 #pragma once
 
 #define RENDERER_NAME_GL4ES "libgl4es_114.dylib"
+#define RENDERER_NAME_GL4ES_ZL2 "libgl4eszl2.dylib"
 #define RENDERER_NAME_MTL_ANGLE "libtinygl4angle.dylib"
 #define RENDERER_NAME_ANGLE_METAL "libtinygl4angle_metal.dylib"
 #define RENDERER_ANGLE_METAL_EGL "libEGL_angle_metal.dylib"

@@ -9,6 +9,27 @@
 
 static EGLDisplay g_EglDisplay;
 static egl_library handle;
+static void *classicGLES;
+static __typeof__(&eglGetProcAddress) classicGetProcAddress;
+static void (*initializeClassicGL)(void);
+
+static void *resolveClassicGLSymbol(const char *name) {
+    void *symbol = (void *)classicGetProcAddress(name);
+    return symbol ?: dlsym(classicGLES, name);
+}
+
+static bool prepareClassicGL(void) {
+    void *renderer = dlopen("@rpath/" RENDERER_NAME_GL4ES_ZL2, RTLD_NOW | RTLD_LOCAL);
+    void *egl = dlopen("@rpath/libEGL.framework/libEGL", RTLD_NOW | RTLD_LOCAL);
+    classicGLES = dlopen("@rpath/libGLESv2.framework/libGLESv2", RTLD_NOW | RTLD_LOCAL);
+    if (!renderer || !egl || !classicGLES) return false;
+    classicGetProcAddress = dlsym(egl, "eglGetProcAddress");
+    void (*setResolver)(void *(*)(const char *)) = dlsym(renderer, "set_getprocaddress");
+    initializeClassicGL = dlsym(renderer, "initialize_gl4es");
+    if (!classicGetProcAddress || !setResolver || !initializeClassicGL) return false;
+    setResolver(resolveClassicGLSymbol);
+    return true;
+}
 
 static bool loadEGLSymbols(void) {
     const char *selected = getenv("AMETHYST_RENDERER");
@@ -77,6 +98,11 @@ static bool loadEGLSymbols(void) {
 
 static bool gl_init() {
     if (!loadEGLSymbols()) return false;
+    const char *renderer = getenv("AMETHYST_RENDERER");
+    if (renderer && strcmp(renderer, RENDERER_NAME_GL4ES_ZL2) == 0 && !prepareClassicGL()) {
+        NSLog(@"[Renderer] Classic GL4ES initialization symbols unavailable");
+        return false;
+    }
 
     g_EglDisplay = handle.eglGetDisplay(EGL_DEFAULT_DISPLAY);
     if (g_EglDisplay == EGL_NO_DISPLAY) {
@@ -174,6 +200,11 @@ void gl_make_current(gl_render_window_t* bundle) {
 
     if(handle.eglMakeCurrent(g_EglDisplay, bundle->surface, bundle->surface, bundle->context)) {
         currentBundle = (basic_render_window_t *)bundle;
+        if (initializeClassicGL) {
+            // The driver capability probe needs a current EGL context.
+            initializeClassicGL();
+            initializeClassicGL = NULL;
+        }
     } else {
         NSLog(@"EGLBridge: eglMakeCurrent returned with error: 0x%x", handle.eglGetError());
     }

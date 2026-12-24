@@ -1,0 +1,18 @@
+--- a/src/metal/AppleMetalBridge.mm
++++ b/src/metal/AppleMetalBridge.mm
+@@ -3911,6 +3911,7 @@
+ 
+ std::shared_ptr<IDevice> CreateAppleDevice(LogFn log) {
+     id<MTLDevice> d = MTLCreateSystemDefaultDevice();
++#if TARGET_OS_OSX
+     if (!d) {
+         // Trên máy thật default device không bao giờ nil — nếu nil (thiết bị
+         // jailbreak lạ / race khởi tạo), thử toàn bộ danh sách trước khi bỏ.
+@@ -3923,6 +3924,7 @@
+             if (log) log(std::string("TGLMT: dung fallback device=") + ([d.name UTF8String] ? [d.name UTF8String] : "?"));
+         }
+     }
++#endif
+     if (!d) {
+         if (log) log("TGLMT: khong co MTLDevice (Null fallback)");
+         return nullptr; // headless/CI không GPU → caller fallback Null (trung thực)

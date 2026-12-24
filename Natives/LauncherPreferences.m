@@ -168,12 +168,16 @@ BOOL isRendererAvailable(NSString *renderer, int requiredJavaVersion) {
     BOOL angle = angleMetal || [renderer isEqualToString:@ RENDERER_NAME_MTL_ANGLE];
     if (requiredJavaVersion >= 25 && (legacyGL || angle)) return NO;
     if (legacyGL && requiredJavaVersion >= 17) return NO;
+    BOOL classicGL = [renderer isEqualToString:@ RENDERER_NAME_GL4ES_ZL2];
+    if (classicGL && requiredJavaVersion >= 25) return NO;
     if (requiredJavaVersion >= 25 && [renderer isEqualToString:@ RENDERER_NAME_GL4METAL]) return NO;
 
     NSString *frameworks = NSBundle.mainBundle.privateFrameworksPath;
     if (frameworks.length == 0) return NO;
     NSMutableArray<NSString *> *required = [NSMutableArray arrayWithObject:renderer];
-    if ([renderer isEqualToString:@ RENDERER_NAME_LTW]) {
+    if (classicGL) {
+        [required addObjectsFromArray:@[@"libEGL.framework/libEGL", @"libGLESv2.framework/libGLESv2"]];
+    } else if ([renderer isEqualToString:@ RENDERER_NAME_LTW]) {
         [required addObject:@ RENDERER_NAME_MTL_ANGLE];
     } else if ([renderer isEqualToString:@ RENDERER_NAME_TGLMT]) {
         if (requiredJavaVersion > 0 && requiredJavaVersion < 16) return NO;

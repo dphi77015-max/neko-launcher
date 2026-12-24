@@ -436,3 +436,5 @@
 
 "neko.news.summary" = "Create a profile, choose a Minecraft version, and select a renderer in Settings.";
 "preference.renderer.unavailable" = "%@ (unavailable on this installation)";
+
+"preference.title.renderer.gl4es_zl2" = "GL4ES Legacy (ZL2, up to Minecraft 1.21.4)";

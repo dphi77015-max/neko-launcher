@@ -5,10 +5,10 @@ on:
   workflow_dispatch:
     inputs:
       component:
-        description: Build the launcher or test TGLMT by itself
+        description: Build the launcher or validate a native renderer
         type: choice
         default: launcher
-        options: [launcher, tglmt]
+        options: [launcher, tglmt, gl4es-zl2]
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
@@ -16,11 +16,11 @@ permissions:
   contents: read
 jobs:
   jit-helper:
-    if: inputs.component != 'tglmt'
+    if: inputs.component == 'launcher'
     uses: ./.github/workflows/jit-helper.yml
   build:
     needs: jit-helper
-    if: ${{ always() && (inputs.component == 'tglmt' || needs.jit-helper.result == 'success') }}
+    if: ${{ always() && (inputs.component != 'launcher' || needs.jit-helper.result == 'success') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
@@ -32,17 +32,17 @@ jobs:
             !/Natives/build_dbg/
             !/Natives/build_ltw/
       - uses: actions/setup-java@v5
-        if: inputs.component != 'tglmt'
+        if: inputs.component == 'launcher'
         with:
           distribution: zulu
           java-version: '8'
       - uses: actions/download-artifact@v5
-        if: inputs.component != 'tglmt'
+        if: inputs.component == 'launcher'
         with:
           name: NekoJITHelper-arm64
           path: ${{ runner.temp }}/jit-artifact
       - name: Stage the Swift helper built for this commit
-        if: inputs.component != 'tglmt'
+        if: inputs.component == 'launcher'
         run: |
           cd "$RUNNER_TEMP/jit-artifact"
           sha256sum -c NekoJITHelper-SHA256SUMS
@@ -89,7 +89,7 @@ jobs:
           echo "SDKPATH=$sdk_repo/iPhoneOS16.5.sdk" >> "$GITHUB_ENV"
 
       - name: Build full iPhoneOS IPA and TrollStore archive
-        if: inputs.component != 'tglmt'
+        if: inputs.component == 'launcher'
         shell: bash
         run: |
           export CC="clang --target=arm64-apple-ios16.0"
@@ -106,7 +106,7 @@ jobs:
           unlink Natives/build/libawt_headless.dylib
           mkdir -p Natives/build/NekoLauncher.app/{Base.lproj,Frameworks}
           make -o native -o dep_mg package PLATFORM=2 JOBS=2
-          make -o native -o dep_mg -o java -o jre -o assets -o dep_gl4metal -o dep_tglmt package PLATFORM=2 JOBS=2 TROLLSTORE_JIT_ENT=1
+          make -o native -o dep_mg -o java -o jre -o assets -o dep_gl4metal -o dep_tglmt -o dep_gl4es_zl2 package PLATFORM=2 JOBS=2 TROLLSTORE_JIT_ENT=1
 
       - name: Compile and inspect TGLMT alone
         if: inputs.component == 'tglmt'
@@ -115,10 +115,27 @@ jobs:
           export CXX="clang++ --target=arm64-apple-ios16.0"
           export LDFLAGS="-fuse-ld=lld -Wl,-syslibroot,$SDKPATH"
           bash scripts/build-tglmt.sh "$RUNNER_TEMP/neko-tglmt" "$SDKPATH" 2
-          llvm-nm --defined-only "$RUNNER_TEMP/neko-tglmt/libtglmt.dylib" | grep -E ' _TGLMT_(CreateWindow|SwapBuffers)$'
+          llvm-nm --defined-only "$RUNNER_TEMP/neko-tglmt/libtglmt.dylib" > "$RUNNER_TEMP/tglmt-symbols.txt"
+          for symbol in TGLMT_CreateWindow TGLMT_SwapBuffers; do
+            grep -E " _${symbol}$" "$RUNNER_TEMP/tglmt-symbols.txt"
+          done
+
+      - name: Compile and inspect Classic GL4ES alone
+        if: inputs.component == 'gl4es-zl2'
+        shell: bash
+        run: |
+          export CC="clang --target=arm64-apple-ios16.0"
+          export LDFLAGS="-fuse-ld=lld -Wl,-syslibroot,$SDKPATH"
+          bash scripts/build-gl4es-zl2.sh "$RUNNER_TEMP/neko-gl4es-zl2" "$SDKPATH" 2
+          library="$RUNNER_TEMP/neko-gl4es-zl2/libgl4eszl2.dylib"
+          llvm-nm --defined-only "$library" > "$RUNNER_TEMP/gl4es-zl2-symbols.txt"
+          for symbol in initialize_gl4es set_getprocaddress glGetString; do
+            grep -E " _${symbol}$" "$RUNNER_TEMP/gl4es-zl2-symbols.txt"
+          done
+          llvm-otool -L "$library"
 
       - name: Verify and prepare delivery archive
-        if: inputs.component != 'tglmt'
+        if: inputs.component == 'launcher'
         run: |
           shopt -s nullglob
           ipas=(artifacts/io.github.dphi77015max.neko-*-ios.ipa)
@@ -134,7 +151,7 @@ jobs:
           (cd delivery && sha256sum NekoLauncher-Full.ipa NekoLauncher-Full.tipa | tee SHA256SUMS)
           stat -c '%s bytes %n' delivery/*pa
       - uses: actions/upload-artifact@v5
-        if: inputs.component != 'tglmt'
+        if: inputs.component == 'launcher'
         with:
           name: NekoLauncher-Full-Linux
           path: delivery/
@@ -142,17 +159,18 @@ jobs:
           compression-level: 0
 
       - name: Package source at the build commit
-        if: inputs.component != 'tglmt'
+        if: inputs.component == 'launcher'
         run: |
           mkdir source-delivery
           git archive --prefix=NekoLauncher/ --format=tar.gz -o source-delivery/NekoLauncher-Source.tar.gz HEAD -- . ':(exclude)Natives/build_dbg' ':(exclude)Natives/build_ltw'
           tar --exclude=.git -czf source-delivery/GL4Metal-Source.tar.gz -C Natives/build gl4metal-source
           tar --exclude=.git -czf source-delivery/TGLMT-Source.tar.gz -C Natives/build tglmt-source
+          tar --exclude=.git -czf source-delivery/GL4ES-ZL2-Source.tar.gz -C Natives/build gl4es-zl2-source
           cp delivery/COMMIT source-delivery/
           cp "$NEKO_JIT_BUILD_DIR/StikJIT-Source.tar.gz" source-delivery/
-          (cd source-delivery && sha256sum NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz TGLMT-Source.tar.gz StikJIT-Source.tar.gz | tee SHA256SUMS)
+          (cd source-delivery && sha256sum NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz TGLMT-Source.tar.gz GL4ES-ZL2-Source.tar.gz StikJIT-Source.tar.gz | tee SHA256SUMS)
       - uses: actions/upload-artifact@v5
-        if: inputs.component != 'tglmt'
+        if: inputs.component == 'launcher'
         with:
           name: NekoLauncher-Source-Linux
           path: source-delivery/

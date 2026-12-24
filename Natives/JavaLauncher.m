@@ -242,7 +242,13 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
         // Setup AMETHYST_RENDERER
         NSString *renderer = [PLProfiles resolveKeyForCurrentProfile:@"renderer"];
         if (renderer.length == 0) renderer = @"auto";
-        if (!isRendererAvailable(renderer, requiredJavaVersion)) {
+        NSString *minecraftVersion = launchTarget[@"inheritsFrom"] ?: launchTarget[@"id"];
+        BOOL classicGLUnsupported = minecraftVersion.length > 0
+            && [renderer isEqualToString:@ RENDERER_NAME_GL4ES_ZL2]
+            && [minecraftVersion rangeOfString:@"^[0-9]+([.][0-9]+){1,2}$"
+                                      options:NSRegularExpressionSearch].location != NSNotFound
+            && [minecraftVersion compare:@"1.21.4" options:NSNumericSearch] == NSOrderedDescending;
+        if (classicGLUnsupported || !isRendererAvailable(renderer, requiredJavaVersion)) {
             NSLog(@"[Renderer] %@ unavailable for this launch; selecting Auto", renderer);
             renderer = @"auto";
         }

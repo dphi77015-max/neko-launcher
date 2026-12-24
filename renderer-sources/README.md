@@ -8,3 +8,10 @@
 - TGLMT builds from https://github.com/Witch-Launcher/TGLMT/tree/6effeb392875b9a9f6990f04322b5f009f8b70b9 with its pinned glslang and SPIRV-Cross submodules. `tglmt-bgra-present.patch` adapts Witch's present pass to the BGRA format supported by `CAMetalLayer`, while retaining the RGBA render target. The launcher checks Apple GPU family 4 and uses TGLMT's GLFW shim to present the game framebuffer.
 
 These renderer options are selected before each game launch. Switching between different native libraries inside an already-running JVM is not supported.
+
+Classic GL4ES (ZL2) is built from the iOS source snapshot in Neko's Prisma base
+(`55b139cf`, `ThirdParty/gl4es_extra_extra`). That snapshot retains the
+PojavLauncherTeam/gl4es_extra_extra MIT license and ships the original
+ANGLE EGL/GLES integration. The launcher initializes its GL capability probe
+after binding a context on the render thread. The option has the upstream
+Minecraft 1.21.4 release limit.

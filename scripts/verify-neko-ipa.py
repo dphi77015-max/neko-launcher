@@ -43,6 +43,7 @@ def verify_native_layout(archive, app, executable, minimum_ios):
         "libEGL_angle_metal.dylib": "@rpath/libEGL_angle_metal.dylib",
         "libGLESv2_angle_metal.dylib": "@rpath/libGLESv2_angle_metal.dylib",
         "libtglmt.dylib": "@rpath/libtglmt.dylib",
+        "libgl4eszl2.dylib": "@rpath/libgl4eszl2.dylib",
     }
     renderers = [*expected_ids, "libMobileGL.dylib", "libgl4metal.dylib", "libvulkan.1.dylib"]
     for library in renderers:

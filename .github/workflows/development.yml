@@ -142,8 +142,9 @@ jobs:
           git archive --prefix=NekoLauncher/ --format=tar.gz -o NekoLauncher-Source.tar.gz HEAD -- . ':(exclude)Natives/build_dbg' ':(exclude)Natives/build_ltw'
           tar --exclude=.git -czf GL4Metal-Source.tar.gz -C Natives/build gl4metal-source
           tar --exclude=.git -czf TGLMT-Source.tar.gz -C Natives/build tglmt-source
+          tar --exclude=.git -czf GL4ES-ZL2-Source.tar.gz -C Natives/build gl4es-zl2-source
           cp "$NEKO_JIT_BUILD_DIR/StikJIT-Source.tar.gz" .
-          shasum -a 256 NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz TGLMT-Source.tar.gz StikJIT-Source.tar.gz > SOURCE-SHA256SUMS
+          shasum -a 256 NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz TGLMT-Source.tar.gz GL4ES-ZL2-Source.tar.gz StikJIT-Source.tar.gz > SOURCE-SHA256SUMS
 
       - name: Upload source
         uses: actions/upload-artifact@v5
@@ -153,6 +154,7 @@ jobs:
             NekoLauncher-Source.tar.gz
             GL4Metal-Source.tar.gz
             TGLMT-Source.tar.gz
+            GL4ES-ZL2-Source.tar.gz
             StikJIT-Source.tar.gz
             SOURCE-SHA256SUMS
           if-no-files-found: error
