@@ -25,3 +25,4 @@
 
 - CDN Java 8/17/21 của upstream trả HTTP 404. Nguồn mới là các runtime trong IPA Amethyst 2.1.3, được kiểm toàn bộ SHA-256 do GitHub Releases công bố. Chỉ trích ba cây runtime cần thiết, từ chối đường dẫn trùng, thoát thư mục hoặc symlink. Kiểm lại JVM arm64 và bản vá mirror mapping có sẵn trên 17/21. Java 25 vẫn dùng archive upstream đã pin. Kiểm trích xuất thành công cả ba runtime trên môi trường kiểm tra.
 - Linux Actions đã qua checkout sau khi sửa tên cờ sparse checkout. Thay gói Perl không có trên Ubuntu 26.04 bằng `perl` và kiểm thử lại.
+- Lượt Linux 51545049564 đã đến bước biên dịch native. Log xác định JavaLauncher thiếu `sys/mman.h` khi dùng SDK 16.5. Thêm header trực tiếp và bỏ sửa nguồn tạm từ workflow macOS.

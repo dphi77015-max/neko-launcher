@@ -319,8 +319,12 @@
     // TODO: Add caching mechanism for profile pictures
     NSURL *url = accountAvatarURL(selected);
     UIImage *placeholder = [UIImage imageNamed:@"DefaultAccount"];
-    [self.accountButton setImageForState:UIControlStateNormal withURL:url placeholderImage:placeholder];
-    [self.accountButton.imageView setImageWithURL:url placeholderImage:placeholder];
+    if (url) {
+        [self.accountButton setImageForState:UIControlStateNormal withURL:url placeholderImage:placeholder];
+    } else {
+        [self.accountButton cancelImageDownloadTaskForState:UIControlStateNormal];
+        [self.accountButton setImage:placeholder forState:UIControlStateNormal];
+    }
     [self.accountButton sizeToFit];
 
     // Update profiles and local version list if needed

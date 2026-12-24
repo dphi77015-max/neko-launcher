@@ -76,7 +76,14 @@
     }
 
     cell.imageView.contentMode = UIViewContentModeCenter;
-    [cell.imageView setImageWithURL:accountAvatarURL(selected) placeholderImage:[UIImage imageNamed:@"DefaultAccount"]];
+    NSURL *avatarURL = accountAvatarURL(selected);
+    UIImage *placeholder = [UIImage imageNamed:@"DefaultAccount"];
+    if (avatarURL) {
+        [cell.imageView setImageWithURL:avatarURL placeholderImage:placeholder];
+    } else {
+        [cell.imageView cancelImageDownloadTask];
+        cell.imageView.image = placeholder;
+    }
 
     return cell;
 }

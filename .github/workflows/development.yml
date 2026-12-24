@@ -86,11 +86,6 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          if [ -f Natives/JavaLauncher.m ] && ! grep -q '#import <mach/mach.h>' Natives/JavaLauncher.m; then
-            { echo '#import <mach/mach.h>'; cat Natives/JavaLauncher.m; } > Natives/JavaLauncher.m.tmp
-            mv Natives/JavaLauncher.m.tmp Natives/JavaLauncher.m
-          fi
-
           JDK_BASE_PATH="${{ steps.setup-java.outputs.path }}"
           export PATH="$JDK_BASE_PATH/bin:$PATH"
           export JAVA_HOME="$JDK_BASE_PATH"

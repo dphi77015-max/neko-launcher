@@ -24,7 +24,8 @@ static basic_render_window_t *nekoMetalContext(basic_render_window_t *share) {
 
 static void nekoMetalCurrent(basic_render_window_t *window) {
     currentBundle = NULL;
-    if (window && metalInit()) {
+    if (!metalMakeCurrent) return;
+    if (window && metalInit && metalInit()) {
         metalMakeCurrent(window->metalLayer);
         currentBundle = window;
     } else {
