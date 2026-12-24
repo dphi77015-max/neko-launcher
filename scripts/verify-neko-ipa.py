@@ -26,10 +26,16 @@ def arm64_load_commands(archive, path):
         raise ValueError(f"Incomplete Mach-O load commands: {path}")
 
 
-def verify_native_layout(archive, app, executable):
+def verify_native_layout(archive, app, executable, minimum_ios):
     commands = list(arm64_load_commands(archive, app + executable))
     if not any(kind == 0x1D for kind, _ in commands):
         raise ValueError("Application executable has no code signature")
+    components = [int(part) for part in minimum_ios.split(".")]
+    major, minor, patch = (components + [0, 0])[:3]
+    expected_version = (major << 16) | (minor << 8) | patch
+    if not any(kind == 0x32 and struct.unpack_from("<II", payload, 8) == (2, expected_version)
+               for kind, payload in commands):
+        raise ValueError(f"Executable deployment target does not match Info.plist iOS {minimum_ios}")
     expected_ids = {
         "libOSMesa26.dylib": "@rpath/libOSMesa26.dylib",
         "libNekoMobileGLMoltenVK.dylib": "@rpath/libNekoMobileGLMoltenVK.dylib",
@@ -124,7 +130,7 @@ def verify(filename):
             root = f"java_runtimes/java-{version}-openjdk/"
             if not any(name.startswith(root) and name.endswith("/libjvm.dylib") for name in contents):
                 raise ValueError(f"Missing JVM library for Java {version}")
-        verify_native_layout(archive, app, info["CFBundleExecutable"])
+        verify_native_layout(archive, app, info["CFBundleExecutable"], info["MinimumOSVersion"])
         verify_entitlements(archive, app + info["CFBundleExecutable"], Path(filename).suffix == ".tipa")
         bad_entry = archive.testzip()
         if bad_entry:

@@ -95,6 +95,7 @@ jobs:
           cp "${tipas[0]}" delivery/NekoLauncher-Full.tipa
           git rev-parse HEAD > delivery/COMMIT
           (cd delivery && sha256sum NekoLauncher-Full.ipa NekoLauncher-Full.tipa | tee SHA256SUMS)
+          stat -c '%s bytes %n' delivery/*pa
       - uses: actions/upload-artifact@v5
         with:
           name: NekoLauncher-Full-Linux
@@ -108,7 +109,7 @@ jobs:
           git archive --prefix=NekoLauncher/ --format=tar.gz -o source-delivery/NekoLauncher-Source.tar.gz HEAD -- . ':(exclude)Natives/build_dbg' ':(exclude)Natives/build_ltw'
           tar --exclude=.git -czf source-delivery/GL4Metal-Source.tar.gz -C Natives/build gl4metal-source
           cp delivery/COMMIT source-delivery/
-          (cd source-delivery && sha256sum NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz > SHA256SUMS)
+          (cd source-delivery && sha256sum NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz | tee SHA256SUMS)
       - uses: actions/upload-artifact@v5
         with:
           name: NekoLauncher-Source-Linux
