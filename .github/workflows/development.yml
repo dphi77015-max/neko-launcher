@@ -74,6 +74,7 @@ jobs:
     timeout-minutes: 90
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
     steps:
       - uses: actions/checkout@v5
         with:
@@ -84,6 +85,7 @@ jobs:
           distribution: zulu
           java-version: '8'
       - name: Check iOS SDK and install build tools
+        timeout-minutes: 12
         run: |
           sdk=$(xcrun --sdk iphoneos --show-sdk-version)
           if [ "${sdk%%.*}" -lt 26 ]; then
@@ -100,8 +102,29 @@ jobs:
           xcodebuild -version
           xcrun swiftc --version
           echo "SDKPATH=$(xcrun --sdk iphoneos --show-sdk-path)" >> "$GITHUB_ENV"
-          brew install make wget ldid meson ninja bison pkg-config
+          tools=()
+          command -v gmake >/dev/null || tools+=(make)
+          command -v wget >/dev/null || tools+=(wget)
+          command -v meson >/dev/null || tools+=(meson)
+          command -v ninja >/dev/null || tools+=(ninja)
+          command -v pkg-config >/dev/null || tools+=(pkg-config)
+          brew list --versions bison >/dev/null || tools+=(bison)
+          if [ "${#tools[@]}" -ne 0 ]; then
+            brew install "${tools[@]}"
+          fi
           echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
+          case "$(uname -m)" in
+            x86_64) ldid_sha=d15baf446b7908b202210f3d852e8ba794c6fba4d7f83fe55f9db89b2a2ff9f6 ;;
+            arm64) ldid_sha=99b8c3052c188184e259b9c512f8ceb7c40ca89e44c99bb96b38c4bd635ff4df ;;
+            *) exit 1 ;;
+          esac
+          mkdir -p "$RUNNER_TEMP/neko-tools"
+          curl --fail --location --retry 2 --max-time 120 \
+            "https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_macosx_$(uname -m)" \
+            -o "$RUNNER_TEMP/neko-tools/ldid"
+          printf '%s  %s\n' "$ldid_sha" "$RUNNER_TEMP/neko-tools/ldid" | shasum -a 256 -c -
+          chmod +x "$RUNNER_TEMP/neko-tools/ldid"
+          echo "$RUNNER_TEMP/neko-tools" >> "$GITHUB_PATH"
           python3 -m venv "$RUNNER_TEMP/neko-python"
           "$RUNNER_TEMP/neko-python/bin/pip" install mako pyyaml packaging
           echo "$RUNNER_TEMP/neko-python/bin" >> "$GITHUB_PATH"
