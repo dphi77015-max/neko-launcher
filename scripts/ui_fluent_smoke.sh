@@ -423,6 +423,8 @@ preview_mode() {
   local app="$OUT/AmeFluentPreview.app"
   mkdir -p "$app"
   cp "$OUT/AmeFluentPreview" "$app/AmeFluentPreview"
+  mkdir -p "$app/vi.lproj"
+  cp "$NATIVES/resources/vi.lproj/Localizable.strings" "$app/vi.lproj/Localizable.strings" || { FAIL=1; return; }
   cat > "$app/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -434,7 +436,7 @@ preview_mode() {
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>1.0.0</string>
   <key>CFBundleVersion</key><string>1</string>
-  <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+  <key>CFBundleDevelopmentRegion</key><string>vi</string>
   <key>MinimumOSVersion</key><string>14.0</string>
   <key>UILaunchScreen</key><dict/>
   <key>UIRequiresFullScreen</key><true/>
@@ -655,56 +657,31 @@ PLIST
   ame494_theme_restore "$device" com.prisma-devs.ame-fluent-preview
   echo "== 预览冒烟完成（bare 六页浅/深 12 张 + fui nav 镜像 2 张 + 展开态 1 张 + 真壳 1 张 = 16 张截图即视觉验收）=="
 
-  # ── ★Task417 iPad 仿真腿：真机用户是 iPad（IMG_0611/0612 = 1180×820pt
-  #    @2x 横屏），而既往冒烟只跑 iPhone 模拟器 = iPad 尺寸类从未被截图验证
-  #    ——本轮起 iPad 可用即跑（无可回退跳过，不阻塞门禁）：真壳折叠/展开 +
-  #    探针页 + 账户页（写实皮+帽层 3D）四张 iPad 尺寸图 = 尺寸类对勘证据链──
-  local ipad_udid=""
-  # ★Task418-r2/r3/r4 iPad Wide 现造：iPad sim 默认 Stage Manager 窗口化
-  #   （三轮 480×320 实锤，与 runtime 无关）→ devicetype 动态探测（r3 硬编码
-  #   12.9-inch-6th-gen 在 Xcode 26 清单缺席 = create 静默失败实锤）+ stderr
-  #   落盘存证；仍失败回落选型器（26 窗口化腿仍出图但不覆盖宽幅）。
-  local ame418_dt=""
-  ame418_dt="$(xcrun simctl list devicetypes 2>/dev/null | grep -oE 'com\.apple\.CoreSimulator\.SimDeviceType\.iPad-Pro-[A-Za-z0-9-]+' | head -1 || true)"
-  if [[ -z "${ame418_dt:-}" ]]; then
-    ame418_dt="$(xcrun simctl list devicetypes 2>/dev/null | grep -oE 'com\.apple\.CoreSimulator\.SimDeviceType\.iPad-Air-[A-Za-z0-9-]+' | head -1 || true)"
-  fi
-  local ame418_ipad_created=0
-  if [[ -n "${ame418_dt:-}" ]]; then
-    # ★r5：create 失败时错误文本打在 stdout（r4 实锤被当 UDID 用）→ 输出
-    #   必过 UUID 校验才收；M4 系优先（M5/16GB 不兼容 iOS 18.6 = r4 实锤）
-    local ame418_dt_try=""
-    for ame418_dt_try in iPad-Pro-13-inch-M4 iPad-Pro-11-inch-M4 iPad-Pro-12-9-inch-6th-generation iPad-Pro-11-inch-4th-generation iPad-Air-11-inch-M2 iPad-Air-5th-generation; do
-      ipad_udid="$(xcrun simctl create "Ame418 iPad Wide" \
-          "com.apple.CoreSimulator.SimDeviceType.${ame418_dt_try}" \
-          "com.apple.CoreSimulator.SimRuntime.iOS-18-6" 2>"$OUT/ame418_ipad_create.log" || true)"
-      if [[ "${ipad_udid:-}" =~ ^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$ ]]; then
-        ame418_ipad_created=1
-        echo "  iPad Wide created: $ipad_udid ($ame418_dt_try)"
-        break
+  # Prefer an installed iPad and use the simulator's available runtime if one
+  # has to be created. Runner images can change the installed iOS version.
+  local ipad_udid ipad_type ipad_created=0
+  ipad_udid="$(xcrun simctl list devices available | awk '/iPad/ { print; exit }' | grep -oE '[0-9A-Fa-f-]{36}' || true)"
+  if [[ -z "$ipad_udid" ]]; then
+    ipad_type="$(xcrun simctl list devicetypes | grep -oE 'com\.apple\.CoreSimulator\.SimDeviceType\.iPad-(Pro|Air)-[A-Za-z0-9-]+' | head -1 || true)"
+    if [[ -n "$ipad_type" ]]; then
+      ipad_udid="$(xcrun simctl create 'Neko iPad Smoke' "$ipad_type" 2>"$OUT/ipad-create.log" || true)"
+      if [[ "$ipad_udid" =~ ^[0-9A-Fa-f-]{36}$ ]]; then
+        ipad_created=1
+      else
+        ipad_udid=""
       fi
-      ipad_udid=""
-    done
-    [[ "$ame418_ipad_created" != "1" ]] && echo "  ⚠ iPad Wide 创建失败（所有 devicetype 候选，末错: $(head -c 160 "$OUT/ame418_ipad_create.log" 2>/dev/null || true)）"
-  fi
-  if [[ -z "${ipad_udid:-}" ]]; then
-  ipad_udid="$(xcrun simctl list devices available 2>/dev/null | awk '
-    /^--/ { rt=$0; next }
-    /iPad/ {
-      if (match($0, /[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}/)) {
-        udid = substr($0, RSTART, RLENGTH)
-        if (rt ~ /-- iOS 1[0-8]/ && !found) { print udid; found = 1; exit }
-        if (alt == "" && rt !~ /-- iOS 26/) alt = udid
-      }
-    }
-    END { if (!found && alt != "") print alt }
-  ' | head -1)"
+    fi
   fi
   if [[ -n "${ipad_udid:-}" ]]; then
     echo "== iPad leg (UDID: ${ipad_udid}) =="   # ★Task417-r4：纯 ASCII 边界（macOS bash 3.2 多字节名吞并雷：${var}）全角）中被吞入变量名 = unbound 假象）
     xcrun simctl boot "$ipad_udid" 2>/dev/null || true
     xcrun simctl bootstatus "$ipad_udid" -b >/dev/null 2>&1 || true
-    xcrun simctl install "$ipad_udid" "$app" || { echo "✗ iPad 安装失败（iPad 腿跳过，不阻塞）"; xcrun simctl delete "$ipad_udid" 2>/dev/null || true; return; }
+    if ! xcrun simctl install "$ipad_udid" "$app"; then
+      echo "iPad preview installation failed"
+      [[ "$ipad_created" == 1 ]] && xcrun simctl delete "$ipad_udid" 2>/dev/null || true
+      FAIL=1
+      return
+    fi
     # ★Task494：iPad 腿同样注入（另一设备另一容器，须单独写入；截图随
     #   泡泡糖预设出图）
     ame494_theme_inject "$ipad_udid" com.prisma-devs.ame-fluent-preview
@@ -716,18 +693,21 @@ PLIST
       local ip_name="${ip%%:*}"
       local ip_args="${ip#*:}"
       xcrun simctl terminate "$ipad_udid" com.prisma-devs.ame-fluent-preview >/dev/null 2>&1 || true
-      # ★Task418：console-pty 直捕（[Ame418] 帧诊断/scene bounds/[ZL2SkinPreview]
-      #   装配读数落盘 = 截图+数值双证；Task417-r5 真壳腿判例同款）
-      xcrun simctl launch --console-pty "$ipad_udid" com.prisma-devs.ame-fluent-preview -zl2page $ip_args > "$OUT/console-ipad-$ip_name.log" 2>&1 &
-      local ame418_ptypid=$!   # ★Task418-r2：pty 后台进程截后必 kill（r1 实锤：四条 pty 悬挂持住 job → 25min 墙钟 cancelled，脚本本体其实全 success）
+      if ! xcrun simctl launch "$ipad_udid" com.prisma-devs.ame-fluent-preview -zl2page $ip_args \
+            > "$OUT/console-ipad-$ip_name.log" 2>&1; then
+        cat "$OUT/console-ipad-$ip_name.log"
+        FAIL=1
+        continue
+      fi
       sleep 5
       xcrun simctl ui "$ipad_udid" appearance dark >/dev/null 2>&1 || true
       sleep 2
-      xcrun simctl io "$ipad_udid" screenshot "$OUT/ame-zl2-$ip_name-ipad-dark.png" >/dev/null 2>&1 \
-        && ame418_orient_landscape "$OUT/ame-zl2-$ip_name-ipad-dark.png" \
-        && echo "  ✓ 截图[ipad/$ip_name]: $OUT/ame-zl2-$ip_name-ipad-dark.png"   # ★Task418 固定 -r 270 退役（自动正向：真横屏 canvas 不动/竖 canvas 转正）
-      kill "$ame418_ptypid" 2>/dev/null || true
-      wait "$ame418_ptypid" 2>/dev/null || true
+      local screenshot="$OUT/ame-zl2-$ip_name-ipad-dark.png"
+      if xcrun simctl io "$ipad_udid" screenshot "$screenshot" && [[ -s "$screenshot" ]]; then
+        ame418_orient_landscape "$screenshot"
+      else
+        FAIL=1
+      fi
     done
     # ★Task494：iPad 腿毕还原（删注入键；现造设备随后 delete，预置设备保持洁净）
     ame494_theme_restore "$ipad_udid" com.prisma-devs.ame-fluent-preview
@@ -736,11 +716,12 @@ PLIST
     xcrun simctl shutdown "$ipad_udid" >/dev/null 2>&1 || true
     # ★Task418-r3：本轮现造的设备用毕即删（runner 不留残骸；选型器路径的
     #   预置设备不动）
-    if [[ "$ame418_ipad_created" == "1" ]]; then
+    if [[ "$ipad_created" == 1 ]]; then
       xcrun simctl delete "$ipad_udid" >/dev/null 2>&1 || true
     fi
   else
-    echo "  ⚠ 无可用 iPad 模拟器（iPad 腿跳过）"
+    echo "No available iPad simulator"
+    FAIL=1
   fi
 }
 

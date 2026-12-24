@@ -134,8 +134,8 @@ NSString *localize(NSString *key, NSString *comment) {
     NSDictionary *table = @{@"i18n_str_412": @"启动游戏",
                             @"i18n_str_434": @"下载中",
                             @"i18n_str_435": @"登录并启动"};
-    NSString *hit = table[key];
-    return hit ?: (comment ?: key);
+    NSString *fallback = table[key] ?: comment ?: key;
+    return [NSBundle.mainBundle localizedStringForKey:key value:fallback table:nil];
 }
 
 // BaseAuthenticator 桩（★Task415b 最小真语义）：旧桩 +current 恒 nil = 预览
