@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Cross-builds the JIT app extension and StikJIT on Linux (no Xcode).
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+output=${1:?Expected output directory}
+sdk=${2:?Expected iPhoneOS SDK path}
+swiftbin=${3:?Expected Swift toolchain bin directory}
+mkdir -p "$output"
+output=$(cd "$output" && pwd)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+stik=$work/stikjit
+revision=b3e01a30ded4cd0b27cf1b6bd42f123bbdf49c3a
+git init -q "$stik"
+git -C "$stik" fetch --depth=1 https://github.com/StikDebug/StikJIT.git "$revision"
+git -C "$stik" checkout -q --detach FETCH_HEAD
+test "$(git -C "$stik" rev-parse HEAD)" = "$revision"
+
+framework=$output/Frameworks/StikJIT.framework
+appex=$output/PlugIns/NekoJITHelper.appex
+mkdir -p "$framework" "$appex" "$work/modules"
+target=arm64-apple-ios17.4
+swift=("$swiftbin/swiftc" -target "$target" -sdk "$sdk" -O -wmo -parse-as-library
+    -swift-version 5 -runtime-compatibility-version none -module-cache-path "$work/cache")
+link=("$swiftbin/clang" -target "$target" -isysroot "$sdk" -fuse-ld=lld
+    -L"$sdk/usr/lib/swift" -framework Foundation -framework JavaScriptCore
+    -framework Network -framework Security -framework CFNetwork
+    -framework SystemConfiguration -framework IOKit)
+
+"${swift[@]}" -module-name StikJIT -application-extension \
+    -I "$stik/idevice" -I "$stik/iokit" -Xcc -I"$stik/idevice" -Xcc -I"$stik/iokit" \
+    -emit-module -emit-module-path "$work/modules/StikJIT.swiftmodule" \
+    -emit-object -o "$work/StikJIT.o" "$stik"/Sources/*.swift
+"${link[@]}" -dynamiclib -fapplication-extension "$work/StikJIT.o" \
+    -L"$stik/idevice" -Wl,-hidden-lidevice_ffi -Wl,-dead_strip \
+    -install_name @rpath/StikJIT.framework/StikJIT -o "$framework/StikJIT"
+cp "$stik"/Scripts/*.js "$framework/"
+
+helper=$root/tools/NekoJITHelper
+"${swift[@]}" -module-name NekoJITHelper -application-extension \
+    -I "$work/modules" -I "$stik/idevice" -I "$stik/iokit" \
+    -Xcc -I"$stik/idevice" -Xcc -I"$stik/iokit" \
+    -emit-object -o "$work/helper.o" "$helper"/Sources/*.swift
+"${link[@]}" -fapplication-extension "$work/helper.o" "$framework/StikJIT" \
+    -Wl,-e,_NSExtensionMain -Wl,-rpath,@executable_path/../../Frameworks \
+    -Wl,-dead_strip -o "$appex/NekoJITHelper"
+
+python3 - "$helper/Info.plist" "$appex/Info.plist" "$framework/Info.plist" <<'PY'
+import plistlib, sys
+with open(sys.argv[1], "rb") as f:
+    info = plistlib.load(f)
+info.update(CFBundleDevelopmentRegion="en", CFBundleExecutable="NekoJITHelper",
+            CFBundleIdentifier="io.github.dphi77015max.neko.JITHelper",
+            CFBundleName="NekoJITHelper", CFBundleSupportedPlatforms=["iPhoneOS"])
+with open(sys.argv[2], "wb") as f:
+    plistlib.dump(info, f)
+with open(sys.argv[3], "wb") as f:
+    plistlib.dump(dict(CFBundleExecutable="StikJIT", CFBundleIdentifier="com.stik.StikJIT",
+        CFBundleName="StikJIT", CFBundlePackageType="FMWK", CFBundleShortVersionString="2.0.1",
+        CFBundleVersion="12", CFBundleInfoDictionaryVersion="6.0",
+        CFBundleSupportedPlatforms=["iPhoneOS"], MinimumOSVersion="17.4"), f)
+PY
+
+cp "$stik/LICENSE" "$output/LICENSE-StikJIT"
+llvm-lipo-18 "$appex/NekoJITHelper" -verify_arch arm64
+llvm-lipo-18 "$framework/StikJIT" -verify_arch arm64
+git -C "$stik" archive --prefix=StikJIT/ --format=tar.gz -o "$output/StikJIT-Source.tar.gz" HEAD

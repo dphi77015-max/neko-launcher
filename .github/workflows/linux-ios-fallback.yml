@@ -8,7 +8,7 @@ on:
         description: Build the launcher or validate a native renderer
         type: choice
         default: launcher
-        options: [launcher, tglmt, gl4es-zl2]
+        options: [launcher, tglmt, gl4es-zl2, jit]
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
@@ -16,11 +16,13 @@ permissions:
   contents: read
 jobs:
   jit-helper:
-    if: inputs.component == 'launcher'
+    if: inputs.component == 'launcher' || inputs.component == 'jit'
     uses: ./.github/workflows/jit-helper.yml
+    with:
+      runner: ubuntu-24.04
   build:
     needs: jit-helper
-    if: ${{ always() && (inputs.component != 'launcher' || needs.jit-helper.result == 'success') }}
+    if: ${{ always() && inputs.component != 'jit' && (inputs.component != 'launcher' || needs.jit-helper.result == 'success') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
