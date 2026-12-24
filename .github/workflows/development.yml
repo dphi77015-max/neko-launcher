@@ -96,6 +96,13 @@ jobs:
           gmake -j"$(sysctl -n hw.ncpu)" dsym package PLATFORM=2 TROLLSTORE_JIT_ENT=1 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
             2> >(grep -v "vtool warning: code signature will be invalid" >&2)
 
+      - name: Verify full Neko IPA
+        run: |
+          shopt -s nullglob
+          ipas=(artifacts/io.github.dphi77015max.neko-*-ios.ipa)
+          test "${#ipas[@]}" -eq 1
+          python3 scripts/verify-neko-ipa.py "${ipas[0]}"
+
       - name: List artifacts
         if: always()
         run: ls -la artifacts/ || true
@@ -121,7 +128,6 @@ jobs:
           compression-level: 0
 
       - name: Upload regular IPA (full)
-        if: always()
         uses: actions/upload-artifact@v5
         with:
           name: neko-launcher-ios
