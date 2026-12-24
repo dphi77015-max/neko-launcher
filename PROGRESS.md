@@ -51,3 +51,5 @@
 
 - Đã nối TinyGL4ANGLE Metal, cặp EGL/GLES riêng và kiểm install name từ Witch pre-release. Đã viết luồng JIT trên Amethyst dùng extension Swift của Witch, StikJIT 2.0.1 build từ mã nguồn, nhập tệp trong Cài đặt, lưu riêng có bảo vệ và chạy khi Play nếu đủ điều kiện. Đã thêm kiểm tra CS_DEBUGGED và tình trạng debugger cho đường mirror mapping, timeout, hủy và nút bật thủ công.
 - Workflow đóng gói yêu cầu helper Swift là artifact cùng commit. Lượt Ubuntu có thể dùng helper đã biên dịch từ job macOS và vẫn thực hiện cross-build phần launcher. Trình verify kiểm app extension, framework, bundle ID, version, arm64 và chữ ký. Chỉ thử riêng helper trước, chưa chạy đóng gói cuối.
+- Đã thêm TGLMT từ mã nguồn ghim commit, với patch present RGBA → BGRA cho CAMetalLayer. Đường chọn renderer kiểm GPU Apple family 4, loại game Java 8, kiểm dependency và shader compiler đi kèm. Đã kiểm patch áp được trên đúng file upstream.
+- GitHub trả HTTP 404 khi dispatch tên workflow helper mới từ nhánh chưa merge. Thêm thao tác kiểm riêng helper dưới workflow development đã được đăng ký và thao tác compile riêng TGLMT dưới workflow Ubuntu. Hai thao tác này không đóng gói IPA.

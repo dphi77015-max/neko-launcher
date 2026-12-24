@@ -136,6 +136,7 @@ NSString* getSelectedJavaHome(NSString* defaultJRETag, int minVersion) {
 }
 
 #import "NekoRendererCatalog.h"
+#import <Metal/Metal.h>
 
 #pragma mark Renderer
 NSArray* getRendererKeys(BOOL containsDefault) {
@@ -174,6 +175,10 @@ BOOL isRendererAvailable(NSString *renderer, int requiredJavaVersion) {
     NSMutableArray<NSString *> *required = [NSMutableArray arrayWithObject:renderer];
     if ([renderer isEqualToString:@ RENDERER_NAME_LTW]) {
         [required addObject:@ RENDERER_NAME_MTL_ANGLE];
+    } else if ([renderer isEqualToString:@ RENDERER_NAME_TGLMT]) {
+        if (requiredJavaVersion > 0 && requiredJavaVersion < 16) return NO;
+        id<MTLDevice> device = MTLCreateSystemDefaultDevice();
+        if (![device supportsFamily:MTLGPUFamilyApple4]) return NO;
     } else if (angleMetal) {
         NSOperatingSystemVersion minimum = {16, 0, 0};
         if (![NSProcessInfo.processInfo isOperatingSystemAtLeastVersion:minimum]) return NO;

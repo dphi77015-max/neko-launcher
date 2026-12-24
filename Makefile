@@ -322,7 +322,11 @@ dep_gl4metal:
 	mkdir -p "$(WORKINGDIR)"
 	bash "$(SOURCEDIR)/scripts/build-gl4metal.sh" "$(WORKINGDIR)" "$(SDKPATH)"
 
-payload: native dep_mg java jre assets dep_gl4metal
+dep_tglmt:
+	mkdir -p "$(WORKINGDIR)"
+	bash "$(SOURCEDIR)/scripts/build-tglmt.sh" "$(WORKINGDIR)" "$(SDKPATH)" "$(JOBS)"
+
+payload: native dep_mg java jre assets dep_gl4metal dep_tglmt
 	echo '[Neko Launcher v$(VERSION)] payload - start'
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/NekoLauncher.app/Frameworks)
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/NekoLauncher.app/libs)
@@ -337,6 +341,9 @@ payload: native dep_mg java jre assets dep_gl4metal
 	bash "$(SOURCEDIR)/scripts/stage-witch-mobilegl.sh" "$(WORKINGDIR)/NekoLauncher.app/Frameworks"
 	cp "$(SOURCEDIR)/renderer-sources/LICENSE-Witch" "$(WORKINGDIR)/NekoLauncher.app/LICENSE-Witch"
 	cp "$(SOURCEDIR)/renderer-sources/LICENSE-ANGLE" "$(WORKINGDIR)/NekoLauncher.app/LICENSE-ANGLE"
+	cp "$(WORKINGDIR)/tglmt-source/LICENSE" "$(WORKINGDIR)/NekoLauncher.app/LICENSE-TGLMT"
+	cp "$(WORKINGDIR)/tglmt-source/third_party/glslang/LICENSE.txt" "$(WORKINGDIR)/NekoLauncher.app/LICENSE-TGLMT-glslang"
+	cp "$(WORKINGDIR)/tglmt-source/third_party/SPIRV-Cross/LICENSE" "$(WORKINGDIR)/NekoLauncher.app/LICENSE-TGLMT-SPIRV-Cross"
 	cp -R $(SOURCEDIR)/JavaApp/libs/others/* $(WORKINGDIR)/NekoLauncher.app/libs/ || exit 1
 	mkdir -p "$(WORKINGDIR)/NekoLauncher.app/libs/lwjgl"
 	for jar in "$(SOURCEDIR)"/JavaApp/build/*.jar; do \

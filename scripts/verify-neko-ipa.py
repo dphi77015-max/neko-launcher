@@ -42,6 +42,7 @@ def verify_native_layout(archive, app, executable, minimum_ios):
         "libtinygl4angle_metal.dylib": "@rpath/libtinygl4angle_metal.dylib",
         "libEGL_angle_metal.dylib": "@rpath/libEGL_angle_metal.dylib",
         "libGLESv2_angle_metal.dylib": "@rpath/libGLESv2_angle_metal.dylib",
+        "libtglmt.dylib": "@rpath/libtglmt.dylib",
     }
     renderers = [*expected_ids, "libMobileGL.dylib", "libgl4metal.dylib", "libvulkan.1.dylib"]
     for library in renderers:
@@ -135,7 +136,8 @@ def verify(filename):
         contents = {name[len(app):] for name in names if name.startswith(app)}
         required = {
             info["CFBundleExecutable"], "LICENSE", "libs/lwjgl/lwjgl.jar",
-            "LICENSE-ANGLE", "LICENSE-StikJIT",
+            "LICENSE-ANGLE", "LICENSE-StikJIT", "LICENSE-TGLMT", "LICENSE-TGLMT-glslang",
+            "LICENSE-TGLMT-SPIRV-Cross",
             "en.lproj/Localizable.strings",
             "Assets.car", "AppIcon-Light60x60@2x.png", "AppIcon-Light76x76@2x~ipad.png",
             "Base.lproj/LaunchScreen.storyboardc/Info.plist",

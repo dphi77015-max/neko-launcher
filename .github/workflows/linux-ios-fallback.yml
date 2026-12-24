@@ -3,6 +3,12 @@ on:
   push:
     branches: [neko-amethyst-20261224]
   workflow_dispatch:
+    inputs:
+      component:
+        description: Build the launcher or test TGLMT by itself
+        type: choice
+        default: launcher
+        options: [launcher, tglmt]
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
@@ -10,9 +16,11 @@ permissions:
   contents: read
 jobs:
   jit-helper:
+    if: inputs.component != 'tglmt'
     uses: ./.github/workflows/jit-helper.yml
   build:
     needs: jit-helper
+    if: ${{ always() && (inputs.component == 'tglmt' || needs.jit-helper.result == 'success') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
@@ -24,14 +32,17 @@ jobs:
             !/Natives/build_dbg/
             !/Natives/build_ltw/
       - uses: actions/setup-java@v5
+        if: inputs.component != 'tglmt'
         with:
           distribution: zulu
           java-version: '8'
       - uses: actions/download-artifact@v5
+        if: inputs.component != 'tglmt'
         with:
           name: NekoJITHelper-arm64
           path: ${{ runner.temp }}/jit-artifact
       - name: Stage the Swift helper built for this commit
+        if: inputs.component != 'tglmt'
         run: |
           cd "$RUNNER_TEMP/jit-artifact"
           sha256sum -c NekoJITHelper-SHA256SUMS
@@ -78,6 +89,7 @@ jobs:
           echo "SDKPATH=$sdk_repo/iPhoneOS16.5.sdk" >> "$GITHUB_ENV"
 
       - name: Build full iPhoneOS IPA and TrollStore archive
+        if: inputs.component != 'tglmt'
         shell: bash
         run: |
           export CC="clang --target=arm64-apple-ios16.0"
@@ -94,9 +106,19 @@ jobs:
           unlink Natives/build/libawt_headless.dylib
           mkdir -p Natives/build/NekoLauncher.app/{Base.lproj,Frameworks}
           make -o native -o dep_mg package PLATFORM=2 JOBS=2
-          make -o native -o dep_mg -o java -o jre -o assets -o dep_gl4metal package PLATFORM=2 JOBS=2 TROLLSTORE_JIT_ENT=1
+          make -o native -o dep_mg -o java -o jre -o assets -o dep_gl4metal -o dep_tglmt package PLATFORM=2 JOBS=2 TROLLSTORE_JIT_ENT=1
+
+      - name: Compile and inspect TGLMT alone
+        if: inputs.component == 'tglmt'
+        run: |
+          export CC="clang --target=arm64-apple-ios16.0"
+          export CXX="clang++ --target=arm64-apple-ios16.0"
+          export LDFLAGS="-fuse-ld=lld -Wl,-syslibroot,$SDKPATH"
+          bash scripts/build-tglmt.sh "$RUNNER_TEMP/neko-tglmt" "$SDKPATH" 2
+          llvm-nm --defined-only "$RUNNER_TEMP/neko-tglmt/libtglmt.dylib" | grep -E ' _TGLMT_(CreateWindow|SwapBuffers)$'
 
       - name: Verify and prepare delivery archive
+        if: inputs.component != 'tglmt'
         run: |
           shopt -s nullglob
           ipas=(artifacts/io.github.dphi77015max.neko-*-ios.ipa)
@@ -112,6 +134,7 @@ jobs:
           (cd delivery && sha256sum NekoLauncher-Full.ipa NekoLauncher-Full.tipa | tee SHA256SUMS)
           stat -c '%s bytes %n' delivery/*pa
       - uses: actions/upload-artifact@v5
+        if: inputs.component != 'tglmt'
         with:
           name: NekoLauncher-Full-Linux
           path: delivery/
@@ -119,14 +142,17 @@ jobs:
           compression-level: 0
 
       - name: Package source at the build commit
+        if: inputs.component != 'tglmt'
         run: |
           mkdir source-delivery
           git archive --prefix=NekoLauncher/ --format=tar.gz -o source-delivery/NekoLauncher-Source.tar.gz HEAD -- . ':(exclude)Natives/build_dbg' ':(exclude)Natives/build_ltw'
           tar --exclude=.git -czf source-delivery/GL4Metal-Source.tar.gz -C Natives/build gl4metal-source
+          tar --exclude=.git -czf source-delivery/TGLMT-Source.tar.gz -C Natives/build tglmt-source
           cp delivery/COMMIT source-delivery/
           cp "$NEKO_JIT_BUILD_DIR/StikJIT-Source.tar.gz" source-delivery/
-          (cd source-delivery && sha256sum NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz StikJIT-Source.tar.gz | tee SHA256SUMS)
+          (cd source-delivery && sha256sum NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz TGLMT-Source.tar.gz StikJIT-Source.tar.gz | tee SHA256SUMS)
       - uses: actions/upload-artifact@v5
+        if: inputs.component != 'tglmt'
         with:
           name: NekoLauncher-Source-Linux
           path: source-delivery/

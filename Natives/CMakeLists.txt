@@ -263,6 +263,7 @@ target_link_libraries(NekoLauncher
   "-framework CoreMotion"
   "-framework GameController"
   "-framework IOKit"
+  "-framework Metal"
   "-framework QuartzCore"
   "-framework Security"
   "-framework UIKit"

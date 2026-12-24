@@ -8,6 +8,11 @@ on:
     branches: ['Amethyst-iOS-J25Exp', 'main', 'neko-prisma', 'neko-amethyst-20261224']
   workflow_dispatch:
     inputs:
+      component:
+        description: Build the launcher or test the Swift helper by itself
+        type: choice
+        default: launcher
+        options: [launcher, jit]
       runner:
         description: macOS build host
         type: choice
@@ -23,7 +28,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check-jit:
+    if: inputs.component == 'jit'
+    uses: ./.github/workflows/jit-helper.yml
+    with:
+      runner: ${{ inputs.runner }}
   build:
+    if: inputs.component != 'jit'
     name: Development build
     runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 45
@@ -130,8 +141,9 @@ jobs:
         run: |
           git archive --prefix=NekoLauncher/ --format=tar.gz -o NekoLauncher-Source.tar.gz HEAD -- . ':(exclude)Natives/build_dbg' ':(exclude)Natives/build_ltw'
           tar --exclude=.git -czf GL4Metal-Source.tar.gz -C Natives/build gl4metal-source
+          tar --exclude=.git -czf TGLMT-Source.tar.gz -C Natives/build tglmt-source
           cp "$NEKO_JIT_BUILD_DIR/StikJIT-Source.tar.gz" .
-          shasum -a 256 NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz StikJIT-Source.tar.gz > SOURCE-SHA256SUMS
+          shasum -a 256 NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz TGLMT-Source.tar.gz StikJIT-Source.tar.gz > SOURCE-SHA256SUMS
 
       - name: Upload source
         uses: actions/upload-artifact@v5
@@ -140,6 +152,7 @@ jobs:
           path: |
             NekoLauncher-Source.tar.gz
             GL4Metal-Source.tar.gz
+            TGLMT-Source.tar.gz
             StikJIT-Source.tar.gz
             SOURCE-SHA256SUMS
           if-no-files-found: error

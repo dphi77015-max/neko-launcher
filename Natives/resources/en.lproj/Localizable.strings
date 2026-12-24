@@ -413,6 +413,7 @@
 "preference.title.renderer.gl4metal" = "GL4Metal (OpenGL 3.3, Java 25 unavailable)";
 "preference.title.renderer.mobilegl" = "MobileGL (Direct Vulkan)";
 "preference.title.renderer.angle_metal" = "TinyGL4ANGLE (Metal)";
+"preference.title.renderer.tglmt" = "TGLMT (OpenGL 4.6 on Metal)";
 "renderer.angle.restart_required" = "Another ANGLE backend is loaded. Restart Neko Launcher before choosing ANGLE Metal.";
 "renderer.angle.load_failed" = "Neko Launcher could not load ANGLE Metal. Restart the launcher and select another renderer.";
 "preference.title.jit" = "JIT settings";
