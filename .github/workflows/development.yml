@@ -104,10 +104,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/fetch-ci-jres.sh "$RUNNER_TEMP/neko-jre-archives" depends
+      - name: Build native JNA for iPhoneOS
+        run: |
+          bash scripts/build-ci-jna.sh "$RUNNER_TEMP/libjnidispatch.dylib" \
+            "$RUNNER_TEMP/neko-jna" "$GITHUB_WORKSPACE/delivery/JNA-5.13.0-Source.tar.gz"
       - name: Build unslimmed iOS package
         run: |
           set -o pipefail
           gmake -j2 JOBS=2 package PLATFORM=2 BOOTJDK="$JAVA_HOME/bin" SLIMMED=0 SLIMMED_ONLY=0 \
+            JNA_DISPATCH="$RUNNER_TEMP/libjnidispatch.dylib" \
             2>&1 | tee "$RUNNER_TEMP/neko-build.log"
       - name: Verify packaged IPA
         run: |
@@ -115,7 +120,7 @@ jobs:
           mv artifacts/io.github.dphi77015max.neko-*-ios.ipa delivery/NekoLauncher-Full.ipa
           python3 scripts/verify-full-ipa.py delivery/NekoLauncher-Full.ipa
           git rev-parse HEAD > delivery/COMMIT
-          (cd delivery && shasum -a 256 NekoLauncher-Full.ipa NekoLauncher-Source.tar.gz > SHA256SUMS)
+          (cd delivery && shasum -a 256 NekoLauncher-Full.ipa *-Source.tar.gz > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: NekoLauncher-Full

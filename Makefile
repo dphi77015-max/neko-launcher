@@ -1021,6 +1021,9 @@ payload: native dep_mg java jre assets dep_shader_shims dep_openal_shim dep_mith
 	# ZL2 经典版 gl4es（libgl4eszl2.dylib，dep_gl4eszl2 目标）从源码构建，
 	# 构建期即带 Task208 三件套，无需任何 post-build 二进制补丁。
 	cp $(WORKINGDIR)/*.dylib $(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/ || exit 1
+	if [ -n "$(JNA_DISPATCH)" ]; then \
+		cp "$(JNA_DISPATCH)" $(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/libjnidispatch.dylib || exit 1; \
+	fi
 	# spirv-cross 软链接（防御性兜底）：若 MobileGlues 构建产出 libspirv-cross-c-shared.0.dylib，
 	# 创建 libspirv-cross.dylib 软链接，兼容按 macOS 默认名加载的 native 代码。
 	if [ -f "$(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/libspirv-cross-c-shared.0.dylib" ] && [ ! -f "$(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/libspirv-cross.dylib" ]; then \

@@ -5097,11 +5097,10 @@ int launchJVM(NSString *accountId, id launchTarget, int width, int height, int m
     // ============================================================================
     // JNA 加载路径
     // ============================================================================
-    // JNA 5.13.0 的 darwin-aarch64 libjnidispatch 从 JAR 中提取后能正常加载。
-    // Tools.java / MinecraftResourceUtils.m 已强制将 JNA 替换为 5.13.0
-    // （MC 26.3+ 要求的 5.17.0 在 iOS 上会导致 native crash）。
-    // 保留 boot.library.path 以便未来内置 iOS arm64 版 libjnidispatch。
+    // Load the matching iPhoneOS JNA dispatch library from the signed bundle.
     PUSH_MARGV_FORMAT(@"-Djna.boot.library.path=%@", frameworksPath);
+    PUSH_MARGV_LITERAL("-Djna.nosys=true");
+    PUSH_MARGV_LITERAL("-Djna.noclasspath=true");
 
     // ============================================================================
     // 帧率解锁第四层：JVM 系统属性

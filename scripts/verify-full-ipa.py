@@ -40,7 +40,7 @@ def verify(ipa, directory):
         "libmobileglues.dylib", "libltw.dylib", "libOSMesa.8.dylib",
         "libMoltenVK.dylib", "libPrismaJITCoordinator.dylib",
         "libEGL.framework/libEGL", "libGLESv2.framework/libGLESv2",
-        "liblwjgl.dylib", "libSDL3.dylib",
+        "liblwjgl.dylib", "libSDL3.dylib", "libjnidispatch.dylib",
     ]
     binaries = [executable, helper / helper_info["CFBundleExecutable"], helper / "PrismaJITDirect"]
     binaries += [app / "Frameworks" / binary for binary in framework_binaries]

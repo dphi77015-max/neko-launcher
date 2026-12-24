@@ -44,3 +44,4 @@
 - Bỏ hai đường thay đổi xác thực thư viện và việc sửa platform/chữ ký Mach-O lúc nạp. Renderer, JVM và mod đi qua `dlopen` của iOS. Renderer có thể dùng đường dự phòng sẵn có khi loader từ chối plugin.
 - Bản IPA thử nghiệm dùng chữ ký ad hoc. Cấu hình sideload giữ quyền debug phát triển và bỏ entitlement riêng của hệ thống/TrollStore. Để cài trên iPhone thường, cần ký lại toàn bộ executable và thư viện với provisioning profile hợp lệ.
 - Chuyển job build và UI sang macOS Intel, loại runner đã nhận job trước đó.
+- Bổ sung build native JNA 5.13.0 cho iPhoneOS arm64 từ commit đã pin của dự án JNA, theo công thức trong [Amethyst-iOS-MyRemastered PR #178](https://github.com/herbrine8403/Amethyst-iOS-MyRemastered/pull/178). Đưa mã nguồn JNA/libffi theo artifact và cấu hình JVM nạp thư viện từ bundle.
