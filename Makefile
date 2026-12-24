@@ -136,8 +136,10 @@ METHOD_DIRCHECK   = \
 # TODO: Change Info.plist for visionOS 1.0
 METHOD_CHANGE_PLAT = \
 	if [ '$(1)' != '11' ] && [ '$(1)' != '12' ]; then \
-		vtool -arch arm64 -set-build-version $(1) 14.0 16.0 -replace -output $(2) $(2); \
-		ldid -S -M $(2); \
+		if [ '$(1)' != '2' ] || ! vtool -arch arm64 -show-build "$(2)" | awk '$$1 == "platform" && $$2 == "IOS" { ios=1 } END { exit !ios }'; then \
+			vtool -arch arm64 -set-build-version $(1) 14.0 16.0 -replace -output "$(2)" "$(2)" || exit 1; \
+			ldid -S -M "$(2)" || exit 1; \
+		fi; \
 	else \
 		vtool -arch arm64 -set-build-version $(1) 1.0 1.0 -replace -output $(2) $(2); \
 	fi \
@@ -287,7 +289,7 @@ java:
 jre: native
 	echo '[Neko Launcher v$(VERSION)] jre - start'
 	mkdir -p $(SOURCEDIR)/depends
-	cd $(SOURCEDIR)/depends; \
+	set -e; cd $(SOURCEDIR)/depends; \
 	$(call METHOD_JAVA_UNPACK,8,'https://crystall1ne.dev/cdn/amethyst-ios/jre8-ios-aarch64.zip'); \
 	$(call METHOD_JAVA_UNPACK,17,'https://crystall1ne.dev/cdn/amethyst-ios/jre17-ios-aarch64.zip'); \
 	$(call METHOD_JAVA_UNPACK,21,'https://crystall1ne.dev/cdn/amethyst-ios/jre21-ios-aarch64.zip'); \
@@ -351,6 +353,7 @@ dep_gl4metal:
 
 payload: native dep_mg java jre assets dep_gl4metal
 	echo '[Neko Launcher v$(VERSION)] payload - start'
+	$(call METHOD_DIRCHECK,$(WORKINGDIR)/NekoLauncher.app/Frameworks)
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/NekoLauncher.app/libs)
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/NekoLauncher.app/libs_caciocavallo)
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/NekoLauncher.app/libs_caciocavallo17)
@@ -386,12 +389,7 @@ payload: native dep_mg java jre assets dep_gl4metal
 		ldid -S$(SOURCEDIR)/entitlements.sideload.xml $(OUTPUTDIR)/Payload/NekoLauncher.app/NekoLauncher; \
 	fi
 	chmod -R 755 $(OUTPUTDIR)/Payload
-	# Always run the platform retag — it's idempotent on already-iOS-tagged
-	# Mach-Os, and catches dylibs we drop in fresh from Maven (which ship
-	# tagged platform=macos and would be silently rejected by iOS dyld).
-	# Originally guarded by `[ PLATFORM != 2 ]` on the assumption that all
-	# committed dylibs were already iOS-tagged — that broke when v19 added
-	# the 3.3.5 lwjgl-stb dylib straight from upstream.
+	# Retag inherited host-built files while preserving genuine iOS deployment targets.
 	$(call METHOD_MACHO,$(OUTPUTDIR)/Payload/NekoLauncher.app,$(call METHOD_CHANGE_PLAT,$(PLATFORM),$$file)); \
 	$(call METHOD_MACHO,$(OUTPUTDIR)/java_runtimes,$(call METHOD_CHANGE_PLAT,$(PLATFORM),$$file));
 	echo '[Neko Launcher v$(VERSION)] payload - end'
@@ -413,9 +411,9 @@ deploy:
 		else \
 			$(call METHOD_PACKAGE); \
 			if [ '$(SLIMMED_ONLY)' = '0' ]; then \
-				open $(OUTPUTDIR)/net.kdt.pojavlauncher-$(VERSION)-$(PLATFORM_NAME).ipa; \
+				open $(OUTPUTDIR)/$(BUNDLE_ID)-$(VERSION)-$(PLATFORM_NAME).ipa; \
 			else \
-				open $(OUTPUTDIR)/net.kdt.pojavlauncher.slimmed-$(VERSION)-$(PLATFORM_NAME).ipa; \
+				open $(OUTPUTDIR)/$(BUNDLE_ID).slimmed-$(VERSION)-$(PLATFORM_NAME).ipa; \
 			fi; \
 		fi; \
 	else \

@@ -13,3 +13,7 @@
 - Đã thêm ba đường renderer vào cùng danh mục: Zink Mesa 26 từ Prisma, GL4Metal từ HynisJE và MobileGL Direct Vulkan từ Witch pre-release. MobileGL dùng tên dylib MoltenVK riêng. Giữ nguyên TinyGL4ANGLE và các đường Amethyst.
 - Thêm workflow simulator cho menu dùng cùng danh mục với launcher. Bài kiểm chọn Zink 26 và xuất ảnh iPhone/iPad. Preview này không nạp JVM hoặc dylib iPhoneOS.
 - Nguồn, commit và phần còn cần đối chiếu ghi tại `renderer-sources/README.md`. TGLES/TGLMT, các biến thể ANGLE của Witch và các biến thể khác chưa được xác nhận tương thích hoặc đủ nguồn.
+
+- Đổi tên executable và app bundle thành `NekoLauncher`, giữ vùng dữ liệu cũ để launcher đọc được profile. Gói đầy đủ mang tên `NekoLauncher-Full.ipa` và `NekoLauncher-Full.tipa`. Workflow ghi commit và SHA-256 của mỗi gói, xuất gói mã nguồn theo đúng commit.
+- Kiểm tra trực tiếp metadata Mach-O của Vulkan loader, yêu cầu iOS 26.2. Zink kiểm phiên bản này trước khi nạp. Không ghi đè deployment target trên dylib đã được đánh dấu iPhoneOS.
+- Workflow kiểm cả hai gói, xác nhận bốn `libjvm.dylib`, kiến trúc native và đường dẫn liên kết MoltenVK riêng của Witch. Chưa có kết quả của bản build hoặc simulator cho commit tích hợp mới nhất.

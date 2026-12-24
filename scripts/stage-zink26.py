@@ -1,6 +1,7 @@
 """Stage the Prisma Mesa 26 OSMesa build with its distinct Mach-O identity."""
 import hashlib
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -20,7 +21,7 @@ with tempfile.TemporaryDirectory(dir=destination.parent) as directory:
         staged.write_bytes(archive.read(staged.name))
     subprocess.run(["xcrun", "lipo", str(staged), "-verify_arch", "arm64"], check=True)
     platform = subprocess.check_output(["xcrun", "vtool", "-show-build", str(staged)], text=True)
-    if "platform IOS\n" not in platform:
+    if not re.search(r"^\s*platform\s+IOS\s*$", platform, re.MULTILINE):
         sys.exit("The Prisma Zink binary must target iPhoneOS")
     subprocess.run(["xcrun", "install_name_tool", "-id", "@rpath/" + staged.name, str(staged)], check=True)
     staged.replace(destination)

@@ -170,6 +170,9 @@ BOOL isRendererAvailable(NSString *renderer, int requiredJavaVersion) {
     if ([renderer isEqualToString:@ RENDERER_NAME_LTW]) {
         [required addObject:@ RENDERER_NAME_MTL_ANGLE];
     } else if ([renderer hasPrefix:@"libOSMesa"]) {
+        // The bundled Vulkan loader targets iOS 26.2.
+        NSOperatingSystemVersion vulkanMinimum = {26, 2, 0};
+        if (![NSProcessInfo.processInfo isOperatingSystemAtLeastVersion:vulkanMinimum]) return NO;
         [required addObject:@"libvulkan.1.dylib"];
         [required addObject:@ RENDERER_NAME_VULKAN];
     } else if ([renderer isEqualToString:@ RENDERER_NAME_MOBILEGL]) {

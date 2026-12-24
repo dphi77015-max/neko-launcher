@@ -106,7 +106,7 @@ jobs:
           gmake -j"$(sysctl -n hw.ncpu)" dsym package PLATFORM=2 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
             2> >(grep -v "vtool warning: code signature will be invalid" >&2)
 
-          gmake -j"$(sysctl -n hw.ncpu)" dsym package PLATFORM=2 TROLLSTORE_JIT_ENT=1 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
+          gmake -j"$(sysctl -n hw.ncpu)" package PLATFORM=2 TROLLSTORE_JIT_ENT=1 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
             2> >(grep -v "vtool warning: code signature will be invalid" >&2)
 
       - name: Verify full Neko IPA
@@ -114,25 +114,37 @@ jobs:
           shopt -s nullglob
           ipas=(artifacts/io.github.dphi77015max.neko-*-ios.ipa)
           test "${#ipas[@]}" -eq 1
+          tipas=(artifacts/io.github.dphi77015max.neko-*-ios-trollstore.tipa)
+          test "${#tipas[@]}" -eq 1
           python3 scripts/verify-neko-ipa.py "${ipas[0]}"
+          python3 scripts/verify-neko-ipa.py "${tipas[0]}"
           mkdir -p delivery
           cp "${ipas[0]}" delivery/NekoLauncher-Full.ipa
+          cp "${tipas[0]}" delivery/NekoLauncher-Full.tipa
           git rev-parse HEAD > delivery/COMMIT
-          (cd delivery && shasum -a 256 NekoLauncher-Full.ipa > SHA256SUMS)
+          (cd delivery && shasum -a 256 NekoLauncher-Full.ipa NekoLauncher-Full.tipa | tee SHA256SUMS)
+          ls -lh delivery
+
+      - name: Package Neko source
+        run: |
+          git archive --prefix=NekoLauncher/ --format=tar.gz -o NekoLauncher-Source.tar.gz HEAD -- . ':(exclude)Natives/build_dbg'
+          tar --exclude=.git -czf GL4Metal-Source.tar.gz -C Natives/build gl4metal-source
+          shasum -a 256 NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz > SOURCE-SHA256SUMS
+
+      - name: Upload source
+        uses: actions/upload-artifact@v5
+        with:
+          name: NekoLauncher-Source
+          path: |
+            NekoLauncher-Source.tar.gz
+            GL4Metal-Source.tar.gz
+            SOURCE-SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
 
       - name: List artifacts
         if: always()
         run: ls -la artifacts/ || true
-
-      - name: Upload TrollStore tIPA (full)
-        if: always()
-        uses: actions/upload-artifact@v5
-        with:
-          name: neko-launcher-ios-trollstore
-          path: artifacts/io.github.dphi77015max.neko-*-ios-trollstore.tipa
-          retention-days: 30
-          if-no-files-found: warn
-          compression-level: 0
 
       - name: Upload TrollStore tIPA (slimmed)
         if: always()
@@ -150,7 +162,7 @@ jobs:
           name: NekoLauncher-Full
           path: delivery/
           retention-days: 30
-          if-no-files-found: warn
+          if-no-files-found: error
           compression-level: 0
 
       - name: Upload regular IPA (slimmed)
