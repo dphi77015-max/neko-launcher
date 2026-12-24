@@ -185,7 +185,7 @@
     inner.translatesAutoresizingMaskIntoConstraints = NO;
     [card addSubview:inner];
 
-    [inner addArrangedSubview:[self ame217_labelText:localize(@"about.links.title", @"Hiiro MC")
+    [inner addArrangedSubview:[self ame217_labelText:localize(@"ame369.setpg.project_home", @"Neko Launcher")
         font:[UIFont systemFontOfSize:15 weight:UIFontWeightSemibold]
         color:[AmeTheme textPrimary]]];
 

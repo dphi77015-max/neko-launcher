@@ -381,7 +381,7 @@ static BOOL ame83_fsr_capable_renderer(NSString *renderer) {
 }
 @end
 
-@interface SurfaceViewController ()<UITextFieldDelegate, UIGestureRecognizerDelegate> {
+@interface SurfaceViewController ()<UITextFieldDelegate, UIGestureRecognizerDelegate, UIPointerInteractionDelegate> {
     // Task 78：MobileGlues FSR 渲染分辨率联动系数（1.0=关闭/非 MG）。
     // updateSavedResolution 每次重算（旋转/分辨率变更安全）；sendTouchPoint
     // 等输入换算读取它保持与 MC 窗口信念（windowWidth）同口径。
@@ -456,6 +456,7 @@ static BOOL ame83_fsr_capable_renderer(NSString *renderer) {
 @property(nonatomic) UIPanGestureRecognizer *moveViewPanGesture;
 
 @property(nonatomic) id mouseConnectCallback, mouseDisconnectCallback;
+@property(nonatomic, strong) UIPointerInteraction *surfacePointerInteraction;
 @property(nonatomic) id controllerConnectCallback, controllerDisconnectCallback;
 // 关键修复（UI 累积异常）：MousePointerUpdated 块观察者之前未存储，
 // 无法在 dealloc 中移除，导致每次进出游戏都泄漏一个观察者 + 对 self 的强引用。
@@ -1457,6 +1458,8 @@ static NSInteger ame283_lastLandscapeDev = 0;
     self.touchView.backgroundColor = [UIColor colorWithRed:0.05 green:0.06 blue:0.09 alpha:1.0];
     self.touchView.multipleTouchEnabled = YES;
     [self.touchView addSubview:self.surfaceView];
+    self.surfacePointerInteraction = [[UIPointerInteraction alloc] initWithDelegate:self];
+    [self.touchView addInteraction:self.surfacePointerInteraction];
 
     [self.rootView addSubview:self.touchView];
     [self.rootView addSubview:self.ctrlView];
@@ -1610,7 +1613,7 @@ static NSInteger ame283_lastLandscapeDev = 0;
         GCMouse* mouse = note.object;
         [strongSelf registerMouseCallbacks:mouse];
         strongSelf.mousePointerView.hidden = isGrabbing || !virtualMouseEnabled;
-        [strongSelf setNeedsUpdateOfPrefersPointerLocked];
+        [strongSelf refreshGamePointer];
     }];
     // Task270 P0：同上，块内弱引用化（mouse 对象级 handler 清理实例无关，保留）。
     self.mouseDisconnectCallback = [[NSNotificationCenter defaultCenter] addObserverForName:GCMouseDidDisconnectNotification object:nil queue:[NSOperationQueue mainQueue] usingBlock:^(NSNotification *note) {
@@ -1624,7 +1627,7 @@ static NSInteger ame283_lastLandscapeDev = 0;
         [mouse.mouseInput.auxiliaryButtons makeObjectsPerformSelector:@selector(setPressedChangedHandler:) withObject:nil];
         __strong typeof(self) strongSelf = weakSelf;
         if (!strongSelf) return;
-        [strongSelf setNeedsUpdateOfPrefersPointerLocked];
+        [strongSelf refreshGamePointer];
         if (getPrefBool(@"control.hardware_hide") && GCMouse.mice.count == 0 &&
             GCController.controllers.count == 0 && ![strongSelf ame139_modControlsHidden]) {
             strongSelf.ctrlView.hidden = NO;
@@ -1727,7 +1730,7 @@ static NSInteger ame283_lastLandscapeDev = 0;
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-    [self setNeedsUpdateOfPrefersPointerLocked];
+    [self refreshGamePointer];
 
     // LAN 端口检测器已改为手动输入模式（LanPortDetector.h 说明），
     // 自动检测（startDetecting/stopDetecting）已移除，无需在此启动。
@@ -2797,7 +2800,7 @@ static NSInteger ame283_lastLandscapeDev = 0;
     //   getter 本为活读，但 setNeedsUpdateOfHomeIndicatorAutoHidden 只在
     //   菜单开合 completion 调用（设置页关闭后不刷新，补齐）。
     [self setNeedsUpdateOfHomeIndicatorAutoHidden];
-    [self setNeedsUpdateOfPrefersPointerLocked];
+    [self refreshGamePointer];
 }
 
 - (void)updateSavedResolution {
@@ -3121,7 +3124,7 @@ static NSInteger ame283_lastLandscapeDev = 0;
     }
     self.scrollPanGesture.enabled = !isGrabbing;
     self.mousePointerView.hidden = isGrabbing || !virtualMouseEnabled;
-    [self setNeedsUpdateOfPrefersPointerLocked];
+    [self refreshGamePointer];
     [self updateControlHiddenState:NO];
 }
 
@@ -4780,6 +4783,16 @@ static BOOL ame87_mcVersionRequiresTextureBuffer(NSString *mcVersionId) {
     [super pressesEnded:presses withEvent:event];
 }
 
+- (void)refreshGamePointer {
+    [self.surfacePointerInteraction invalidate];
+    [self setNeedsUpdateOfPrefersPointerLocked];
+}
+
+- (UIPointerStyle *)pointerInteraction:(UIPointerInteraction *)interaction
+                          styleForRegion:(UIPointerRegion *)region {
+    return isGrabbing && GCMouse.mice.count > 0 ? [UIPointerStyle hiddenPointerStyle] : nil;
+}
+
 - (BOOL)prefersPointerLocked {
     // ★ Task355（一代议题 #16 根修）：硬件鼠标在场即锁定系统指针。
     //   旧条件 (isGrabbing || virtualMouseEnabled) 下，GCMouse 已连接但未抓取
@@ -5192,7 +5205,7 @@ static NSMapTable<ControlButton *, UIColor *> *s_ame261_modLatchColors = nil;
                         virtualMouseEnabled = !virtualMouseEnabled;
                         self.mousePointerView.hidden = !virtualMouseEnabled;
                         setPrefBool(@"control.virtmouse_enable", virtualMouseEnabled);
-                        [self setNeedsUpdateOfPrefersPointerLocked];
+                        [self refreshGamePointer];
                     }
                     break;
                 case SPECIALBTN_MENU:
