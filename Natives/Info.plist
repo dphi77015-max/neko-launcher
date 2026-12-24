@@ -92,7 +92,7 @@
 			<string>io.github.dphi77015max.neko.urlscheme</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>amethyst</string>
+				<string>neko-launcher</string>
 			</array>
 		</dict>
 	</array>

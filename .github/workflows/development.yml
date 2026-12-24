@@ -3,9 +3,9 @@ name: Neko Launcher iOS build
 on:
   pull_request:
     types: [opened, reopened]
-    branches: ['Amethyst-iOS-J25Exp', 'main', 'neko-prisma']
+    branches: ['Amethyst-iOS-J25Exp', 'main', 'neko-prisma', 'neko-amethyst-20261224']
   push:
-    branches: ['Amethyst-iOS-J25Exp', 'main', 'neko-prisma']
+    branches: ['Amethyst-iOS-J25Exp', 'main', 'neko-prisma', 'neko-amethyst-20261224']
   workflow_dispatch:
     inputs:
       runner:

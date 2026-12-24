@@ -258,7 +258,7 @@ check:
 	)
 
 native: dep_mg
-	echo '[Amethyst v$(VERSION)] native - start'
+	echo '[Neko Launcher v$(VERSION)] native - start'
 	mkdir -p $(WORKINGDIR)
 	cd $(WORKINGDIR) && cmake \
 		-DCMAKE_BUILD_TYPE=$(CMAKE_BUILD_TYPE) \
@@ -277,15 +277,15 @@ native: dep_mg
 	cmake --build $(WORKINGDIR) --config $(CMAKE_BUILD_TYPE) -j$(JOBS)
 	#	--target awt_headless awt_xawt libOSMesaOverride.dylib tinygl4angle AngelAuraAmethyst
 	rm $(WORKINGDIR)/libawt_headless.dylib
-	echo '[Amethyst v$(VERSION)] native - end'
+	echo '[Neko Launcher v$(VERSION)] native - end'
 
 java:
-	echo '[Amethyst v$(VERSION)] java - start'
+	echo '[Neko Launcher v$(VERSION)] java - start'
 	$(MAKE) -C JavaApp -j$(JOBS) BOOTJDK=$(BOOTJDK)
-	echo '[Amethyst v$(VERSION)] java - end'
+	echo '[Neko Launcher v$(VERSION)] java - end'
 
 jre: native
-	echo '[Amethyst v$(VERSION)] jre - start'
+	echo '[Neko Launcher v$(VERSION)] jre - start'
 	mkdir -p $(SOURCEDIR)/depends
 	cd $(SOURCEDIR)/depends; \
 	$(call METHOD_JAVA_UNPACK,8,'https://crystall1ne.dev/cdn/amethyst-ios/jre8-ios-aarch64.zip'); \
@@ -308,10 +308,10 @@ jre: native
 	cp $(WORKINGDIR)/libawt_xawt.dylib $(OUTPUTDIR)/java_runtimes/java-17-openjdk/lib;
 	cp $(WORKINGDIR)/libawt_xawt.dylib $(OUTPUTDIR)/java_runtimes/java-21-openjdk/lib
 	cp $(WORKINGDIR)/libawt_xawt.dylib $(OUTPUTDIR)/java_runtimes/java-25-openjdk/lib
-	echo '[Amethyst v$(VERSION)] jre - end'
+	echo '[Neko Launcher v$(VERSION)] jre - end'
 
  dep_mg:
-	echo '[Amethyst v$(VERSION)] dep_mg - start'
+	echo '[Neko Launcher v$(VERSION)] dep_mg - start'
 	mkdir -p $(WORKINGDIR)/mobileglues
 	cd $(WORKINGDIR)/mobileglues && cmake \
 		-DMACOS="1" \
@@ -328,10 +328,10 @@ $(SOURCEDIR)/Natives/external/MobileGlues/src/main/cpp/
 	cmake --build $(WORKINGDIR)/mobileglues --config RelWithDebInfo -j$(JOBS) --target mobileglues
 	cp $(WORKINGDIR)/mobileglues/libmobileglues*.dylib $(WORKINGDIR)/
 	cp $(WORKINGDIR)/mobileglues/libspirv-cross*.dylib $(WORKINGDIR)/ 2>/dev/null || true
-	echo '[Amethyst v$(VERSION)] dep_mg - end'
+	echo '[Neko Launcher v$(VERSION)] dep_mg - end'
 
 assets:
-	echo '[Amethyst v$(VERSION)] assets - start'
+	echo '[Neko Launcher v$(VERSION)] assets - start'
 	if [ -d /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform ]; then \
 		mkdir -p $(WORKINGDIR)/AngelAuraAmethyst.app/Base.lproj; \
 		xcrun actool $(SOURCEDIR)/Natives/Assets.xcassets \
@@ -343,10 +343,10 @@ assets:
 	else \
 		echo 'Skipping actool - not available'; \
 	fi
-	echo '[Amethyst v$(VERSION)] assets - end'
+	echo '[Neko Launcher v$(VERSION)] assets - end'
 
 payload: native dep_mg java jre assets
-	echo '[Amethyst v$(VERSION)] payload - start'
+	echo '[Neko Launcher v$(VERSION)] payload - start'
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/AngelAuraAmethyst.app/libs)
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo)
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo17)
@@ -354,7 +354,13 @@ payload: native dep_mg java jre assets
 	cp -R $(SOURCEDIR)/Natives/resources/* $(WORKINGDIR)/AngelAuraAmethyst.app/ || exit 1
 	cp $(WORKINGDIR)/*.dylib $(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/ || exit 1
 	cp -R $(SOURCEDIR)/JavaApp/libs/others/* $(WORKINGDIR)/AngelAuraAmethyst.app/libs/ || exit 1
-	cp $(SOURCEDIR)/JavaApp/build/*.jar $(WORKINGDIR)/AngelAuraAmethyst.app/libs/ || exit 1
+	mkdir -p "$(WORKINGDIR)/AngelAuraAmethyst.app/libs/lwjgl"
+	for jar in "$(SOURCEDIR)"/JavaApp/build/*.jar; do \
+		case "$${jar##*/}" in lwjgl.jar) target=libs/lwjgl ;; *) target=libs ;; esac; \
+		cp "$$jar" "$(WORKINGDIR)/AngelAuraAmethyst.app/$$target/" || exit 1; \
+	done
+	test -f "$(WORKINGDIR)/AngelAuraAmethyst.app/libs/lwjgl/lwjgl.jar"
+	test ! -e "$(WORKINGDIR)/AngelAuraAmethyst.app/libs/lwjgl.jar"
 	cp -R $(SOURCEDIR)/JavaApp/libs/caciocavallo/* $(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo || exit 1
 	cp -R $(SOURCEDIR)/JavaApp/libs/caciocavallo17/* $(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo17 || exit 1
 	$(call METHOD_DIRCHECK,$(OUTPUTDIR)/Payload)
@@ -379,10 +385,10 @@ payload: native dep_mg java jre assets
 	# the 3.3.5 lwjgl-stb dylib straight from upstream.
 	$(call METHOD_MACHO,$(OUTPUTDIR)/Payload/AngelAuraAmethyst.app,$(call METHOD_CHANGE_PLAT,$(PLATFORM),$$file)); \
 	$(call METHOD_MACHO,$(OUTPUTDIR)/java_runtimes,$(call METHOD_CHANGE_PLAT,$(PLATFORM),$$file));
-	echo '[Amethyst v$(VERSION)] payload - end'
+	echo '[Neko Launcher v$(VERSION)] payload - end'
 
 deploy:
-	echo '[Amethyst v$(VERSION)] deploy - start'
+	echo '[Neko Launcher v$(VERSION)] deploy - start'
 	cd $(OUTPUTDIR); \
 	if [ '$(IOS)' = '1' ]; then \
 		ldid -S $(WORKINGDIR)/AngelAuraAmethyst.app || exit 1; \
@@ -406,7 +412,7 @@ deploy:
 	else \
 		echo 'Device not supported for deploy recipe.'; \
 	fi
-	echo '[Amethyst v$(VERSION)] deploy - end'
+	echo '[Neko Launcher v$(VERSION)] deploy - end'
 
 package: payload
 	echo '[Neko Launcher v$(VERSION)] package - start'
@@ -423,25 +429,25 @@ package: payload
 	echo '[Neko Launcher v$(VERSION)] package - end'
 	
 dsym: payload
-	echo '[Amethyst v$(VERSION)] dsym - start'
+	echo '[Neko Launcher v$(VERSION)] dsym - start'
 	dsymutil --arch arm64 $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app/AngelAuraAmethyst; \
 	rm -rf $(OUTPUTDIR)/AngelAuraAmethyst.dSYM; \
 	mv $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app/AngelAuraAmethyst.dSYM $(OUTPUTDIR)/AngelAuraAmethyst.dSYM
-	echo '[Amethyst v$(VERSION)] dsym - end'
+	echo '[Neko Launcher v$(VERSION)] dsym - end'
 	
 codesign:
-	echo '[Amethyst v$(VERSION)] codesign - start'
+	echo '[Neko Launcher v$(VERSION)] codesign - start'
 	cp '$(PROVISIONING)' $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app/embedded.mobileprovision
 	$(call METHOD_MACHO,$(OUTPUTDIR)/Payload/AngelAuraAmethyst.app,$(call METHOD_CODESIGN,$(SIGNING_TEAMID),$$file))
 	$(call METHOD_MACHO,$(OUTPUTDIR)/java_runtimes,$(call METHOD_CODESIGN,$(SIGNING_TEAMID),$$file))
-	echo '[Amethyst v$(VERSION)] codesign - end'
+	echo '[Neko Launcher v$(VERSION)] codesign - end'
 
 clean:
-	echo '[Amethyst v$(VERSION)] clean - start'
+	echo '[Neko Launcher v$(VERSION)] clean - start'
 	rm -rf $(WORKINGDIR)
 	rm -rf JavaApp/build
 	rm -rf $(OUTPUTDIR)
-	echo '[Amethyst v$(VERSION)] clean - end'
+	echo '[Neko Launcher v$(VERSION)] clean - end'
 
 		
 

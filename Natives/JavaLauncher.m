@@ -241,7 +241,23 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
 
         // Setup AMETHYST_RENDERER
         NSString *renderer = [PLProfiles resolveKeyForCurrentProfile:@"renderer"];
-        NSLog(@"[JavaLauncher] RENDERER is set to %@\n", renderer);
+        if (renderer.length == 0) renderer = @"auto";
+        if (![renderer isEqualToString:@"auto"]) {
+            NSString *frameworks = [NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:@"Frameworks"];
+            NSString *rendererPath = [frameworks stringByAppendingPathComponent:renderer.lastPathComponent];
+            BOOL supported = [getRendererKeys(NO) containsObject:renderer]
+                && [fm fileExistsAtPath:rendererPath];
+            if (requiredJavaVersion >= 25 &&
+                ([renderer isEqualToString:@ RENDERER_NAME_GL4ES] ||
+                 [renderer isEqualToString:@ RENDERER_NAME_MTL_ANGLE])) {
+                supported = NO;
+            }
+            if (!supported) {
+                NSLog(@"[Renderer] %@ unavailable for this launch; selecting Auto", renderer);
+                renderer = @"auto";
+            }
+        }
+        NSLog(@"[Renderer] Selected %@", renderer);
         setenv("AMETHYST_RENDERER", renderer.UTF8String, 1);
 
         // Apply Zink-specific environment variables if Zink renderer is selected
@@ -555,7 +571,9 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
     init_loadCustomJvmFlags(&margc, (const char **)margv);
     NSLog(@"[Init] Found JLI lib");
 
-    NSString *classpath = [NSString stringWithFormat:@"%@/*", librariesPath];
+    // Keep the Amethyst LWJGL build outside the wildcard (HynisJE be499673).
+    NSString *classpath = [NSString stringWithFormat:@"%@/*:%@/lwjgl/lwjgl.jar",
+                          librariesPath, librariesPath];
     if (launchJar) {
         classpath = [classpath stringByAppendingFormat:@":%@", launchTarget];
     }

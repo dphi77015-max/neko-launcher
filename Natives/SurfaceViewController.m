@@ -32,7 +32,7 @@ int memorystatus_control(uint32_t command, int32_t pid, uint32_t flags, void *bu
 static int currentHotbarSlot = -1;
 static GameSurfaceView* pojavWindow;
 
-@interface SurfaceViewController ()<UITextFieldDelegate, UIGestureRecognizerDelegate> {
+@interface SurfaceViewController ()<UITextFieldDelegate, UIGestureRecognizerDelegate, UIPointerInteractionDelegate> {
 }
 
 @property(nonatomic) NSDictionary* metadata;
@@ -120,6 +120,8 @@ static GameSurfaceView* pojavWindow;
     self.surfaceView.layer.magnificationFilter = self.surfaceView.layer.minificationFilter = kCAFilterNearest;
     self.surfaceView.multipleTouchEnabled = YES;
     pojavWindow = self.surfaceView;
+    // Pointer style ported from HynisJE b10e2ee9 and e4a8110e.
+    [self.surfaceView addInteraction:[[UIPointerInteraction alloc] initWithDelegate:self]];
 
     self.touchView = [[UIView alloc] initWithFrame:self.view.frame];
     self.touchView.backgroundColor = [UIColor colorWithRed:0 green:0 blue:0 alpha:1];
@@ -215,17 +217,19 @@ static GameSurfaceView* pojavWindow;
         NSLog(@"Input: Mouse disconnected!");
         GCMouse* mouse = note.object;
         mouse.mouseInput.mouseMovedHandler = nil;
+        mouse.mouseInput.scroll.xAxis.valueChangedHandler = nil;
+        mouse.mouseInput.scroll.yAxis.valueChangedHandler = nil;
         mouse.mouseInput.leftButton.pressedChangedHandler = nil;
         mouse.mouseInput.middleButton.pressedChangedHandler = nil;
         mouse.mouseInput.rightButton.pressedChangedHandler = nil;
         [mouse.mouseInput.auxiliaryButtons makeObjectsPerformSelector:@selector(setPressedChangedHandler:) withObject:nil];
         [self setNeedsUpdateOfPrefersPointerLocked];
-        if (getPrefBool(@"controll.hardware_hide")) {
+        if (getPrefBool(@"control.hardware_hide") && GCMouse.mice.count == 0) {
             self.ctrlView.hidden = NO;
         }
     }];
-    if (GCMouse.current != nil) {
-        [self registerMouseCallbacks:GCMouse.current];
+    for (GCMouse *mouse in GCMouse.mice) {
+        [self registerMouseCallbacks:mouse];
     }
     
 
@@ -696,6 +700,11 @@ static GameSurfaceView* pojavWindow;
 
 - (BOOL)prefersPointerLocked {
     return GCMouse.mice.count > 0 && (isGrabbing || virtualMouseEnabled);
+}
+
+- (UIPointerStyle *)pointerInteraction:(UIPointerInteraction *)interaction
+                        styleForRegion:(UIPointerRegion *)region {
+    return isGrabbing ? [UIPointerStyle hiddenPointerStyle] : nil;
 }
 
 - (void)registerMouseCallbacks:(GCMouse *)mouse {
