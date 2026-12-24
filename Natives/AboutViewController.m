@@ -190,7 +190,7 @@
         color:[AmeTheme textPrimary]]];
 
     UIButton *linkButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [linkButton setTitle:@"https://beacons.ai/hiiro_mc/home" forState:UIControlStateNormal];
+    [linkButton setTitle:@"https://github.com/dphi77015-max/neko-launcher" forState:UIControlStateNormal];
     linkButton.titleLabel.font = [UIFont systemFontOfSize:14 weight:UIFontWeightMedium];
     linkButton.titleLabel.numberOfLines = 0;
     linkButton.contentHorizontalAlignment = UIControlContentHorizontalAlignmentLeading;
@@ -201,68 +201,8 @@
 }
 
 - (void)ame217_openLinks {
-    NSURL *url = [NSURL URLWithString:@"https://beacons.ai/hiiro_mc/home"];
+    NSURL *url = [NSURL URLWithString:@"https://github.com/dphi77015-max/neko-launcher"];
     [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
-}
-
-/// QQ 群卡：群号展示 + 同行双按钮（复制群号 / Discord 社区）。
-/// ★ Task223（清单第 18 项）：用户指令——在 QQ 群同行插入
-///   https://discord.gg/HqcmswrEy，并“使用元素优化界面”：两按钮同行
-///   等宽排列，Discord 用品牌蓝，复制群号保持强调色胶囊。
-- (void)ame217_buildQQCard {
-    UIView *card = [self ame217_card];
-    UIStackView *inner = [[UIStackView alloc] init];
-    inner.axis = UILayoutConstraintAxisVertical;
-    inner.spacing = 6;
-    inner.translatesAutoresizingMaskIntoConstraints = NO;
-    [card addSubview:inner];
-
-    [inner addArrangedSubview:[self ame217_labelText:localize(@"about.qq.title", nil)
-        font:[UIFont systemFontOfSize:15 weight:UIFontWeightSemibold]
-        color:[AmeTheme textPrimary]]];
-    [inner addArrangedSubview:[self ame217_labelText:ame217_qqGroup
-        font:[UIFont monospacedDigitSystemFontOfSize:20 weight:UIFontWeightSemibold]
-        color:accentColor()]];
-
-    // Task223：同行按钮行（水平等宽）。
-    UIStackView *buttonRow = [[UIStackView alloc] init];
-    buttonRow.axis = UILayoutConstraintAxisHorizontal;
-    buttonRow.distribution = UIStackViewDistributionFillEqually;
-    buttonRow.alignment = UIStackViewAlignmentCenter;
-    buttonRow.spacing = 10;
-    buttonRow.translatesAutoresizingMaskIntoConstraints = NO;
-
-    UIButton *copyButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [copyButton setTitle:[NSString stringWithFormat:@"📋 %@", localize(@"about.qq.copy", nil)] forState:UIControlStateNormal];
-    copyButton.titleLabel.font = [UIFont systemFontOfSize:13 weight:UIFontWeightMedium];
-    copyButton.backgroundColor = [accentColor() colorWithAlphaComponent:0.14];
-    copyButton.layer.cornerRadius = 12.0;
-    copyButton.contentEdgeInsets = UIEdgeInsetsMake(8, 12, 8, 12);
-    copyButton.translatesAutoresizingMaskIntoConstraints = NO;
-    [copyButton addTarget:self action:@selector(ame217_copyQQGroup) forControlEvents:UIControlEventTouchUpInside];
-    [buttonRow addArrangedSubview:copyButton];
-
-    // ★ Task223：Discord 社区按钮（同行右侧，品牌蓝）。
-    UIButton *discordButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [discordButton setTitle:[NSString stringWithFormat:@"💬 %@", localize(@"about.discord.join", nil)]
-                   forState:UIControlStateNormal];
-    discordButton.titleLabel.font = [UIFont systemFontOfSize:13 weight:UIFontWeightMedium];
-    discordButton.backgroundColor = [UIColor colorWithRed:0.36 green:0.40 blue:0.94 alpha:1.0];
-    discordButton.layer.cornerRadius = 12.0;
-    discordButton.contentEdgeInsets = UIEdgeInsetsMake(8, 12, 8, 12);
-    discordButton.translatesAutoresizingMaskIntoConstraints = NO;
-    [discordButton addTarget:self action:@selector(ame223_openDiscord) forControlEvents:UIControlEventTouchUpInside];
-    [buttonRow addArrangedSubview:discordButton];
-
-    [inner addArrangedSubview:buttonRow];
-
-    [self ame217_addCard:card inner:inner];
-}
-
-/// Task223：Discord 社区跳转（用户提供的邀请链接）。
-- (void)ame223_openDiscord {
-    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"https://discord.gg/HqcmswrEy"]
-                                       options:@{} completionHandler:nil];
 }
 
 /// 启动器更新区（Task217 从设置·通用区迁移）：检查更新按钮 +
@@ -577,18 +517,6 @@
 }
 
 #pragma mark - Actions
-
-- (void)ame217_copyQQGroup {
-    [UIPasteboard generalPasteboard].string = ame217_qqGroup;
-    UIAlertController *alert = [UIAlertController
-        alertControllerWithTitle:localize(@"about.qq.copied", nil)
-                         message:ame217_qqGroup
-                  preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:localize(@"OK", @"好的")
-                                              style:UIAlertActionStyleDefault
-                                            handler:nil]];
-    [self presentViewController:alert animated:YES completion:nil];
-}
 
 - (void)ame217_autoUpdateChanged:(UISwitch *)sender {
     // Task125 语义原样迁移：仅在新版本可用时以卡片通知提示。

@@ -2,6 +2,9 @@
 """Reject incomplete Neko sideload packages on the macOS build runner."""
 from pathlib import Path, PurePosixPath
 import plistlib
+import posixpath
+import re
+import stat
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -16,15 +19,24 @@ def require(condition, message):
 def verify(ipa, directory):
     with zipfile.ZipFile(ipa) as archive:
         require(archive.testzip() is None, "IPA contains a corrupt ZIP member")
-        paths = [PurePosixPath(info.filename) for info in archive.infolist()]
+        members = archive.infolist()
+        paths = [PurePosixPath(info.filename) for info in members]
         require(all(not path.is_absolute() and ".." not in path.parts for path in paths),
                 "IPA contains an unsafe ZIP path")
         require(len(paths) == len(set(paths)), "IPA contains duplicate ZIP paths")
+        for item, path in zip(members, paths):
+            if not stat.S_ISLNK(item.external_attr >> 16):
+                continue
+            target = PurePosixPath(archive.read(item).decode("utf-8"))
+            resolved = PurePosixPath(posixpath.normpath(str(path.parent / target)))
+            app_path = PurePosixPath(*path.parts[:2])
+            require(len(path.parts) > 2 and not target.is_absolute() and resolved.is_relative_to(app_path),
+                    f"Unsafe ZIP symlink: {item.filename}")
     # ditto preserves app-bundle symlinks and executable modes.
     subprocess.run(["ditto", "-x", "-k", str(ipa), str(directory)], check=True)
     apps = list((directory / "Payload").glob("*.app"))
     require(len(apps) == 1, "Expected a single application in Payload")
-    app, = apps
+    app = apps[0].resolve()
     for path in app.rglob("*"):
         if path.is_symlink():
             require(path.resolve().is_relative_to(app), f"Symlink escapes app bundle: {path}")
@@ -47,20 +59,23 @@ def verify(ipa, directory):
     for version in (8, 17, 21, 25):
         runtime = runtimes / f"java-{version}-openjdk"
         require((runtime / "release").is_file(), f"Missing Java {version} release metadata")
-        jvms = list(runtime.glob("lib/**/libjvm.dylib"))
-        require(bool(jvms), f"Missing Java {version} JVM")
-        binaries.extend(jvms)
+        for name in ("libjvm.dylib", "libjli.dylib", "libjava.dylib", "libawt_xawt.dylib"):
+            libraries = list(runtime.glob(f"lib/**/{name}"))
+            require(bool(libraries), f"Missing Java {version} library: {name}")
+            binaries.extend(libraries)
 
     for binary in binaries:
         subprocess.run(["lipo", "-verify_arch", "arm64", str(binary)], check=True)
         build = subprocess.check_output(["xcrun", "vtool", "-arch", "arm64", "-show-build", str(binary)],
                                         text=True)
-        require("platform IOS\n" in build or "LC_VERSION_MIN_IPHONEOS" in build,
+        require(re.search(r"(?im)^\s*platform\s+ios\s*$", build) or "LC_VERSION_MIN_IPHONEOS" in build,
                 f"Expected iPhoneOS binary: {binary.relative_to(app)}")
+        load_commands = subprocess.check_output(["otool", "-arch", "arm64", "-l", str(binary)], text=True)
+        require("LC_CODE_SIGNATURE" in load_commands, f"Missing signature: {binary.relative_to(app)}")
         subprocess.run(["otool", "-arch", "arm64", "-L", str(binary)], check=True)
 
     entitlements = plistlib.loads(subprocess.check_output(["ldid", "-e", str(executable)]))
-    require(entitlements.get("get-task-allow") is True, "Missing sideload debug entitlement")
+    require(entitlements == {"get-task-allow": True}, "Unexpected ad hoc signing entitlements")
     for relative in ("Assets.car", "AppIcon60x60@2x.png", "vi.lproj/Localizable.strings",
                      "renderer-catalog.json", "builtin-renderers/zink26/manifest.json", "libs/launcher.jar", "libs/lwjgl-333/lwjgl.jar", "libs/lwjgl-341/lwjgl.jar",
                      "Base.lproj/LaunchScreen.storyboardc/Info.plist"):

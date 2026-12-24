@@ -51,3 +51,5 @@
 - Dịch thêm nhãn và mô tả trong cài đặt đồ họa, Java, điều khiển, JIT và giới thiệu. Kiểm cú pháp tệp .strings và đối chiếu placeholder của các mục đã sửa.
 - Thêm cách chọn Xcode 26.x trên runner macOS có Xcode 16 mặc định để có thể thử cả macOS 15 khi hàng đợi macOS 26 bị nghẽn.
 - Runner macOS Intel đã nhận các job Neko và UI. Tách `ldid` khỏi bước Homebrew bằng binary chính thức của Procursus, pin SHA-256 theo metadata release cho từng kiến trúc và thêm giới hạn thời gian cài toolchain.
+- [UI smoke 51482978034](https://github.com/dphi77015-max/neko-launcher/actions/runs/51482978034) chạy trên Xcode 26.6, SDK mô phỏng 26.5. Lỗi biên dịch là phần thẻ QQ cũ tham chiếu `ame217_qqGroup` đã bị xóa. Đã bỏ phương thức không còn được gọi, đổi liên kết Giới thiệu về repo Neko và bổ sung trigger kiểm lại màn hình này.
+- Cổng kiểm IPA xác thực symlink trước khi giải nén, kiểm thư viện lõi của từng Java, xác nhận Mach-O có chữ ký và so entitlement ad hoc với cấu hình đã định.

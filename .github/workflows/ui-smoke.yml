@@ -21,6 +21,7 @@ on:
   push:
     branches: [main, neko-dev-20261223]
     paths:
+      - "Natives/AboutViewController.m"
       - "Natives/Preview/**"
       - "Natives/BuildTag.h"        # ★Task421：代际角标常量（预览卡渲染面；tag 变更即重出冒烟截图 = CI 代际证据自动更新）
       - "Natives/ZL2SkinPreviewView.m"   # ★Task424：预览本体渲染/控件面（光影盘/亮度条/姿态四段首上 CI 可视验证）
