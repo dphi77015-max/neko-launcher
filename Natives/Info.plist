@@ -11,7 +11,7 @@
 	<key>CFBundleDisplayName</key>
 	<string>Neko Launcher</string>
 	<key>CFBundleExecutable</key>
-	<string>AngelAuraAmethyst</string>
+	<string>NekoLauncher</string>
 	<key>CFBundleIcons</key>
 	<dict>
 		<key>CFBundleAlternateIcons</key>
@@ -92,7 +92,7 @@
 			<string>io.github.dphi77015max.neko.urlscheme</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>amethyst</string>
+				<string>neko-launcher</string>
 			</array>
 		</dict>
 	</array>
@@ -122,7 +122,7 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>MinimumOSVersion</key>
-	<string>14.0</string>
+	<string>${CMAKE_OSX_DEPLOYMENT_TARGET}</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_altserver._tcp</string>

@@ -1,15 +1,9 @@
-#import <WebKit/WebKit.h>
 #import "LauncherMenuViewController.h"
 #import "LauncherNewsViewController.h"
 #import "LauncherPreferences.h"
 #import "utils.h"
 
-@interface LauncherNewsViewController()<WKNavigationDelegate>
-@end
-
 @implementation LauncherNewsViewController
-WKWebView *webView;
-UIEdgeInsets insets;
 
 - (id)init {
     self = [super init];
@@ -25,25 +19,60 @@ UIEdgeInsets insets;
 {
     [super viewDidLoad];
     
-    CGSize size = CGSizeMake(self.view.frame.size.width, self.view.frame.size.height);
-    insets = UIApplication.sharedApplication.windows.firstObject.safeAreaInsets;
-    
-    NSURLRequest *request = [NSURLRequest requestWithURL:[NSURL URLWithString:@"https://wiki.angelauramc.dev/patchnotes/changelogs/IOS.html"]];
+    self.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
 
-    WKWebViewConfiguration *webConfig = [[WKWebViewConfiguration alloc] init];
-    webView = [[WKWebView alloc] initWithFrame:self.view.frame configuration:webConfig];
-    webView.autoresizingMask = UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
-    webView.translatesAutoresizingMaskIntoConstraints = NO;
-    webView.navigationDelegate = self;
-    webView.opaque = NO;
-    [self adjustWebViewForSize:size];
-    webView.scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
-    NSString *javascript = @"var meta = document.createElement('meta');meta.setAttribute('name', 'viewport');meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');document.getElementsByTagName('head')[0].appendChild(meta);";
-    WKUserScript *nozoom = [[WKUserScript alloc] initWithSource:javascript injectionTime:WKUserScriptInjectionTimeAtDocumentEnd forMainFrameOnly:YES];
-    [webView.configuration.userContentController addUserScript:nozoom];
-    [webView.scrollView setShowsHorizontalScrollIndicator:NO];
-    [webView loadRequest:request];
-    [self.view addSubview:webView];
+    UIScrollView *scroll = [UIScrollView new];
+    scroll.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.view addSubview:scroll];
+
+    UIView *card = [UIView new];
+    card.translatesAutoresizingMaskIntoConstraints = NO;
+    card.backgroundColor = UIColor.secondarySystemGroupedBackgroundColor;
+    card.layer.cornerRadius = 20;
+    card.layer.cornerCurve = kCACornerCurveContinuous;
+    [scroll addSubview:card];
+
+    UILabel *name = [UILabel new];
+    name.text = @"Neko Launcher";
+    name.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle1];
+    name.adjustsFontForContentSizeCategory = YES;
+    name.accessibilityTraits |= UIAccessibilityTraitHeader;
+    name.numberOfLines = 0;
+
+    UILabel *summary = [UILabel new];
+    summary.text = localize(@"neko.news.summary", nil);
+    summary.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+    summary.adjustsFontForContentSizeCategory = YES;
+    summary.textColor = UIColor.secondaryLabelColor;
+    summary.numberOfLines = 0;
+
+    UIStackView *content = [[UIStackView alloc] initWithArrangedSubviews:@[name, summary]];
+    content.axis = UILayoutConstraintAxisVertical;
+    content.spacing = 8;
+    content.translatesAutoresizingMaskIntoConstraints = NO;
+    [card addSubview:content];
+
+    UILayoutGuide *safe = self.view.safeAreaLayoutGuide;
+    UILayoutGuide *frame = scroll.frameLayoutGuide;
+    UILayoutGuide *body = scroll.contentLayoutGuide;
+    NSLayoutConstraint *fill = [card.widthAnchor constraintEqualToAnchor:frame.widthAnchor constant:-32];
+    fill.priority = UILayoutPriorityDefaultHigh;
+    [NSLayoutConstraint activateConstraints:@[
+        [scroll.topAnchor constraintEqualToAnchor:safe.topAnchor],
+        [scroll.bottomAnchor constraintEqualToAnchor:safe.bottomAnchor],
+        [scroll.leadingAnchor constraintEqualToAnchor:safe.leadingAnchor],
+        [scroll.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor],
+        [card.topAnchor constraintEqualToAnchor:body.topAnchor constant:16],
+        [card.bottomAnchor constraintEqualToAnchor:body.bottomAnchor constant:-16],
+        [body.widthAnchor constraintEqualToAnchor:frame.widthAnchor],
+        [card.centerXAnchor constraintEqualToAnchor:body.centerXAnchor],
+        [card.widthAnchor constraintLessThanOrEqualToConstant:640],
+        fill,
+        [content.topAnchor constraintEqualToAnchor:card.topAnchor constant:20],
+        [content.bottomAnchor constraintEqualToAnchor:card.bottomAnchor constant:-20],
+        [content.leadingAnchor constraintEqualToAnchor:card.leadingAnchor constant:20],
+        [content.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-20],
+    ]];
 
     if(!isJailbroken && getPrefBool(@"warnings.limited_ram_warn") && (roundf(NSProcessInfo.processInfo.physicalMemory / 0x1000000) < 3900)) {
         // "This device has a limited amount of memory available."
@@ -79,38 +108,6 @@ UIEdgeInsets insets;
     warning.popoverPresentationController.sourceRect = self.view.bounds;
     [warning addAction:action];
     [self presentViewController:warning animated:YES completion:nil];
-}
-
--(void)scrollViewDidScroll:(UIScrollView *)scrollView
-{
-    if (scrollView.contentOffset.x > 0)
-        scrollView.contentOffset = CGPointMake(0, scrollView.contentOffset.y);
-}
-
-- (void)viewWillTransitionToSize:(CGSize)size withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator
-{
-    [super viewWillTransitionToSize:size withTransitionCoordinator:coordinator];
-    [self adjustWebViewForSize:size];
-}
-
-- (void)adjustWebViewForSize:(CGSize)size {
-    BOOL isPortrait = size.height > size.width;
-    if (isPortrait) {
-        webView.scrollView.contentInset = UIEdgeInsetsMake(self.navigationController.navigationBar.frame.size.height + insets.top, 0, self.navigationController.navigationBar.frame.size.height + insets.bottom, 0);
-    } else {
-        webView.scrollView.contentInset = UIEdgeInsetsMake(self.navigationController.navigationBar.frame.size.height, 0, self.navigationController.navigationBar.frame.size.height, 0);
-    }
-}
-
-- (void)webView:(WKWebView *)webView 
-decidePolicyForNavigationAction:(WKNavigationAction *)navigationAction 
-decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
-     if (navigationAction.navigationType == WKNavigationTypeLinkActivated) {
-        openLink(self, navigationAction.request.URL);
-        decisionHandler(WKNavigationActionPolicyCancel);
-        return;
-    }
-    decisionHandler(WKNavigationActionPolicyAllow);
 }
 
 @end

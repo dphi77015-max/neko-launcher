@@ -1,9 +1,12 @@
 cmake_minimum_required(VERSION 3.6)
-project(AngelAuraAmethyst)
+if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
+  set(CMAKE_OSX_DEPLOYMENT_TARGET "16.0" CACHE STRING "Minimum iOS version")
+endif()
+project(NekoLauncher)
 
 configure_file(${CMAKE_CURRENT_LIST_DIR}/config.h.in ${CMAKE_CURRENT_LIST_DIR}/config.h)
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -target arm64-apple-ios -mcpu=apple-a8 -fcommon -fobjc-arc -ObjC -Wno-error=implicit-function-declaration -F'${CMAKE_OSX_SYSROOT}/System/Cryptexes/OS/System/Library/Frameworks' -mios-version-min=16.0")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -target arm64-apple-ios -mcpu=apple-a8 -fcommon -fobjc-arc -ObjC -Wno-error=implicit-function-declaration -F'${CMAKE_OSX_SYSROOT}/System/Cryptexes/OS/System/Library/Frameworks'")
 set(CMAKE_C_FLAGS_DEBUG "-funwind-tables -g")
 
 if("${CMAKE_HOST_SYSTEM_NAME}" MATCHES "Linux|^GNU$|Android")
@@ -152,7 +155,7 @@ target_link_libraries(audio_capture
 )
 
 # Angel Aura Amethyst
-add_executable(AngelAuraAmethyst
+add_executable(NekoLauncher
   dyld_bypass_validation.m
   dyld_patch_platform.m
   main.m
@@ -240,10 +243,10 @@ add_executable(AngelAuraAmethyst
 )
 
 if("${CMAKE_HOST_SYSTEM_NAME}" MATCHES "Linux|^GNU$|Android")
-target_sources(AngelAuraAmethyst PUBLIC non_darwin_utils.m)
+target_sources(NekoLauncher PUBLIC non_darwin_utils.m)
 endif()
 
-target_link_libraries(AngelAuraAmethyst
+target_link_libraries(NekoLauncher
   PUBLIC AFNetworking
   lzma
   "-F'${CMAKE_CURRENT_LIST_DIR}/build'"
@@ -266,7 +269,13 @@ target_link_libraries(AngelAuraAmethyst
   "-framework WebKit"
   "-weak_framework SafariServices"
 )
-set_target_properties(AngelAuraAmethyst PROPERTIES
+set_target_properties(NekoLauncher PROPERTIES
   MACOSX_BUNDLE TRUE
   MACOSX_FRAMEWORK_IDENTIFIER org.cmake.ExecutableTarget
   MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_LIST_DIR}/Info.plist")
+# The Linux LLVM cross compiler needs explicit PAC instruction support for
+# fishhook's authenticated GOT entries; keep other sources at the baseline CPU.
+if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux")
+  set_source_files_properties(external/fishhook/fishhook.c PROPERTIES
+    COMPILE_OPTIONS "-Xclang;-target-feature;-Xclang;+pauth")
+endif()
