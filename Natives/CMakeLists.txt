@@ -425,8 +425,6 @@ target_link_libraries(audio_capture
 
 # Angel Aura Amethyst
 add_executable(AngelAuraAmethyst
-  dyld_bypass_validation.m
-  dyld_patch_platform.m
   main.m
   main_hook.m
   # Task 42：shaderc 编译进程外沙箱（父进程 spawn 本体为 helper 子进程，
@@ -474,7 +472,6 @@ add_executable(AngelAuraAmethyst
   external/NRFileManager/NSFileManager+NRFileManager.m
   external/ballpa1n/HostManager.c
   external/ballpa1n/wrapped/HostManagerBridge.m
-  external/mach/mach_excServer.c
 
   installer/ForgeInstallViewController.m
   installer/ForgeInstallSchemeViewController.m

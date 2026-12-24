@@ -1074,13 +1074,9 @@ payload: native dep_mg java jre assets dep_shader_shims dep_openal_shim dep_mith
 		ldid -S$(SOURCEDIR)/entitlements.sideload.xml $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app/AngelAuraAmethyst; \
 	fi
 	chmod -R 755 $(OUTPUTDIR)/Payload
-	# 总是运行平台重打标（对齐 Ynnyny 仓库）—— 对已 iOS 标记的 Mach-O 是幂等的，
-	# 但能捕获从 Maven 直接拉取的新 dylib（如 3.3.5 lwjgl-stb），它们 ship 时
-	# platform=macos，iOS dyld 会静默拒绝加载，导致 LWJGL 抛 UnsatisfiedLinkError。
-	# 原本用 [ PLATFORM != 2 ] 守卫的假设是所有 commit 的 dylib 都已 iOS 标记，
-	# 这个假设在同步 Ynnyny 顶层 dylib 时被打破。
-	$(call METHOD_MACHO,$(OUTPUTDIR)/Payload/AngelAuraAmethyst.app,$(call METHOD_CHANGE_PLAT,$(PLATFORM),$$file)); \
-	$(call METHOD_MACHO,$(OUTPUTDIR)/java_runtimes,$(call METHOD_CHANGE_PLAT,$(PLATFORM),$$file));
+	# Sign each Mach-O without changing the platform recorded by its compiler.
+	$(call METHOD_MACHO,$(OUTPUTDIR)/Payload/AngelAuraAmethyst.app,ldid -S -M "$$file" || exit 1)
+	$(call METHOD_MACHO,$(OUTPUTDIR)/java_runtimes,ldid -S -M "$$file" || exit 1)
 	# ★ Task293：内置 JIT 产物嵌入（jit_helper 产物在位才嵌；缺失=深链降级，
 	# 构建不失败）。appex 落 PlugIns/（脚本资源置 bundle 根，BundledScript
 	# 的 Bundle(for:) 命中 appex 主 bundle），协调器 dylib 落 Frameworks/。

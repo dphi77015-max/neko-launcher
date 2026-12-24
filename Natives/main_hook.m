@@ -5,13 +5,11 @@
 #import "SurfaceViewController.h"
 #import "ios_uikit_bridge.h"
 #import "utils.h"
-#import "mach_excServer.h"
 
 #include <dlfcn.h>
 #include <execinfo.h>
 #include <fcntl.h>
 #include <libgen.h>
-#include <os/lock.h>   // ★ Task274-f r2（F7 硬化）：os_unfair_lock/OS_UNFAIR_LOCK_INIT 声明头（前任 F7 改动依赖；utils.m 同款）
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdio.h>      // ★ Task273：ame273_writeCrashReport 的 fopen/fread/fprintf
@@ -20,10 +18,6 @@
 #include <time.h>
 #include <unistd.h>
 #include "external/fishhook/fishhook.h"
-
-// 硬件断点异常端口（同步自上游，用于非 TXM 的 iOS 26+ 设备 dlopen 重定向）
-mach_port_t excPort;
-void *hooked_dlopen_26_ppl(const char *path, int mode);
 
 void (*orig_abort)();
 void (*orig_exit)(int code);
@@ -1058,85 +1052,10 @@ void hooked_exit(int code) {
 }
 
 void* hooked_dlopen(const char* path, int mode) {
-    // ------------------------------------------------------------------
-    // Task 106（BMC2 创建存档闪退根治）：拦截 spark 的原生分析器。
-    //
-    // 41cdff0 装机日志（2e1ea09 构建）：BMC2 1.20.1 首次走到"创建新世界"，
-    // server 线程 bootstrap 到 spark 的 "Starting background profiler..."，
-    // spark 把 jar 内置的 spark/macos/libasyncProfiler.so（FAT: x86_64+arm64，
-    // arm64 切片带 20960 字节 LC_CODE_SIGNATURE，platform=macOS）解包到
-    // config/spark/tmp/spark-*.tmp 并 System.load——这是本设备历史上第一个
-    // 走进 PLPatchMachOPlatformForFile 重标签路径的库（此前所有会话 0 次）。
-    // 平台重标签改写了 mach header → 签名哈希不再匹配 → dyld 代码签名校验
-    // 失败 → 进程被杀（SIGKILL，无 hs_err 无 fatal trace——日志最后一行
-    // 正是 "[Prisma] Patching ...libasyncProfiler.so.tmp"）。
-    // 未签名库（本设备其余全部 home 目录库）重标签无害；已签名库重标签
-    // 必死。spark 的 Java 侧对 UnsatisfiedLinkError 有完整降级（1.10.53
-    // 字节码实证：AsyncProfilerAccess.load catch UnsatisfiedLinkError →
-    // NativeLoadingException → getInstance catch Exception → 分析器禁用，
-    // 游戏继续），拦截是零风险选择：spark 回退 Java 采样器，建档照常进行。
-    //
-    // Task107 修正（dyld_patch_platform.m 已改签名中和为 ad-hoc 重签名）：
-    // 上述"未签名库重标签无害"的表述经 ce43a34 双会话证伪——本机 dyld4
-    // 对"无签名 blob"的库一律拒载（JNA libjnidispatch 报 "missing code
-    // signature"，26.3 因此崩在 MacosUtil→JNA 链）；历史能加载的库其实
-    // 全部至少带 ad-hoc/linker 签名（哈希失效被容忍）。重签名后该拦截仅
-    // 防御"team 签名 FAT 库无法原位重签"的残余场景 + 不让 macOS 分析器
-    // 真的跑在 iOS 上，保留。
-    if (path != NULL && strstr(path, "libasyncProfiler") != NULL) {
-        static int s_ame106_blocked = 0;
-        if (s_ame106_blocked < 3) {
-            ++s_ame106_blocked;
-            NSLog(@"[Prisma] Task106: blocked dlopen of signed macOS profiler lib (%s) -- platform retag would invalidate its code signature and dyld would kill the process; spark falls back to its Java sampler (world creation proceeds)", path);
-        }
+    // Leave desktop-only natives to their Java fallback.
+    if (path && (strstr(path, "libasyncProfiler") ||
+                 strstr(path, "netty_transport_native"))) {
         return NULL;
-    }
-    // ------------------------------------------------------------------
-    // Task230（反馈 #5：局域网联机首开闪退、第二次正常）：拦截 netty 的
-    // 原生传输库（kqueue/epoll）。
-    //
-    // 39633e4 装机日志（latestlog.old，26.3 会话 PID 14335）铁证：用户在
-    // 暂停菜单点"对局域网开放"的瞬间（00:13:37），netty 从 jar 解包
-    // libnetty_transport_native_kqueue_aarch_64<rand>.dylib 并 System.load
-    // —— hooked_dlopen 走 PLPatchMachOPlatformForFile 重标签 + in-place
-    // ad-hoc 重签，日志最后一行正是
-    //   "[Prisma] Task107: re-signed ad-hoc after platform retag (in place)
-    //    (...netty/libnetty_transport_native_kqueue...)"
-    // 随后进程无任何 exit 标记、无崩溃报告、连每秒的 RenderDiag 都戛然而
-    // 止 = SIGKILL 形状（重签产物首载被 AMFI/dyld 击杀）。第二次会话
-    // （latestlog.1，PID 14354）LAN 发布成功且全程走 LocalIoHandler/NIO
-    // 纯 Java 路径、零 Task107 行 = kqueue 原生从未被真正需要。
-    // 与 Task106 的 spark 同款处理：netty 对 UnsatisfiedLinkError 有完整
-    // 降级（KQueue.isAvailable()=false -> NioEventLoopGroup），纯 Java NIO
-    // 在本设备已被第二次会话实证可用。拦截 = 零风险根治。
-    // 保险丝：JVM 参数侧另加 -Dio.netty.transport.noNative=true（见
-    // JavaLauncher 的参数拼装），双保险。
-    if (path != NULL && strstr(path, "netty_transport_native") != NULL) {
-        static int s_ame230_blocked = 0;
-        if (s_ame230_blocked < 3) {
-            ++s_ame230_blocked;
-            NSLog(@"[Prisma] Task230: blocked dlopen of netty native transport (%s) -- first LAN open crashed the process at the re-sign/dlopen window (39633e4 latestlog.old tail); netty falls back to pure-Java NIO (proven by the second session publishing LAN fine)", path);
-        }
-        return NULL;
-    }
-    // 同步自上游：非 TXM 的 iOS 26+ 设备需要硬件断点重定向（hooked_dlopen_26_ppl）
-    BOOL shouldUseDyldBypass26PPL = NO;
-    if (DeviceHasJITFlags(JIT_FLAG_FORCE_MIRRORED)) {
-        shouldUseDyldBypass26PPL = hwRedirectOrig[0] && !DeviceHasJITFlags(JIT_FLAG_HAS_TXM);
-    }
-    // Only patch Mach-O and use dyld bypass dylib is in the home dir
-    // or tmp dir: LiveContainer makes a symlink to its own tmp dir so checking home dir alone would fail
-    const char *home = getenv("HOME");
-    const char *tmp = getenv("TMPDIR");
-    char fullpath[PATH_MAX];
-    BOOL shouldUseDyldBypass = path && realpath(path, fullpath) && (strstr(fullpath, home) || (tmp && strstr(fullpath, tmp)));
-    shouldUseDyldBypass26PPL &= shouldUseDyldBypass;
-
-    // 同步自上游：在分支前统一调用 PLPatchMachOPlatformForFile
-    // （原实现仅在 shouldUseDyldBypass 分支调用，遗漏了 26PPL 路径，
-    //  会导致 iOS 26+ 非 TXM 设备的 dyld bypass 失败）
-    if (shouldUseDyldBypass) {
-        PLPatchMachOPlatformForFile(path);
     }
 
     // fork 自有特性：Zink stride fix——libOSMesa 加载后重新执行 fishhook，
@@ -1173,73 +1092,10 @@ void* hooked_dlopen(const char* path, int mode) {
     // Task 132/133 同样需要拿到真实句柄做后处理，与 zink 重绑同款非尾返路径
     BOOL needsPostLoadFixup = needsZinkRebind || needsJnaDlsymRebind || needsT133Scan || needsGl4esRecord;
 
-    void *handle;
-    if (shouldUseDyldBypass26PPL) {
-        if (needsPostLoadFixup) {
-            handle = hooked_dlopen_26_ppl(path, mode);
-        } else {
-            __attribute__((musttail)) return hooked_dlopen_26_ppl(path, mode);
-        }
-    } else if (shouldUseDyldBypass) {
-        // Special case for LiveContainer multitask mode where it hooks dlopen to hook mmap,
-        // which will break this dyld bypass, so we redirect calls to the original dlopen.
-        static void *(*sys_dlopen)(const char *, int);
-        if(!sys_dlopen) sys_dlopen = dlsym(RTLD_NEXT, "dlopen");
-        if (needsPostLoadFixup) {
-            handle = sys_dlopen(path, mode);
-            if (handle == NULL) {
-                // ★Task495-A：fixup 臂同款双 endpoint 复验。插件 dylib 路径
-                //   （…/plugins/renderer/zink26/libOSMesa26.dylib）needsZinkRebind
-                //   命中 → needsPostLoadFixup=TRUE → 必走本臂——htus71C 行 811
-                //   "(error = null)" 的精确形状就是这里 sys_dlopen 短路返回 NULL
-                //   且不设 dlerror。sys 错误串一次性先读走，orig_dlopen 复验：
-                //   成功即救援（LWJGL 后续 GL.create 按已装载镜像去重走通），
-                //   双 endpoint 仍败则本层把两串错误都落盘。
-                const char *ame495_syserr = dlerror();
-                handle = orig_dlopen(path, mode);
-                const char *ame495_origerr = dlerror();
-                if (handle != NULL) {
-                    NSLog(@"[Task495-A] fixup-arm sys_dlopen NULL (dlerror=%s errno=%d) -- orig_dlopen rescue OK for %s (image dedupe)",
-                          ame495_syserr ?: "(null)", errno, path ?: "(null)");
-                } else {
-                    NSLog(@"[Task495-A] dlopen(%s) FAILED on both endpoints (fixup arm), mode=0x%x: sys_err=%s orig_err=%s errno=%d",
-                          path ?: "(null)", mode, ame495_syserr ?: "(null)", ame495_origerr ?: "(null)", errno);
-                }
-            }
-        } else {
-            // ★Task495-A（渲染器插件 dlopen 失败根治）：musttail 退役 + 双 endpoint 复验。
-            //   病历（mclo.gs/htus71C 行 811）：LWJGL MacOSXLibraryDL.loadLibrary 对数据
-            //   容器 Documents 下插件 dylib 的 dlopen 返回 NULL 且 dlerror()==null
-            //   （"(error = null)"）。dyld 自身拒载必设错误串（no such file/code
-            //   signature/platform mismatch…），error=null 是"endpoint 黑洞"形状——
-            //   本分支的 sys_dlopen = dlsym(RTLD_NEXT,"dlopen") 可能落在 LC interposer
-            //   等中间层，其对未知路径短路返回 NULL 且不设 dlerror 的可能性无法排除。
-            //   处置：sys_dlopen 为 NULL 时用 orig_dlopen（fishhook 捕获的原生 dlopen）
-            //   复验一次——成功即救援（已装载镜像按规范路径/inode 去重直返缓存句柄，
-            //   LWJGL 后续 GL.create 走通）；仍失败则把 dlerror/errno 以本层 NSLog 落盘
-            //   （dlerror 消息一次性，被本层读走后 LWJGL 只能拿到 null——取证必须由
-            //   本层转记）。JavaLauncher.m 的 ame495_preflightPluginDylibs 是同款双
-            //   endpoint 逻辑的启动器侧前置版（含依赖预载 + 回退链），两处注释互指。
-            handle = sys_dlopen(path, mode);
-            if (handle == NULL) {
-                handle = orig_dlopen(path, mode);
-                const char *ame495_dlerr = dlerror();
-                if (handle != NULL) {
-                    NSLog(@"[Task495-A] sys_dlopen endpoint returned NULL without dlerror for %s (errno=%d) -- orig_dlopen endpoint rescue OK (image dedupe or endpoint chain healed)", path ?: "(null)", errno);
-                } else {
-                    NSLog(@"[Task495-A] dlopen(%s) FAILED on both endpoints (sys_dlopen + orig_dlopen), mode=0x%x: dlerror=%s errno=%d", path ?: "(null)", mode, ame495_dlerr ?: "(null)", errno);
-                }
-            }
-        }
-    } else {
-        if (needsPostLoadFixup) {
-            handle = orig_dlopen(path, mode);
-        } else {
-            __attribute__((musttail)) return orig_dlopen(path, mode);
-        }
+    if (!needsPostLoadFixup) {
+        __attribute__((musttail)) return orig_dlopen(path, mode);
     }
-
-    // Zink stride fix rebind（仅在 needsZinkRebind 时执行）
+    void *handle = orig_dlopen(path, mode);
     if (handle && needsZinkRebind) {
         NSLog(@"[ZinkStrideFix] libOSMesa loaded via dlopen, re-rebinding Vulkan symbols");
         rebindZinkStrideFixForNewImage();
@@ -1269,141 +1125,6 @@ void* hooked_dlopen(const char* path, int mode) {
         amethyst_task133_ensure_jvm_chain();
     }
     return handle;
-}
-
-// ============================================================================
-// 硬件断点 dlopen 重定向（同步自上游，用于非 TXM 的 iOS 26+ 设备）
-// 当 redirectFunctionHWBreakpoint 被选中时，dlopen 需要通过硬件断点 + Mach 异常
-// 来重定向 dyld 内的 mmap/fcntl 调用，因为此时无法直接修改 dyld 代码段。
-// ============================================================================
-void *exception_handler(void *portArg) {
-    // Task274-f（F7）：端口经线程参数传入——创建流程改为"全部就绪才发布
-    //   excPort"，异常服务线程不再依赖该全局的发布时序（旧序 pthread_create
-    //   与赋值之间存在读空窗口）。
-    mach_port_t ame274_excSrvPort = (mach_port_t)(uintptr_t)portArg;
-    mach_msg_server(mach_exc_server, sizeof(union __RequestUnion__catch_mach_exc_subsystem), ame274_excSrvPort, MACH_MSG_OPTION_NONE);
-    abort();
-}
-
-void *hooked_dlopen_26_ppl(const char *path, int mode) {
-    // ★ Task274-f（F7）：excPort 惰性创建收口——旧实现无锁 if(!excPort)，
-    //   并发 dlopen 首调 = 双 receive 端口 + 双异常服务线程（后建者顶掉
-    //   先建者，异常端口指向已无人服务的端口）；mach_port_allocate/
-    //   pthread_create 返回值被忽略（分配失败时空端口仍被当异常端口硬闯）。
-    //   os_unfair_lock 收口单次创建 + 全链返回值检查：任一步失败回收
-    //   半成品端口，excPort 保持 NULL（下方 fallback 跳过调试状态手术，
-    //   dlopen 语义照常）。
-    static os_unfair_lock ame274_excLock = OS_UNFAIR_LOCK_INIT;
-    if (!excPort) {
-        os_unfair_lock_lock(&ame274_excLock);
-        if (!excPort) {
-            mach_port_t ame274_newPort = MACH_PORT_NULL;
-            kern_return_t ame274_kr = mach_port_allocate(mach_task_self(), MACH_PORT_RIGHT_RECEIVE, &ame274_newPort);
-            if (ame274_kr == KERN_SUCCESS) {
-                ame274_kr = mach_port_insert_right(mach_task_self(), ame274_newPort, ame274_newPort, MACH_MSG_TYPE_MAKE_SEND);
-                if (ame274_kr == KERN_SUCCESS) {
-                    pthread_t ame274_srvThread;
-                    int ame274_pthrRc = pthread_create(&ame274_srvThread, NULL, exception_handler, (void *)(uintptr_t)ame274_newPort);
-                    if (ame274_pthrRc == 0) {   // ★ Task274-f r2（F7 硬化）：返回值即错误码，日志直接用（原 errno 无 <errno.h> 头文件保障）
-                        pthread_detach(ame274_srvThread);
-                        excPort = ame274_newPort;   // 全部就绪才发布（double-checked 读侧免锁）
-                    } else {
-                        // 服务线程起不来：端口无用，整体销毁（一并释放发送权与接收权）
-                        mach_port_destroy(mach_task_self(), ame274_newPort);
-                        NSLog(@"main_hook: Task274-f pthread_create(exception_handler) failed (%d) -- HW breakpoint dlopen redirect disabled", ame274_pthrRc);   // ★ Task274-f r2（F7 硬化）
-                    }
-                } else {
-                    mach_port_destroy(mach_task_self(), ame274_newPort);
-                    NSLog(@"main_hook: Task274-f mach_port_insert_right failed (%d) -- HW breakpoint dlopen redirect disabled", ame274_kr);
-                }
-            } else {
-                NSLog(@"main_hook: Task274-f mach_port_allocate failed (%d) -- HW breakpoint dlopen redirect disabled", ame274_kr);
-            }
-        }
-        os_unfair_lock_unlock(&ame274_excLock);
-    }
-
-    // ★ Task274-f（F7）：fallback——excPort 未就绪（创建失败）时跳过调试状态
-    //   手术：旧行为会带着空异常端口设置硬件断点（breakpoint 触发无人接管
-    //   = SIGTRAP），并丢失旧端口状态。跳过后 dlopen 原语义照常（@loader_path
-    //   修正保留），仅缺 HW 断点重定向能力。
-    mach_port_t thread = MACH_PORT_NULL;
-    exception_mask_t origMask = 0;
-    mach_msg_type_number_t origCnt = 0;
-    exception_handler_t origHandler = MACH_PORT_NULL;
-    exception_behavior_t origBehavior = 0;
-    thread_state_flavor_t origFlavor = 0;
-    arm_debug_state64_t origDebugState;
-    if (excPort) {
-        // save old thread states
-        exception_mask_t mask = EXC_MASK_BREAKPOINT;
-        mach_msg_type_number_t masksCnt = 1;
-        exception_handler_t handler = excPort;
-        exception_behavior_t behavior = EXCEPTION_STATE | MACH_EXCEPTION_CODES;
-        thread_state_flavor_t flavor = ARM_THREAD_STATE64;
-        thread = mach_thread_self();
-        thread_get_state(thread, ARM_DEBUG_STATE64, (thread_state_t)&origDebugState, &(mach_msg_type_number_t){ARM_DEBUG_STATE64_COUNT});
-        thread_swap_exception_ports(thread, mask, handler, behavior, flavor, &origMask, &origCnt, &origHandler, &origBehavior, &origFlavor);
-        if (origCnt != 1) {
-            NSLog(@"main_hook: Expected 1 exception port, got %d. HW breakpoint hook may fail.", origCnt);
-        }
-
-        // hook stuff. this will overwrite LiveContainer private container multitask's hook, we will load __TEXT using JIT inside
-        arm_debug_state64_t hookDebugState = {0};
-        for(int i = 0; i < 6 && hwRedirectOrig[i]; i++) {
-            hookDebugState.__bvr[i] = (uint64_t)hwRedirectOrig[i];
-            hookDebugState.__bcr[i] = 0x1e5;
-        }
-        thread_set_state(thread, ARM_DEBUG_STATE64, (thread_state_t)&hookDebugState, ARM_DEBUG_STATE64_COUNT);
-    }
-
-    // fixup @loader_path since we cannot use musttail here
-    void *result;
-    void *callerAddr = __builtin_return_address(0);
-    struct dl_info info;
-    if (path && !strncmp(path, "@loader_path/", 13) && dladdr(callerAddr, &info)) {
-        char resolvedPath[PATH_MAX];
-        snprintf(resolvedPath, sizeof(resolvedPath), "%s/%s", dirname((char *)info.dli_fname), path + 13);
-        result = orig_dlopen(resolvedPath, mode);
-    } else {
-        result = orig_dlopen(path, mode);
-    }
-
-    // restore old thread states
-    if (thread != MACH_PORT_NULL) {
-        thread_set_state(thread, ARM_DEBUG_STATE64, (thread_state_t)&origDebugState, ARM_DEBUG_STATE64_COUNT);
-        thread_swap_exception_ports(thread, origMask, origHandler, origBehavior, origFlavor, &origMask, &origCnt, &origHandler, &origBehavior, &origFlavor);
-        // ★ Task274-f（F7）：mach_thread_self() 返回的发送权用完即还（原实现
-        //   每次调用泄漏 +1 发送权；仅释放本调用持有的引用，不影响线程本身）。
-        mach_port_deallocate(mach_task_self(), thread);
-    }
-
-    return result;
-}
-
-kern_return_t catch_mach_exception_raise_state(mach_port_t exception_port, exception_type_t exception, const mach_exception_data_t code, mach_msg_type_number_t codeCnt, int *flavor, const thread_state_t old_state, mach_msg_type_number_t old_stateCnt, thread_state_t new_state, mach_msg_type_number_t *new_stateCnt) {
-    arm_thread_state64_t *old = (arm_thread_state64_t *)old_state;
-    arm_thread_state64_t *new = (arm_thread_state64_t *)new_state;
-    uint64_t pc = arm_thread_state64_get_pc(*old);
-
-    for(int i = 0; i < 6 && hwRedirectOrig[i]; i++) {
-        if(pc == (uint64_t)hwRedirectOrig[i]) {
-            *new = *old;
-            *new_stateCnt = old_stateCnt;
-            arm_thread_state64_set_pc_fptr(*new, hwRedirectTarget[i]);
-            return KERN_SUCCESS;
-        }
-    }
-    NSLog(@"[DyldLVBypass] Unknown breakpoint at pc: %p", (void*)pc);
-    return KERN_FAILURE;
-}
-
-kern_return_t catch_mach_exception_raise(mach_port_t exception_port, mach_port_t thread, mach_port_t task, exception_type_t exception, mach_exception_data_t code, mach_msg_type_number_t codeCnt) {
-    abort();
-}
-
-kern_return_t catch_mach_exception_raise_state_identity(mach_port_t exception_port, mach_port_t thread, mach_port_t task, exception_type_t exception, mach_exception_data_t code, mach_msg_type_number_t codeCnt, int *flavor, thread_state_t old_state, mach_msg_type_number_t old_stateCnt, thread_state_t new_state, mach_msg_type_number_t *new_stateCnt) {
-    abort();
 }
 
 // ============================================================================

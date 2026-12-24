@@ -38,3 +38,9 @@
 
 - [Run 51479456057](https://github.com/dphi77015-max/neko-launcher/actions/runs/51479456057) hoàn thành cả hai job trên Ubuntu. Gói IPA và tIPA từ run Linux cũ `51374955743` vượt kiểm ZIP CRC, Info.plist và executable arm64. Kiểm trực tiếp bundle xác nhận cả hai thiếu JRE 8/17/21/25, Swift PrismaJITHelper và libPrismaJITCoordinator. IPA slim có 35.398.966 byte, SHA-256 `e1f37dba6efa06e8d74ca38a154889303493af20f3b003b9b25ed08fee7cec3e`.
 - Nhánh Prisma qua kiểm độc lập cú pháp bản dịch, ba ZIP renderer, nguồn và SHA-256 của bốn JRE. Chạy lại bản vá FFM lần hai giữ nguyên byte JVM 21 và 25. Đây là test gói Linux đã có và dependency Prisma, chưa chạy UI hoặc game trên iOS và không tạo IPA mới.
+
+## Đóng gói theo cơ chế ký iOS
+
+- Bỏ hai đường thay đổi xác thực thư viện và việc sửa platform/chữ ký Mach-O lúc nạp. Renderer, JVM và mod đi qua `dlopen` của iOS. Renderer có thể dùng đường dự phòng sẵn có khi loader từ chối plugin.
+- Bản IPA thử nghiệm dùng chữ ký ad hoc. Cấu hình sideload giữ quyền debug phát triển và bỏ entitlement riêng của hệ thống/TrollStore. Để cài trên iPhone thường, cần ký lại toàn bộ executable và thư viện với provisioning profile hợp lệ.
+- Chuyển job build và UI sang macOS Intel, loại runner đã nhận job trước đó.

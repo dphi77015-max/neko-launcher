@@ -872,92 +872,7 @@ static NSString *ame429_rendererPluginsRoot(void) {
     return [ame429_root isKindOfClass:[NSString class]] ? ame429_root : @"";
 }
 
-/// ★Task429（§11.3）：JIT 豁免检测 —— sysctl KERN_PROC + CS_DEBUGGED 位。
-/// 契约（§11.3）：JIT 环境 CS_DEBUGGED 置位 ⇔ 调试器信任链在场 ⇔ Library
-/// Validation 解除 ⇔ 未签名 dylib 可 dlopen（渲染器插件 / agent 自带 native
-/// 的物理前提；与 main.m init_hookFunctions 的 init_bypassDyldLibValidation
-/// 环境互为表里——钩子改写校验行为，本位证明豁免资格在场）。
-/// 取证通道：sysctl(CTL_KERN, KERN_PROC, KERN_PROC_PID) 的 kp_proc.p_csflags
-/// （utils.m JIT26DebuggerAttachedViaPtrace 同款 mib 面；CS_DEBUGGED 位与
-/// utils.m isJITEnabled 的 csops 判据同一内核位——第二通道冗余取证）。
-/// ZSign 兜底（对未签名插件 dylib 做 ad-hoc 重签以在无 JIT 环境下过
-/// Library Validation）仅为文档注释——未实现，属后续泛化轮（第六版落地
-/// 顺序：先跑通内置单条链路）。
-static BOOL ame429_jitExemptionSatisfied(BOOL ame429_quiet) {
-    // ★Task429-r1 热修（dev run 43686992635 实录：:634/:640 no member named
-    //   'p_csflags' in 'struct extern_proc'——本 SDK kinfo_proc 外层结构无该
-    //   成员）——改走 utils.m Task181 同款 csops(CS_OPS_STATUS=0) 判据
-    //   （utils.h:187 实名声明；CS_DEBUGGED 位同源，utils.m:455 先例）。
-    uint32_t ame429_csFlags = 0;
-    if (csops(getpid(), 0, &ame429_csFlags, sizeof(ame429_csFlags)) != 0) {
-        NSLog(@"[Ame429] JIT exemption probe FAILED (csops errno=%d) -- assume NOT exempt (unsigned dylib dlopen will fail Library Validation)", errno);
-        return NO;
-    }
-    BOOL ame429_ok = (ame429_csFlags & CS_DEBUGGED) != 0;
-    if (!ame429_quiet && !ame429_ok) {
-        NSLog(@"[Ame429] JIT exemption NOT satisfied (csflags=0x%X, CS_DEBUGGED bit clear) -- "
-              @"unsigned plugin dylibs (renderer plugin / agent-bundled natives) will be rejected "
-              @"by Library Validation. Enable JIT (StikDebug / TrollStore / dynamic-codesigning "
-              @"entitlement) and relaunch. (ZSign ad-hoc re-sign fallback is documented-only, "
-              @"not implemented.)", ame429_csFlags);
-    } else if (!ame429_quiet) {
-        NSLog(@"[Ame429] JIT exemption satisfied (CS_DEBUGGED set) -- Library Validation relaxed, unsigned plugin dylibs loadable");
-    }
-    return ame429_ok;
-}
-
-// ═════════════════════════════════════════════════════════════════════
-// ★Task495-A（渲染器插件 dlopen 失败根治）：发射前自探 + 依赖预载 + 回退链
-//
-// 病历（mclo.gs/htus71C 已存 /tmp/htus71C.log，行 96-105 / 477-479 / 613 /
-// 811）：zink26 插件从 renderer-repo 安装成功（zip 3573037B, abi=arm64）、
-// 插件会话激活（driver=zink）、Task494 P1-4 绝对路径发布在场，但 JVM 侧
-// LWJGL MacOSXLibraryDL.loadLibrary 对
-// <数据容器>/Documents/Prisma2/plugins/renderer/zink26/libOSMesa26.dylib
-// 的 dlopen 返回 NULL 且 dlerror()==null（异常消息 "(error = null)"）→
-// GL.create 抛 UnsatisfiedLinkError → hooked_abort + VMError report_and_die。
-//
-// Mach-O 静态解析结论（task495a_selfcheck.py 同款解析器复算）：
-//   · 插件 libOSMesa26.dylib = arm64 MH_DYLIB，LC_ID_DYLIB=
-//     @rpath/libOSMesa26.dylib，LC_LOAD_DYLIB 仅系统库
-//     （/usr/lib/libSystem.B.dylib、/usr/lib/libz.1.dylib、
-//     /usr/lib/libc++.1.dylib），零 LC_RPATH，零外部 dylib 依赖
-//     ⇒ 失败不在依赖解析（dlopen 失败根因排除 @rpath/libMoltenVK 缺失说）。
-//   · LC_BUILD_VERSION platform=2(macOS) minos=14.0.0 sdk=18.5.0，无
-//     LC_CODE_SIGNATURE —— 与内置 libOSMesa.8.dylib（platform=2/macOS、
-//     同样无签名、随包 Frameworks，装机 latestlog 实证恒可加载）结构同源。
-//   · 两者唯一差异 = 装载路径（数据容器 Documents vs app bundle
-//     Frameworks）与 retag pass 是否经手。
-//
-// htus71C 全程零 Task107 重标签日志 ⇒ 插件文件从未被
-// PLPatchMachOPlatformForFile 处理过：内置 Frameworks 路径不走
-// shouldUseDyldBypass 分支（零日志自洽）、Java runtime 库 platform=iOS
-// 早退（零日志自洽），唯独插件这条"home 目录 + macOS platform + 无签名"
-// 组合若进了 retag pass 必落 "retagged unsigned lib, no signature to
-// rebuild" 告警行——缺席 = retag pass 对该路径未生效（realpath-HOME 错配
-// 或 fd 打开失败一类，hook 侧静默 return NO）。
-//
-// 修复三板斧（本文件 + main_hook.m 双落点）：
-//   ① retag pass 强制补跑 + 依赖预载（ame495_preflightPluginDylibs）：
-//      显式调用 PLPatchMachOPlatformForFile（hook 侧 realpath/HOME 错配时
-//      在此兜住），随后插件目录全部 .dylib + 主 dylib 依赖名命中的内置
-//      Frameworks dylib 逐个 dlopen——句柄常驻静态表（绝不 dlclose，避免
-//      卸载后重载竞态），LWJGL 后续 dlopen 按规范路径/inode 去重直返缓存
-//      句柄，GL.create 走通。
-//   ② 发射前自探（ame495_probeDlopenEndpoints）：双 endpoint（fishhook
-//      捕获的 orig_dlopen + dlsym(RTLD_NEXT,"dlopen") 真身）各试一次，
-//      失败逐条 NSLog dlerror/errno/文件大小/sha8/Mach-O 头摘要——dyld
-//      拒载必设错误串，error=null 形状的取证在此补齐；probe 先 RTLD_NOW
-//      （严格验证）失败再 RTLD_LAZY（LWJGL 同语义）终审，防 NOW 误杀
-//      惰性符号形态。
-//   ③ 回退链（插件块调用点）：自探失败 = 本会话回落内置 Mesa25 osm 档
-//      （RENDERER_NAME_VK_ZINK = libOSMesa.8.dylib，随包恒在）继续启动，
-//      绝不 abort；NMToast 一次性明示 + 日志留档；用户已选插件偏好不丢
-//      （仅本会话改道——Task493 P0-1 "osm 装载失败信号化+zink 回落" 判例
-//      的启动器侧前置版）。
-// ═════════════════════════════════════════════════════════════════════
-// main_hook.m fishhook 捕获的原生 dlopen（init_hookFunctions rebindings；
-// 非静态全局，extern 引用合法）
+// Renderer preflight uses the normal iOS loader.
 extern void *(*orig_dlopen)(const char *path, int mode);
 
 /// ★Task495-A：预载句柄常驻表（绝不 dlclose——dlclose 卸载后 LWJGL 重载
@@ -1073,42 +988,24 @@ static NSString *ame495_readMachOSummary(const char *ame495_path,
     return ame495_summary;
 }
 
-/// ★Task495-A：双 endpoint dlopen 探针——先 fishhook 捕获的原生 dlopen
-/// （orig_dlopen），失败再 dlsym(RTLD_NEXT,"dlopen") 真身（hooked_dlopen
-/// bypass 分支同款 endpoint）。每次失败 NSLog dlerror/errno（dlerror 消息
-/// 一次性，本层读走必须本层转记）。成功返回句柄（调用方负责常驻保留）。
-static void *ame495_probeDlopenEndpoints(const char *ame495_path, int ame495_mode,
-                                         NSString *ame495_tag) {
-    void *ame495_h = orig_dlopen(ame495_path, ame495_mode);
-    if (ame495_h) {
-        NSLog(@"[Task495-A] %@ dlopen OK via orig_dlopen (%s, mode=0x%x) handle=%p", ame495_tag, ame495_path, ame495_mode, ame495_h);
-        return ame495_h;
+static void *ame495_probeDlopen(const char *path, int mode, NSString *tag) {
+    void *handle = orig_dlopen(path, mode);
+    if (!handle) {
+        const char *message = dlerror();
+        NSLog(@"[Renderer] %@: dlopen(%s, 0x%x) failed: %s", tag, path, mode, message ?: "(unknown)");
     }
-    const char *ame495_err = dlerror();
-    NSLog(@"[Task495-A] %@ dlopen FAILED via orig_dlopen (%s, mode=0x%x): dlerror=%s errno=%d", ame495_tag, ame495_path, ame495_mode, ame495_err ?: "(null)", errno);
-    static void *(*ame495_sys)(const char *, int);
-    if (!ame495_sys) ame495_sys = (void *(*)(const char *, int))dlsym(RTLD_NEXT, "dlopen");
-    if (ame495_sys) {
-        ame495_h = ame495_sys(ame495_path, ame495_mode);
-        if (ame495_h) {
-            NSLog(@"[Task495-A] %@ dlopen OK via sys_dlopen(RTLD_NEXT) (%s) handle=%p", ame495_tag, ame495_path, ame495_h);
-            return ame495_h;
-        }
-        ame495_err = dlerror();
-        NSLog(@"[Task495-A] %@ dlopen FAILED via sys_dlopen(RTLD_NEXT) (%s): dlerror=%s errno=%d", ame495_tag, ame495_path, ame495_err ?: "(null)", errno);
-    }
-    return NULL;
+    return handle;
 }
 
 /// ★Task495-A：预载单个 dylib（probe 成功即入常驻表）。返回 probe 结果。
 static BOOL ame495_preloadDylib(const char *ame495_path, NSString *ame495_tag) {
     if (!ame495_path || ame495_path[0] == '\0') return NO;
-    void *ame495_h = ame495_probeDlopenEndpoints(ame495_path, RTLD_NOW | RTLD_GLOBAL, ame495_tag);
+    void *ame495_h = ame495_probeDlopen(ame495_path, RTLD_NOW | RTLD_GLOBAL, ame495_tag);
     if (!ame495_h) {
         // RTLD_NOW 严格档失败 → RTLD_LAZY 复验（LWJGL MacOSXLibraryDL 同语义；
         // 防 NOW 对惰性解析符号的误杀——病历主探针必须与 LWJGL 同形）
         NSLog(@"[Task495-A] %@ RTLD_NOW failed -- retrying RTLD_LAZY (LWJGL-equivalent semantics)", ame495_tag);
-        ame495_h = ame495_probeDlopenEndpoints(ame495_path, RTLD_LAZY | RTLD_GLOBAL, ame495_tag);
+        ame495_h = ame495_probeDlopen(ame495_path, RTLD_LAZY | RTLD_GLOBAL, ame495_tag);
     }
     if (ame495_h && ame495_preloadCount < (int)(sizeof(ame495_preloadHandles) / sizeof(ame495_preloadHandles[0]))) {
         ame495_preloadHandles[ame495_preloadCount++] = ame495_h;
@@ -1116,16 +1013,7 @@ static BOOL ame495_preloadDylib(const char *ame495_path, NSString *ame495_tag) {
     return ame495_h != NULL;
 }
 
-/// ★Task495-A：插件会话发射前自探 + 依赖预载 pass。
-///   ① PLPatchMachOPlatformForFile 强制补跑（hook 侧 realpath/HOME 错配时
-///      在此兜住 retag+ad-hoc 重签；平台已匹配时内部早退，幂等）。
-///   ② 主 dylib Mach-O 解析：非系统依赖名命中序——插件目录同名 → 内置
-///      Frameworks 同名（名命中即预载，依赖先行）。
-///   ③ 插件目录全部 .dylib 逐个预载（覆盖运行时 dlopen 形态的伴生库）。
-///   ④ 主 dylib 终探（先 NOW 后 LAZY 双档，见 ame495_preloadDylib）。
-/// 返回 YES = 主 dylib 已装载（句柄常驻，LWJGL dlopen 将去重命中）；
-/// 返回 NO = 全 endpoint 失败（ame495_outError 携带主探针失败摘要，调用方
-/// 走内置 osm 回退链）。
+// Preload renderer dependencies and check the selected library before starting Java.
 static BOOL ame495_preflightPluginDylibs(NSString *ame495_dir, NSString *ame495_mainDylib,
                                          NSString **ame495_outError) {
     const char *ame495_main = ame495_mainDylib.UTF8String;
@@ -1133,11 +1021,7 @@ static BOOL ame495_preflightPluginDylibs(NSString *ame495_dir, NSString *ame495_
         if (ame495_outError) *ame495_outError = @"main dylib path empty";
         return NO;
     }
-    // ① retag pass 强制补跑（幂等；结果仅日志取证——YES=patched/NO=早退或失败）
-    BOOL ame495_retagged = PLPatchMachOPlatformForFile(ame495_main);
-    NSLog(@"[Task495-A] retag pass on %@ -> %d (NO = platform already matched / fd or realpath failed; see Task107 lines above)", ame495_mainDylib, ame495_retagged);
-
-    // ② 主 dylib 依赖解析 + ③ 目录伴生库枚举
+    NSFileManager *fm = NSFileManager.defaultManager;
     NSMutableArray<NSString *> *ame495_deps = [NSMutableArray array];
     (void)ame495_readMachOSummary(ame495_main, ame495_deps);
     NSString *ame495_fwDir = [NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:@"Frameworks"];
@@ -1165,7 +1049,7 @@ static BOOL ame495_preflightPluginDylibs(NSString *ame495_dir, NSString *ame495_
         NSLog(@"[Task495-A] sibling dylib preload: %@", ame495_full);
         (void)ame495_preloadDylib(ame495_full.UTF8String, @"sibling");
     }
-    // ④ 主 dylib 终探（ame495_preloadDylib 内含 NOW→LAZY 双档 + 双 endpoint）
+    // ④ 主 dylib 终探（ame495_preloadDylib 内含 NOW→LAZY 双档）
     struct stat ame495_st;
     NSString *ame495_sizeInfo = (stat(ame495_main, &ame495_st) == 0)
         ? [NSString stringWithFormat:@"size=%lld", (long long)ame495_st.st_size] : @"size=?";
@@ -1174,7 +1058,7 @@ static BOOL ame495_preflightPluginDylibs(NSString *ame495_dir, NSString *ame495_
         return YES;
     }
     if (ame495_outError) {
-        *ame495_outError = [NSString stringWithFormat:@"dlopen failed on all endpoints (%@, see [Task495-A] dlerror/errno lines above)", ame495_sizeInfo];
+        *ame495_outError = [NSString stringWithFormat:@"dlopen failed (%@, see [Task495-A] dlerror/errno lines above)", ame495_sizeInfo];
     }
     return NO;
 }
@@ -3868,12 +3752,6 @@ int launchJVM(NSString *accountId, id launchTarget, int width, int height, int m
         task_set_exception_ports(mach_task_self(), EXC_MASK_ALL & ~EXC_MASK_BREAKPOINT, 0,
             EXCEPTION_DEFAULT, THREAD_STATE_NONE);
     }
-    // Always activate Library Validation bypass for external runtime and dylibs (JNA, etc).
-    // Previously this was skipped when requiresTXMWorkaround was true, which caused
-    // JNA and other unsigned dylibs to fail with code signature errors.
-    // The TXM hardware breakpoint mechanism (brk #0x69) does not conflict with dlopen hooks.
-    init_bypassDyldLibValidation();
-
     // ★Task494 P2-3：AME_LAUNCH_VID 发布前移。原 Task486 发布点在本函数深处
     //   （下方 if(NSDictionary) 块内，晚于 init_loadMobileGluesConfig 的 MG
     //   config 写盘）——写盘链内 ame_effective_renderer() 经 AME_LAUNCH_VID
@@ -4161,9 +4039,6 @@ int launchJVM(NSString *accountId, id launchTarget, int width, int height, int m
                           ame429_entry.driverType,
                           [ame429_entry.abi componentsJoinedByString:@","],
                           ame429_dylib);
-                    // §11.3：JIT 豁免检测（未签名插件 dylib 的 dlopen 前提；
-                    // 不满足只提示不阻断——LWJGL 侧加载失败有 hs_err 取证）
-                    ame429_jitExemptionSatisfied(NO);
                     // 环境变量拼装（§11.4 生命周期：用户选中 → 启动链拼环境
                     // 变量与库路径 → dlopen 生效）
                     setenv("AME429_RENDERER_PLUGIN", ame429_entry.pluginId.UTF8String, 1);
@@ -5061,9 +4936,6 @@ int launchJVM(NSString *accountId, id launchTarget, int width, int height, int m
             if (![ame429_libDirs containsObject:ame429_nd]) [ame429_libDirs addObject:ame429_nd];
         }
         if (ame429_libDirs.count > 0) {
-            // §11.3：插件 native 路径在场即探一次 JIT 豁免（未签名 dylib 的
-            //   dlopen 前提；与渲染器消费块/J刀口②同源，进程内可多次，日志限在此点）
-            ame429_jitExemptionSatisfied(NO);
             NSString *ame429_jlp = [frameworksPath
                 stringByAppendingString:[@":" stringByAppendingString:
                 [ame429_libDirs componentsJoinedByString:@":"]]];
@@ -5632,9 +5504,6 @@ int launchJVM(NSString *accountId, id launchTarget, int width, int height, int m
             PUSH_MARGV_FORMAT(@"-javaagent:%@=", ame429_agentJar);
             NSLog(@"[Ame429] knife② plugin javaagent injected: %@", ame429_agentJar);
         }
-        // §11.3：agent 自带 native（metallum 同款运行期解出未签名 dylib）的
-        //   dlopen 前提检测 —— 有 agent 注入即探一次（不满足只提示不阻断）
-        if (ame429_agents.count > 0) ame429_jitExemptionSatisfied(NO);
     }
 
     // ★ Task259（清单 10）：FO 整合包 26.3 局域网游戏闪退根修。
@@ -6588,9 +6457,6 @@ int launchHeadlessJVM(NSString *mainClass, NSArray<NSString *> *args, int minJav
         task_set_exception_ports(mach_task_self(), EXC_MASK_ALL & ~EXC_MASK_BREAKPOINT, 0,
             EXCEPTION_DEFAULT, THREAD_STATE_NONE);
     }
-    // Always activate Library Validation bypass (see launchJVM for rationale).
-    init_bypassDyldLibValidation();
-
     // JRE 选择：按 minJavaVersion 推断 runtime tag（≥25 用 1_26_newer，≥17 用
     // 1_17_newer，否则 1_16_5_older，Task159 对齐 launchJVM 三档分界），
     // 失败回退 execute_jar。getSelectedJavaHome 内部会在 tag 槽位不满足 minVersion 时

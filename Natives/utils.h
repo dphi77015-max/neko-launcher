@@ -312,7 +312,6 @@ JITFlags DeviceGetJITFlags(BOOL refresh);
 BOOL DeviceHasJITFlags(JITFlags flags);
 
 // Init functions
-void init_bypassDyldLibValidation();
 void init_hookFunctions();
 
 // Zink (Mesa 25.0.7) + MoltenVK vertex stride 4 字节对齐 fix
@@ -352,8 +351,6 @@ void amethyst_task134_jvm_watchdog_start(void);
 //     必达出口。乙随 arm 自动启动：libjvm 加载后二次 rebind exit/abort。
 // 仅游戏会话调用（launchJVM 内，pJLI_Launch 前）；headless 安装器不 arm。
 void ame251_armShutdownForceExitWatchdog(void);
-
-BOOL PLPatchMachOPlatformForFile(const char *path);
 
 UIViewController* currentVC();
 void openLink(UIViewController* sender, NSURL* link);
