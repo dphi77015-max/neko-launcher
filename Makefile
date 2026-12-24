@@ -161,7 +161,7 @@ METHOD_JAVA_UNPACK = \
 	cd $(SOURCEDIR)/depends; \
 	if [ ! -f "java-$(1)-openjdk/release" ] && [ ! -f "$(ls jre$(1)-*.tar.xz)" ]; then \
 		if [ "$(RUNNER)" != "1" ]; then \
-			wget '$(2)' -q --show-progress; \
+			curl --fail --location --retry 3 --remote-name '$(2)' || exit 1; \
 			unzip jre*-ios-aarch64.zip && rm jre*-ios-aarch64.zip; \
 		fi; \
 		mkdir -p java-$(1)-openjdk; \
@@ -201,8 +201,8 @@ ifneq ($(call METHOD_DEPCHECK,ldid),1)
 $(error You need to install ldid)
 endif
 
-ifneq ($(call METHOD_DEPCHECK,wget --version),1)
-$(error You need to install wget)
+ifneq ($(call METHOD_DEPCHECK,curl --version),1)
+$(error You need to install curl)
 endif
 
 ifeq ($(DETECTPLAT),Linux)
@@ -354,6 +354,7 @@ payload: native dep_mg java jre assets
 	cp -R $(SOURCEDIR)/Natives/resources/* $(WORKINGDIR)/AngelAuraAmethyst.app/ || exit 1
 	cp "$(SOURCEDIR)/LICENSE" "$(WORKINGDIR)/AngelAuraAmethyst.app/LICENSE"
 	cp $(WORKINGDIR)/*.dylib $(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/ || exit 1
+	python3 "$(SOURCEDIR)/scripts/stage-zink26.py" "$(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks"
 	cp -R $(SOURCEDIR)/JavaApp/libs/others/* $(WORKINGDIR)/AngelAuraAmethyst.app/libs/ || exit 1
 	mkdir -p "$(WORKINGDIR)/AngelAuraAmethyst.app/libs/lwjgl"
 	for jar in "$(SOURCEDIR)"/JavaApp/build/*.jar; do \

@@ -38,11 +38,15 @@ jobs:
 
       - name: Install brew dependencies
         env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
           HOMEBREW_NO_REQUIRE_TAP_TRUST: 1
         run: |
           brew untap aws/tap 2>/dev/null || true
-          brew update
-          brew install make wget ldid
+          needed=()
+          for package in make ldid; do
+            brew list --versions "$package" >/dev/null || needed+=("$package")
+          done
+          if (( ${#needed[@]} )); then brew install "${needed[@]}"; fi
           make_bin="$(brew --prefix make)/bin"
           test -x "$make_bin/gmake"
           echo "$make_bin" >> "$GITHUB_PATH"
@@ -64,7 +68,7 @@ jobs:
           gmake --version | head -1
           ldid -V 2>&1 | head -1 || true
           cmake --version | head -1
-          wget --version | head -1
+          curl --version | head -1
           xcrun --sdk iphoneos --show-sdk-version
           echo "SDKPATH=$SDKPATH"
 

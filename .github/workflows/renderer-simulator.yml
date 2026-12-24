@@ -1,0 +1,17 @@
+name: Renderer menu on iOS Simulator
+on:
+  push:
+    branches: [neko-amethyst-20261224]
+  workflow_dispatch:
+jobs:
+  menu:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash scripts/simulate-renderer-menu.sh "$RUNNER_TEMP/neko-renderer-smoke"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: neko-renderer-simulator
+          path: ${{ runner.temp }}/neko-renderer-smoke/*.png
+          if-no-files-found: error

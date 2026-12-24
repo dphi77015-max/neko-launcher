@@ -1,0 +1,17 @@
+#pragma once
+#import <Foundation/Foundation.h>
+#import "NekoRendererNames.h"
+
+static inline NSArray<NSArray<NSString *> *> *NekoRendererChoices(void) {
+    return @[
+        @[@"auto", @"preference.title.renderer.debug.auto"],
+        @[@ RENDERER_NAME_GL4ES, @"preference.title.renderer.debug.gl4es"],
+        @[@ RENDERER_NAME_MTL_ANGLE, @"preference.title.renderer.debug.angle"],
+        @[@ RENDERER_NAME_MOBILEGLUES, @"preference.title.renderer.debug.mg"],
+        @[@ RENDERER_NAME_LTW, @"preference.title.renderer.debug.ltw"],
+        @[@ RENDERER_NAME_VK_ZINK, @"preference.title.renderer.debug.zink"],
+        @[@ RENDERER_NAME_ZINK26, @"preference.title.renderer.zink26"],
+        @[@ RENDERER_NAME_VULKAN, @"preference.title.renderer.debug.vulkan"],
+    ];
+}
+

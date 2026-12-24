@@ -34,7 +34,7 @@ def verify(filename):
         required.update(f"java_runtimes/java-{v}-openjdk/release" for v in (8, 17, 21, 25))
         required.update("Frameworks/" + lib for lib in (
             "libgl4es_114.dylib", "libtinygl4angle.dylib", "libmobileglues.dylib",
-            "libltw.dylib", "libOSMesa.8.dylib", "libMoltenVK.dylib",
+            "libltw.dylib", "libOSMesa.8.dylib", "libOSMesa26.dylib", "libMoltenVK.dylib",
         ))
         if required - contents:
             raise ValueError(f"Missing bundle entries: {sorted(required - contents)}")

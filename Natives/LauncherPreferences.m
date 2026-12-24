@@ -135,43 +135,48 @@ NSString* getSelectedJavaHome(NSString* defaultJRETag, int minVersion) {
     }
 }
 
+#import "NekoRendererCatalog.h"
+
 #pragma mark Renderer
 NSArray* getRendererKeys(BOOL containsDefault) {
-    NSMutableArray *array = @[
-        @"auto",
-        @ RENDERER_NAME_GL4ES,
-        @ RENDERER_NAME_MTL_ANGLE,
-        @ RENDERER_NAME_MOBILEGLUES,
-        @ RENDERER_NAME_LTW,
-        @ RENDERER_NAME_VK_ZINK,
-        @ RENDERER_NAME_VULKAN
-    ].mutableCopy;
-
-    if (containsDefault) {
-        [array insertObject:@"(default)" atIndex:0];
-    }
-
-    return array;
+    NSMutableArray *keys = [NSMutableArray array];
+    if (containsDefault) [keys addObject:@"(default)"];
+    for (NSArray<NSString *> *choice in NekoRendererChoices()) [keys addObject:choice[0]];
+    return keys;
 }
 
 NSArray* getRendererNames(BOOL containsDefault) {
-    NSMutableArray *array = [NSMutableArray array];
-    if (containsDefault) {
-        [array addObject:@"(default)"];
+    NSMutableArray *names = [NSMutableArray array];
+    if (containsDefault) [names addObject:@"(default)"];
+    for (NSArray<NSString *> *choice in NekoRendererChoices()) {
+        [names addObject:localize(choice[1], nil)];
     }
-    NSString *names[] = {
-        localize(@"preference.title.renderer.debug.auto", nil),
-        localize(@"preference.title.renderer.debug.gl4es", nil),
-        localize(@"preference.title.renderer.debug.angle", nil),
-        localize(@"preference.title.renderer.debug.mg", nil),
-        localize(@"preference.title.renderer.debug.ltw", nil),
-        localize(@"preference.title.renderer.debug.zink", nil),
-        localize(@"preference.title.renderer.debug.vulkan", nil)
-    };
-    for (int i = 0; i < sizeof(names)/sizeof(names[0]); i++) {
-        if (names[i]) {
-            [array addObject:names[i]];
-        }
+    return names;
+}
+
+BOOL isRendererAvailable(NSString *renderer, int requiredJavaVersion) {
+    if ([renderer isEqualToString:@"auto"]) return YES;
+    if (![getRendererKeys(NO) containsObject:renderer]) return NO;
+
+    BOOL legacyGL = [renderer isEqualToString:@ RENDERER_NAME_GL4ES];
+    BOOL angle = [renderer isEqualToString:@ RENDERER_NAME_MTL_ANGLE];
+    if (requiredJavaVersion >= 25 && (legacyGL || angle)) return NO;
+    if (legacyGL && requiredJavaVersion >= 17) return NO;
+
+    NSString *frameworks = NSBundle.mainBundle.privateFrameworksPath;
+    if (frameworks.length == 0) return NO;
+    NSMutableArray<NSString *> *required = [NSMutableArray arrayWithObject:renderer];
+    if ([renderer isEqualToString:@ RENDERER_NAME_LTW]) {
+        [required addObject:@ RENDERER_NAME_MTL_ANGLE];
+    } else if ([renderer hasPrefix:@"libOSMesa"]) {
+        [required addObject:@"libvulkan.1.dylib"];
+        [required addObject:@ RENDERER_NAME_VULKAN];
+    } else if ([renderer isEqualToString:@ RENDERER_NAME_VULKAN]) {
+        [required addObject:@ RENDERER_NAME_MOBILEGLUES];
     }
-    return array;
+    for (NSString *library in required) {
+        if (![NSFileManager.defaultManager isReadableFileAtPath:
+              [frameworks stringByAppendingPathComponent:library]]) return NO;
+    }
+    return YES;
 }
