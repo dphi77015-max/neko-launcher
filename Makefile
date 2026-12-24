@@ -193,8 +193,8 @@ $(error You need to install curl)
 endif
 
 ifeq ($(DETECTPLAT),Linux)
-ifneq ($(call METHOD_DEPCHECK,lld),1)
-$(error You need to install lld)
+ifneq ($(call METHOD_DEPCHECK,ld64.lld --version),1)
+$(error You need to install the Mach-O linker ld64.lld)
 endif
 endif
 
