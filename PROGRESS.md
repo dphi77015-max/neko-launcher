@@ -9,3 +9,7 @@
 - Cập nhật màu nhấn cho giao diện sáng/tối, đồng bộ thanh điều hướng và giới hạn độ rộng sidebar trên iPad. Đặt tiêu đề sidebar thành Neko Launcher. Giữ giấy phép trong app cũng như thông báo pháp lý đi kèm các JRE.
 - Nếu nạp renderer hoặc khởi tạo bridge thất bại, luồng tạo context trả lỗi thay vì gọi callback khi chưa khởi tạo. Đây là bảo vệ cho lỗi khởi tạo, chưa có xác nhận chuyển đổi renderer trên thiết bị.
 - [Build Amethyst đầu tiên](https://github.com/dphi77015-max/neko-launcher/actions/runs/51538080810) đã nhận runner macOS. Các bản build của nhánh Prisma không đại diện cho nhánh này.
+
+- Đã thêm ba đường renderer vào cùng danh mục: Zink Mesa 26 từ Prisma, GL4Metal từ HynisJE và MobileGL Direct Vulkan từ Witch pre-release. MobileGL dùng tên dylib MoltenVK riêng. Giữ nguyên TinyGL4ANGLE và các đường Amethyst.
+- Thêm workflow simulator cho menu dùng cùng danh mục với launcher. Bài kiểm chọn Zink 26 và xuất ảnh iPhone/iPad. Preview này không nạp JVM hoặc dylib iPhoneOS.
+- Nguồn, commit và phần còn cần đối chiếu ghi tại `renderer-sources/README.md`. TGLES/TGLMT, các biến thể ANGLE của Witch và các biến thể khác chưa được xác nhận tương thích hoặc đủ nguồn.

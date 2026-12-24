@@ -19,7 +19,7 @@ static bool loadEGLSymbols(void) {
                           stringByAppendingPathComponent:@ RENDERER_NAME_MOBILEGL];
         dl_handle = dlopen(path.UTF8String, RTLD_NOW | RTLD_LOCAL);
     } else {
-        dl_handle = dlopen("@rpath/libEGL.framework/libEGL", RTLD_LOCAL);
+        dl_handle = dlopen("@rpath/libtinygl4angle.dylib", RTLD_GLOBAL);
         if (!dl_handle) {
             dl_handle = dlopen("@rpath/libEGL.framework/libEGL", RTLD_LOCAL);
         }
@@ -70,7 +70,8 @@ static bool loadEGLSymbols(void) {
         handle.eglDestroyContext && handle.eglMakeCurrent && handle.eglCreateWindowSurface &&
         handle.eglDestroySurface && handle.eglGetConfigAttrib && handle.eglGetCurrentContext &&
         handle.eglGetDisplay && handle.eglGetError && handle.eglInitialize &&
-        handle.eglSwapBuffers && handle.eglSwapInterval && handle.eglTerminate;
+        handle.eglSwapBuffers && handle.eglSwapInterval && handle.eglTerminate &&
+        handle.eglReleaseThread;
 }
 
 static bool gl_init() {
@@ -90,6 +91,7 @@ static bool gl_init() {
 
 gl_render_window_t* gl_init_context(gl_render_window_t *share) {
     gl_render_window_t* bundle = calloc(1, sizeof(gl_render_window_t));
+    if (!bundle) return NULL;
 
     NSString *renderer = NSProcessInfo.processInfo.environment[@"AMETHYST_RENDERER"];
     BOOL angleDesktopGL = [renderer isEqualToString:@ RENDERER_NAME_MTL_ANGLE];
@@ -132,7 +134,11 @@ gl_render_window_t* gl_init_context(gl_render_window_t *share) {
         NSDebugLog(@"EGLBridge: Binding to OpenGL ES");
         bindResult = handle.eglBindAPI(EGL_OPENGL_ES_API);
     }
-    if (!bindResult) NSDebugLog(@"EGLBridge: bind failed: %p\n", handle.eglGetError());
+    if (!bindResult) {
+        NSLog(@"[Renderer] EGL API binding failed: 0x%x", handle.eglGetError());
+        free(bundle);
+        return NULL;
+    }
 
     bundle->surface = handle.eglCreateWindowSurface(g_EglDisplay, bundle->config, (__bridge EGLNativeWindowType)SurfaceViewController.surface.layer, NULL);
     if (!bundle->surface) {
@@ -148,6 +154,7 @@ gl_render_window_t* gl_init_context(gl_render_window_t *share) {
     bundle->context = handle.eglCreateContext(g_EglDisplay, bundle->config, share ? share->context : EGL_NO_CONTEXT, ctx_attribs);
     if (!bundle->context) {
         NSDebugLog(@"EGLBridge: Error eglCreateContext finished with error: 0x%x", handle.eglGetError());
+        handle.eglDestroySurface(g_EglDisplay, bundle->surface);
         free(bundle);
         return NULL;
     }

@@ -81,7 +81,10 @@ int pojavInitOpenGL() {
         [ZinkConfig applyZinkEnvironmentFromPreferences];
         // Pre-load Vulkan loader for Zink before Mesa initializes
         NSString *vkPath = [NSBundle.mainBundle.privateFrameworksPath stringByAppendingPathComponent:@"libvulkan.1.dylib"];
-        dlopen(vkPath.UTF8String, RTLD_LAZY | RTLD_GLOBAL);
+        if (!dlopen(vkPath.UTF8String, RTLD_NOW | RTLD_GLOBAL)) {
+            NSLog(@"[Renderer] Vulkan loader unavailable: %s", dlerror());
+            return 1;
+        }
         set_osm_bridge_tbl();
     } else if ([renderer isEqualToString:@ RENDERER_NAME_VULKAN]) {
         set_vk_bridge_tbl();
