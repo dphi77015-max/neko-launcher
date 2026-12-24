@@ -80,16 +80,20 @@ int pojavInitOpenGL() {
     }
     JNI_LWJGL_changeRenderer(renderer.UTF8String);
     // Preload renderer library
-    dlopen([NSString stringWithFormat:@"@rpath/%@", renderer].UTF8String, RTLD_GLOBAL);
-
-    return !br_init();
+    NSString *libraryPath = [NSBundle.mainBundle.privateFrameworksPath stringByAppendingPathComponent:renderer];
+    if (dlopen(libraryPath.UTF8String, RTLD_NOW | RTLD_GLOBAL) == NULL) {
+        NSLog(@"[Renderer] Failed to load %@: %s", renderer, dlerror());
+        return 1;
+    }
+    return br_init == NULL || !br_init();
     //return 0;
 }
 
 void pojavSetWindowHint(int hint, int value) {
+    const char *renderer = getenv("AMETHYST_RENDERER");
     if (hint == GLFW_CLIENT_API) {
         clientAPI = value;
-    } else if (strcmp(getenv("AMETHYST_RENDERER"), "auto")==0 && hint == GLFW_CONTEXT_VERSION_MAJOR) {
+    } else if (renderer != NULL && strcmp(renderer, "auto") == 0 && hint == GLFW_CONTEXT_VERSION_MAJOR) {
         switch (value) {
             case 1:
             case 2:
@@ -121,11 +125,13 @@ void* pojavCreateContext(basic_render_window_t* contextSrc) {
         return (__bridge void *)SurfaceViewController.surface.layer;
     }
 
-    static BOOL inited = NO;
-    if (!inited) {
-        inited = YES;
-        pojavInitOpenGL();
+    static BOOL attempted = NO;
+    static BOOL initialized = NO;
+    if (!attempted) {
+        attempted = YES;
+        initialized = pojavInitOpenGL() == 0;
     }
+    if (!initialized || br_init_context == NULL) return NULL;
 
     basic_render_window_t* ctx = br_init_context(contextSrc);
     if (ctx) {
