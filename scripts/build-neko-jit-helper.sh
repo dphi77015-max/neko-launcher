@@ -35,6 +35,6 @@ mkdir -p "$output/PlugIns" "$output/Frameworks"
 cp -R "$products/NekoJITHelper.appex" "$output/PlugIns/"
 cp -R "$products/StikJIT.framework" "$output/Frameworks/"
 cp "$stik/LICENSE" "$output/LICENSE-StikJIT"
-xcrun lipo -verify_arch arm64 "$output/PlugIns/NekoJITHelper.appex/NekoJITHelper"
-xcrun lipo -verify_arch arm64 "$output/Frameworks/StikJIT.framework/StikJIT"
+xcrun lipo "$output/PlugIns/NekoJITHelper.appex/NekoJITHelper" -verify_arch arm64
+xcrun lipo "$output/Frameworks/StikJIT.framework/StikJIT" -verify_arch arm64
 git -C "$stik" archive --prefix=StikJIT/ --format=tar.gz -o "$output/StikJIT-Source.tar.gz" HEAD
