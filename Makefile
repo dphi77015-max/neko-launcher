@@ -593,6 +593,8 @@ dep_gl4eszl2:
 # 任一环节失败不阻断主构建：渲染器表按 dylib 存在性自动隐藏该选项。
 # Task216 hotfix 3（run 602/603 实锤兑现上述承诺）：dep_virgl 原实现把 meson 链的 || exit 1 直接暴露给 payload，链上任何一环失败（当前 = CI mac runner 的 meson 交叉工具探测：pkg-config/build-machine compiler/Apple ld 不认 --version）都拖死整个主构建，与设计注释矛盾。改为包装层：dep_virgl_build 全链失败只告警放行（VirGL 项隐藏，装机可辨），meson 链本身的修复留给独立轮次不受主构建节奏裹挟。
 VIRGL_MESA_VERSION ?= 25.0.7
+# https://docs.mesa3d.org/relnotes/25.0.7.html#sha-checksums
+VIRGL_MESA_SHA256 ?= 592272df3cf01e85e7db300c449df5061092574d099da275d19e97ef0510f8a6
 # Task217 hotfix 2（run 609）：CI 构建步骤的步骤级 env
 # IPHONEOS_DEPLOYMENT_TARGET=14.0 会污染 meson 的 build 机探测——裸 clang
 # （native file 钉的 build 机编译器）编出的 sanity 二进制以 iOS 为平台
@@ -719,6 +721,7 @@ dep_virgl_compile:
 				echo '[virgl] mesa download failed (attempt '$$attempt'/5), retry in 15s'; sleep 15; \
 			done; \
 			[ "$$download_ok" = "1" ] || { echo '[virgl] FATAL: mesa download failed'; exit 1; }; \
+			printf '%s  %s\n' '$(VIRGL_MESA_SHA256)' 'mesa-$(VIRGL_MESA_VERSION).tar.xz' | shasum -a 256 -c - || exit 1; \
 			rm -rf mesa-$(VIRGL_MESA_VERSION) && tar xf mesa-$(VIRGL_MESA_VERSION).tar.xz; \
 			( cd mesa-$(VIRGL_MESA_VERSION) && patch -p1 < $(SOURCEDIR)/patches/mesa-215-osmesa-virgl.patch \
 			  && touch src/gallium/targets/osmesa/.task215_patched ) || exit 1; \
@@ -753,6 +756,8 @@ dep_virgl_compile:
 #     Vulkan 链接面，运行时用主二进制 @executable_path/Frameworks 的 MoltenVK，
 #     与 vendored Mesa 25.0.7 装机语义同源）
 ZINK26_MESA_VERSION ?= 26.3.1
+# https://docs.mesa3d.org/relnotes/26.3.1.html#sha-checksums
+ZINK26_MESA_SHA256 ?= 4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961
 # Task217 hotfix 2 判例同款：部署目标类 env 污染 build 机探测，meson setup 前剥除。
 ZINK26_ENV_CLEAN = env -u IPHONEOS_DEPLOYMENT_TARGET -u MACOSX_DEPLOYMENT_TARGET -u TVOS_DEPLOYMENT_TARGET -u WATCHOS_DEPLOYMENT_TARGET -u XROS_DEPLOYMENT_TARGET -u SDKROOT
 
@@ -800,6 +805,7 @@ dep_zink26:
 			echo '[zink26] mesa download failed (attempt '$$attempt'/5), retry in 15s'; sleep 15; \
 		done; \
 		[ "$$download_ok" = "1" ] || { echo '[zink26] FATAL: mesa download failed'; exit 1; }; \
+		printf '%s  %s\n' '$(ZINK26_MESA_SHA256)' 'mesa-$(ZINK26_MESA_VERSION).tar.xz' | shasum -a 256 -c - || exit 1; \
 		rm -rf mesa-$(ZINK26_MESA_VERSION) && tar xf mesa-$(ZINK26_MESA_VERSION).tar.xz; \
 		( cd mesa-$(ZINK26_MESA_VERSION) && patch -p1 < $(SOURCEDIR)/patches/mesa-zink26-osmesa-revive.patch \
 		  && touch src/gallium/targets/osmesa/.task492_patched ) || exit 1
