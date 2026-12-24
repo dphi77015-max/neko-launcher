@@ -30,14 +30,8 @@ mkdir -p "$HDR" cls
 find jna/src/com/sun/jna -name '*.java' > java-sources
 "$JAVA_HOME/bin/javac" -h "$HDR" -d cls -nowarn -proc:none @java-sources
 
-# The generator copies the iOS sources before attempting to configure every iOS
-# architecture. Modern Xcode lacks the old 32-bit targets, so use the copied
-# sources and generate the matching arm64 configuration below.
-if (cd "$F" && python3 generate-darwin-source-and-headers.py --only-ios); then
-    echo "Generated iOS libffi source and headers"
-fi
-test -f "$F/darwin_ios/src/aarch64/ffi_arm64.c"
-
+# Build only the arm64 sources. The multi-architecture generator requires
+# obsolete simulator SDKs and a configure phase for platforms this app does not ship.
 W="$PWD/work"
 mkdir -p "$W/inc" "$W/obj"
 SDK=$(xcrun --sdk iphoneos --show-sdk-path)
@@ -76,14 +70,14 @@ EOC
 # note: HAVE_AS_CFI_PSEUDO_OP is intentionally left undefined (clang rejects the
 # ".cfi_adjust_cfa_offset" expressions in sysv_arm64.S); only unwind info for ffi frames is lost.
 
-INC=(-I"$W/inc" -I"$F/darwin_common/include" -I"$F/darwin_ios/src/aarch64" -I"$F/include" -I"$JNI_INCLUDE" -I"$JNI_INCLUDE/darwin" -I"$HDR")
+INC=(-I"$W/inc" -I"$F/src/aarch64" -I"$F/include" -I"$JNI_INCLUDE" -I"$JNI_INCLUDE/darwin" -I"$HDR")
 COMMON=(-O2 -fPIC -fvisibility=hidden -DFFI_STATIC_BUILD -D_REENTRANT)
 
 for f in prep_cif types raw_api java_raw_api closures tramp debug; do
-  "${CC[@]}" "${COMMON[@]}" "${INC[@]}" -w -c "$F/darwin_common/src/$f.c" -o "$W/obj/$f.o"
+  "${CC[@]}" "${COMMON[@]}" "${INC[@]}" -w -c "$F/src/$f.c" -o "$W/obj/$f.o"
 done
-"${CC[@]}" "${COMMON[@]}" "${INC[@]}" -w -c "$F/darwin_ios/src/aarch64/ffi_arm64.c" -o "$W/obj/ffi_arm64.o"
-"${CC[@]}" "${COMMON[@]}" "${INC[@]}" -c "$F/darwin_ios/src/aarch64/sysv_arm64.S" -o "$W/obj/sysv_arm64.o"
+"${CC[@]}" "${COMMON[@]}" "${INC[@]}" -w -c "$F/src/aarch64/ffi.c" -o "$W/obj/ffi_arm64.o"
+"${CC[@]}" "${COMMON[@]}" "${INC[@]}" -c "$F/src/aarch64/sysv.S" -o "$W/obj/sysv_arm64.o"
 
 JNA_DEFS=(-DJNA_JNI_VERSION="\"$JNI_VERSION\"" -DCHECKSUM="\"$md5\"" -DNO_JAWT -DNO_WEAK_GLOBALS
           -DFFI_MMAP_EXEC_WRIT -DHAVE_PROTECTION -DTARGET_RT_MAC_CFM=0)

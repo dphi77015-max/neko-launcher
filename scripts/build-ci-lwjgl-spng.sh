@@ -16,9 +16,9 @@ core="$modules/core/src/main/c"
 spng="$modules/spng/src"
 miniz="$core/dependencies/miniz"
 xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=14.0 \
-    -O2 -dynamiclib -install_name @rpath/liblwjgl_spng.dylib \
+    -O2 -DLWJGL_MACOS -DLWJGL_arm64 -dynamiclib -install_name @rpath/liblwjgl_spng.dylib \
     -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/darwin" \
-    -I"$core" -I"$miniz" -I"$spng/main/c" \
+    -I"$core" -I"$core/macos" -I"$miniz" -I"$spng/main/c" \
     "$spng/generated/c/org_lwjgl_util_spng_LibSPNG.c" \
     "$spng/generated/c/org_lwjgl_util_spng_SPNG.c" \
     "$miniz/miniz.c" -o "$output"
