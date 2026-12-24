@@ -20,3 +20,5 @@
 
 - Trang News hiện là màn hình Neko dùng màu hệ thống, Dynamic Type và safe area. Loại bỏ trang tin upstream tự tải và yêu cầu ảnh đại diện tới mc-heads.net, kể cả URL lưu từ bản trước.
 - Hai màn hình chọn renderer ghi rõ tùy chọn không khả dụng trên bản cài hiện tại. Launch vẫn đánh giá yêu cầu Java của phiên bản Minecraft đã chọn. Smoke test tìm hàng Zink qua ID thay vì chỉ số cố định.
+
+- Thêm lượt cross-build trên Ubuntu Actions dựa trên LLVM 20 và cây SDK Theos 16.5 khớp commit của lượt diagnostic trước. Lượt này yêu cầu đủ bốn JRE và toàn bộ renderer đã tích hợp, chạy cùng trình xác minh IPA. Bộ simulator vẫn cần macOS.

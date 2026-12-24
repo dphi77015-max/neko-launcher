@@ -1,0 +1,98 @@
+name: Neko Launcher iOS cross-build
+on:
+  push:
+    branches: [neko-amethyst-20261224]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone: false
+          sparse-checkout: |
+            /*
+            !/Natives/build_dbg/
+            !/Natives/build_ltw/
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: '8'
+      - name: Install cross-compiler and packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-20 lld-20 llvm-20 libperl-digest-sha-perl
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl --fail --location --retry 3 https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_linux_x86_64 -o "$RUNNER_TEMP/bin/ldid"
+          echo "d7d8c8b06ec913b2778e3e2e0306b5383e83fafe994a3f8acf25f4a525e2a9e9  $RUNNER_TEMP/bin/ldid" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/bin/ldid"
+          install -m 755 scripts/vtool-linux.py "$RUNNER_TEMP/bin/vtool"
+          cat > "$RUNNER_TEMP/bin/xcrun" <<'TOOLS'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          case "$1" in
+            vtool) shift; exec vtool "$@" ;;
+            lipo) shift; exec llvm-lipo "$@" ;;
+            install_name_tool) shift; exec llvm-install-name-tool "$@" ;;
+            *) echo "Unsupported xcrun tool: $1" >&2; exit 1 ;;
+          esac
+          TOOLS
+          chmod +x "$RUNNER_TEMP/bin/xcrun"
+          echo "/usr/lib/llvm-20/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Install pinned iPhoneOS SDK
+        run: |
+          sdk_repo="$RUNNER_TEMP/ios-sdk"
+          commit=146e41ff2c292168388929e43c9b4de2f00e36b3
+          git init "$sdk_repo"
+          git -C "$sdk_repo" remote add origin https://github.com/theos/sdks.git
+          git -C "$sdk_repo" config remote.origin.promisor true
+          git -C "$sdk_repo" config remote.origin.partialCloneFilter blob:none
+          git -C "$sdk_repo" sparse-checkout set iPhoneOS16.5.sdk
+          git -C "$sdk_repo" fetch --depth=1 --filter=blob:none origin "$commit"
+          git -C "$sdk_repo" checkout --detach "$commit"
+          test "$(git -C "$sdk_repo" rev-parse HEAD:iPhoneOS16.5.sdk)" = 81466d46b666daa04ae3d2b0b9d5324f0f621359
+          test -d "$sdk_repo/iPhoneOS16.5.sdk/System/Library/Frameworks"
+          echo "SDKPATH=$sdk_repo/iPhoneOS16.5.sdk" >> "$GITHUB_ENV"
+
+      - name: Build full iPhoneOS IPA
+        shell: bash
+        run: |
+          export CC="clang --target=arm64-apple-ios16.0"
+          export CXX="clang++ --target=arm64-apple-ios16.0"
+          export LDFLAGS="-fuse-ld=lld -Wl,-syslibroot,$SDKPATH"
+          export BOOTJDK="$JAVA_HOME/bin"
+          export RUNNER=0
+          args=(-DCMAKE_SYSTEM_NAME=Darwin -DCMAKE_SYSTEM_PROCESSOR=aarch64 -DCMAKE_OSX_SYSROOT="$SDKPATH" -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=16.0 -DCMAKE_BUILD_TYPE=Release)
+          cmake -S Natives/external/MobileGlues/src/main/cpp -B Natives/build/mobileglues "${args[@]}" -DMACOS=1 -DSPIRV_CROSS_SHARED=ON
+          cmake --build Natives/build/mobileglues -j2 --target mobileglues
+          cp Natives/build/mobileglues/libmobileglues*.dylib Natives/build/
+          cmake -S Natives -B Natives/build "${args[@]}" -DCMAKE_C_FLAGS=-fptrauth-intrinsics -DCONFIG_BRANCH="$GITHUB_REF_NAME" -DCONFIG_COMMIT="$GITHUB_SHA" -DCONFIG_RELEASE=0
+          cmake --build Natives/build -j2
+          unlink Natives/build/libawt_headless.dylib
+          mkdir -p Natives/build/NekoLauncher.app/{Base.lproj,Frameworks}
+          make -o native -o dep_mg package PLATFORM=2 JOBS=2
+
+      - name: Verify and prepare delivery archive
+        run: |
+          shopt -s nullglob
+          ipas=(artifacts/io.github.dphi77015max.neko-*-ios.ipa)
+          test "${#ipas[@]}" -eq 1
+          python3 scripts/verify-neko-ipa.py "${ipas[0]}"
+          mkdir -p delivery
+          cp "${ipas[0]}" delivery/NekoLauncher-Full.ipa
+          git rev-parse HEAD > delivery/COMMIT
+          (cd delivery && shasum -a 256 NekoLauncher-Full.ipa | tee SHA256SUMS)
+      - uses: actions/upload-artifact@v5
+        with:
+          name: NekoLauncher-Full-Linux
+          path: delivery/
+          if-no-files-found: error
+          compression-level: 0
