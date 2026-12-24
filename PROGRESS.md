@@ -45,3 +45,6 @@
 - Bản IPA thử nghiệm dùng chữ ký ad hoc. Cấu hình sideload giữ quyền debug phát triển và bỏ entitlement riêng của hệ thống/TrollStore. Để cài trên iPhone thường, cần ký lại toàn bộ executable và thư viện với provisioning profile hợp lệ.
 - Chuyển job build và UI sang macOS Intel, loại runner đã nhận job trước đó.
 - Bổ sung build native JNA 5.13.0 cho iPhoneOS arm64 từ commit đã pin của dự án JNA, theo công thức trong [Amethyst-iOS-MyRemastered PR #178](https://github.com/herbrine8403/Amethyst-iOS-MyRemastered/pull/178). Đưa mã nguồn JNA/libffi theo artifact và cấu hình JVM nạp thư viện từ bundle.
+- Đóng gói Zink Mesa 26 từ ZIP đã pin SHA-256, kiểm manifest, thành viên ZIP và CRC. Dùng cơ chế đăng ký renderer có sẵn của Prisma và ưu tiên thư viện trong bundle cho đúng phiên bản Zink tích hợp.
+- Kiểm header Mach-O của các framework/dylib có sẵn. Tìm thấy SPNG được biên dịch cho macOS, thêm bước build lại JNI LWJGL SPNG cho iPhoneOS từ commit LWJGL 3.4.1, kèm mã nguồn.
+- Bỏ chức năng gửi log và metadata sang logshare.cn/mclo.gs. Vẫn xem log trong app và xuất file bằng bảng chia sẻ của iOS.

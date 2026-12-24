@@ -523,7 +523,6 @@ add_executable(AngelAuraAmethyst
   #   节日彩蛋粒子层（CAEmitterLayer 六预设）+ logshare/mclo.gs 双端点日志上传
   ZL2AggregatedSearchService.m
   ZL2FestivalEffects.m
-  PLLogShareService.m
   ZL2VersionsViewController.m
   ZL2AccountsViewController.m
   # ★ Task429（PDF v5 P2 批 + v6 六版修复 + Horizon S1，主控合流注册）：

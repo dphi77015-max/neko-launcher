@@ -275,6 +275,19 @@ static NSSet<NSString *> *kPL490RetiredRendererIds(void) {
     e.dylibFile = ([m[kPL429ManifestDylib] length] > 0 ? m[kPL429ManifestDylib] : nil);
     e.packageDir = dir;
     e.resolvedDylibPath = [self pl429_resolveDylibPath:e.dylibFile packageDir:dir];
+    if ([pid isEqualToString:@"zink26"] && [e.dylibFile isEqualToString:@"libOSMesa26.dylib"]) {
+        NSBundle *bundle = NSBundle.mainBundle;
+        NSString *manifestPath = [bundle.resourcePath
+            stringByAppendingPathComponent:@"builtin-renderers/zink26/manifest.json"];
+        NSData *builtInData = [NSData dataWithContentsOfFile:manifestPath];
+        NSDictionary *builtIn = builtInData
+            ? [NSJSONSerialization JSONObjectWithData:builtInData options:0 error:nil] : nil;
+        NSString *signedZink = [bundle.privateFrameworksPath stringByAppendingPathComponent:e.dylibFile];
+        if ([builtIn isKindOfClass:[NSDictionary class]] &&
+            [e.version isEqual:builtIn[@"version"]] && [fm fileExistsAtPath:signedZink]) {
+            e.resolvedDylibPath = signedZink;
+        }
+    }
     // 驱动配置（可选；解析失败按缺省——宁缺勿错）
     NSString *cfgPath = [dir stringByAppendingPathComponent:kPL429DriverConfigFile];
     NSData *cfgData = [NSData dataWithContentsOfFile:cfgPath];

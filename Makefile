@@ -121,14 +121,6 @@ METHOD_DIRCHECK   = \
 # iOS = 2, tvOS = 3, iOS Simulator = 7, tvOS Simulator = 8, visionOS = 11, visionOS Simulator = 12
 # https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h
 # TODO: Change Info.plist for visionOS 1.0
-METHOD_CHANGE_PLAT = \
-	if [ '$(1)' != '11' ] && [ '$(1)' != '12' ]; then \
-		vtool -arch arm64 -set-build-version $(1) 14.0 16.0 -replace -output $(2) $(2); \
-		ldid -S -M $(2); \
-	else \
-		vtool -arch arm64 -set-build-version $(1) 1.0 1.0 -replace -output $(2) $(2); \
-	fi \
-	
 # Function to package the application
 # 修复：使用统一的命名格式 amethystremastered
 METHOD_PACKAGE = \
@@ -1007,6 +999,7 @@ payload: native dep_mg java jre assets dep_shader_shims dep_openal_shim dep_mith
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo17)
 	cp -R $(SOURCEDIR)/Natives/resources/en.lproj/LaunchScreen.storyboardc $(WORKINGDIR)/AngelAuraAmethyst.app/Base.lproj/ || exit 1
 	cp -R $(SOURCEDIR)/Natives/resources/* $(WORKINGDIR)/AngelAuraAmethyst.app/ || exit 1
+	python3 $(SOURCEDIR)/scripts/verify-renderer-catalog.py --stage-zink $(WORKINGDIR)/AngelAuraAmethyst.app
 	cp $(SOURCEDIR)/renderer-repo/index.json $(WORKINGDIR)/AngelAuraAmethyst.app/renderer-catalog.json
 	cp $(SOURCEDIR)/LICENSE $(WORKINGDIR)/AngelAuraAmethyst.app/LICENSE
 	# Task192：gl4es EGL 解析根修（4 字节二进制补丁）——proc_address 回退
@@ -1023,6 +1016,9 @@ payload: native dep_mg java jre assets dep_shader_shims dep_openal_shim dep_mith
 	cp $(WORKINGDIR)/*.dylib $(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/ || exit 1
 	if [ -n "$(JNA_DISPATCH)" ]; then \
 		cp "$(JNA_DISPATCH)" $(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/libjnidispatch.dylib || exit 1; \
+	fi
+	if [ -n "$(LWJGL_SPNG)" ]; then \
+		cp "$(LWJGL_SPNG)" $(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/liblwjgl_spng.dylib || exit 1; \
 	fi
 	# spirv-cross 软链接（防御性兜底）：若 MobileGlues 构建产出 libspirv-cross-c-shared.0.dylib，
 	# 创建 libspirv-cross.dylib 软链接，兼容按 macOS 默认名加载的 native 代码。

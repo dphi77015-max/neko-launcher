@@ -108,11 +108,16 @@ jobs:
         run: |
           bash scripts/build-ci-jna.sh "$RUNNER_TEMP/libjnidispatch.dylib" \
             "$RUNNER_TEMP/neko-jna" "$GITHUB_WORKSPACE/delivery/JNA-5.13.0-Source.tar.gz"
+      - name: Build LWJGL SPNG for iPhoneOS
+        run: |
+          bash scripts/build-ci-lwjgl-spng.sh "$RUNNER_TEMP/liblwjgl_spng.dylib" \
+            "$RUNNER_TEMP/neko-lwjgl" "$GITHUB_WORKSPACE/delivery/LWJGL-3.4.1-Source.tar.gz"
       - name: Build unslimmed iOS package
         run: |
           set -o pipefail
           gmake -j2 JOBS=2 package PLATFORM=2 BOOTJDK="$JAVA_HOME/bin" SLIMMED=0 SLIMMED_ONLY=0 \
             JNA_DISPATCH="$RUNNER_TEMP/libjnidispatch.dylib" \
+            LWJGL_SPNG="$RUNNER_TEMP/liblwjgl_spng.dylib" \
             2>&1 | tee "$RUNNER_TEMP/neko-build.log"
       - name: Verify packaged IPA
         run: |

@@ -38,9 +38,9 @@ def verify(ipa, directory):
     framework_binaries = [
         "libgl4eszl2.dylib", "libnggl4es.dylib", "libtinygl4angle.dylib",
         "libmobileglues.dylib", "libltw.dylib", "libOSMesa.8.dylib",
-        "libMoltenVK.dylib", "libPrismaJITCoordinator.dylib",
+        "libMoltenVK.dylib", "libOSMesa26.dylib", "libPrismaJITCoordinator.dylib",
         "libEGL.framework/libEGL", "libGLESv2.framework/libGLESv2",
-        "liblwjgl.dylib", "libSDL3.dylib", "libjnidispatch.dylib",
+        "liblwjgl.dylib", "liblwjgl_spng.dylib", "libSDL3.dylib", "libjnidispatch.dylib",
     ]
     binaries = [executable, helper / helper_info["CFBundleExecutable"], helper / "PrismaJITDirect"]
     binaries += [app / "Frameworks" / binary for binary in framework_binaries]
@@ -62,7 +62,7 @@ def verify(ipa, directory):
     entitlements = plistlib.loads(subprocess.check_output(["ldid", "-e", str(executable)]))
     require(entitlements.get("get-task-allow") is True, "Missing sideload debug entitlement")
     for relative in ("Assets.car", "AppIcon60x60@2x.png", "vi.lproj/Localizable.strings",
-                     "renderer-catalog.json", "libs/launcher.jar", "libs/lwjgl-333/lwjgl.jar", "libs/lwjgl-341/lwjgl.jar",
+                     "renderer-catalog.json", "builtin-renderers/zink26/manifest.json", "libs/launcher.jar", "libs/lwjgl-333/lwjgl.jar", "libs/lwjgl-341/lwjgl.jar",
                      "Base.lproj/LaunchScreen.storyboardc/Info.plist"):
         require((app / relative).is_file(), f"Missing bundle resource: {relative}")
     print(f"Verified structural package checks for {ipa.name} ({ipa.stat().st_size} bytes)")
