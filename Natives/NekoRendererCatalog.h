@@ -16,4 +16,3 @@ static inline NSArray<NSArray<NSString *> *> *NekoRendererChoices(void) {
         @[@ RENDERER_NAME_VULKAN, @"preference.title.renderer.debug.vulkan"],
     ];
 }
-
