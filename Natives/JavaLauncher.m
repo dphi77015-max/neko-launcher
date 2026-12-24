@@ -1021,7 +1021,6 @@ static BOOL ame495_preflightPluginDylibs(NSString *ame495_dir, NSString *ame495_
         if (ame495_outError) *ame495_outError = @"main dylib path empty";
         return NO;
     }
-    NSFileManager *fm = NSFileManager.defaultManager;
     NSMutableArray<NSString *> *ame495_deps = [NSMutableArray array];
     (void)ame495_readMachOSummary(ame495_main, ame495_deps);
     NSString *ame495_fwDir = [NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:@"Frameworks"];
