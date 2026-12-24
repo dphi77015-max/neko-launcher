@@ -33,3 +33,8 @@
 - [Thử Swift trên Ubuntu](https://github.com/dphi77015-max/neko-launcher/actions/runs/51465201690/job/159040284647) chạy Swift 6.4.3 và báo thiếu thư viện chuẩn cho target `arm64-apple-ios26.0`. Không tạo IPA trong job này.
 - [Runner macOS Intel](https://github.com/dphi77015-max/neko-launcher/actions/runs/51465201690/job/159040284653) đã nhận job. Lượt đóng gói bị dừng khi phát hiện đường khởi chạy Prisma đang dùng mã vô hiệu hoá xác thực chữ ký thư viện iOS, trái điều kiện giữ kiểm tra bảo mật. Workflow nay kiểm điều kiện này trước khi cấp job đóng gói. Chưa có IPA, tIPA hoặc SHA-256 của artifact bàn giao.
 - Kiểm cú pháp bản dịch chưa chứng minh Việt hoá toàn bộ. So khớp bảng Anh/Vi cho thấy 3.302 giá trị có dấu cách còn giống hệt tiếng Anh, gồm cả chuỗi trung tính như tên tính năng. Chưa chạy UI smoke, chuột OTG, trình kết xuất, JIT tự động hoặc Minecraft trên iPhone thật. Luồng chia sẻ log hiện có vẫn cần rà soát riêng về dữ liệu và điểm nhận.
+
+## Kiểm lại gói Linux trên Actions
+
+- [Run 51479456057](https://github.com/dphi77015-max/neko-launcher/actions/runs/51479456057) hoàn thành cả hai job trên Ubuntu. Gói IPA và tIPA từ run Linux cũ `51374955743` vượt kiểm ZIP CRC, Info.plist và executable arm64. Kiểm trực tiếp bundle xác nhận cả hai thiếu JRE 8/17/21/25, Swift PrismaJITHelper và libPrismaJITCoordinator. IPA slim có 35.398.966 byte, SHA-256 `e1f37dba6efa06e8d74ca38a154889303493af20f3b003b9b25ed08fee7cec3e`.
+- Nhánh Prisma qua kiểm độc lập cú pháp bản dịch, ba ZIP renderer, nguồn và SHA-256 của bốn JRE. Chạy lại bản vá FFM lần hai giữ nguyên byte JVM 21 và 25. Đây là test gói Linux đã có và dependency Prisma, chưa chạy UI hoặc game trên iOS và không tạo IPA mới.
