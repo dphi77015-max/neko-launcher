@@ -62,7 +62,7 @@ jobs:
           test -d "$sdk_repo/iPhoneOS16.5.sdk/System/Library/Frameworks"
           echo "SDKPATH=$sdk_repo/iPhoneOS16.5.sdk" >> "$GITHUB_ENV"
 
-      - name: Build full iPhoneOS IPA
+      - name: Build full iPhoneOS IPA and TrollStore archive
         shell: bash
         run: |
           export CC="clang --target=arm64-apple-ios16.0"
@@ -79,20 +79,39 @@ jobs:
           unlink Natives/build/libawt_headless.dylib
           mkdir -p Natives/build/NekoLauncher.app/{Base.lproj,Frameworks}
           make -o native -o dep_mg package PLATFORM=2 JOBS=2
+          make -o native -o dep_mg -o java -o jre -o assets -o dep_gl4metal package PLATFORM=2 JOBS=2 TROLLSTORE_JIT_ENT=1
 
       - name: Verify and prepare delivery archive
         run: |
           shopt -s nullglob
           ipas=(artifacts/io.github.dphi77015max.neko-*-ios.ipa)
+          tipas=(artifacts/io.github.dphi77015max.neko-*-ios-trollstore.tipa)
           test "${#ipas[@]}" -eq 1
+          test "${#tipas[@]}" -eq 1
           python3 scripts/verify-neko-ipa.py "${ipas[0]}"
+          python3 scripts/verify-neko-ipa.py "${tipas[0]}"
           mkdir -p delivery
           cp "${ipas[0]}" delivery/NekoLauncher-Full.ipa
+          cp "${tipas[0]}" delivery/NekoLauncher-Full.tipa
           git rev-parse HEAD > delivery/COMMIT
-          (cd delivery && shasum -a 256 NekoLauncher-Full.ipa | tee SHA256SUMS)
+          (cd delivery && sha256sum NekoLauncher-Full.ipa NekoLauncher-Full.tipa | tee SHA256SUMS)
       - uses: actions/upload-artifact@v5
         with:
           name: NekoLauncher-Full-Linux
           path: delivery/
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Package source at the build commit
+        run: |
+          mkdir source-delivery
+          git archive --prefix=NekoLauncher/ --format=tar.gz -o source-delivery/NekoLauncher-Source.tar.gz HEAD -- . ':(exclude)Natives/build_dbg' ':(exclude)Natives/build_ltw'
+          tar --exclude=.git -czf source-delivery/GL4Metal-Source.tar.gz -C Natives/build gl4metal-source
+          cp delivery/COMMIT source-delivery/
+          (cd source-delivery && sha256sum NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v5
+        with:
+          name: NekoLauncher-Source-Linux
+          path: source-delivery/
           if-no-files-found: error
           compression-level: 0

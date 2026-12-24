@@ -4,7 +4,7 @@ import plistlib
 import struct
 import sys
 import zipfile
-
+from pathlib import Path
 
 
 def arm64_load_commands(archive, path):
@@ -57,6 +57,26 @@ def verify_native_layout(archive, app, executable):
             raise ValueError("Update the Zink iOS compatibility check for the new Vulkan loader")
 
 
+def verify_entitlements(archive, executable, is_trollstore):
+    command = next(command for kind, command in arm64_load_commands(archive, executable) if kind == 0x1D)
+    offset, size = struct.unpack_from("<II", command, 8)
+    signature = archive.read(executable)[offset:offset + size]
+    magic, length, count = struct.unpack_from(">III", signature)
+    if magic != 0xFADE0CC0 or length > len(signature) or 12 + 8 * count > length:
+        raise ValueError("Invalid embedded code signature")
+    slots = dict(struct.unpack_from(">II", signature, 12 + 8 * i) for i in range(count))
+    entitlement_offset = slots[5]
+    entitlement_magic, entitlement_size = struct.unpack_from(">II", signature, entitlement_offset)
+    if entitlement_magic != 0xFADE7171 or entitlement_offset + entitlement_size > length:
+        raise ValueError("Invalid embedded entitlements")
+    actual = plistlib.loads(signature[entitlement_offset + 8:entitlement_offset + entitlement_size], fmt=plistlib.FMT_XML)
+    profile = "trollstore" if is_trollstore else "sideload"
+    source = Path(__file__).resolve().parents[1] / f"entitlements.{profile}.xml"
+    with source.open("rb") as expected:
+        if actual != plistlib.load(expected, fmt=plistlib.FMT_XML):
+            raise ValueError(f"Application entitlements differ from the {profile} profile")
+
+
 def verify(filename):
     with zipfile.ZipFile(filename) as archive:
         names = archive.namelist()
@@ -82,6 +102,9 @@ def verify(filename):
         required = {
             info["CFBundleExecutable"], "LICENSE", "libs/lwjgl/lwjgl.jar",
             "en.lproj/Localizable.strings",
+            "Assets.car", "AppIcon-Light60x60@2x.png", "AppIcon-Light76x76@2x~ipad.png",
+            "Base.lproj/LaunchScreen.storyboardc/Info.plist",
+            "UniversalJIT26.js", "UniversalJIT26Extension.js",
         }
         required.update(f"java_runtimes/java-{v}-openjdk/release" for v in (8, 17, 21, 25))
         required.update("Frameworks/" + lib for lib in (
@@ -93,6 +116,8 @@ def verify(filename):
             raise ValueError(f"Missing bundle entries: {sorted(required - contents)}")
         if "libs/lwjgl.jar" in contents:
             raise ValueError("LWJGL is present in the wildcard classpath")
+        if "libs/arc_dns_injector.jar" in contents:
+            raise ValueError("Bundle contains the removed DNS injection agent")
         if any(name.startswith("zh") and ".lproj/" in name.split("/", 1)[0] + "/" for name in contents):
             raise ValueError("Unexpected Chinese launcher localization")
         for version in (8, 17, 21, 25):
@@ -100,7 +125,11 @@ def verify(filename):
             if not any(name.startswith(root) and name.endswith("/libjvm.dylib") for name in contents):
                 raise ValueError(f"Missing JVM library for Java {version}")
         verify_native_layout(archive, app, info["CFBundleExecutable"])
-        print("Neko IPA bundle layout verified")
+        verify_entitlements(archive, app + info["CFBundleExecutable"], Path(filename).suffix == ".tipa")
+        bad_entry = archive.testzip()
+        if bad_entry:
+            raise ValueError(f"Invalid ZIP entry: {bad_entry}")
+        print("Neko IPA bundle layout, resources, entitlements and ZIP integrity verified")
 
 
 if __name__ == "__main__":
