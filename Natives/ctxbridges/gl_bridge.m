@@ -10,14 +10,23 @@
 static EGLDisplay g_EglDisplay;
 static egl_library handle;
 
-void dlsym_EGL() {
-    void* dl_handle = dlopen("@rpath/libtinygl4angle.dylib", RTLD_GLOBAL);
-    if (!dl_handle) {
+static bool loadEGLSymbols(void) {
+    const char *selected = getenv("AMETHYST_RENDERER");
+    BOOL useMobileGL = selected && strcmp(selected, RENDERER_NAME_MOBILEGL) == 0;
+    void *dl_handle = NULL;
+    if (useMobileGL) {
+        NSString *path = [NSBundle.mainBundle.privateFrameworksPath
+                          stringByAppendingPathComponent:@ RENDERER_NAME_MOBILEGL];
+        dl_handle = dlopen(path.UTF8String, RTLD_NOW | RTLD_LOCAL);
+    } else {
         dl_handle = dlopen("@rpath/libEGL.framework/libEGL", RTLD_LOCAL);
+        if (!dl_handle) {
+            dl_handle = dlopen("@rpath/libEGL.framework/libEGL", RTLD_LOCAL);
+        }
     }
     if (!dl_handle) {
-        NSLog(@"EGLBridge: Failed to load ANGLE EGL library");
-        return;
+        NSLog(@"[Renderer] Failed to load EGL: %s", dlerror());
+        return false;
     }
     BOOL useLTW = [@ RENDERER_NAME_LTW isEqualToString:
         NSProcessInfo.processInfo.environment[@"AMETHYST_RENDERER"]];
@@ -57,10 +66,15 @@ void dlsym_EGL() {
     handle.eglSwapInterval = dlsym(dl_handle, "eglSwapInterval");
     handle.eglTerminate = dlsym(dl_handle, "eglTerminate");
     handle.eglGetCurrentSurface = dlsym(dl_handle, "eglGetCurrentSurface");
+    return handle.eglBindAPI && handle.eglChooseConfig && handle.eglCreateContext &&
+        handle.eglDestroyContext && handle.eglMakeCurrent && handle.eglCreateWindowSurface &&
+        handle.eglDestroySurface && handle.eglGetConfigAttrib && handle.eglGetCurrentContext &&
+        handle.eglGetDisplay && handle.eglGetError && handle.eglInitialize &&
+        handle.eglSwapBuffers && handle.eglSwapInterval && handle.eglTerminate;
 }
 
 static bool gl_init() {
-    dlsym_EGL();
+    if (!loadEGLSymbols()) return false;
 
     g_EglDisplay = handle.eglGetDisplay(EGL_DEFAULT_DISPLAY);
     if (g_EglDisplay == EGL_NO_DISPLAY) {

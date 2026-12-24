@@ -172,6 +172,9 @@ BOOL isRendererAvailable(NSString *renderer, int requiredJavaVersion) {
     } else if ([renderer hasPrefix:@"libOSMesa"]) {
         [required addObject:@"libvulkan.1.dylib"];
         [required addObject:@ RENDERER_NAME_VULKAN];
+    } else if ([renderer isEqualToString:@ RENDERER_NAME_MOBILEGL]) {
+        [required addObjectsFromArray:@[@"libNekoMobileGLMoltenVK.dylib",
+                                       @"libc++_cxx23.dylib", @"libc++abi_cxx23.dylib"]];
     } else if ([renderer isEqualToString:@ RENDERER_NAME_VULKAN]) {
         [required addObject:@ RENDERER_NAME_MOBILEGLUES];
     }

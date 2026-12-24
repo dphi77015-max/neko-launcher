@@ -411,3 +411,4 @@
 
 "preference.title.renderer.zink26" = "Zink (Mesa 26.3.1)";
 "preference.title.renderer.gl4metal" = "GL4Metal (OpenGL 3.3)";
+"preference.title.renderer.mobilegl" = "MobileGL (Direct Vulkan)";

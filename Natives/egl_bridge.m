@@ -60,6 +60,9 @@ int pojavInitOpenGL() {
         renderer = @ RENDERER_NAME_GL4ES;
         setenv("AMETHYST_RENDERER", renderer.UTF8String, 1);
         set_gl_bridge_tbl();
+    } else if ([renderer isEqualToString:@ RENDERER_NAME_MOBILEGL]) {
+        setenv("MOBILEGL_BACKEND_TYPE", "DirectVulkan", 1);
+        set_gl_bridge_tbl();
     } else if ([renderer isEqualToString:@ RENDERER_NAME_GL4METAL]) {
         setNekoMetalBridge();
     } else if ([renderer isEqualToString:@ RENDERER_NAME_MOBILEGLUES]) {

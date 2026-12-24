@@ -246,6 +246,9 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
             NSLog(@"[Renderer] %@ unavailable for this launch; selecting Auto", renderer);
             renderer = @"auto";
         }
+        if ([renderer isEqualToString:@ RENDERER_NAME_MOBILEGL]) {
+            setenv("MOBILEGL_BACKEND_TYPE", "DirectVulkan", 1);
+        }
         NSLog(@"[Renderer] Selected %@", renderer);
         setenv("AMETHYST_RENDERER", renderer.UTF8String, 1);
 

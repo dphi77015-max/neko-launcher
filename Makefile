@@ -360,6 +360,8 @@ payload: native dep_mg java jre assets dep_gl4metal
 	cp "$(WORKINGDIR)/gl4metal-source/LICENSE" "$(WORKINGDIR)/AngelAuraAmethyst.app/LICENSE-GL4Metal"
 	cp $(WORKINGDIR)/*.dylib $(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/ || exit 1
 	python3 "$(SOURCEDIR)/scripts/stage-zink26.py" "$(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks"
+	bash "$(SOURCEDIR)/scripts/stage-witch-mobilegl.sh" "$(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks"
+	cp "$(SOURCEDIR)/renderer-sources/LICENSE-Witch" "$(WORKINGDIR)/AngelAuraAmethyst.app/LICENSE-Witch"
 	cp -R $(SOURCEDIR)/JavaApp/libs/others/* $(WORKINGDIR)/AngelAuraAmethyst.app/libs/ || exit 1
 	mkdir -p "$(WORKINGDIR)/AngelAuraAmethyst.app/libs/lwjgl"
 	for jar in "$(SOURCEDIR)"/JavaApp/build/*.jar; do \
