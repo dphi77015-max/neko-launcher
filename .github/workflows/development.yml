@@ -19,7 +19,7 @@ on:
           - macos-15
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}-${{ inputs.runner || 'macos-26-intel' }}
   cancel-in-progress: true
 
 jobs:
@@ -36,6 +36,7 @@ jobs:
           sparse-checkout: |
             /*
             !/Natives/build_dbg/
+            !/Natives/build_ltw/
 
       - name: Setup JDK 8 (Zulu)
         uses: actions/setup-java@v5
@@ -127,7 +128,7 @@ jobs:
 
       - name: Package Neko source
         run: |
-          git archive --prefix=NekoLauncher/ --format=tar.gz -o NekoLauncher-Source.tar.gz HEAD -- . ':(exclude)Natives/build_dbg'
+          git archive --prefix=NekoLauncher/ --format=tar.gz -o NekoLauncher-Source.tar.gz HEAD -- . ':(exclude)Natives/build_dbg' ':(exclude)Natives/build_ltw'
           tar --exclude=.git -czf GL4Metal-Source.tar.gz -C Natives/build gl4metal-source
           shasum -a 256 NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz > SOURCE-SHA256SUMS
 

@@ -227,7 +227,7 @@
 "preference.title.renderer.debug.gl4es" = "holy gl4es - exports OpenGL 2.1";
 "preference.title.renderer.debug.angle" = "ANGLE (1.17+) - exports OpenGL 3.2 (Core Profile, limited)";
 "preference.title.renderer.debug.mg" = "MobileGlues (1.17+) - exports OpenGL 4.0, EXPERIMENTAL";
-"preference.title.renderer.debug.zink" = "Zink (Mesa 25) - exports OpenGL 4.1 via MoltenVK";
+"preference.title.renderer.debug.zink" = "Zink (Mesa 25) - iOS 26.2+, OpenGL 4.1 via MoltenVK";
 "preference.title.renderer.debug.vulkan" = "MoltenVK - native Vulkan via Metal (1.21.6+ snapshots only)";
 "preference.title.renderer.debug.ltw" = "LTW (1.17+) - OpenGL 3.3 via OpenGL ES/Metal, EXPERIMENTAL";
 
@@ -409,6 +409,9 @@
 "controller_configurator.section.controller_style" = "Controller type";
 "controller_configurator.section.footer.controller_style" = "Show different controller button names in this configurator.";
 
-"preference.title.renderer.zink26" = "Zink (Mesa 26.3.1)";
-"preference.title.renderer.gl4metal" = "GL4Metal (OpenGL 3.3)";
+"preference.title.renderer.zink26" = "Zink (Mesa 26.3.1) - iOS 26.2+";
+"preference.title.renderer.gl4metal" = "GL4Metal (OpenGL 3.3, Java 25 unavailable)";
 "preference.title.renderer.mobilegl" = "MobileGL (Direct Vulkan)";
+
+"neko.news.summary" = "Create a profile, choose a Minecraft version, and select a renderer in Settings.";
+"preference.renderer.unavailable" = "%@ (unavailable on this installation)";

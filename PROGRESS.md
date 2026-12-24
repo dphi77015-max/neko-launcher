@@ -17,3 +17,6 @@
 - Đổi tên executable và app bundle thành `NekoLauncher`, giữ vùng dữ liệu cũ để launcher đọc được profile. Gói đầy đủ mang tên `NekoLauncher-Full.ipa` và `NekoLauncher-Full.tipa`. Workflow ghi commit và SHA-256 của mỗi gói, xuất gói mã nguồn theo đúng commit.
 - Kiểm tra trực tiếp metadata Mach-O của Vulkan loader, yêu cầu iOS 26.2. Zink kiểm phiên bản này trước khi nạp. Không ghi đè deployment target trên dylib đã được đánh dấu iPhoneOS.
 - Workflow kiểm cả hai gói, xác nhận bốn `libjvm.dylib`, kiến trúc native và đường dẫn liên kết MoltenVK riêng của Witch. Chưa có kết quả của bản build hoặc simulator cho commit tích hợp mới nhất.
+
+- Trang News hiện là màn hình Neko dùng màu hệ thống, Dynamic Type và safe area. Loại bỏ trang tin upstream tự tải và yêu cầu ảnh đại diện tới mc-heads.net, kể cả URL lưu từ bản trước.
+- Hai màn hình chọn renderer ghi rõ tùy chọn không khả dụng trên bản cài hiện tại. Launch vẫn đánh giá yêu cầu Java của phiên bản Minecraft đã chọn. Smoke test tìm hàng Zink qua ID thay vì chỉ số cố định.

@@ -149,7 +149,11 @@ NSArray* getRendererNames(BOOL containsDefault) {
     NSMutableArray *names = [NSMutableArray array];
     if (containsDefault) [names addObject:@"(default)"];
     for (NSArray<NSString *> *choice in NekoRendererChoices()) {
-        [names addObject:localize(choice[1], nil)];
+        NSString *name = localize(choice[1], nil);
+        if (!isRendererAvailable(choice[0], 0)) {
+            name = [NSString stringWithFormat:localize(@"preference.renderer.unavailable", nil), name];
+        }
+        [names addObject:name];
     }
     return names;
 }

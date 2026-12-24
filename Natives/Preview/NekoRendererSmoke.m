@@ -42,12 +42,17 @@
     [self.window makeKeyAndVisible];
     dispatch_async(dispatch_get_main_queue(), ^{
         NSMutableSet *ids = [NSMutableSet set];
-        for (NSArray<NSString *> *choice in NekoRendererChoices()) {
+        NSArray<NSArray<NSString *> *> *choices = NekoRendererChoices();
+        NSUInteger zinkRow = NSNotFound;
+        for (NSUInteger row = 0; row < choices.count; row++) {
+            NSArray<NSString *> *choice = choices[row];
             if ([ids containsObject:choice[0]] ||
                 [NSLocalizedString(choice[1], nil) isEqualToString:choice[1]]) abort();
             [ids addObject:choice[0]];
+            if ([choice[0] isEqualToString:@ RENDERER_NAME_ZINK26]) zinkRow = row;
         }
-        NSIndexPath *zink = [NSIndexPath indexPathForRow:6 inSection:0];
+        if (zinkRow == NSNotFound) abort();
+        NSIndexPath *zink = [NSIndexPath indexPathForRow:zinkRow inSection:0];
         [preview tableView:preview.tableView didSelectRowAtIndexPath:zink];
         UITableViewCell *cell = [preview tableView:preview.tableView cellForRowAtIndexPath:zink];
         if (![preview.selected isEqualToString:@ RENDERER_NAME_ZINK26] ||

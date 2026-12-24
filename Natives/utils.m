@@ -34,6 +34,16 @@ BOOL isJITEnabled(BOOL checkCSFlags) {
     return (flags & CS_DEBUGGED) != 0;
 }
 
+NSURL *accountAvatarURL(NSDictionary *account) {
+    NSString *storedURL = account[@"profilePicURL"];
+    if (![storedURL isKindOfClass:NSString.class]) return nil;
+    NSURL *url = [NSURL URLWithString:[storedURL stringByReplacingOccurrencesOfString:@"\\/" withString:@"/"]];
+    NSString *host = url.host.lowercaseString;
+    if (![url.scheme.lowercaseString isEqualToString:@"https"] || host.length == 0 ||
+        [host isEqualToString:@"mc-heads.net"] || [host hasSuffix:@".mc-heads.net"]) return nil;
+    return url;
+}
+
 void openLink(UIViewController* sender, NSURL* link) {
     if (NSClassFromString(@"SFSafariViewController") == nil) {
         NSData *data = [link.absoluteString dataUsingEncoding:NSUTF8StringEncoding];

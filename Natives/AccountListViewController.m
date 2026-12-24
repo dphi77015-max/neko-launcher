@@ -76,7 +76,7 @@
     }
 
     cell.imageView.contentMode = UIViewContentModeCenter;
-    [cell.imageView setImageWithURL:[NSURL URLWithString:[selected[@"profilePicURL"] stringByReplacingOccurrencesOfString:@"\\/" withString:@"/"]] placeholderImage:[UIImage imageNamed:@"DefaultAccount"]];
+    [cell.imageView setImageWithURL:accountAvatarURL(selected) placeholderImage:[UIImage imageNamed:@"DefaultAccount"]];
 
     return cell;
 }
