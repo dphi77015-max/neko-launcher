@@ -31,3 +31,5 @@
 - Lượt Linux 51547019502 đến 95% target native. Bổ sung header Mach và mmap còn thiếu trong input bridge và utils để SDK cũ không phụ thuộc header kéo theo.
 - Lượt Ubuntu 51547695164 đã link executable NekoLauncher và LTW. Bước make package bị chặn bởi kiểm tra gọi `lld` chung không có tham số. Chuyển sang kiểm đúng `ld64.lld --version`. Dùng cấu hình CMake Darwin của upstream GL4Metal cho cross-build.
 - Lượt Ubuntu 51548175431 đã qua link và kiểm linker. Log job xác định JDK Linux thiếu lớp `com.apple.eawt.Application` của Apple ở thời điểm biên dịch. Khôi phục lời gọi phản chiếu đã dùng trong lượt diagnostic, giữ hành vi khi lớp có mặt trên runtime.
+- Lượt Linux 51562256944 đã qua biên dịch Java và cài bốn runtime. SDK 16.5 thiếu các type Metal 4 mà GL4Metal dùng. Lượt Ubuntu tiếp theo dùng đúng dylib arm64 đã nằm trong commit HynisJE `be499673` với SHA-256 cố định. Workflow macOS vẫn build từ source.
+- Bỏ Java agent Cosmetica và đổi DNS mặc định của launcher upstream. Giữ các đường tải dữ liệu và đăng nhập cần thiết.

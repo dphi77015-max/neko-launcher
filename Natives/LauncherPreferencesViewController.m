@@ -63,12 +63,6 @@
               @"type": self.typeSwitch,
               @"enableCondition": whenNotInGame
             },
-            @{@"key": @"cosmetica",
-              @"hasDetail": @YES,
-              @"icon": @"eyeglasses",
-              @"type": self.typeSwitch,
-              @"enableCondition": whenNotInGame
-            },
             @{@"key": @"debug_logging",
               @"hasDetail": @YES,
               @"icon": @"doc.badge.gearshape",
