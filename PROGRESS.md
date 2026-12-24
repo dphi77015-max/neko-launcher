@@ -28,3 +28,4 @@
 - Lượt Linux 51545049564 đã đến bước biên dịch native. Log xác định JavaLauncher thiếu `sys/mman.h` khi dùng SDK 16.5. Thêm header trực tiếp và bỏ sửa nguồn tạm từ workflow macOS.
 - Lượt Linux 51545643668 đã qua lỗi header. Clang 20 báo không hạ được intrinsic PAC của fishhook. Khôi phục cấu hình LLVM theo từng file từ nhánh diagnostic thành công để biên dịch đúng chỉ thị PAC.
 - Lượt Linux 51546346859 đã biên dịch qua fishhook. Xóa tham chiếu cũ tới view tiêu đề trong nút chia sẻ log và dùng view sidebar để neo popover trên iPad.
+- Lượt Linux 51547019502 đến 95% target native. Bổ sung header Mach và mmap còn thiếu trong input bridge và utils để SDK cũ không phụ thuộc header kéo theo.
