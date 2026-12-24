@@ -48,3 +48,5 @@
 - Đóng gói Zink Mesa 26 từ ZIP đã pin SHA-256, kiểm manifest, thành viên ZIP và CRC. Dùng cơ chế đăng ký renderer có sẵn của Prisma và ưu tiên thư viện trong bundle cho đúng phiên bản Zink tích hợp.
 - Kiểm header Mach-O của các framework/dylib có sẵn. Tìm thấy SPNG được biên dịch cho macOS, thêm bước build lại JNI LWJGL SPNG cho iPhoneOS từ commit LWJGL 3.4.1, kèm mã nguồn.
 - Bỏ chức năng gửi log và metadata sang logshare.cn/mclo.gs. Vẫn xem log trong app và xuất file bằng bảng chia sẻ của iOS.
+- Dịch thêm nhãn và mô tả trong cài đặt đồ họa, Java, điều khiển, JIT và giới thiệu. Kiểm cú pháp tệp .strings và đối chiếu placeholder của các mục đã sửa.
+- Thêm cách chọn Xcode 26.x trên runner macOS có Xcode 16 mặc định để có thể thử cả macOS 15 khi hàng đợi macOS 26 bị nghẽn.

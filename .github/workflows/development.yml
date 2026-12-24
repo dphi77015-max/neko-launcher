@@ -85,10 +85,20 @@ jobs:
           java-version: '8'
       - name: Check iOS SDK and install build tools
         run: |
-          xcodebuild -version
-          swiftc --version
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          if [ "${sdk%%.*}" -lt 26 ]; then
+            for candidate in /Applications/Xcode_26.3.app /Applications/Xcode_26.2.app /Applications/Xcode_26.0.1.app; do
+              if [ -d "$candidate" ]; then
+                export DEVELOPER_DIR="$candidate/Contents/Developer"
+                echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+                break
+              fi
+            done
+          fi
           sdk=$(xcrun --sdk iphoneos --show-sdk-version)
           test "${sdk%%.*}" -ge 26
+          xcodebuild -version
+          xcrun swiftc --version
           echo "SDKPATH=$(xcrun --sdk iphoneos --show-sdk-path)" >> "$GITHUB_ENV"
           brew install make wget ldid meson ninja bison pkg-config
           echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
