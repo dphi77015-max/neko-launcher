@@ -32,5 +32,5 @@ cmake -S "$source" -B "$work/gl4es-zl2-build" \
     -DGL4ESZL2_FRAMEWORK_DIR="$root/Natives/resources/Frameworks"
 cmake --build "$work/gl4es-zl2-build" --target gl4eszl2 --parallel "${3:-2}"
 cp "$work/gl4es-zl2-build/libgl4eszl2.dylib" "$work/libgl4eszl2.dylib"
-xcrun lipo -verify_arch arm64 "$work/libgl4eszl2.dylib"
+xcrun lipo "$work/libgl4eszl2.dylib" -verify_arch arm64
 xcrun install_name_tool -id @rpath/libgl4eszl2.dylib "$work/libgl4eszl2.dylib"

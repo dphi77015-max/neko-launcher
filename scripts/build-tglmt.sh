@@ -32,5 +32,5 @@ cmake -S "$source_dir" -B "$work/tglmt-build" \
     -DTGLMT_APPLE_METAL=ON -DTGLMT_BUILD_TESTS=OFF -DTGLMT_BUILD_SHARED=ON
 cmake --build "$work/tglmt-build" --target tglmt_shared --parallel "${3:-2}"
 cp -L "$work/tglmt-build/libtglmt.dylib" "$work/libtglmt.dylib"
-xcrun lipo -verify_arch arm64 "$work/libtglmt.dylib"
+xcrun lipo "$work/libtglmt.dylib" -verify_arch arm64
 xcrun install_name_tool -id @rpath/libtglmt.dylib "$work/libtglmt.dylib"
