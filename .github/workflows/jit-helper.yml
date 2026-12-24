@@ -1,0 +1,47 @@
+name: Build Neko iOS JIT helper
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        type: string
+        default: macos-26
+  workflow_dispatch:
+    inputs:
+      runner:
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-26-intel, macos-15-intel]
+
+permissions:
+  contents: read
+
+jobs:
+  helper:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools/NekoJITHelper
+            scripts
+      - name: Install XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+        run: brew list --versions xcodegen || brew install xcodegen
+      - name: Build embedded Swift extension and StikJIT
+        run: |
+          bash scripts/build-neko-jit-helper.sh "$RUNNER_TEMP/neko-jit"
+          git rev-parse HEAD > "$RUNNER_TEMP/neko-jit/COMMIT"
+          cd "$RUNNER_TEMP/neko-jit"
+          tar -czf "$RUNNER_TEMP/NekoJITHelper.tar.gz" PlugIns Frameworks LICENSE-StikJIT COMMIT StikJIT-Source.tar.gz
+          cd "$RUNNER_TEMP"
+          shasum -a 256 NekoJITHelper.tar.gz > NekoJITHelper-SHA256SUMS
+      - uses: actions/upload-artifact@v5
+        with:
+          name: NekoJITHelper-arm64
+          path: |
+            ${{ runner.temp }}/NekoJITHelper.tar.gz
+            ${{ runner.temp }}/NekoJITHelper-SHA256SUMS
+          if-no-files-found: error

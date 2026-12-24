@@ -163,7 +163,8 @@ BOOL isRendererAvailable(NSString *renderer, int requiredJavaVersion) {
     if (![getRendererKeys(NO) containsObject:renderer]) return NO;
 
     BOOL legacyGL = [renderer isEqualToString:@ RENDERER_NAME_GL4ES];
-    BOOL angle = [renderer isEqualToString:@ RENDERER_NAME_MTL_ANGLE];
+    BOOL angleMetal = [renderer isEqualToString:@ RENDERER_NAME_ANGLE_METAL];
+    BOOL angle = angleMetal || [renderer isEqualToString:@ RENDERER_NAME_MTL_ANGLE];
     if (requiredJavaVersion >= 25 && (legacyGL || angle)) return NO;
     if (legacyGL && requiredJavaVersion >= 17) return NO;
     if (requiredJavaVersion >= 25 && [renderer isEqualToString:@ RENDERER_NAME_GL4METAL]) return NO;
@@ -173,6 +174,10 @@ BOOL isRendererAvailable(NSString *renderer, int requiredJavaVersion) {
     NSMutableArray<NSString *> *required = [NSMutableArray arrayWithObject:renderer];
     if ([renderer isEqualToString:@ RENDERER_NAME_LTW]) {
         [required addObject:@ RENDERER_NAME_MTL_ANGLE];
+    } else if (angleMetal) {
+        NSOperatingSystemVersion minimum = {16, 0, 0};
+        if (![NSProcessInfo.processInfo isOperatingSystemAtLeastVersion:minimum]) return NO;
+        [required addObjectsFromArray:@[@ RENDERER_ANGLE_METAL_EGL, @ RENDERER_ANGLE_METAL_GLES]];
     } else if ([renderer hasPrefix:@"libOSMesa"]) {
         // The bundled Vulkan loader targets iOS 26.2.
         NSOperatingSystemVersion vulkanMinimum = {26, 2, 0};

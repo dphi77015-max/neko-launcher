@@ -39,6 +39,9 @@ def verify_native_layout(archive, app, executable, minimum_ios):
     expected_ids = {
         "libOSMesa26.dylib": "@rpath/libOSMesa26.dylib",
         "libNekoMobileGLMoltenVK.dylib": "@rpath/libNekoMobileGLMoltenVK.dylib",
+        "libtinygl4angle_metal.dylib": "@rpath/libtinygl4angle_metal.dylib",
+        "libEGL_angle_metal.dylib": "@rpath/libEGL_angle_metal.dylib",
+        "libGLESv2_angle_metal.dylib": "@rpath/libGLESv2_angle_metal.dylib",
     }
     renderers = [*expected_ids, "libMobileGL.dylib", "libgl4metal.dylib", "libvulkan.1.dylib"]
     for library in renderers:
@@ -59,6 +62,12 @@ def verify_native_layout(archive, app, executable, minimum_ios):
             imports = properties.get(0xC, [])
             if expected_ids["libNekoMobileGLMoltenVK.dylib"] not in imports or "@rpath/libMoltenVK.dylib" in imports:
                 raise ValueError("Witch MobileGL must use its private MoltenVK dependency")
+        if library == "libtinygl4angle_metal.dylib":
+            relative_imports = {name for name in properties.get(0xC, []) if name.startswith("@rpath/")}
+            if relative_imports != {expected_ids["libEGL_angle_metal.dylib"], expected_ids["libGLESv2_angle_metal.dylib"]}:
+                raise ValueError("ANGLE Metal must link to its own EGL and GLES libraries")
+        if library in ("libEGL_angle_metal.dylib", "libGLESv2_angle_metal.dylib") and (2, 16 << 16) not in properties.get(0x32, []):
+            raise ValueError("Update the ANGLE Metal minimum iOS check for the new native libraries")
         if library == "libvulkan.1.dylib" and (2, (26 << 16) | (2 << 8)) not in properties.get(0x32, []):
             raise ValueError("Update the Zink iOS compatibility check for the new Vulkan loader")
 
@@ -81,6 +90,25 @@ def verify_entitlements(archive, executable, is_trollstore):
     with source.open("rb") as expected:
         if actual != plistlib.load(expected, fmt=plistlib.FMT_XML):
             raise ValueError(f"Application entitlements differ from the {profile} profile")
+
+
+def verify_jit_helper(archive, app, info):
+    extension = app + "PlugIns/NekoJITHelper.appex/"
+    helper = plistlib.loads(archive.read(extension + "Info.plist"))
+    if helper["CFBundleIdentifier"] != info["CFBundleIdentifier"] + ".JITHelper":
+        raise ValueError("JIT helper bundle identifier does not match its host")
+    for key in ("CFBundleVersion", "CFBundleShortVersionString"):
+        if helper[key] != info[key]:
+            raise ValueError(f"JIT helper {key} does not match its host")
+    if helper["NSExtension"]["NSExtensionPrincipalClass"] != "NekoJITHelperHandler":
+        raise ValueError("Unexpected JIT extension entry point")
+    names = (extension + helper["CFBundleExecutable"], app + "Frameworks/StikJIT.framework/StikJIT")
+    for binary in names:
+        commands = tuple(arm64_load_commands(archive, binary))
+        if not any(kind == 0x32 and struct.unpack_from("<I", payload, 8)[0] == 2 for kind, payload in commands):
+            raise ValueError(f"Expected an iPhoneOS JIT binary: {binary}")
+        if not any(kind == 0x1D for kind, _ in commands):
+            raise ValueError(f"JIT binary has no embedded signature: {binary}")
 
 
 def verify(filename):
@@ -107,6 +135,7 @@ def verify(filename):
         contents = {name[len(app):] for name in names if name.startswith(app)}
         required = {
             info["CFBundleExecutable"], "LICENSE", "libs/lwjgl/lwjgl.jar",
+            "LICENSE-ANGLE", "LICENSE-StikJIT",
             "en.lproj/Localizable.strings",
             "Assets.car", "AppIcon-Light60x60@2x.png", "AppIcon-Light76x76@2x~ipad.png",
             "Base.lproj/LaunchScreen.storyboardc/Info.plist",
@@ -132,6 +161,7 @@ def verify(filename):
                 raise ValueError(f"Missing JVM library for Java {version}")
         verify_native_layout(archive, app, info["CFBundleExecutable"], info["MinimumOSVersion"])
         verify_entitlements(archive, app + info["CFBundleExecutable"], Path(filename).suffix == ".tipa")
+        verify_jit_helper(archive, app, info)
         bad_entry = archive.testzip()
         if bad_entry:
             raise ValueError(f"Invalid ZIP entry: {bad_entry}")

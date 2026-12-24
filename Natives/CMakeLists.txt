@@ -211,6 +211,8 @@ add_executable(NekoLauncher
   JavaGUIViewController.m
   LauncherMenuViewController.m
   LauncherNavigationController.m
+  NekoJITHelperClient.m
+  NekoJITPairing.m
   LauncherNewsViewController.m
   LauncherPreferences.m
   LauncherPreferencesViewController.m

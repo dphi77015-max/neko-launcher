@@ -475,6 +475,28 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
     // Disable Forge 1.16.x early progress window
     margv[++margc] = "-Dfml.earlyprogresswindow=false";
 
+    if ([NSProcessInfo.processInfo.environment[@"AMETHYST_RENDERER"] isEqualToString:@ RENDERER_NAME_ANGLE_METAL]) {
+        // TinyGL4ANGLE resolves GL calls from the global namespace. Register
+        // its Metal pair before LWJGL loads the wrapper during JVM startup.
+        void *activeEGL = dlopen("@rpath/libEGL.framework/libEGL", RTLD_NOW | RTLD_NOLOAD);
+        if (activeEGL) {
+            dlclose(activeEGL);
+            UIKit_returnToSplitView();
+            showDialog(localize(@"Error", nil), localize(@"renderer.angle.restart_required", nil));
+            return 1;
+        }
+        setenv("ANGLE_BACKEND", "metal", 1);
+        for (NSString *dependency in @[@ RENDERER_ANGLE_METAL_GLES, @ RENDERER_ANGLE_METAL_EGL]) {
+            NSString *path = [NSBundle.mainBundle.privateFrameworksPath stringByAppendingPathComponent:dependency];
+            if (!dlopen(path.UTF8String, RTLD_NOW | RTLD_GLOBAL)) {
+                NSLog(@"[Renderer] Could not load %@: %s", dependency, dlerror());
+                UIKit_returnToSplitView();
+                showDialog(localize(@"Error", nil), localize(@"renderer.angle.load_failed", nil));
+                return 1;
+            }
+        }
+    }
+
     // Load java
     NSString *libjlipath8 = [NSString stringWithFormat:@"%@/lib/jli/libjli.dylib", javaHome]; // java 8
     NSString *libjlipath11 = [NSString stringWithFormat:@"%@/lib/libjli.dylib", javaHome]; // java 11+

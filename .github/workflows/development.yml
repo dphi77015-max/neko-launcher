@@ -52,7 +52,7 @@ jobs:
         run: |
           brew untap aws/tap 2>/dev/null || true
           needed=()
-          for package in make ldid lld; do
+          for package in make ldid lld xcodegen; do
             brew list --versions "$package" >/dev/null || needed+=("$package")
           done
           if (( ${#needed[@]} )); then brew install "${needed[@]}"; fi
@@ -72,6 +72,11 @@ jobs:
         run: |
           echo "SDKPATH=$(xcrun --sdk iphoneos --show-sdk-path)" >> "$GITHUB_ENV"
           echo "RUNNER=0" >> "$GITHUB_ENV"
+
+      - name: Build Swift JIT helper
+        run: |
+          bash scripts/build-neko-jit-helper.sh "$RUNNER_TEMP/neko-jit"
+          echo "NEKO_JIT_BUILD_DIR=$RUNNER_TEMP/neko-jit" >> "$GITHUB_ENV"
 
       - name: Verify tools
         run: |
@@ -125,7 +130,8 @@ jobs:
         run: |
           git archive --prefix=NekoLauncher/ --format=tar.gz -o NekoLauncher-Source.tar.gz HEAD -- . ':(exclude)Natives/build_dbg' ':(exclude)Natives/build_ltw'
           tar --exclude=.git -czf GL4Metal-Source.tar.gz -C Natives/build gl4metal-source
-          shasum -a 256 NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz > SOURCE-SHA256SUMS
+          cp "$NEKO_JIT_BUILD_DIR/StikJIT-Source.tar.gz" .
+          shasum -a 256 NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz StikJIT-Source.tar.gz > SOURCE-SHA256SUMS
 
       - name: Upload source
         uses: actions/upload-artifact@v5
@@ -134,6 +140,7 @@ jobs:
           path: |
             NekoLauncher-Source.tar.gz
             GL4Metal-Source.tar.gz
+            StikJIT-Source.tar.gz
             SOURCE-SHA256SUMS
           if-no-files-found: error
           retention-days: 30

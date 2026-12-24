@@ -36,3 +36,18 @@
 - Ubuntu Actions [51563600993](https://github.com/dphi77015-max/neko-launcher/actions/runs/51563600993) đã build và kiểm cấu trúc IPA tại `2f4b8ff9`. Bổ sung bản `.tipa` theo cấu hình TrollStore sẵn có và gói mã nguồn ở đúng commit cho workflow Ubuntu. Mở rộng trình kiểm tra với tài nguyên giao diện, JIT, entitlements theo loại gói và CRC toàn bộ ZIP.
 - Ubuntu Actions [51565162202](https://github.com/dphi77015-max/neko-launcher/actions/runs/51565162202) đã xuất IPA, tIPA và hai gói mã nguồn ở `2af0ad44`. Cả hai gói cài đặt qua kiểm bundle, JIT/UI, entitlements và CRC. Kiểm tra độc lập executable tải từ lượt trước phát hiện Mach-O đặt iOS 16.0 trong khi plist ghi 14.0. Đồng bộ plist với deployment target CMake và bắt buộc hai giá trị khớp trong lượt verify tiếp theo.
 - Lượt Ubuntu [51566364715](https://github.com/dphi77015-max/neko-launcher/actions/runs/51566364715) build và kiểm đạt cả IPA và tIPA tại `91651cf405eb24c1d83effc0d1ba6ea144708b03`. Hai gói thống nhất deployment target iOS 16.0. [Artifact IPA/tIPA](https://github.com/dphi77015-max/neko-launcher/actions/runs/51566364715/artifacts/17760286227) và [artifact mã nguồn](https://github.com/dphi77015-max/neko-launcher/actions/runs/51566364715/artifacts/17758809246) có COMMIT và SHA256SUMS. Simulator ARM và Intel vẫn chờ runner. PR giữ nháp vì còn thiếu renderer, còn nguồn phụ thuộc cần đối chiếu và chưa thử OTG/JIT/gameplay trên iPhone.
+
+## Checklist trước khi đóng gói lại
+
+- [ ] Đối chiếu danh mục renderer của bốn nguồn với luồng cài đặt, profile và khởi chạy. Kiểm các biến thể ANGLE, TGLES/TGLMT, VirGL, NG-GL4ES, GL4ES ZL2 và những mục khác có trong mã nguồn upstream. Kiểm Mach-O, install name, thư viện phụ thuộc, khả năng tương thích Minecraft/iOS và giấy phép từng thư viện.
+- [ ] Hoàn thiện JIT nội bộ. Nhập và lưu pairing file chỉ trên iPhone, kiểm signer/extension, tự bật khi launch, xác minh JIT thật, giữ luồng bật tay. Xác nhận helper nằm trong cả gói IPA và tIPA.
+- [ ] Đối chiếu Java 8/17/21/25, lựa chọn runtime của Minecraft 26.2 / Fabric 0.20.1, nguồn và SHA-256 của runtime, giải nén an toàn, giấy phép và mã nguồn tương ứng.
+- [ ] Rà lại phép chuyển focus/capture, cuộn, nút và bàn phím từ patch HynisJE đã tích hợp. Kiểm OTG thực tế khi có iPhone.
+- [ ] Rà giao diện iPhone/iPad, chế độ sáng/tối, thương hiệu, locale Trung, đường dẫn network và attribution. Phần dịch song ngữ tiếp tục để riêng theo yêu cầu.
+- [ ] Kiểm code, dependency và chạy các bài kiểm riêng của renderer/JIT trước khi đóng gói. Chạy smoke test menu trên iOS Simulator và ghi rõ phần cần iPhone thật.
+- [ ] Khi các hạng mục triển khai đã đủ, chạy thử build miễn phí trên Actions, kiểm IPA/tIPA và mã nguồn ở đúng commit. Ghi SHA-256, dung lượng, log kiểm thử và kết quả trong PR. Giữ nguyên main.
+
+Đang làm: TinyGL4ANGLE Metal lấy từ Witch pre-release, tách cặp EGL/GLES và ghép vào menu/khởi chạy. Kiểm tra nguồn và các dependency riêng trước khi chạy lại đóng gói.
+
+- Đã nối TinyGL4ANGLE Metal, cặp EGL/GLES riêng và kiểm install name từ Witch pre-release. Đã viết luồng JIT trên Amethyst dùng extension Swift của Witch, StikJIT 2.0.1 build từ mã nguồn, nhập tệp trong Cài đặt, lưu riêng có bảo vệ và chạy khi Play nếu đủ điều kiện. Đã thêm kiểm tra CS_DEBUGGED và tình trạng debugger cho đường mirror mapping, timeout, hủy và nút bật thủ công.
+- Workflow đóng gói yêu cầu helper Swift là artifact cùng commit. Lượt Ubuntu có thể dùng helper đã biên dịch từ job macOS và vẫn thực hiện cross-build phần launcher. Trình verify kiểm app extension, framework, bundle ID, version, arm64 và chữ ký. Chỉ thử riêng helper trước, chưa chạy đóng gói cuối.

@@ -336,6 +336,7 @@ payload: native dep_mg java jre assets dep_gl4metal
 	python3 "$(SOURCEDIR)/scripts/stage-zink26.py" "$(WORKINGDIR)/NekoLauncher.app/Frameworks"
 	bash "$(SOURCEDIR)/scripts/stage-witch-mobilegl.sh" "$(WORKINGDIR)/NekoLauncher.app/Frameworks"
 	cp "$(SOURCEDIR)/renderer-sources/LICENSE-Witch" "$(WORKINGDIR)/NekoLauncher.app/LICENSE-Witch"
+	cp "$(SOURCEDIR)/renderer-sources/LICENSE-ANGLE" "$(WORKINGDIR)/NekoLauncher.app/LICENSE-ANGLE"
 	cp -R $(SOURCEDIR)/JavaApp/libs/others/* $(WORKINGDIR)/NekoLauncher.app/libs/ || exit 1
 	mkdir -p "$(WORKINGDIR)/NekoLauncher.app/libs/lwjgl"
 	for jar in "$(SOURCEDIR)"/JavaApp/build/*.jar; do \
@@ -352,6 +353,17 @@ payload: native dep_mg java jre assets dep_gl4metal
 		cp -R $(OUTPUTDIR)/java_runtimes $(OUTPUTDIR)/Payload/NekoLauncher.app; \
 	fi
 	ldid -S $(OUTPUTDIR)/Payload/NekoLauncher.app; \
+	if [ '$(PLATFORM)' = '2' ]; then \
+		test -f "$(NEKO_JIT_BUILD_DIR)/PlugIns/NekoJITHelper.appex/NekoJITHelper" && \
+		test -f "$(NEKO_JIT_BUILD_DIR)/Frameworks/StikJIT.framework/StikJIT" || exit 1; \
+		mkdir -p $(OUTPUTDIR)/Payload/NekoLauncher.app/PlugIns; \
+		cp -R "$(NEKO_JIT_BUILD_DIR)/PlugIns/NekoJITHelper.appex" $(OUTPUTDIR)/Payload/NekoLauncher.app/PlugIns/ || exit 1; \
+		cp -R "$(NEKO_JIT_BUILD_DIR)/Frameworks/StikJIT.framework" $(OUTPUTDIR)/Payload/NekoLauncher.app/Frameworks/ || exit 1; \
+		cp "$(NEKO_JIT_BUILD_DIR)/LICENSE-StikJIT" $(OUTPUTDIR)/Payload/NekoLauncher.app/LICENSE-StikJIT || exit 1; \
+		python3 "$(SOURCEDIR)/scripts/sync-jit-bundle-version.py" $(OUTPUTDIR)/Payload/NekoLauncher.app || exit 1; \
+		ldid -S $(OUTPUTDIR)/Payload/NekoLauncher.app/Frameworks/StikJIT.framework || exit 1; \
+		ldid -S $(OUTPUTDIR)/Payload/NekoLauncher.app/PlugIns/NekoJITHelper.appex || exit 1; \
+	fi; \
 	if [ '$(TROLLSTORE_JIT_ENT)' == '1' ]; then \
 		ldid -S$(SOURCEDIR)/entitlements.trollstore.xml $(OUTPUTDIR)/Payload/NekoLauncher.app/NekoLauncher; \
 	elif [ '$(PLATFORM)' == '6' ]; then \

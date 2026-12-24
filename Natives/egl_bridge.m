@@ -69,7 +69,8 @@ int pojavInitOpenGL() {
         renderer = @ RENDERER_NAME_MOBILEGLUES;
         setenv("AMETHYST_RENDERER", renderer.UTF8String, 1);
         set_gl_bridge_tbl();
-    } else if ([renderer isEqualToString:@ RENDERER_NAME_MTL_ANGLE]) {
+    } else if ([renderer isEqualToString:@ RENDERER_NAME_MTL_ANGLE] ||
+               [renderer isEqualToString:@ RENDERER_NAME_ANGLE_METAL]) {
         set_gl_bridge_tbl();
     } else if ([renderer isEqualToString:@ RENDERER_NAME_LTW]) {
         // Pre-load ANGLE as host EGL before LTW, so LTW's constructor

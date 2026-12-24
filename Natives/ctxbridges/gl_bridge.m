@@ -13,10 +13,11 @@ static egl_library handle;
 static bool loadEGLSymbols(void) {
     const char *selected = getenv("AMETHYST_RENDERER");
     BOOL useMobileGL = selected && strcmp(selected, RENDERER_NAME_MOBILEGL) == 0;
+    BOOL useAngleMetal = selected && strcmp(selected, RENDERER_NAME_ANGLE_METAL) == 0;
     void *dl_handle = NULL;
-    if (useMobileGL) {
+    if (useMobileGL || useAngleMetal) {
         NSString *path = [NSBundle.mainBundle.privateFrameworksPath
-                          stringByAppendingPathComponent:@ RENDERER_NAME_MOBILEGL];
+                          stringByAppendingPathComponent:useAngleMetal ? @ RENDERER_ANGLE_METAL_EGL : @ RENDERER_NAME_MOBILEGL];
         dl_handle = dlopen(path.UTF8String, RTLD_NOW | RTLD_LOCAL);
     } else {
         dl_handle = dlopen("@rpath/libtinygl4angle.dylib", RTLD_GLOBAL);

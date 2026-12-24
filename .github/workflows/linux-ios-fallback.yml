@@ -9,7 +9,10 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  jit-helper:
+    uses: ./.github/workflows/jit-helper.yml
   build:
+    needs: jit-helper
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
@@ -24,6 +27,18 @@ jobs:
         with:
           distribution: zulu
           java-version: '8'
+      - uses: actions/download-artifact@v5
+        with:
+          name: NekoJITHelper-arm64
+          path: ${{ runner.temp }}/jit-artifact
+      - name: Stage the Swift helper built for this commit
+        run: |
+          cd "$RUNNER_TEMP/jit-artifact"
+          sha256sum -c NekoJITHelper-SHA256SUMS
+          mkdir "$RUNNER_TEMP/neko-jit"
+          python3 -m tarfile --filter data --extract NekoJITHelper.tar.gz "$RUNNER_TEMP/neko-jit"
+          test "$(cat "$RUNNER_TEMP/neko-jit/COMMIT")" = "$GITHUB_SHA"
+          echo "NEKO_JIT_BUILD_DIR=$RUNNER_TEMP/neko-jit" >> "$GITHUB_ENV"
       - name: Install cross-compiler and packaging tools
         run: |
           sudo apt-get update
@@ -109,7 +124,8 @@ jobs:
           git archive --prefix=NekoLauncher/ --format=tar.gz -o source-delivery/NekoLauncher-Source.tar.gz HEAD -- . ':(exclude)Natives/build_dbg' ':(exclude)Natives/build_ltw'
           tar --exclude=.git -czf source-delivery/GL4Metal-Source.tar.gz -C Natives/build gl4metal-source
           cp delivery/COMMIT source-delivery/
-          (cd source-delivery && sha256sum NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz | tee SHA256SUMS)
+          cp "$NEKO_JIT_BUILD_DIR/StikJIT-Source.tar.gz" source-delivery/
+          (cd source-delivery && sha256sum NekoLauncher-Source.tar.gz GL4Metal-Source.tar.gz StikJIT-Source.tar.gz | tee SHA256SUMS)
       - uses: actions/upload-artifact@v5
         with:
           name: NekoLauncher-Source-Linux

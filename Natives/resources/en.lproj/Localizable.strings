@@ -412,6 +412,26 @@
 "preference.title.renderer.zink26" = "Zink (Mesa 26.3.1) - iOS 26.2+";
 "preference.title.renderer.gl4metal" = "GL4Metal (OpenGL 3.3, Java 25 unavailable)";
 "preference.title.renderer.mobilegl" = "MobileGL (Direct Vulkan)";
+"preference.title.renderer.angle_metal" = "TinyGL4ANGLE (Metal)";
+"renderer.angle.restart_required" = "Another ANGLE backend is loaded. Restart Neko Launcher before choosing ANGLE Metal.";
+"renderer.angle.load_failed" = "Neko Launcher could not load ANGLE Metal. Restart the launcher and select another renderer.";
+"preference.title.jit" = "JIT settings";
+"jit.title" = "JIT settings";
+"jit.import" = "Import pairing file";
+"jit.remove" = "Remove pairing file";
+"jit.enabled" = "JIT is active for Neko Launcher.";
+"jit.configured" = "A pairing file is saved. Connect LocalDevVPN before launching the game.";
+"jit.missing" = "Import a remote pairing file for this iPhone or iPad and connect LocalDevVPN. You can also enable JIT manually.";
+"jit.unavailable" = "This installation cannot start the JIT helper. Check that your signing method includes the app extension and supports debugger attachment. You can use a separate JIT tool.";
+"jit.invalid_file" = "This file does not contain a valid remote pairing record.";
+"jit.save_failed" = "The pairing file could not be saved in protected storage.";
+"jit.remove_prompt" = "Remove the pairing file saved in Neko Launcher?";
+"jit.remove_failed" = "The saved pairing file could not be removed.";
+"jit.starting" = "Neko Launcher is waiting for its JIT helper to attach through LocalDevVPN.";
+"jit.manual" = "Enable manually";
+"jit.timed_out" = "JIT did not become available in time. Check LocalDevVPN and the pairing file, or enable it manually.";
+"jit.attach_failed" = "The JIT helper did not attach. Check LocalDevVPN, the pairing file and the app's signing, or enable JIT manually.";
+"jit.external_failed" = "The external JIT tool could not open. Open your JIT tool and enable JIT for Neko Launcher.";
 
 "neko.news.summary" = "Create a profile, choose a Minecraft version, and select a renderer in Settings.";
 "preference.renderer.unavailable" = "%@ (unavailable on this installation)";

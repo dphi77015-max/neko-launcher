@@ -10,6 +10,8 @@
 #import "LauncherPreferences.h"
 #import "MinecraftResourceDownloadTask.h"
 #import "MinecraftResourceUtils.h"
+#import "NekoJITHelperClient.h"
+#import "NekoJITPairing.h"
 #import "PickTextField.h"
 #import "PLPickerView.h"
 #import "PLProfiles.h"
@@ -19,6 +21,8 @@
 #import "utils.h"
 
 #import <objc/runtime.h>
+#include <sys/proc.h>
+#include <sys/sysctl.h>
 #include <sys/time.h>
 
 #define AUTORESIZE_MASKS UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleRightMargin
@@ -36,6 +40,7 @@ static void *ProgressObserverContext = &ProgressObserverContext;
 @property(nonatomic) UIButton* buttonInstall;
 @property(nonatomic) UIBarButtonItem* buttonInstallItem;
 @property(nonatomic) int profileSelectedAt;
+@property(nonatomic, strong) NSTimer *jitWaitTimer;
 
 @end
 
@@ -422,57 +427,124 @@ static void *ProgressObserverContext = &ProgressObserverContext;
     });
 }
 
-- (void)invokeAfterJITEnabled:(void(^)(void))handler {
-    localVersionList = remoteVersionList = nil;
-    BOOL hasTrollStoreJIT = getEntitlementValue(@"jb.pmap_cs.custom_trust");
-    BOOL isLiveContainer = getenv("LC_HOME_PATH") != NULL;
+static BOOL NekoJITCanLaunch(void) {
+    if (!isJITEnabled(NO)) return NO;
+    if (!DeviceNeedsDebugJITMapping()) return YES;
 
-    if (isJITEnabled(false)) {
+    int request[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()};
+    struct kinfo_proc info = {0};
+    size_t size = sizeof(info);
+    return sysctl(request, sizeof(request) / sizeof(request[0]), &info, &size, NULL, 0) == 0 &&
+           size == sizeof(info) && (info.kp_proc.p_flag & P_TRACED) != 0;
+}
+
+- (NSURL *)externalJITURLWithTrollStore:(BOOL)trollStore {
+    NSString *bundleID = NSBundle.mainBundle.bundleIdentifier;
+    if (trollStore) {
+        return [NSURL URLWithString:[NSString stringWithFormat:@"apple-magnifier://enable-jit?bundle-id=%@", bundleID]];
+    }
+    if (@available(iOS 17.4, *)) {
+        NSURLComponents *url = [NSURLComponents componentsWithString:@"stikjit://enable-jit"];
+        NSMutableArray<NSURLQueryItem *> *query = [NSMutableArray arrayWithArray:@[
+            [NSURLQueryItem queryItemWithName:@"bundle-id" value:bundleID],
+            [NSURLQueryItem queryItemWithName:@"pid" value:[NSString stringWithFormat:@"%d", getpid()]],
+        ]];
+        if (DeviceNeedsDebugJITMapping()) {
+            NSURL *script = [NSBundle.mainBundle URLForResource:@"UniversalJIT26" withExtension:@"js"];
+            NSData *data = script ? [NSData dataWithContentsOfURL:script] : nil;
+            if (!data.length) return nil;
+            [query addObject:[NSURLQueryItem queryItemWithName:@"script-data" value:[data base64EncodedStringWithOptions:0]]];
+        }
+        url.queryItems = query;
+        return url.URL;
+    }
+    return [NSURL URLWithString:[NSString stringWithFormat:@"sidestore://sidejit-enable?pid=%d", getpid()]];
+}
+
+- (void)invokeAfterJITEnabled:(void (^)(void))handler {
+    localVersionList = remoteVersionList = nil;
+    [self startJITWaitForLaunch:handler allowBuiltIn:YES];
+}
+
+- (void)startJITWaitForLaunch:(void (^)(void))handler allowBuiltIn:(BOOL)allowBuiltIn {
+    if (self.jitWaitTimer) return;
+    if (NekoJITCanLaunch()) {
         [ALTServerManager.sharedManager stopDiscovering];
         handler();
         return;
-    } else if (hasTrollStoreJIT) {
-        NSURL *jitURL = [NSURL URLWithString:[NSString stringWithFormat:@"apple-magnifier://enable-jit?bundle-id=%@", NSBundle.mainBundle.bundleIdentifier]];
-        [UIApplication.sharedApplication openURL:jitURL options:@{} completionHandler:nil];
-        // Do not return, wait for TrollStore to enable JIT and jump back
-    } else if (getPrefBool(@"debug.debug_skip_wait_jit")) {
-        NSLog(@"Debug option skipped waiting for JIT. Java might not work.");
-        handler();
-        return;
-    } else if (@available(iOS 17.4, *)) {
-        NSString *scriptDataString = @"";
-        if (DeviceNeedsDebugJITMapping()) {
-            NSData *scriptData = [NSData dataWithContentsOfFile:[NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:@"UniversalJIT26.js"]];
-            scriptDataString = [@"&script-data=" stringByAppendingString:[scriptData base64EncodedStringWithOptions:0]];
-        }
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:[NSString stringWithFormat:@"stikjit://enable-jit?bundle-id=%@&pid=%d%@", NSBundle.mainBundle.bundleIdentifier, getpid(), scriptDataString]] options:@{} completionHandler:nil];
-    } else {
-        // Assuming 16.7-17.3.1. SideStore still lacks this URL scheme at the time of writing, so it only jumps to SideStore.
-        [UIApplication.sharedApplication openURL:[NSURL URLWithString:[NSString stringWithFormat:@"sidestore://sidejit-enable?pid=%d", getpid()]] options:@{} completionHandler:nil];
+    }
+
+    BOOL trollStore = getEntitlementValue(@"jb.pmap_cs.custom_trust");
+    NSData *pairingData = nil;
+    NSData *scriptData = nil;
+    if (allowBuiltIn && !trollStore && NekoJITHelperClient.shared.isAvailable && getEntitlementValue(@"get-task-allow")) {
+        pairingData = NekoJITReadPairingFile();
+        NSURL *script = [NSBundle.mainBundle URLForResource:@"UniversalJIT26" withExtension:@"js"];
+        if (pairingData && script) scriptData = [NSData dataWithContentsOfURL:script];
+    }
+    BOOL builtIn = pairingData.length > 0 && scriptData.length > 0;
+    NSString *messageKey = builtIn ? @"jit.starting" : (trollStore ? @"launcher.wait_jit_trollstore.message" : @"launcher.wait_jit.message");
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:localize(@"launcher.wait_jit.title", nil)
+        message:localize(messageKey, nil) preferredStyle:UIAlertControllerStyleAlert];
+    __weak typeof(self) weakSelf = self;
+    void (^stopWaiting)(void) = ^{
+        [weakSelf.jitWaitTimer invalidate];
+        weakSelf.jitWaitTimer = nil;
+        weakSelf.progressText.text = nil;
+    };
+
+    [alert addAction:[UIAlertAction actionWithTitle:localize(@"Cancel", nil) style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
+        stopWaiting();
+        if (builtIn) [NekoJITHelperClient.shared cancelPendingRequests];
+    }]];
+    if (builtIn) {
+        [alert addAction:[UIAlertAction actionWithTitle:localize(@"jit.manual", nil) style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            stopWaiting();
+            [NekoJITHelperClient.shared cancelPendingRequests];
+            [weakSelf dismissViewControllerAnimated:YES completion:^{
+                [weakSelf startJITWaitForLaunch:handler allowBuiltIn:NO];
+            }];
+        }]];
     }
 
     self.progressText.text = localize(@"launcher.wait_jit.title", nil);
-
-    UIAlertController* alert = [UIAlertController alertControllerWithTitle:localize(@"launcher.wait_jit.title", nil)
-        message:hasTrollStoreJIT ? localize(@"launcher.wait_jit_trollstore.message", nil) : localize(@"launcher.wait_jit.message", nil)
-        preferredStyle:UIAlertControllerStyleAlert];
-/* TODO:
-    UIAlertAction *cancel = [UIAlertAction actionWithTitle:localize(@"Cancel", nil) style:UIAlertActionStyleCancel handler:^{
-        
-    }];
-    [alert addAction:cancel];
-*/
-    [self presentViewController:alert animated:YES completion:nil];
-
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-        while (!isJITEnabled(false)) {
-            // Perform check for every 200ms
-            usleep(1000*200);
-        }
-        dispatch_async(dispatch_get_main_queue(), ^{
+    NSTimeInterval deadline = NSProcessInfo.processInfo.systemUptime + (builtIn ? 300 : 120);
+    self.jitWaitTimer = [NSTimer scheduledTimerWithTimeInterval:0.25 repeats:YES block:^(NSTimer *timer) {
+        if (NekoJITCanLaunch() && UIApplication.sharedApplication.applicationState == UIApplicationStateActive) {
+            stopWaiting();
+            [ALTServerManager.sharedManager stopDiscovering];
             [alert dismissViewControllerAnimated:YES completion:handler];
-        });
-    });
+        } else if (NSProcessInfo.processInfo.systemUptime >= deadline) {
+            stopWaiting();
+            if (builtIn) [NekoJITHelperClient.shared cancelPendingRequests];
+            [alert dismissViewControllerAnimated:YES completion:^{
+                showDialog(localize(@"jit.title", nil), localize(@"jit.timed_out", nil));
+            }];
+        }
+    }];
+
+    [self presentViewController:alert animated:YES completion:^{
+        if (!weakSelf.jitWaitTimer) return;
+        NSTimer *requestTimer = weakSelf.jitWaitTimer;
+        if (builtIn) {
+            [NekoJITHelperClient.shared enableWithTargetPID:getpid() pairingData:pairingData
+                scriptBase64:[scriptData base64EncodedStringWithOptions:0]
+                forceScript:DeviceHasJITFlags(JIT_FLAG_IS_IOS_26)
+                completion:^(NSDictionary *response, NSError *error) {
+                    if (weakSelf.jitWaitTimer != requestTimer || NekoJITCanLaunch()) return;
+                    alert.message = localize(@"jit.attach_failed", nil);
+                }];
+        } else {
+            NSURL *url = [weakSelf externalJITURLWithTrollStore:trollStore];
+            if (!url) {
+                alert.message = localize(@"jit.external_failed", nil);
+                return;
+            }
+            [UIApplication.sharedApplication openURL:url options:@{} completionHandler:^(BOOL opened) {
+                if (!opened && weakSelf.jitWaitTimer == requestTimer) alert.message = localize(@"jit.external_failed", nil);
+            }];
+        }
+    }];
 }
 
 #pragma mark - UIPopoverPresentationControllerDelegate
