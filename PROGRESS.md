@@ -30,3 +30,4 @@
 - Lượt Linux 51546346859 đã biên dịch qua fishhook. Xóa tham chiếu cũ tới view tiêu đề trong nút chia sẻ log và dùng view sidebar để neo popover trên iPad.
 - Lượt Linux 51547019502 đến 95% target native. Bổ sung header Mach và mmap còn thiếu trong input bridge và utils để SDK cũ không phụ thuộc header kéo theo.
 - Lượt Ubuntu 51547695164 đã link executable NekoLauncher và LTW. Bước make package bị chặn bởi kiểm tra gọi `lld` chung không có tham số. Chuyển sang kiểm đúng `ld64.lld --version`. Dùng cấu hình CMake Darwin của upstream GL4Metal cho cross-build.
+- Lượt Ubuntu 51548175431 đã qua link và kiểm linker. Log job xác định JDK Linux thiếu lớp `com.apple.eawt.Application` của Apple ở thời điểm biên dịch. Khôi phục lời gọi phản chiếu đã dùng trong lượt diagnostic, giữ hành vi khi lớp có mặt trên runtime.
