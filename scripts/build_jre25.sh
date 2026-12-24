@@ -119,7 +119,12 @@ else
     staged_runtime="$staging_root/runtime"
     mkdir -p "$staged_runtime"
     echo "[jre25] extracting into staging directory..."
-    tar xf "$archive" -C "$staged_runtime"
+    python3 - "$archive" "$staged_runtime" <<'PYTHON'
+import sys
+import tarfile
+with tarfile.open(sys.argv[1], "r:xz") as archive:
+    archive.extractall(sys.argv[2], filter="data")
+PYTHON
 
     if ! runtime_complete "$staged_runtime"; then
         echo "[jre25] ERROR: extracted runtime is incomplete" >&2

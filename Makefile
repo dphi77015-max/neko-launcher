@@ -106,9 +106,6 @@ $(error PLATFORM is not valid.)
 endif
 
 POJAV_BUNDLE_DIR      ?= $(OUTPUTDIR)/NekoLauncher.app
-POJAV_JRE8_DIR        ?= $(SOURCEDIR)/depends/java-8-openjdk
-POJAV_JRE17_DIR       ?= $(SOURCEDIR)/depends/java-17-openjdk
-POJAV_JRE21_DIR       ?= $(SOURCEDIR)/depends/java-21-openjdk
 POJAV_JRE25_DIR       ?= $(SOURCEDIR)/depends/java-25-openjdk
 
 # Function to use later for checking dependencies
@@ -156,18 +153,6 @@ METHOD_PACKAGE = \
 	fi; \
 	if [ '$(SLIMMED)' = '1' ] || [ '$(SLIMMED_ONLY)' = '1' ]; then \
 		zip --symlinks -r $(OUTPUTDIR)/$(BUNDLE_ID).slimmed-$(VERSION)-$(PLATFORM_NAME)$$IPA_SUFFIX Payload --exclude='Payload/NekoLauncher.app/java_runtimes/*'; \
-	fi
-
-# Function to download and unpack Java runtimes.
-METHOD_JAVA_UNPACK = \
-	cd $(SOURCEDIR)/depends; \
-	if [ ! -f "java-$(1)-openjdk/release" ] && [ ! -f "$(ls jre$(1)-*.tar.xz)" ]; then \
-		if [ "$(RUNNER)" != "1" ]; then \
-			curl --fail --location --retry 3 --remote-name '$(2)' || exit 1; \
-			unzip jre*-ios-aarch64.zip && rm jre*-ios-aarch64.zip; \
-		fi; \
-		mkdir -p java-$(1)-openjdk; \
-		tar xvf jre$(1)-*.tar.xz -C java-$(1)-openjdk; \
 	fi
 
 # Function to codesign binaries.
@@ -289,27 +274,13 @@ java:
 jre: native
 	echo '[Neko Launcher v$(VERSION)] jre - start'
 	mkdir -p $(SOURCEDIR)/depends
-	set -e; cd $(SOURCEDIR)/depends; \
-	$(call METHOD_JAVA_UNPACK,8,'https://crystall1ne.dev/cdn/amethyst-ios/jre8-ios-aarch64.zip'); \
-	$(call METHOD_JAVA_UNPACK,17,'https://crystall1ne.dev/cdn/amethyst-ios/jre17-ios-aarch64.zip'); \
-	$(call METHOD_JAVA_UNPACK,21,'https://crystall1ne.dev/cdn/amethyst-ios/jre21-ios-aarch64.zip'); \
-	if [ -f "$(ls jre*.tar.xz)" ]; then rm $(SOURCEDIR)/depends/jre*.tar.xz; fi; \
-	cd $(SOURCEDIR); \
-	bash $(SOURCEDIR)/scripts/build_jre25.sh; \
-	python3 $(SOURCEDIR)/scripts/patch_jre_mirror_runtime.py 17 $(POJAV_JRE17_DIR)/lib/server/libjvm.dylib; \
-	python3 $(SOURCEDIR)/scripts/patch_jre_mirror_runtime.py --check 17 $(POJAV_JRE17_DIR)/lib/server/libjvm.dylib; \
-	python3 $(SOURCEDIR)/scripts/patch_jre_mirror_runtime.py 21 $(POJAV_JRE21_DIR)/lib/server/libjvm.dylib; \
-	python3 $(SOURCEDIR)/scripts/patch_jre_mirror_runtime.py --check 21 $(POJAV_JRE21_DIR)/lib/server/libjvm.dylib; \
-	rm -rf $(SOURCEDIR)/depends/java-{8,17,21}-openjdk/{bin,include,jre,man,lib/{ct.sym,jspawnhelper,libjsig.dylib,src.zip,tools.jar}}; \
-	$(call METHOD_DIRCHECK,$(OUTPUTDIR)/java_runtimes); \
-	cp -R $(POJAV_JRE8_DIR) $(OUTPUTDIR)/java_runtimes; \
-	cp -R $(POJAV_JRE17_DIR) $(OUTPUTDIR)/java_runtimes; \
-	cp -R $(POJAV_JRE21_DIR) $(OUTPUTDIR)/java_runtimes; \
-	cp -R $(POJAV_JRE25_DIR) $(OUTPUTDIR)/java_runtimes; \
-	cp $(WORKINGDIR)/libawt_xawt.dylib $(OUTPUTDIR)/java_runtimes/java-8-openjdk/lib; \
-	cp $(WORKINGDIR)/libawt_xawt.dylib $(OUTPUTDIR)/java_runtimes/java-17-openjdk/lib;
-	cp $(WORKINGDIR)/libawt_xawt.dylib $(OUTPUTDIR)/java_runtimes/java-21-openjdk/lib
-	cp $(WORKINGDIR)/libawt_xawt.dylib $(OUTPUTDIR)/java_runtimes/java-25-openjdk/lib
+	bash "$(SOURCEDIR)/scripts/build_jre25.sh"
+	$(call METHOD_DIRCHECK,$(OUTPUTDIR)/java_runtimes)
+	python3 "$(SOURCEDIR)/scripts/stage-amethyst-runtimes.py" "$(SOURCEDIR)/depends" "$(OUTPUTDIR)/java_runtimes"
+	cp -R "$(POJAV_JRE25_DIR)" "$(OUTPUTDIR)/java_runtimes"
+	for version in 8 17 21 25; do \
+		cp "$(WORKINGDIR)/libawt_xawt.dylib" "$(OUTPUTDIR)/java_runtimes/java-$$version-openjdk/lib/" || exit 1; \
+	done
 	echo '[Neko Launcher v$(VERSION)] jre - end'
 
  dep_mg:

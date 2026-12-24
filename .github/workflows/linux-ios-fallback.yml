@@ -27,7 +27,7 @@ jobs:
       - name: Install cross-compiler and packaging tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-20 lld-20 llvm-20 libperl-digest-sha-perl
+          sudo apt-get install -y clang-20 lld-20 llvm-20 perl
           mkdir -p "$RUNNER_TEMP/bin"
           curl --fail --location --retry 3 https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_linux_x86_64 -o "$RUNNER_TEMP/bin/ldid"
           echo "d7d8c8b06ec913b2778e3e2e0306b5383e83fafe994a3f8acf25f4a525e2a9e9  $RUNNER_TEMP/bin/ldid" | sha256sum -c -

@@ -22,3 +22,6 @@
 - Hai màn hình chọn renderer ghi rõ tùy chọn không khả dụng trên bản cài hiện tại. Launch vẫn đánh giá yêu cầu Java của phiên bản Minecraft đã chọn. Smoke test tìm hàng Zink qua ID thay vì chỉ số cố định.
 
 - Thêm lượt cross-build trên Ubuntu Actions dựa trên LLVM 20 và cây SDK Theos 16.5 khớp commit của lượt diagnostic trước. Lượt này yêu cầu đủ bốn JRE và toàn bộ renderer đã tích hợp, chạy cùng trình xác minh IPA. Bộ simulator vẫn cần macOS.
+
+- CDN Java 8/17/21 của upstream trả HTTP 404. Nguồn mới là các runtime trong IPA Amethyst 2.1.3, được kiểm toàn bộ SHA-256 do GitHub Releases công bố. Chỉ trích ba cây runtime cần thiết, từ chối đường dẫn trùng, thoát thư mục hoặc symlink. Kiểm lại JVM arm64 và bản vá mirror mapping có sẵn trên 17/21. Java 25 vẫn dùng archive upstream đã pin. Kiểm trích xuất thành công cả ba runtime trên môi trường kiểm tra.
+- Linux Actions đã qua checkout sau khi sửa tên cờ sparse checkout. Thay gói Perl không có trên Ubuntu 26.04 bằng `perl` và kiểm thử lại.
