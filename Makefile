@@ -138,24 +138,6 @@ METHOD_PACKAGE = \
 		zip --symlinks -r $(OUTPUTDIR)/io.github.dphi77015max.neko.slimmed-$(VERSION)-$(PLATFORM_NAME)$$IPA_SUFFIX Payload --exclude='Payload/AngelAuraAmethyst.app/java_runtimes/*'; \
 	fi
 
-# Function to download and unpack Java runtimes.
-METHOD_JAVA_UNPACK = \
-	cd $(SOURCEDIR)/depends; \
-	if [ ! -f "java-$(1)-openjdk/release" ] && [ ! -f "$(ls jre$(1)-*.tar.xz)" ]; then \
-		if [ "$(RUNNER)" != "1" ]; then \
-			download_ok=0; \
-			for attempt in 1 2 3 4 5; do \
-				if curl --fail --location --retry 2 --retry-connrefused --max-time 90 -o jre$(1)-ios-aarch64.zip; '$(2)' then download_ok=1; break; fi; \
-				echo '[jre] download failed (attempt '$$attempt'/5), retrying in 15s: $(2)'; \
-				sleep 15; \
-			done; \
-			if [ "$$download_ok" != "1" ]; then echo '[jre] FATAL: could not download $(2) after 5 attempts'; exit 1; fi; \
-			unzip jre$(1)-ios-aarch64.zip && rm jre$(1)-ios-aarch64.zip; \
-		fi; \
-		mkdir -p java-$(1)-openjdk; \
-		tar xvf jre$(1)-*.tar.xz -C java-$(1)-openjdk; \
-	fi
-
 # Function to codesign binaries.
 METHOD_CODESIGN = \
 	codesign --remove-signature $(2); \
@@ -229,7 +211,7 @@ help:
 	echo '    make all                            Builds the entire app'
 	echo '    make native                         Builds the native app'
 	echo '    make java                           Builds the Java app'
-	echo '    make jre                            Downloads/unpacks the iOS JREs'
+	echo '    make jre                            Packages the verified, staged iOS JREs'
 	echo '    make assets                         Compiles Assets.xcassets'
 	echo '    make payload                        Makes Payload/AngelAuraAmethyst.app'
 	echo '    make package                        Builds ipa of Angel Aura Amethyst'
@@ -274,14 +256,12 @@ java:
 
 jre: native
 	echo '[Amethyst v$(VERSION)] jre - start'
-	mkdir -p $(SOURCEDIR)/depends
-	cd $(SOURCEDIR)/depends; \
-	$(call METHOD_JAVA_UNPACK,8,'https://assets.angelauramc.dev/openjdk/ios-arm64/jre8-ios-aarch64.zip'); \
-	$(call METHOD_JAVA_UNPACK,17,'https://assets.angelauramc.dev/openjdk/ios-arm64/jre17-ios-aarch64.zip'); \
-	$(call METHOD_JAVA_UNPACK,21,'https://assets.angelauramc.dev/openjdk/ios-arm64/jre21-ios-aarch64.zip'); \
-	$(call METHOD_JAVA_UNPACK,25,'https://assets.angelauramc.dev/openjdk/ios-arm64/jre25-ios-aarch64.zip'); \
-	if [ -f "$(ls jre*.tar.xz)" ]; then rm $(SOURCEDIR)/depends/jre*.tar.xz; fi; \
-	cd $(SOURCEDIR); \
+	@for runtime in "$(POJAV_JRE8_DIR)" "$(POJAV_JRE17_DIR)" "$(POJAV_JRE21_DIR)" "$(POJAV_JRE25_DIR)"; do \
+		if [ ! -f "$$runtime/release" ]; then \
+			echo "Missing staged JRE at $$runtime. Run scripts/fetch-ci-jres.sh first." >&2; \
+			exit 1; \
+		fi; \
+	done
 	rm -rf $(SOURCEDIR)/depends/java-{8,17,21,25}-openjdk/{bin,include,jre,man,lib/{ct.sym,jspawnhelper,libjsig.dylib,src.zip,tools.jar},jmods}; \
 	# Task 74: FFM upcall stub mirror translation fix. UpcallStub::create in the
 	# bundled JRE 21/25 forgets mirrored_find_rw() after CodeCache::allocate(),
@@ -730,7 +710,12 @@ dep_virgl_compile:
 		if [ ! -f mesa-$(VIRGL_MESA_VERSION)/src/gallium/targets/osmesa/.task215_patched ]; then \
 			download_ok=0; \
 			for attempt in 1 2 3 4 5; do \
-				if curl --fail --location --retry 2 --retry-connrefused --max-time 90 -o mesa-$(VIRGL_MESA_VERSION).tar.xz "https://archive.mesa3d.org/mesa-$(VIRGL_MESA_VERSION).tar.xz" || curl --fail --location --retry 2 --retry-connrefused --max-time 90 -o mesa-$(VIRGL_MESA_VERSION).tar.xz; "https://ftp.debian.org/debian/pool/main/m/mesa/mesa_$(VIRGL_MESA_VERSION).orig.tar.xz" then download_ok=1; break; fi; \
+				if curl --fail --location --retry 2 --retry-connrefused --max-time 90 \
+					-o "mesa-$(VIRGL_MESA_VERSION).tar.xz" "https://archive.mesa3d.org/mesa-$(VIRGL_MESA_VERSION).tar.xz" || \
+					curl --fail --location --retry 2 --retry-connrefused --max-time 90 \
+					-o "mesa-$(VIRGL_MESA_VERSION).tar.xz" "https://ftp.debian.org/debian/pool/main/m/mesa/mesa_$(VIRGL_MESA_VERSION).orig.tar.xz"; then \
+					download_ok=1; break; \
+				fi; \
 				echo '[virgl] mesa download failed (attempt '$$attempt'/5), retry in 15s'; sleep 15; \
 			done; \
 			[ "$$download_ok" = "1" ] || { echo '[virgl] FATAL: mesa download failed'; exit 1; }; \
@@ -804,9 +789,14 @@ dep_zink26:
 	# ---- 1. 下载 mesa-$(ZINK26_MESA_VERSION) + 应用 OSMesa 复活补丁 ----
 	mkdir -p $(WORKINGDIR)/zink26-src
 	cd $(WORKINGDIR)/zink26-src && \
+		download_ok=0; \
 		for attempt in 1 2 3 4 5; do \
-			download_ok=0; \
-			if curl --fail --location --retry 2 --retry-connrefused --max-time 90 -o mesa-$(ZINK26_MESA_VERSION).tar.xz "https://archive.mesa3d.org/mesa-$(ZINK26_MESA_VERSION).tar.xz" || curl --fail --location --retry 2 --retry-connrefused --max-time 90 -o mesa-$(ZINK26_MESA_VERSION).tar.xz; "https://ftp.debian.org/debian/pool/main/m/mesa/mesa_$(ZINK26_MESA_VERSION).orig.tar.xz" then download_ok=1; break; fi; \
+			if curl --fail --location --retry 2 --retry-connrefused --max-time 90 \
+				-o "mesa-$(ZINK26_MESA_VERSION).tar.xz" "https://archive.mesa3d.org/mesa-$(ZINK26_MESA_VERSION).tar.xz" || \
+				curl --fail --location --retry 2 --retry-connrefused --max-time 90 \
+				-o "mesa-$(ZINK26_MESA_VERSION).tar.xz" "https://ftp.debian.org/debian/pool/main/m/mesa/mesa_$(ZINK26_MESA_VERSION).orig.tar.xz"; then \
+				download_ok=1; break; \
+			fi; \
 			echo '[zink26] mesa download failed (attempt '$$attempt'/5), retry in 15s'; sleep 15; \
 		done; \
 		[ "$$download_ok" = "1" ] || { echo '[zink26] FATAL: mesa download failed'; exit 1; }; \
