@@ -75,6 +75,7 @@ jobs:
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
       HOMEBREW_NO_INSTALL_CLEANUP: '1'
+      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: '1'
     steps:
       - uses: actions/checkout@v5
         with:
@@ -104,9 +105,6 @@ jobs:
           echo "SDKPATH=$(xcrun --sdk iphoneos --show-sdk-path)" >> "$GITHUB_ENV"
           tools=()
           command -v gmake >/dev/null || tools+=(make)
-          command -v wget >/dev/null || tools+=(wget)
-          command -v meson >/dev/null || tools+=(meson)
-          command -v ninja >/dev/null || tools+=(ninja)
           command -v pkg-config >/dev/null || tools+=(pkg-config)
           brew list --versions bison >/dev/null || tools+=(bison)
           if [ "${#tools[@]}" -ne 0 ]; then
@@ -126,7 +124,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/neko-tools/ldid"
           echo "$RUNNER_TEMP/neko-tools" >> "$GITHUB_PATH"
           python3 -m venv "$RUNNER_TEMP/neko-python"
-          "$RUNNER_TEMP/neko-python/bin/pip" install mako pyyaml packaging
+          "$RUNNER_TEMP/neko-python/bin/pip" install --timeout 45 mako pyyaml packaging meson ninja
           echo "$RUNNER_TEMP/neko-python/bin" >> "$GITHUB_PATH"
       - name: Archive exact launcher sources and submodules
         run: |

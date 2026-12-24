@@ -143,13 +143,13 @@ METHOD_JAVA_UNPACK = \
 	cd $(SOURCEDIR)/depends; \
 	if [ ! -f "java-$(1)-openjdk/release" ] && [ ! -f "$(ls jre$(1)-*.tar.xz)" ]; then \
 		if [ "$(RUNNER)" != "1" ]; then \
-			wget_ok=0; \
+			download_ok=0; \
 			for attempt in 1 2 3 4 5; do \
-				if wget '$(2)' --timeout=90 --tries=2 --retry-connrefused --show-progress -O jre$(1)-ios-aarch64.zip; then wget_ok=1; break; fi; \
+				if curl --fail --location --retry 2 --retry-connrefused --max-time 90 -o jre$(1)-ios-aarch64.zip; '$(2)' then download_ok=1; break; fi; \
 				echo '[jre] download failed (attempt '$$attempt'/5), retrying in 15s: $(2)'; \
 				sleep 15; \
 			done; \
-			if [ "$$wget_ok" != "1" ]; then echo '[jre] FATAL: could not download $(2) after 5 attempts'; exit 1; fi; \
+			if [ "$$download_ok" != "1" ]; then echo '[jre] FATAL: could not download $(2) after 5 attempts'; exit 1; fi; \
 			unzip jre$(1)-ios-aarch64.zip && rm jre$(1)-ios-aarch64.zip; \
 		fi; \
 		mkdir -p java-$(1)-openjdk; \
@@ -189,8 +189,8 @@ ifneq ($(call METHOD_DEPCHECK,ldid),1)
 $(error You need to install ldid)
 endif
 
-ifneq ($(call METHOD_DEPCHECK,wget --version),1)
-$(error You need to install wget)
+ifneq ($(call METHOD_DEPCHECK,curl --version),1)
+$(error You need to install curl)
 endif
 
 ifeq ($(DETECTPLAT),Linux)
@@ -728,12 +728,12 @@ dep_virgl_compile:
 	mkdir -p $(SOURCEDIR)/depends/virgl
 	cd $(SOURCEDIR)/depends/virgl; \
 		if [ ! -f mesa-$(VIRGL_MESA_VERSION)/src/gallium/targets/osmesa/.task215_patched ]; then \
-			wget_ok=0; \
+			download_ok=0; \
 			for attempt in 1 2 3 4 5; do \
-				if wget "https://archive.mesa3d.org/mesa-$(VIRGL_MESA_VERSION).tar.xz" --timeout=90 --tries=2 --retry-connrefused -O mesa-$(VIRGL_MESA_VERSION).tar.xz || wget "https://ftp.debian.org/debian/pool/main/m/mesa/mesa_$(VIRGL_MESA_VERSION).orig.tar.xz" --timeout=90 --tries=2 --retry-connrefused -O mesa-$(VIRGL_MESA_VERSION).tar.xz; then wget_ok=1; break; fi; \
+				if curl --fail --location --retry 2 --retry-connrefused --max-time 90 -o mesa-$(VIRGL_MESA_VERSION).tar.xz "https://archive.mesa3d.org/mesa-$(VIRGL_MESA_VERSION).tar.xz" || curl --fail --location --retry 2 --retry-connrefused --max-time 90 -o mesa-$(VIRGL_MESA_VERSION).tar.xz; "https://ftp.debian.org/debian/pool/main/m/mesa/mesa_$(VIRGL_MESA_VERSION).orig.tar.xz" then download_ok=1; break; fi; \
 				echo '[virgl] mesa download failed (attempt '$$attempt'/5), retry in 15s'; sleep 15; \
 			done; \
-			[ "$$wget_ok" = "1" ] || { echo '[virgl] FATAL: mesa download failed'; exit 1; }; \
+			[ "$$download_ok" = "1" ] || { echo '[virgl] FATAL: mesa download failed'; exit 1; }; \
 			rm -rf mesa-$(VIRGL_MESA_VERSION) && tar xf mesa-$(VIRGL_MESA_VERSION).tar.xz; \
 			( cd mesa-$(VIRGL_MESA_VERSION) && patch -p1 < $(SOURCEDIR)/patches/mesa-215-osmesa-virgl.patch \
 			  && touch src/gallium/targets/osmesa/.task215_patched ) || exit 1; \
@@ -805,11 +805,11 @@ dep_zink26:
 	mkdir -p $(WORKINGDIR)/zink26-src
 	cd $(WORKINGDIR)/zink26-src && \
 		for attempt in 1 2 3 4 5; do \
-			wget_ok=0; \
-			if wget "https://archive.mesa3d.org/mesa-$(ZINK26_MESA_VERSION).tar.xz" --timeout=90 --tries=2 --retry-connrefused -O mesa-$(ZINK26_MESA_VERSION).tar.xz || wget "https://ftp.debian.org/debian/pool/main/m/mesa/mesa_$(ZINK26_MESA_VERSION).orig.tar.xz" --timeout=90 --tries=2 --retry-connrefused -O mesa-$(ZINK26_MESA_VERSION).tar.xz; then wget_ok=1; break; fi; \
+			download_ok=0; \
+			if curl --fail --location --retry 2 --retry-connrefused --max-time 90 -o mesa-$(ZINK26_MESA_VERSION).tar.xz "https://archive.mesa3d.org/mesa-$(ZINK26_MESA_VERSION).tar.xz" || curl --fail --location --retry 2 --retry-connrefused --max-time 90 -o mesa-$(ZINK26_MESA_VERSION).tar.xz; "https://ftp.debian.org/debian/pool/main/m/mesa/mesa_$(ZINK26_MESA_VERSION).orig.tar.xz" then download_ok=1; break; fi; \
 			echo '[zink26] mesa download failed (attempt '$$attempt'/5), retry in 15s'; sleep 15; \
 		done; \
-		[ "$$wget_ok" = "1" ] || { echo '[zink26] FATAL: mesa download failed'; exit 1; }; \
+		[ "$$download_ok" = "1" ] || { echo '[zink26] FATAL: mesa download failed'; exit 1; }; \
 		rm -rf mesa-$(ZINK26_MESA_VERSION) && tar xf mesa-$(ZINK26_MESA_VERSION).tar.xz; \
 		( cd mesa-$(ZINK26_MESA_VERSION) && patch -p1 < $(SOURCEDIR)/patches/mesa-zink26-osmesa-revive.patch \
 		  && touch src/gallium/targets/osmesa/.task492_patched ) || exit 1
