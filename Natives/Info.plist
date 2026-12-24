@@ -11,7 +11,7 @@
 	<key>CFBundleDisplayName</key>
 	<string>Neko Launcher</string>
 	<key>CFBundleExecutable</key>
-	<string>AngelAuraAmethyst</string>
+	<string>NekoLauncher</string>
 	<key>CFBundleIcons</key>
 	<dict>
 		<key>CFBundleAlternateIcons</key>

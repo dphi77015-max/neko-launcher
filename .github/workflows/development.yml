@@ -18,6 +18,10 @@ on:
           - macos-15-intel
           - macos-15
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Development build
@@ -28,6 +32,10 @@ jobs:
         uses: actions/checkout@v5
         with:
           submodules: recursive
+          sparse-checkout-cone: false
+          sparse-checkout: |
+            /*
+            !/Natives/build_dbg/
 
       - name: Setup JDK 8 (Zulu)
         uses: actions/setup-java@v5
@@ -43,13 +51,14 @@ jobs:
         run: |
           brew untap aws/tap 2>/dev/null || true
           needed=()
-          for package in make ldid; do
+          for package in make ldid lld; do
             brew list --versions "$package" >/dev/null || needed+=("$package")
           done
           if (( ${#needed[@]} )); then brew install "${needed[@]}"; fi
           make_bin="$(brew --prefix make)/bin"
           test -x "$make_bin/gmake"
           echo "$make_bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix lld)/bin" >> "$GITHUB_PATH"
 
       - name: Cache iOS JREs
         id: cache-jres
@@ -106,6 +115,10 @@ jobs:
           ipas=(artifacts/io.github.dphi77015max.neko-*-ios.ipa)
           test "${#ipas[@]}" -eq 1
           python3 scripts/verify-neko-ipa.py "${ipas[0]}"
+          mkdir -p delivery
+          cp "${ipas[0]}" delivery/NekoLauncher-Full.ipa
+          git rev-parse HEAD > delivery/COMMIT
+          (cd delivery && shasum -a 256 NekoLauncher-Full.ipa > SHA256SUMS)
 
       - name: List artifacts
         if: always()
@@ -134,8 +147,8 @@ jobs:
       - name: Upload regular IPA (full)
         uses: actions/upload-artifact@v5
         with:
-          name: neko-launcher-ios
-          path: artifacts/io.github.dphi77015max.neko-*-ios.ipa
+          name: NekoLauncher-Full
+          path: delivery/
           retention-days: 30
           if-no-files-found: warn
           compression-level: 0
@@ -155,7 +168,7 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: Neko-Launcher.dSYM
-          path: artifacts/AngelAuraAmethyst.dSYM
+          path: artifacts/NekoLauncher.dSYM
           retention-days: 14
           if-no-files-found: warn
           compression-level: 0

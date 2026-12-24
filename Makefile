@@ -105,7 +105,7 @@ else
 $(error PLATFORM is not valid.)
 endif
 
-POJAV_BUNDLE_DIR      ?= $(OUTPUTDIR)/AngelAuraAmethyst.app
+POJAV_BUNDLE_DIR      ?= $(OUTPUTDIR)/NekoLauncher.app
 POJAV_JRE8_DIR        ?= $(SOURCEDIR)/depends/java-8-openjdk
 POJAV_JRE17_DIR       ?= $(SOURCEDIR)/depends/java-17-openjdk
 POJAV_JRE21_DIR       ?= $(SOURCEDIR)/depends/java-21-openjdk
@@ -153,7 +153,7 @@ METHOD_PACKAGE = \
 		zip --symlinks -r $(OUTPUTDIR)/$(BUNDLE_ID)-$(VERSION)-$(PLATFORM_NAME)$$IPA_SUFFIX Payload; \
 	fi; \
 	if [ '$(SLIMMED)' = '1' ] || [ '$(SLIMMED_ONLY)' = '1' ]; then \
-		zip --symlinks -r $(OUTPUTDIR)/$(BUNDLE_ID).slimmed-$(VERSION)-$(PLATFORM_NAME)$$IPA_SUFFIX Payload --exclude='Payload/AngelAuraAmethyst.app/java_runtimes/*'; \
+		zip --symlinks -r $(OUTPUTDIR)/$(BUNDLE_ID).slimmed-$(VERSION)-$(PLATFORM_NAME)$$IPA_SUFFIX Payload --exclude='Payload/NekoLauncher.app/java_runtimes/*'; \
 	fi
 
 # Function to download and unpack Java runtimes.
@@ -243,7 +243,7 @@ help:
 	echo '    make java                           Builds the Java app'
 	echo '    make jre                            Downloads/unpacks the iOS JREs'
 	echo '    make assets                         Compiles Assets.xcassets'
-	echo '    make payload                        Makes Payload/AngelAuraAmethyst.app'
+	echo '    make payload                        Makes Payload/NekoLauncher.app'
 	echo '    make package                        Builds ipa of Neko Launcher'
 	echo '    make deploy                         Copies files to local iDevice'
 	echo '    make dsym                           Generate debug symbol files'
@@ -275,7 +275,7 @@ native: dep_mg
 		..
 
 	cmake --build $(WORKINGDIR) --config $(CMAKE_BUILD_TYPE) -j$(JOBS)
-	#	--target awt_headless awt_xawt libOSMesaOverride.dylib tinygl4angle AngelAuraAmethyst
+	#	--target awt_headless awt_xawt libOSMesaOverride.dylib tinygl4angle NekoLauncher
 	rm $(WORKINGDIR)/libawt_headless.dylib
 	echo '[Neko Launcher v$(VERSION)] native - end'
 
@@ -333,7 +333,7 @@ $(SOURCEDIR)/Natives/external/MobileGlues/src/main/cpp/
 assets:
 	echo '[Neko Launcher v$(VERSION)] assets - start'
 	if [ -d /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform ]; then \
-		mkdir -p $(WORKINGDIR)/AngelAuraAmethyst.app/Base.lproj; \
+		mkdir -p $(WORKINGDIR)/NekoLauncher.app/Base.lproj; \
 		xcrun actool $(SOURCEDIR)/Natives/Assets.xcassets \
 			--compile $(SOURCEDIR)/Natives/resources \
 			--platform iphoneos \
@@ -351,39 +351,39 @@ dep_gl4metal:
 
 payload: native dep_mg java jre assets dep_gl4metal
 	echo '[Neko Launcher v$(VERSION)] payload - start'
-	$(call METHOD_DIRCHECK,$(WORKINGDIR)/AngelAuraAmethyst.app/libs)
-	$(call METHOD_DIRCHECK,$(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo)
-	$(call METHOD_DIRCHECK,$(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo17)
-	cp -R $(SOURCEDIR)/Natives/resources/en.lproj/LaunchScreen.storyboardc $(WORKINGDIR)/AngelAuraAmethyst.app/Base.lproj/ || exit 1
-	cp -R $(SOURCEDIR)/Natives/resources/* $(WORKINGDIR)/AngelAuraAmethyst.app/ || exit 1
-	cp "$(SOURCEDIR)/LICENSE" "$(WORKINGDIR)/AngelAuraAmethyst.app/LICENSE"
-	cp "$(WORKINGDIR)/gl4metal-source/LICENSE" "$(WORKINGDIR)/AngelAuraAmethyst.app/LICENSE-GL4Metal"
-	cp $(WORKINGDIR)/*.dylib $(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks/ || exit 1
-	python3 "$(SOURCEDIR)/scripts/stage-zink26.py" "$(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks"
-	bash "$(SOURCEDIR)/scripts/stage-witch-mobilegl.sh" "$(WORKINGDIR)/AngelAuraAmethyst.app/Frameworks"
-	cp "$(SOURCEDIR)/renderer-sources/LICENSE-Witch" "$(WORKINGDIR)/AngelAuraAmethyst.app/LICENSE-Witch"
-	cp -R $(SOURCEDIR)/JavaApp/libs/others/* $(WORKINGDIR)/AngelAuraAmethyst.app/libs/ || exit 1
-	mkdir -p "$(WORKINGDIR)/AngelAuraAmethyst.app/libs/lwjgl"
+	$(call METHOD_DIRCHECK,$(WORKINGDIR)/NekoLauncher.app/libs)
+	$(call METHOD_DIRCHECK,$(WORKINGDIR)/NekoLauncher.app/libs_caciocavallo)
+	$(call METHOD_DIRCHECK,$(WORKINGDIR)/NekoLauncher.app/libs_caciocavallo17)
+	cp -R $(SOURCEDIR)/Natives/resources/en.lproj/LaunchScreen.storyboardc $(WORKINGDIR)/NekoLauncher.app/Base.lproj/ || exit 1
+	cp -R $(SOURCEDIR)/Natives/resources/* $(WORKINGDIR)/NekoLauncher.app/ || exit 1
+	cp "$(SOURCEDIR)/LICENSE" "$(WORKINGDIR)/NekoLauncher.app/LICENSE"
+	cp "$(WORKINGDIR)/gl4metal-source/LICENSE" "$(WORKINGDIR)/NekoLauncher.app/LICENSE-GL4Metal"
+	cp $(WORKINGDIR)/*.dylib $(WORKINGDIR)/NekoLauncher.app/Frameworks/ || exit 1
+	python3 "$(SOURCEDIR)/scripts/stage-zink26.py" "$(WORKINGDIR)/NekoLauncher.app/Frameworks"
+	bash "$(SOURCEDIR)/scripts/stage-witch-mobilegl.sh" "$(WORKINGDIR)/NekoLauncher.app/Frameworks"
+	cp "$(SOURCEDIR)/renderer-sources/LICENSE-Witch" "$(WORKINGDIR)/NekoLauncher.app/LICENSE-Witch"
+	cp -R $(SOURCEDIR)/JavaApp/libs/others/* $(WORKINGDIR)/NekoLauncher.app/libs/ || exit 1
+	mkdir -p "$(WORKINGDIR)/NekoLauncher.app/libs/lwjgl"
 	for jar in "$(SOURCEDIR)"/JavaApp/build/*.jar; do \
 		case "$${jar##*/}" in lwjgl.jar) target=libs/lwjgl ;; *) target=libs ;; esac; \
-		cp "$$jar" "$(WORKINGDIR)/AngelAuraAmethyst.app/$$target/" || exit 1; \
+		cp "$$jar" "$(WORKINGDIR)/NekoLauncher.app/$$target/" || exit 1; \
 	done
-	test -f "$(WORKINGDIR)/AngelAuraAmethyst.app/libs/lwjgl/lwjgl.jar"
-	test ! -e "$(WORKINGDIR)/AngelAuraAmethyst.app/libs/lwjgl.jar"
-	cp -R $(SOURCEDIR)/JavaApp/libs/caciocavallo/* $(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo || exit 1
-	cp -R $(SOURCEDIR)/JavaApp/libs/caciocavallo17/* $(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo17 || exit 1
+	test -f "$(WORKINGDIR)/NekoLauncher.app/libs/lwjgl/lwjgl.jar"
+	test ! -e "$(WORKINGDIR)/NekoLauncher.app/libs/lwjgl.jar"
+	cp -R $(SOURCEDIR)/JavaApp/libs/caciocavallo/* $(WORKINGDIR)/NekoLauncher.app/libs_caciocavallo || exit 1
+	cp -R $(SOURCEDIR)/JavaApp/libs/caciocavallo17/* $(WORKINGDIR)/NekoLauncher.app/libs_caciocavallo17 || exit 1
 	$(call METHOD_DIRCHECK,$(OUTPUTDIR)/Payload)
-	cp -R $(WORKINGDIR)/AngelAuraAmethyst.app $(OUTPUTDIR)/Payload
+	cp -R $(WORKINGDIR)/NekoLauncher.app $(OUTPUTDIR)/Payload
 	if [ '$(SLIMMED_ONLY)' != '1' ]; then \
-		cp -R $(OUTPUTDIR)/java_runtimes $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app; \
+		cp -R $(OUTPUTDIR)/java_runtimes $(OUTPUTDIR)/Payload/NekoLauncher.app; \
 	fi
-	ldid -S $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app; \
+	ldid -S $(OUTPUTDIR)/Payload/NekoLauncher.app; \
 	if [ '$(TROLLSTORE_JIT_ENT)' == '1' ]; then \
-		ldid -S$(SOURCEDIR)/entitlements.trollstore.xml $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app/AngelAuraAmethyst; \
+		ldid -S$(SOURCEDIR)/entitlements.trollstore.xml $(OUTPUTDIR)/Payload/NekoLauncher.app/NekoLauncher; \
 	elif [ '$(PLATFORM)' == '6' ]; then \
-		ldid -S$(SOURCEDIR)/entitlements.codesign.xml $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app/AngelAuraAmethyst; \
+		ldid -S$(SOURCEDIR)/entitlements.codesign.xml $(OUTPUTDIR)/Payload/NekoLauncher.app/NekoLauncher; \
 	else \
-		ldid -S$(SOURCEDIR)/entitlements.sideload.xml $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app/AngelAuraAmethyst; \
+		ldid -S$(SOURCEDIR)/entitlements.sideload.xml $(OUTPUTDIR)/Payload/NekoLauncher.app/NekoLauncher; \
 	fi
 	chmod -R 755 $(OUTPUTDIR)/Payload
 	# Always run the platform retag — it's idempotent on already-iOS-tagged
@@ -392,7 +392,7 @@ payload: native dep_mg java jre assets dep_gl4metal
 	# Originally guarded by `[ PLATFORM != 2 ]` on the assumption that all
 	# committed dylibs were already iOS-tagged — that broke when v19 added
 	# the 3.3.5 lwjgl-stb dylib straight from upstream.
-	$(call METHOD_MACHO,$(OUTPUTDIR)/Payload/AngelAuraAmethyst.app,$(call METHOD_CHANGE_PLAT,$(PLATFORM),$$file)); \
+	$(call METHOD_MACHO,$(OUTPUTDIR)/Payload/NekoLauncher.app,$(call METHOD_CHANGE_PLAT,$(PLATFORM),$$file)); \
 	$(call METHOD_MACHO,$(OUTPUTDIR)/java_runtimes,$(call METHOD_CHANGE_PLAT,$(PLATFORM),$$file));
 	echo '[Neko Launcher v$(VERSION)] payload - end'
 
@@ -400,13 +400,13 @@ deploy:
 	echo '[Neko Launcher v$(VERSION)] deploy - start'
 	cd $(OUTPUTDIR); \
 	if [ '$(IOS)' = '1' ]; then \
-		ldid -S $(WORKINGDIR)/AngelAuraAmethyst.app || exit 1; \
-		ldid -S$(SOURCEDIR)/entitlements.trollstore.xml $(WORKINGDIR)/AngelAuraAmethyst.app/AngelAuraAmethyst || exit 1; \
-		sudo mv $(WORKINGDIR)/*.dylib $(PREFIX)Applications/AngelAuraAmethyst.app/Frameworks/ || exit 1; \
-		sudo mv $(WORKINGDIR)/AngelAuraAmethyst.app/AngelAuraAmethyst $(PREFIX)Applications/AngelAuraAmethyst.app/AngelAuraAmethyst || exit 1; \
-		sudo mv $(SOURCEDIR)/JavaApp/build/*.jar $(PREFIX)Applications/AngelAuraAmethyst.app/libs/ || exit 1; \
-		cd $(PREFIX)Applications/AngelAuraAmethyst.app/Frameworks || exit 1; \
-		sudo chown -R 501:501 $(PREFIX)Applications/AngelAuraAmethyst.app/* || exit 1; \
+		ldid -S $(WORKINGDIR)/NekoLauncher.app || exit 1; \
+		ldid -S$(SOURCEDIR)/entitlements.trollstore.xml $(WORKINGDIR)/NekoLauncher.app/NekoLauncher || exit 1; \
+		sudo mv $(WORKINGDIR)/*.dylib $(PREFIX)Applications/NekoLauncher.app/Frameworks/ || exit 1; \
+		sudo mv $(WORKINGDIR)/NekoLauncher.app/NekoLauncher $(PREFIX)Applications/NekoLauncher.app/NekoLauncher || exit 1; \
+		sudo mv $(SOURCEDIR)/JavaApp/build/*.jar $(PREFIX)Applications/NekoLauncher.app/libs/ || exit 1; \
+		cd $(PREFIX)Applications/NekoLauncher.app/Frameworks || exit 1; \
+		sudo chown -R 501:501 $(PREFIX)Applications/NekoLauncher.app/* || exit 1; \
 	elif [ '$(IOS)' = '0' ] && [ '$(DETECTPLAT)' = 'Darwin' ]; then \
 		if [ '$(PLATFORM)' != '2' ] || [ '$(TEAMID)' = '-1' ] || [ '$(SIGNING_TEAMID)' = '-1' ] || [ '$(PROVISIONING)' = '-1' ]; then \
 			echo 'Configuration not supported for deploy recipe.'; \
@@ -439,15 +439,15 @@ package: payload
 	
 dsym: payload
 	echo '[Neko Launcher v$(VERSION)] dsym - start'
-	dsymutil --arch arm64 $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app/AngelAuraAmethyst; \
-	rm -rf $(OUTPUTDIR)/AngelAuraAmethyst.dSYM; \
-	mv $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app/AngelAuraAmethyst.dSYM $(OUTPUTDIR)/AngelAuraAmethyst.dSYM
+	dsymutil --arch arm64 $(OUTPUTDIR)/Payload/NekoLauncher.app/NekoLauncher; \
+	rm -rf $(OUTPUTDIR)/NekoLauncher.dSYM; \
+	mv $(OUTPUTDIR)/Payload/NekoLauncher.app/NekoLauncher.dSYM $(OUTPUTDIR)/NekoLauncher.dSYM
 	echo '[Neko Launcher v$(VERSION)] dsym - end'
 	
 codesign:
 	echo '[Neko Launcher v$(VERSION)] codesign - start'
-	cp '$(PROVISIONING)' $(OUTPUTDIR)/Payload/AngelAuraAmethyst.app/embedded.mobileprovision
-	$(call METHOD_MACHO,$(OUTPUTDIR)/Payload/AngelAuraAmethyst.app,$(call METHOD_CODESIGN,$(SIGNING_TEAMID),$$file))
+	cp '$(PROVISIONING)' $(OUTPUTDIR)/Payload/NekoLauncher.app/embedded.mobileprovision
+	$(call METHOD_MACHO,$(OUTPUTDIR)/Payload/NekoLauncher.app,$(call METHOD_CODESIGN,$(SIGNING_TEAMID),$$file))
 	$(call METHOD_MACHO,$(OUTPUTDIR)/java_runtimes,$(call METHOD_CODESIGN,$(SIGNING_TEAMID),$$file))
 	echo '[Neko Launcher v$(VERSION)] codesign - end'
 
