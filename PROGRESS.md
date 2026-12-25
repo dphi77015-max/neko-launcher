@@ -55,3 +55,9 @@
 - GitHub trả HTTP 404 khi dispatch tên workflow helper mới từ nhánh chưa merge. Thêm thao tác kiểm riêng helper dưới workflow development đã được đăng ký và thao tác compile riêng TGLMT dưới workflow Ubuntu. Hai thao tác này không đóng gói IPA.
 - Lượt TGLMT [51577204579](https://github.com/dphi77015-max/neko-launcher/actions/runs/51577204579) biên dịch đến `AppleMetalBridge.mm` và dòng gọi `MTLCopyAllDevices` bị SDK iOS từ chối. Thêm điều kiện chỉ biên dịch nhánh liệt kê GPU trên macOS. iOS tiếp tục dùng `MTLCreateSystemDefaultDevice`.
 - Thêm GL4ES cổ điển ZL2 từ cây nguồn đã ghim trong nhánh Prisma. Launcher dùng EGL/GLES của ANGLE và khởi tạo GL4ES khi có EGL context hiện hành. Chặn các bản phát hành Minecraft sau 1.21.4 khi xác định được version ID và dùng Auto nếu không tương thích. Có build kiểm riêng và đưa nguồn kèm artifact.
+
+## 2026-12-25
+
+- Lượt Ubuntu [51719069574](https://github.com/dphi77015-max/neko-launcher/actions/runs/51719069574) build đạt IPA và tIPA tại `ba54c1ea`, gồm TinyGL4ANGLE Metal, TGLMT, GL4ES ZL2 và helper JIT. Helper JIT được cross-build trên Ubuntu (`scripts/build-neko-jit-helper-linux.sh`) vì GitHub không cấp runner macOS; hai symbol Swift runtime được resolve lúc chạy, cần kiểm trên iPhone thật.
+- Chưa tích hợp từ Prisma: VGPU, VirGL, Metallum, NG-GL4ES, Mithril, MobileGL-gles. Chưa tích hợp TGLES và các biến thể ANGLE khác của Witch.
+- Chưa chạy Simulator. Chưa thử renderer, OTG, JIT hay gameplay trên thiết bị.
