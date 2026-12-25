@@ -24,13 +24,16 @@ curl --fail --silent --show-error --location -o "$sdk/usr/include/dispatch/Dispa
 echo "b354c48b4da0c515870e9e1c5280b0cb62e7cdb1302b91957048c17ff657481a  $sdk/usr/include/dispatch/Dispatch.apinotes" | sha256sum -c -
 curl --fail --silent --show-error --location -o "$work/os.apinotes" "$notes/os.apinotes"
 if [[ -d "$sdk/usr/include/os" ]]; then cp "$work/os.apinotes" "$sdk/usr/include/os/os.apinotes"; fi
+mkdir -p "$work/apinotes"
+cp "$sdk/usr/include/dispatch/Dispatch.apinotes" "$work/os.apinotes" "$work/apinotes/"
 
 framework=$output/Frameworks/StikJIT.framework
 appex=$output/PlugIns/NekoJITHelper.appex
 mkdir -p "$framework" "$appex" "$work/modules"
 target=arm64-apple-ios17.4
 swift=("$swiftbin/swiftc" -target "$target" -sdk "$sdk" -O -wmo -parse-as-library
-    -swift-version 5 -runtime-compatibility-version none -module-cache-path "$work/cache")
+    -swift-version 5 -runtime-compatibility-version none -module-cache-path "$work/cache"
+    -Xcc -fapinotes-modules -Xcc -iapinotes-modules -Xcc "$work/apinotes")
 link=("$swiftbin/clang" -target "$target" -isysroot "$sdk" -fuse-ld=lld
     -L"$sdk/usr/lib/swift" -framework Foundation -framework JavaScriptCore
     -framework Network -framework Security -framework CFNetwork
