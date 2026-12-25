@@ -53,6 +53,10 @@ Bạn có thể tải phiên bản thử nghiệm mới nhất thông qua **GitH
 4. Cuộn xuống mục **Artifacts**.
 5. Tải artifact **`neko-launcher-beta-0.1`**.
 
+> **⚠️ Lưu ý — Đừng tải nhầm:**
+> - **Không** tải từ các link reup, trang web không rõ nguồn gốc ngoài GitHub chính thức của dự án.
+> - **Không** tải nhầm file **Source code (zip / tar.gz)** hoặc các gói Linux nếu bạn chỉ muốn cài game lên iOS/iPadOS — hãy chọn đúng artifact chứa file **`.ipa`** (`neko-launcher-beta-0.1`).
+
 ---
 
 ## 📲 Cài đặt | Installation
