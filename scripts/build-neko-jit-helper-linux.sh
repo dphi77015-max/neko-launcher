@@ -18,6 +18,13 @@ git -C "$stik" fetch --depth=1 https://github.com/StikDebug/StikJIT.git "$revisi
 git -C "$stik" checkout -q --detach FETCH_HEAD
 test "$(git -C "$stik" rev-parse HEAD)" = "$revision"
 
+# The Theos SDK omits the API notes that give Dispatch/os types their Swift names.
+notes=https://raw.githubusercontent.com/swiftlang/swift/swift-6.1.2-RELEASE/apinotes
+curl --fail --silent --show-error --location -o "$sdk/usr/include/dispatch/Dispatch.apinotes" "$notes/Dispatch.apinotes"
+echo "b354c48b4da0c515870e9e1c5280b0cb62e7cdb1302b91957048c17ff657481a  $sdk/usr/include/dispatch/Dispatch.apinotes" | sha256sum -c -
+curl --fail --silent --show-error --location -o "$work/os.apinotes" "$notes/os.apinotes"
+if [[ -d "$sdk/usr/include/os" ]]; then cp "$work/os.apinotes" "$sdk/usr/include/os/os.apinotes"; fi
+
 framework=$output/Frameworks/StikJIT.framework
 appex=$output/PlugIns/NekoJITHelper.appex
 mkdir -p "$framework" "$appex" "$work/modules"
