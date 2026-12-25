@@ -44,7 +44,10 @@ swift=("$swiftbin/swiftc" -target "$target" -sdk "$sdk" -O -wmo -parse-as-librar
 link=("$swiftbin/clang" -target "$target" -isysroot "$sdk" -fuse-ld=lld --ld-path=/usr/bin/ld64.lld-18
     -L"$sdk/usr/lib/swift" -framework Foundation -framework JavaScriptCore
     -framework Network -framework Security -framework CFNetwork
-    -framework SystemConfiguration -framework IOKit)
+    -framework SystemConfiguration -framework IOKit
+    # Swift 5.9 runtime entry points (iOS 17+) that the 16.5 SDK stubs do not list.
+    -Wl,-U,_swift_getTypeByMangledNameInContext2
+    -Wl,-U,_swift_getTypeByMangledNameInContextInMetadataState2)
 
 "${swift[@]}" -module-name StikJIT -application-extension \
     -I "$stik/idevice" -I "$stik/iokit" -Xcc -I"$stik/idevice" -Xcc -I"$stik/iokit" \
