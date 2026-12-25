@@ -26,13 +26,20 @@ curl --fail --silent --show-error --location -o "$work/os.apinotes" "$notes/os.a
 if [[ -d "$sdk/usr/include/os" ]]; then cp "$work/os.apinotes" "$sdk/usr/include/os/os.apinotes"; fi
 mkdir -p "$work/apinotes"
 cp "$sdk/usr/include/dispatch/Dispatch.apinotes" "$work/os.apinotes" "$work/apinotes/"
+# The Linux toolchain ships its own libdispatch module that would shadow the SDK's,
+# so expose only the compiler headers and shims from its resource directory.
+resources=$swiftbin/../lib/swift
+mkdir -p "$work/resources"
+ln -s "$(cd "$resources/clang" && pwd -P)" "$work/resources/clang"
+ln -s "$(cd "$resources/shims" && pwd -P)" "$work/resources/shims"
+cp -R "$work/apinotes" "$work/resources/apinotes"
 
 framework=$output/Frameworks/StikJIT.framework
 appex=$output/PlugIns/NekoJITHelper.appex
 mkdir -p "$framework" "$appex" "$work/modules"
 target=arm64-apple-ios17.4
 swift=("$swiftbin/swiftc" -target "$target" -sdk "$sdk" -O -wmo -parse-as-library
-    -swift-version 5 -runtime-compatibility-version none -module-cache-path "$work/cache"
+    -resource-dir "$work/resources" -swift-version 5 -runtime-compatibility-version none -module-cache-path "$work/cache"
     -Xcc -fapinotes-modules -Xcc -iapinotes-modules -Xcc "$work/apinotes")
 link=("$swiftbin/clang" -target "$target" -isysroot "$sdk" -fuse-ld=lld
     -L"$sdk/usr/lib/swift" -framework Foundation -framework JavaScriptCore
