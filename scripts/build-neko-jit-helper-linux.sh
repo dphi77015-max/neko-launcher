@@ -41,7 +41,7 @@ target=arm64-apple-ios17.4
 swift=("$swiftbin/swiftc" -target "$target" -sdk "$sdk" -O -wmo -parse-as-library
     -resource-dir "$work/resources" -swift-version 5 -runtime-compatibility-version none -module-cache-path "$work/cache"
     -Xcc -fapinotes-modules -Xcc -iapinotes-modules -Xcc "$work/apinotes")
-link=("$swiftbin/clang" -target "$target" -isysroot "$sdk" -fuse-ld=lld
+link=("$swiftbin/clang" -target "$target" -isysroot "$sdk" -fuse-ld=lld --ld-path=/usr/bin/ld64.lld-18
     -L"$sdk/usr/lib/swift" -framework Foundation -framework JavaScriptCore
     -framework Network -framework Security -framework CFNetwork
     -framework SystemConfiguration -framework IOKit)

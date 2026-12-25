@@ -34,6 +34,7 @@ jobs:
       - name: Install Swift toolchain and iPhoneOS SDK
         if: ${{ startsWith(inputs.runner, 'ubuntu') }}
         run: |
+          [[ -x /usr/bin/ld64.lld-18 ]] || { sudo apt-get update; sudo apt-get install -y lld-18 llvm-18; }
           release=swift-6.1.2-RELEASE
           curl --fail --location --retry 3 -o "$RUNNER_TEMP/swift.tar.gz" \
             "https://download.swift.org/swift-6.1.2-release/ubuntu2404/$release/$release-ubuntu24.04.tar.gz"
