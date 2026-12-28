@@ -1,0 +1,30 @@
+--- a/src/metal/AppleMetalBridge.mm
++++ b/src/metal/AppleMetalBridge.mm
+@@ -2322,7 +2322,12 @@
+                 }
+             }
+             if (cw == 0 || ch == 0) return false;
+-            if (drawable.texture.pixelFormat != at->resolve().pixelFormat) {
++            const bool needsFormatConversion =
++                drawable.texture.pixelFormat != at->resolve().pixelFormat;
++            const bool isRGBAtoBGRA =
++                at->resolve().pixelFormat == MTLPixelFormatRGBA8Unorm &&
++                drawable.texture.pixelFormat == MTLPixelFormatBGRA8Unorm;
++            if (needsFormatConversion && !isRGBAtoBGRA) {
+                 if (log_) log_("presentTarget: drawable/target format lệch");
+                 fprintf(stderr, "[TGLMT] presentTarget FORMAT MISMATCH drawable=%u target=%u\n",
+                         (unsigned)drawable.texture.pixelFormat,
+@@ -2337,7 +2342,12 @@
+             // nuốt phần lớn frame time trên A11 (đo được ~90ms/frame).
+             // Nay: 1 render pass + 1 fullscreen triangle lấy texture với v đảo —
+             // ~1 draw thay vì ~1242 blit.
+-            if (!EnsureFlipPipeline(at->pixelFormat())) {
++            // A sampling pass can convert RGBA to a supported CAMetalLayer
++            // format. A raw blit requires identical source and destination formats.
++            const PixelFormat presentFormat = isRGBAtoBGRA
++                ? PixelFormat::BGRA8Unorm : at->pixelFormat();
++            if (!EnsureFlipPipeline(presentFormat)) {
++                if (needsFormatConversion) return false;
+                 // Fallback: blit từng hàng (chậm hơn nhiều nhưng LUÔN đúng hình).
+                 // Chỉ xảy ra nếu Metal từ chối shader flip — không bao giờ màn đen.
+                 if (log_) log_("presentTarget: flip pipeline unavailable → row blit");

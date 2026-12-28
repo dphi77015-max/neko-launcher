@@ -17,7 +17,8 @@
 }
 
 + (Class)layerClass {
-    if ([[PLProfiles resolveKeyForCurrentProfile:@"renderer"] hasPrefix:@"libOSMesa"]) {
+    NSString *renderer = [PLProfiles resolveKeyForCurrentProfile:@"renderer"];
+    if ([renderer hasPrefix:@"libOSMesa"] && isRendererAvailable(renderer, 0)) {
         return CALayer.class;
     } else {
         return CAMetalLayer.class;

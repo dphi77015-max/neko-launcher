@@ -5,6 +5,7 @@
 #include <os/lock.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/mman.h>
 #include <unistd.h>
 #include <dirent.h>
 
@@ -15,13 +16,14 @@ void* SecTaskCreateFromSelf(CFAllocatorRef allocator);
 
 BOOL getEntitlementValue(NSString *key) {
     void *secTask = SecTaskCreateFromSelf(NULL);
-    CFTypeRef value = SecTaskCopyValueForEntitlement(SecTaskCreateFromSelf(NULL), key, nil);
+    if (!secTask) return NO;
+    CFTypeRef value = SecTaskCopyValueForEntitlement(secTask, key, nil);
     CFRelease(secTask);
     if (value == nil) {
         return NO;
     }
-    CFRelease(value);
-    return ![(__bridge id)value isKindOfClass:NSNumber.class] || [(__bridge id)value boolValue];
+    id entitlement = CFBridgingRelease(value);
+    return ![entitlement isKindOfClass:NSNumber.class] || [entitlement boolValue];
 }
 
 BOOL isJITEnabled(BOOL checkCSFlags) {
@@ -29,9 +31,18 @@ BOOL isJITEnabled(BOOL checkCSFlags) {
         return YES;
     }
 
-    int flags;
-    csops(getpid(), 0, &flags, sizeof(flags));
-    return (flags & CS_DEBUGGED) != 0;
+    int flags = 0;
+    return csops(getpid(), 0, &flags, sizeof(flags)) == 0 && (flags & CS_DEBUGGED) != 0;
+}
+
+NSURL *accountAvatarURL(NSDictionary *account) {
+    NSString *storedURL = account[@"profilePicURL"];
+    if (![storedURL isKindOfClass:NSString.class]) return nil;
+    NSURL *url = [NSURL URLWithString:[storedURL stringByReplacingOccurrencesOfString:@"\\/" withString:@"/"]];
+    NSString *host = url.host.lowercaseString;
+    if (![url.scheme.lowercaseString isEqualToString:@"https"] || host.length == 0 ||
+        [host isEqualToString:@"mc-heads.net"] || [host hasSuffix:@".mc-heads.net"]) return nil;
+    return url;
 }
 
 void openLink(UIViewController* sender, NSURL* link) {

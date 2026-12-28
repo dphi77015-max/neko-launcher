@@ -8,6 +8,7 @@
 #import "LauncherPreferencesViewController.h"
 #import "LauncherPrefContCfgViewController.h"
 #import "LauncherPrefManageJREViewController.h"
+#import "NekoJITPairing.h"
 #import "UIKit+hook.h"
 
 #import "config.h"
@@ -57,15 +58,15 @@
         @[
             // General settings
             @{@"icon": @"cube"},
+            @{@"key": @"jit",
+              @"icon": @"bolt.shield",
+              @"type": self.typeButton,
+              @"enableCondition": whenNotInGame,
+              @"action": ^void(){ NekoJITShowPairingSettings(self); }
+            },
             @{@"key": @"check_sha",
               @"hasDetail": @YES,
               @"icon": @"lock.shield",
-              @"type": self.typeSwitch,
-              @"enableCondition": whenNotInGame
-            },
-            @{@"key": @"cosmetica",
-              @"hasDetail": @YES,
-              @"icon": @"eyeglasses",
               @"type": self.typeSwitch,
               @"enableCondition": whenNotInGame
             },
@@ -486,12 +487,6 @@
                 @"enableCondition": ^BOOL(){
                     return DeviceNeedsDebugJITMapping() && whenNotInGame();
                 },
-            },
-            @{@"key": @"debug_skip_wait_jit",
-                @"hasDetail": @YES,
-                @"icon": @"forward",
-                @"type": self.typeSwitch,
-                @"enableCondition": whenNotInGame
             },
             @{@"key": @"debug_hide_home_indicator",
                 @"hasDetail": @YES,

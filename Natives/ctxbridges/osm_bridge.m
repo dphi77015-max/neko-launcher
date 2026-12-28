@@ -11,11 +11,11 @@
 
 static osmesa_library handle;
 
-void dlsym_OSMesa() {
+static bool loadOSMesaSymbols(void) {
     void* dl_handle = dlopen([NSString stringWithFormat:@"@rpath/%s", getenv("AMETHYST_RENDERER")].UTF8String, RTLD_GLOBAL);
     if (!dl_handle) {
         NSLog(@"OSMesaBridge: Failed to load renderer library: %s", dlerror());
-        return;
+        return false;
     }
     handle.OSMesaMakeCurrent = dlsym(dl_handle,"OSMesaMakeCurrent");
     handle.OSMesaGetCurrentContext = dlsym(dl_handle,"OSMesaGetCurrentContext");
@@ -26,11 +26,13 @@ void dlsym_OSMesa() {
     handle.glClearColor = dlsym(dl_handle, "glClearColor");
     handle.glClear = dlsym(dl_handle,"glClear");
     handle.glFinish = dlsym(dl_handle,"glFinish");
+    return handle.OSMesaMakeCurrent && handle.OSMesaGetCurrentContext &&
+        handle.OSMesaCreateContext && handle.OSMesaDestroyContext && handle.OSMesaPixelStore &&
+        handle.glGetString && handle.glClearColor && handle.glClear && handle.glFinish;
 }
 
 bool osm_init() {
-    dlsym_OSMesa();
-    return true; // no more specific initialization required
+    return loadOSMesaSymbols();
 }
 
 osm_render_window_t* osm_init_context(osm_render_window_t* share) {

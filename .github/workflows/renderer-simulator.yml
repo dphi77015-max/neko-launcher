@@ -1,0 +1,35 @@
+name: Renderer menu on iOS Simulator
+on:
+  push:
+    branches: [neko-amethyst-20261224]
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS simulator host
+        type: choice
+        default: macos-26
+        options:
+          - macos-26
+          - macos-15
+          - macos-15-intel
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}-${{ inputs.runner || 'macos-26' }}
+  cancel-in-progress: true
+
+jobs:
+  menu:
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            Natives/Preview
+            Natives/resources/en.lproj
+            scripts
+      - run: bash scripts/simulate-renderer-menu.sh "$RUNNER_TEMP/neko-renderer-smoke"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: neko-renderer-simulator
+          path: ${{ runner.temp }}/neko-renderer-smoke/*.png
+          if-no-files-found: error

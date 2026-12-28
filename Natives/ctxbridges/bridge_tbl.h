@@ -9,6 +9,7 @@ typedef union {
     gl_render_window_t gl;
     osm_render_window_t osm;
     vk_render_window_t vk;
+    void *metalLayer;
 } basic_render_window_t;
 
 typedef basic_render_window_t* (*br_init_context_t)(basic_render_window_t* share);

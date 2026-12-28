@@ -14,8 +14,10 @@
 #include <assert.h>
 #include <dlfcn.h>
 #include <libgen.h>
+#include <mach/vm_param.h>
 #include <stdlib.h>
 #include <stdatomic.h>
+#include <sys/mman.h>
 
 #include "jni.h"
 #include "glfw_keycodes.h"

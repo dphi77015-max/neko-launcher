@@ -9,15 +9,46 @@
 
 static EGLDisplay g_EglDisplay;
 static egl_library handle;
+static void *classicGLES;
+static __typeof__(&eglGetProcAddress) classicGetProcAddress;
+static void (*initializeClassicGL)(void);
 
-void dlsym_EGL() {
-    void* dl_handle = dlopen("@rpath/libtinygl4angle.dylib", RTLD_GLOBAL);
-    if (!dl_handle) {
-        dl_handle = dlopen("@rpath/libEGL.framework/libEGL", RTLD_LOCAL);
+static void *resolveClassicGLSymbol(const char *name) {
+    void *symbol = (void *)classicGetProcAddress(name);
+    return symbol ?: dlsym(classicGLES, name);
+}
+
+static bool prepareClassicGL(void) {
+    void *renderer = dlopen("@rpath/" RENDERER_NAME_GL4ES_ZL2, RTLD_NOW | RTLD_LOCAL);
+    void *egl = dlopen("@rpath/libEGL.framework/libEGL", RTLD_NOW | RTLD_LOCAL);
+    classicGLES = dlopen("@rpath/libGLESv2.framework/libGLESv2", RTLD_NOW | RTLD_LOCAL);
+    if (!renderer || !egl || !classicGLES) return false;
+    classicGetProcAddress = dlsym(egl, "eglGetProcAddress");
+    void (*setResolver)(void *(*)(const char *)) = dlsym(renderer, "set_getprocaddress");
+    initializeClassicGL = dlsym(renderer, "initialize_gl4es");
+    if (!classicGetProcAddress || !setResolver || !initializeClassicGL) return false;
+    setResolver(resolveClassicGLSymbol);
+    return true;
+}
+
+static bool loadEGLSymbols(void) {
+    const char *selected = getenv("AMETHYST_RENDERER");
+    BOOL useMobileGL = selected && strcmp(selected, RENDERER_NAME_MOBILEGL) == 0;
+    BOOL useAngleMetal = selected && strcmp(selected, RENDERER_NAME_ANGLE_METAL) == 0;
+    void *dl_handle = NULL;
+    if (useMobileGL || useAngleMetal) {
+        NSString *path = [NSBundle.mainBundle.privateFrameworksPath
+                          stringByAppendingPathComponent:useAngleMetal ? @ RENDERER_ANGLE_METAL_EGL : @ RENDERER_NAME_MOBILEGL];
+        dl_handle = dlopen(path.UTF8String, RTLD_NOW | RTLD_LOCAL);
+    } else {
+        dl_handle = dlopen("@rpath/libtinygl4angle.dylib", RTLD_GLOBAL);
+        if (!dl_handle) {
+            dl_handle = dlopen("@rpath/libEGL.framework/libEGL", RTLD_LOCAL);
+        }
     }
     if (!dl_handle) {
-        NSLog(@"EGLBridge: Failed to load ANGLE EGL library");
-        return;
+        NSLog(@"[Renderer] Failed to load EGL: %s", dlerror());
+        return false;
     }
     BOOL useLTW = [@ RENDERER_NAME_LTW isEqualToString:
         NSProcessInfo.processInfo.environment[@"AMETHYST_RENDERER"]];
@@ -57,10 +88,21 @@ void dlsym_EGL() {
     handle.eglSwapInterval = dlsym(dl_handle, "eglSwapInterval");
     handle.eglTerminate = dlsym(dl_handle, "eglTerminate");
     handle.eglGetCurrentSurface = dlsym(dl_handle, "eglGetCurrentSurface");
+    return handle.eglBindAPI && handle.eglChooseConfig && handle.eglCreateContext &&
+        handle.eglDestroyContext && handle.eglMakeCurrent && handle.eglCreateWindowSurface &&
+        handle.eglDestroySurface && handle.eglGetConfigAttrib && handle.eglGetCurrentContext &&
+        handle.eglGetDisplay && handle.eglGetError && handle.eglInitialize &&
+        handle.eglSwapBuffers && handle.eglSwapInterval && handle.eglTerminate &&
+        handle.eglReleaseThread;
 }
 
 static bool gl_init() {
-    dlsym_EGL();
+    if (!loadEGLSymbols()) return false;
+    const char *renderer = getenv("AMETHYST_RENDERER");
+    if (renderer && strcmp(renderer, RENDERER_NAME_GL4ES_ZL2) == 0 && !prepareClassicGL()) {
+        NSLog(@"[Renderer] Classic GL4ES initialization symbols unavailable");
+        return false;
+    }
 
     g_EglDisplay = handle.eglGetDisplay(EGL_DEFAULT_DISPLAY);
     if (g_EglDisplay == EGL_NO_DISPLAY) {
@@ -76,6 +118,7 @@ static bool gl_init() {
 
 gl_render_window_t* gl_init_context(gl_render_window_t *share) {
     gl_render_window_t* bundle = calloc(1, sizeof(gl_render_window_t));
+    if (!bundle) return NULL;
 
     NSString *renderer = NSProcessInfo.processInfo.environment[@"AMETHYST_RENDERER"];
     BOOL angleDesktopGL = [renderer isEqualToString:@ RENDERER_NAME_MTL_ANGLE];
@@ -118,7 +161,11 @@ gl_render_window_t* gl_init_context(gl_render_window_t *share) {
         NSDebugLog(@"EGLBridge: Binding to OpenGL ES");
         bindResult = handle.eglBindAPI(EGL_OPENGL_ES_API);
     }
-    if (!bindResult) NSDebugLog(@"EGLBridge: bind failed: %p\n", handle.eglGetError());
+    if (!bindResult) {
+        NSLog(@"[Renderer] EGL API binding failed: 0x%x", handle.eglGetError());
+        free(bundle);
+        return NULL;
+    }
 
     bundle->surface = handle.eglCreateWindowSurface(g_EglDisplay, bundle->config, (__bridge EGLNativeWindowType)SurfaceViewController.surface.layer, NULL);
     if (!bundle->surface) {
@@ -134,6 +181,7 @@ gl_render_window_t* gl_init_context(gl_render_window_t *share) {
     bundle->context = handle.eglCreateContext(g_EglDisplay, bundle->config, share ? share->context : EGL_NO_CONTEXT, ctx_attribs);
     if (!bundle->context) {
         NSDebugLog(@"EGLBridge: Error eglCreateContext finished with error: 0x%x", handle.eglGetError());
+        handle.eglDestroySurface(g_EglDisplay, bundle->surface);
         free(bundle);
         return NULL;
     }
@@ -152,6 +200,11 @@ void gl_make_current(gl_render_window_t* bundle) {
 
     if(handle.eglMakeCurrent(g_EglDisplay, bundle->surface, bundle->surface, bundle->context)) {
         currentBundle = (basic_render_window_t *)bundle;
+        if (initializeClassicGL) {
+            // The driver capability probe needs a current EGL context.
+            initializeClassicGL();
+            initializeClassicGL = NULL;
+        }
     } else {
         NSLog(@"EGLBridge: eglMakeCurrent returned with error: 0x%x", handle.eglGetError());
     }

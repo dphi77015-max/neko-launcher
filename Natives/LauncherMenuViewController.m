@@ -54,11 +54,8 @@
     
     self.isInitialVc = YES;
     
-    UIImageView *titleView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"AppLogo"]];
-    [titleView setContentMode:UIViewContentModeScaleAspectFit];
-    self.navigationItem.titleView = titleView;
-    [titleView sizeToFit];
-    
+    self.navigationItem.title = @"Neko Launcher";
+
     self.options = @[
         [LauncherMenuCustomItem vcClass:LauncherNewsViewController.class],
         [LauncherMenuCustomItem vcClass:LauncherProfilesViewController.class],
@@ -97,8 +94,8 @@
              performSelector:@selector(initWithSharingItems:)
              withObject:@[[NSURL URLWithString:latestlogPath]]];
         }
-        activityVC.popoverPresentationController.sourceView = titleView;
-        activityVC.popoverPresentationController.sourceRect = titleView.bounds;
+        activityVC.popoverPresentationController.sourceView = self.view;
+        activityVC.popoverPresentationController.sourceRect = self.view.bounds;
         [self presentViewController:activityVC animated:YES completion:nil];
     }]];
     
@@ -320,10 +317,14 @@
     }
     
     // TODO: Add caching mechanism for profile pictures
-    NSURL *url = [NSURL URLWithString:[selected[@"profilePicURL"] stringByReplacingOccurrencesOfString:@"\\/" withString:@"/"]];
+    NSURL *url = accountAvatarURL(selected);
     UIImage *placeholder = [UIImage imageNamed:@"DefaultAccount"];
-    [self.accountButton setImageForState:UIControlStateNormal withURL:url placeholderImage:placeholder];
-    [self.accountButton.imageView setImageWithURL:url placeholderImage:placeholder];
+    if (url) {
+        [self.accountButton setImageForState:UIControlStateNormal withURL:url placeholderImage:placeholder];
+    } else {
+        [self.accountButton cancelImageDownloadTaskForState:UIControlStateNormal];
+        [self.accountButton setImage:placeholder forState:UIControlStateNormal];
+    }
     [self.accountButton sizeToFit];
 
     // Update profiles and local version list if needed

@@ -26,10 +26,29 @@ extern NSMutableDictionary *prefDict;
     LauncherNavigationController *detailVc = [[LauncherNavigationController alloc] initWithRootViewController:[[LauncherProfilesViewController alloc] init]];
     detailVc.toolbarHidden = NO;
 
+    UIColor *accent = [UIColor colorWithDynamicProvider:^UIColor *(UITraitCollection *traits) {
+        if (traits.userInterfaceStyle == UIUserInterfaceStyleDark) {
+            return [UIColor colorWithRed:0.53 green:0.70 blue:1.0 alpha:1.0];
+        }
+        return [UIColor colorWithRed:0.16 green:0.35 blue:0.73 alpha:1.0];
+    }];
+    self.view.tintColor = accent;
+
+    UINavigationBarAppearance *appearance = [UINavigationBarAppearance new];
+    [appearance configureWithDefaultBackground];
+    appearance.backgroundColor = UIColor.secondarySystemBackgroundColor;
+    for (UINavigationController *navigation in @[masterVc, detailVc]) {
+        navigation.navigationBar.standardAppearance = appearance;
+        navigation.navigationBar.scrollEdgeAppearance = appearance;
+        navigation.navigationBar.compactAppearance = appearance;
+    }
+
     self.viewControllers = @[masterVc, detailVc];
     [self changeDisplayModeForSize:self.view.frame.size];
     
-    self.maximumPrimaryColumnWidth = self.view.bounds.size.width * 0.95;
+    self.minimumPrimaryColumnWidth = 230;
+    self.maximumPrimaryColumnWidth = 320;
+    self.preferredPrimaryColumnWidthFraction = 0.30;
 }
 
 - (void)splitViewController:(UISplitViewController *)svc willChangeToDisplayMode:(UISplitViewControllerDisplayMode)displayMode {
