@@ -387,6 +387,11 @@ payload: native dep_mg java jre assets dep_gl4metal dep_tglmt dep_gl4es_zl2
 	# Retag inherited host-built files while preserving genuine iOS deployment targets.
 	$(call METHOD_MACHO,$(OUTPUTDIR)/Payload/NekoLauncher.app,$(call METHOD_CHANGE_PLAT,$(PLATFORM),$$file)); \
 	$(call METHOD_MACHO,$(OUTPUTDIR)/java_runtimes,$(call METHOD_CHANGE_PLAT,$(PLATFORM),$$file));
+	# Black screen test: tag the executable with the iOS 16.0 SDK, as upstream Amethyst releases do.
+	if [ '$(PLATFORM)' = '2' ]; then \
+		exe="$(OUTPUTDIR)/Payload/NekoLauncher.app/NekoLauncher"; \
+		vtool -arch arm64 -set-build-version 2 16.0 16.0 -replace -output "$$exe" "$$exe" && ldid -S -M "$$exe" || exit 1; \
+	fi
 	echo '[Neko Launcher v$(VERSION)] payload - end'
 
 deploy:

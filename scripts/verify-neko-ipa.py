@@ -36,6 +36,9 @@ def verify_native_layout(archive, app, executable, minimum_ios):
     if not any(kind == 0x32 and struct.unpack_from("<II", payload, 8) == (2, expected_version)
                for kind, payload in commands):
         raise ValueError(f"Executable deployment target does not match Info.plist iOS {minimum_ios}")
+    if not any(kind == 0x32 and struct.unpack_from("<I", payload, 16)[0] == 16 << 16
+               for kind, payload in commands):
+        raise ValueError("Application executable must be tagged with the iOS 16.0 SDK")
     expected_ids = {
         "libOSMesa26.dylib": "@rpath/libOSMesa26.dylib",
         "libNekoMobileGLMoltenVK.dylib": "@rpath/libNekoMobileGLMoltenVK.dylib",

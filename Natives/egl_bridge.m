@@ -129,6 +129,8 @@ void pojavSetWindowHint(int hint, int value) {
 void pojavSwapBuffers() {
     if (!br_swap_buffers) return;
     br_swap_buffers();
+    static unsigned long frames;
+    if (++frames == 1 || frames % 600 == 0) NSLog(@"[Display] GL frames swapped: %lu", frames);
 }
 
 void pojavMakeCurrent(basic_render_window_t* window) {

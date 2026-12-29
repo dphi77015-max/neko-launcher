@@ -1,6 +1,7 @@
 #import <AVFoundation/AVFoundation.h>
 #import <GameController/GameController.h>
 #import <objc/runtime.h>
+#import <QuartzCore/CAMetalLayer.h>
 
 #import "authenticator/BaseAuthenticator.h"
 #import "customcontrols/ControlButton.h"
@@ -483,7 +484,28 @@ static GameSurfaceView* pojavWindow;
     [self updateControlHiddenState:NO];
 }
 
+// Diagnostic only: record what sits on screen while the game runs.
+static void nekoDumpView(UIView *view, int depth) {
+    NSLog(@"[Display] %*s%@ frame=%@ hidden=%d alpha=%.2f", depth * 2, "",
+          NSStringFromClass(view.class), NSStringFromCGRect(view.frame), view.hidden, view.alpha);
+    if (depth >= 3 || [view isKindOfClass:ControlLayout.class]) return;
+    for (UIView *child in view.subviews) nekoDumpView(child, depth + 1);
+}
+
+- (void)nekoLogDisplayState {
+    CALayer *layer = self.surfaceView.layer;
+    CGSize drawable = [layer isKindOfClass:CAMetalLayer.class] ? ((CAMetalLayer *)layer).drawableSize : CGSizeZero;
+    NSLog(@"[Display] layer=%@ drawable=%@ scale=%.2f game=%dx%d attached=%d renderer=%s",
+          NSStringFromClass(layer.class), NSStringFromCGSize(drawable), layer.contentsScale,
+          windowWidth, windowHeight, self.surfaceView.window != nil, getenv("AMETHYST_RENDERER") ?: "unset");
+    nekoDumpView(self.view, 0);
+}
+
 - (void)launchMinecraft {
+    for (NSNumber *delay in @[@15, @45, @90]) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, delay.intValue * NSEC_PER_SEC),
+                       dispatch_get_main_queue(), ^{ [self nekoLogDisplayState]; });
+    }
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         int minVersion = [self.metadata[@"javaVersion"][@"majorVersion"] intValue];
         if (minVersion == 0) {
