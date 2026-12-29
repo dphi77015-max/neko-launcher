@@ -1,0 +1,1768 @@
+{
+  "part": 11,
+  "total_parts": 15,
+  "range": [
+    2932,
+    3225
+  ],
+  "rows": [
+    {
+      "key": "i18n_str_331",
+      "english": "Merry Christmas! 🎄",
+      "current_vietnamese": "Merry Christmas! 🎄",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_332",
+      "english": "Happy Chinese New Year! 🎆",
+      "current_vietnamese": "Happy Chinese New Year! 🎆",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_333",
+      "english": "Happy Chinese New Year! 🧨",
+      "current_vietnamese": "Happy Chinese New Year! 🧨",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_334",
+      "english": "Happy Chinese New Year! 🎇",
+      "current_vietnamese": "Happy Chinese New Year! 🎇",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_335",
+      "english": "Happy Lantern Festival! 🏮",
+      "current_vietnamese": "Happy Lantern Festival! 🏮",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_336",
+      "english": "Wishing you peace on Dragon Boat Festival! 🐲",
+      "current_vietnamese": "Wishing you peace on Dragon Boat Festival! 🐲",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_337",
+      "english": "Happy Qixi Festival! 💕",
+      "current_vietnamese": "Happy Qixi Festival! 💕",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_338",
+      "english": "Happy Mid-Autumn Festival! 🌕",
+      "current_vietnamese": "Happy Mid-Autumn Festival! 🌕",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_339",
+      "english": "Wishing you peace on Double Ninth Festival! 🏔️",
+      "current_vietnamese": "Wishing you peace on Double Ninth Festival! 🏔️",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_34",
+      "english": "Created At",
+      "current_vietnamese": "Created At",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_340",
+      "english": "Happy Chinese New Year's Eve! 🎇",
+      "current_vietnamese": "Happy Chinese New Year's Eve! 🎇",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_341",
+      "english": "It's getting late, remember to rest 🌙",
+      "current_vietnamese": "It's getting late, remember to rest 🌙",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_342",
+      "english": "Good morning! A beautiful day is beginning ☀️",
+      "current_vietnamese": "Good morning! A beautiful day is beginning ☀️",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_343",
+      "english": "Good afternoon! Don't forget to have lunch 🍚",
+      "current_vietnamese": "Good afternoon! Don't forget to have lunch 🍚",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_344",
+      "english": "Good afternoon! Keep it up today too 💪",
+      "current_vietnamese": "Good afternoon! Keep it up today too 💪",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_345",
+      "english": "Good evening! Time to relax 🌃",
+      "current_vietnamese": "Good evening! Time to relax 🌃",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_346",
+      "english": "Coming Soon",
+      "current_vietnamese": "Coming Soon",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_347",
+      "english": "Detecting...",
+      "current_vietnamese": "Detecting...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_348",
+      "english": "Checking for updates...",
+      "current_vietnamese": "Checking for updates...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_349",
+      "english": "Home",
+      "current_vietnamese": "Home",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_35",
+      "english": "Choose Resource Pack Version",
+      "current_vietnamese": "Choose Resource Pack Version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_351",
+      "english": "Players",
+      "current_vietnamese": "Players",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_352",
+      "english": "Welcome back, %@!",
+      "current_vietnamese": "Welcome back, %@!",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_353",
+      "english": "Go to Downloads",
+      "current_vietnamese": "Go to Downloads",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_354",
+      "english": "Loading latest news...",
+      "current_vietnamese": "Loading latest news...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_355",
+      "english": "Tap to view official Minecraft news",
+      "current_vietnamese": "Tap to view official Minecraft news",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_356",
+      "english": "Tap to enter ✨",
+      "current_vietnamese": "Tap to enter ✨",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_357",
+      "english": "Not Logged In",
+      "current_vietnamese": "Not Logged In",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_358",
+      "english": "Detection failed",
+      "current_vietnamese": "Detection failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_359",
+      "english": "Welcome to the Neko Launcher beta!",
+      "current_vietnamese": "Welcome to the Neko Launcher beta!",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_36",
+      "english": "Choose Data Pack Version",
+      "current_vietnamese": "Choose Data Pack Version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_360",
+      "english": "Welcome to Neko Launcher!",
+      "current_vietnamese": "Welcome to Neko Launcher!",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_361",
+      "english": "New version found: v%@",
+      "current_vietnamese": "New version found: v%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_362",
+      "english": "Welcome to Neko Launcher! You are up to date.",
+      "current_vietnamese": "Welcome to Neko Launcher! You are up to date.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_363",
+      "english": "Failed to switch game directory: unable to create symbolic link\\n\\n%@",
+      "current_vietnamese": "Failed to switch game directory: unable to create symbolic link\\n\\n%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_364",
+      "english": "Java Runtime %@",
+      "current_vietnamese": "Java Runtime %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_365",
+      "english": "Extracting runtime",
+      "current_vietnamese": "Extracting runtime",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_366",
+      "english": "Extracting: %@",
+      "current_vietnamese": "Extracting: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_367",
+      "english": "The current system version does not support the color picker (requires iOS 14+)",
+      "current_vietnamese": "The current system version does not support the color picker (requires iOS 14+)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_368",
+      "english": "Unable to get the selected image",
+      "current_vietnamese": "Unable to get the selected image",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_369",
+      "english": "Mouse pointer updated",
+      "current_vietnamese": "Mouse pointer updated",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_37",
+      "english": "Choose World Version",
+      "current_vietnamese": "Choose World Version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_370",
+      "english": "Failed to save mouse pointer",
+      "current_vietnamese": "Failed to save mouse pointer",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_371",
+      "english": "Image saved. You can choose a custom icon in the app icon settings",
+      "current_vietnamese": "Image saved. You can choose a custom icon in the app icon settings",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_372",
+      "english": "Failed to save custom icon",
+      "current_vietnamese": "Failed to save custom icon",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_373",
+      "english": "Image cropping cancelled",
+      "current_vietnamese": "Image cropping cancelled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_374",
+      "english": "Image selection cancelled",
+      "current_vietnamese": "Image selection cancelled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_375",
+      "english": "Processing your selected image...",
+      "current_vietnamese": "Processing your selected image...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_376",
+      "english": "UI Layout",
+      "current_vietnamese": "UI Layout",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_377",
+      "english": "VS three-pane layout",
+      "current_vietnamese": "VS three-pane layout",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_378",
+      "english": "Card layout",
+      "current_vietnamese": "Card layout",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_379",
+      "english": "Appearance Mode",
+      "current_vietnamese": "Appearance Mode",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_38",
+      "english": "Choose Version",
+      "current_vietnamese": "Choose Version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_380",
+      "english": "Dark Mode",
+      "current_vietnamese": "Dark Mode",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_381",
+      "english": "Light Mode",
+      "current_vietnamese": "Light Mode",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_382",
+      "english": "Follow System",
+      "current_vietnamese": "Follow System",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_383",
+      "english": "Theme Accent Color",
+      "current_vietnamese": "Theme Accent Color",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_384",
+      "english": "Font Color",
+      "current_vietnamese": "Font Color",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_385",
+      "english": "Card Color",
+      "current_vietnamese": "Card Color",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_386",
+      "english": "Reset Theme/Font/Card Colors",
+      "current_vietnamese": "Reset Theme/Font/Card Colors",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_387",
+      "english": "Multi-threaded Download",
+      "current_vietnamese": "Multi-threaded Download",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_388",
+      "english": "Tip",
+      "current_vietnamese": "Tip",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_389",
+      "english": "Please set a custom app icon first: Settings > Custom App Icon",
+      "current_vietnamese": "Please set a custom app icon first: Settings > Custom App Icon",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_39",
+      "english": "Version",
+      "current_vietnamese": "Version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_390",
+      "english": "Full (Title + Date + Summary)",
+      "current_vietnamese": "Full (Title + Date + Summary)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_391",
+      "english": "Summary only (Title + Summary)",
+      "current_vietnamese": "Summary only (Title + Summary)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_392",
+      "english": "Title only",
+      "current_vietnamese": "Title only",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_393",
+      "english": "Mouse pointer restored to default",
+      "current_vietnamese": "Mouse pointer restored to default",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_394",
+      "english": "Two-finger Keyboard",
+      "current_vietnamese": "Two-finger Keyboard",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_396",
+      "english": "[✗] Current status: OFF",
+      "current_vietnamese": "[✗] Current status: OFF",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_397",
+      "english": "%@\\n\\nWhen enabled, pressing and holding the screen with two fingers simultaneously in-game brings up the keyboard.\\nThis feature was created by WeiErLiTeo.",
+      "current_vietnamese": "%@\\n\\nWhen enabled, pressing and holding the screen with two fingers simultaneously in-game brings up the keyboard.\\nThis feature was created by WeiErLiTeo.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_398",
+      "english": "Enable",
+      "current_vietnamese": "Enable",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_399",
+      "english": "Two-finger keyboard enabled",
+      "current_vietnamese": "Two-finger keyboard enabled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_40",
+      "english": "Loading...",
+      "current_vietnamese": "Loading...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_400",
+      "english": "Disable",
+      "current_vietnamese": "Disable",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_401",
+      "english": "Two-finger keyboard disabled",
+      "current_vietnamese": "Two-finger keyboard disabled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_406",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_407",
+      "english": "New version v%@ found",
+      "current_vietnamese": "New version v%@ found",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_408",
+      "english": "Tap \\\"Go to Downloads\\\" to open the GitHub Releases page and download the latest version.",
+      "current_vietnamese": "Tap \\\"Go to Downloads\\\" to open the GitHub Releases page and download the latest version.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_41",
+      "english": "Sort",
+      "current_vietnamese": "Sort",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_410",
+      "english": "On iOS 18 / iOS 26 the default single-instance memory limit is about 1440MB. Large modpacks may crash due to insufficient memory.\\n\\n",
+      "current_vietnamese": "On iOS 18 / iOS 26 the default single-instance memory limit is about 1440MB. Large modpacks may crash due to insufficient memory.\\n\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_411",
+      "english": "No version selected",
+      "current_vietnamese": "No version selected",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_412",
+      "english": "Launch Game",
+      "current_vietnamese": "Launch Game",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_413",
+      "english": "JIT: Detecting...",
+      "current_vietnamese": "JIT: Detecting...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_414",
+      "english": "Execute JAR",
+      "current_vietnamese": "Execute JAR",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_415",
+      "english": "Please sign in to an account first to set a custom avatar",
+      "current_vietnamese": "Please sign in to an account first to set a custom avatar",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_416",
+      "english": "Custom Avatar",
+      "current_vietnamese": "Custom Avatar",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_417",
+      "english": "Import Image from Photo Library",
+      "current_vietnamese": "Import Image from Photo Library",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_418",
+      "english": "Clear Custom Avatar",
+      "current_vietnamese": "Clear Custom Avatar",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_419",
+      "english": "Not signed in to an account, unable to save avatar",
+      "current_vietnamese": "Not signed in to an account, unable to save avatar",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_42",
+      "english": "Error",
+      "current_vietnamese": "Error",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_420",
+      "english": "Failed to save avatar",
+      "current_vietnamese": "Failed to save avatar",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_421",
+      "english": "JIT: Enabled",
+      "current_vietnamese": "JIT: Enabled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_422",
+      "english": "JIT: Not Enabled",
+      "current_vietnamese": "JIT: Not Enabled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_423",
+      "english": "No installed versions",
+      "current_vietnamese": "No installed versions",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_424",
+      "english": "Please install a version in the Downloads page first",
+      "current_vietnamese": "Please install a version in the Downloads page first",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_426",
+      "english": "Manage Versions",
+      "current_vietnamese": "Manage Versions",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_427",
+      "english": "Unable to execute JAR",
+      "current_vietnamese": "Unable to execute JAR",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_428",
+      "english": "Unable to parse JAR file: %@\\n\\nPossible causes:\\n• The file is not a valid Java archive\\n• Missing META-INF/MANIFEST.MF\\n• Missing Main-Class attribute\\n• The file is corrupted",
+      "current_vietnamese": "Unable to parse JAR file: %@\\n\\nPossible causes:\\n• The file is not a valid Java archive\\n• Missing META-INF/MANIFEST.MF\\n• Missing Main-Class attribute\\n• The file is corrupted",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_429",
+      "english": "Missing Java Runtime",
+      "current_vietnamese": "Missing Java Runtime",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_43",
+      "english": "Unable to fetch version information",
+      "current_vietnamese": "Unable to fetch version information",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_430",
+      "english": "There are download tasks in progress. Launching the game may be affected.",
+      "current_vietnamese": "There are download tasks in progress. Launching the game may be affected.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_431",
+      "english": "Please choose a version first",
+      "current_vietnamese": "Please choose a version first",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_432",
+      "english": "Version information not found. Please check whether the version is correct",
+      "current_vietnamese": "Version information not found. Please check whether the version is correct",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_434",
+      "english": "Launch Game (Downloading)",
+      "current_vietnamese": "Launch Game (Downloading)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_435",
+      "english": "Sign In and Launch",
+      "current_vietnamese": "Sign In and Launch",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_436",
+      "english": "Waiting for JIT...",
+      "current_vietnamese": "Waiting for JIT...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_437",
+      "english": "Waiting for JIT",
+      "current_vietnamese": "Waiting for JIT",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_439",
+      "english": "Please enable JIT",
+      "current_vietnamese": "Please enable JIT",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_44",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_440",
+      "english": "%@  · Isolated",
+      "current_vietnamese": "%@  · Isolated",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_441",
+      "english": "[Image: %@]",
+      "current_vietnamese": "[Image: %@]",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_442",
+      "english": "[Image]",
+      "current_vietnamese": "[Image]",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_443",
+      "english": "Invalid API URL",
+      "current_vietnamese": "Invalid API URL",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_444",
+      "english": "JSON parse failed",
+      "current_vietnamese": "JSON parse failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_446",
+      "english": "version.json of parent version %@ is missing",
+      "current_vietnamese": "version.json of parent version %@ is missing",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_447",
+      "english": "version.json of parent version %@ is missing, and the remote version manifest is not loaded, so it cannot be downloaded automatically",
+      "current_vietnamese": "version.json of parent version %@ is missing, and the remote version manifest is not loaded, so it cannot be downloaded automatically",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_448",
+      "english": "Download failed",
+      "current_vietnamese": "Download failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_449",
+      "english": "Download complete, but %lu files failed:",
+      "current_vietnamese": "Download complete, but %lu files failed:",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_450",
+      "english": "\\n  ...and %lu more in total",
+      "current_vietnamese": "\\n  ...and %lu more in total",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_451",
+      "english": "%@ is not a directory",
+      "current_vietnamese": "%@ is not a directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_452",
+      "english": "File state is inconsistent and cannot be enabled.",
+      "current_vietnamese": "File state is inconsistent and cannot be enabled.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_453",
+      "english": "Unable to find the Mods folder.",
+      "current_vietnamese": "Unable to find the Mods folder.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_454",
+      "english": "Invalid download link.",
+      "current_vietnamese": "Invalid download link.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_455",
+      "english": "Search Online",
+      "current_vietnamese": "Search Online",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_456",
+      "english": "Search Mods...",
+      "current_vietnamese": "Search Mods...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_457",
+      "english": "Confirm Delete",
+      "current_vietnamese": "Confirm Delete",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_458",
+      "english": "Delete failed",
+      "current_vietnamese": "Delete failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_459",
+      "english": "Unable to open link",
+      "current_vietnamese": "Unable to open link",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_46",
+      "english": "Account name is empty",
+      "current_vietnamese": "Account name is empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_460",
+      "english": "Unknown Date",
+      "current_vietnamese": "Unknown Date",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_461",
+      "english": "Unknown Size",
+      "current_vietnamese": "Unknown Size",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_462",
+      "english": "Source",
+      "current_vietnamese": "Source",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_463",
+      "english": "No Version",
+      "current_vietnamese": "No Version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_464",
+      "english": "No Loader",
+      "current_vietnamese": "No Loader",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_465",
+      "english": "CurseForge Unavailable",
+      "current_vietnamese": "CurseForge Unavailable",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_466",
+      "english": "No CurseForge API Key is configured. Configure it in Settings and retry, or continue using the Modrinth source.",
+      "current_vietnamese": "No CurseForge API Key is configured. Configure it in Settings and retry, or continue using the Modrinth source.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_467",
+      "english": "Unable to fetch version information. Please check your network connection or switch download source",
+      "current_vietnamese": "Unable to fetch version information. Please check your network connection or switch download source",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_468",
+      "english": "No downloadable versions found. Try switching the download source (Modrinth/CurseForge) or changing the filter conditions",
+      "current_vietnamese": "No downloadable versions found. Try switching the download source (Modrinth/CurseForge) or changing the filter conditions",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_469",
+      "english": "Export cancelled",
+      "current_vietnamese": "Export cancelled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_47",
+      "english": "Unable to convert image to PNG data",
+      "current_vietnamese": "Unable to convert image to PNG data",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_471",
+      "english": "The specified profile could not be found",
+      "current_vietnamese": "The specified profile could not be found",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_472",
+      "english": "Unable to parse the Minecraft version (lastVersionId format is unrecognizable)",
+      "current_vietnamese": "Unable to parse the Minecraft version (lastVersionId format is unrecognizable)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_475",
+      "english": "Failed to generate modrinth.index.json",
+      "current_vietnamese": "Failed to generate modrinth.index.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_48",
+      "english": "Image is empty",
+      "current_vietnamese": "Image is empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_481",
+      "english": "Failed to generate manifest.json",
+      "current_vietnamese": "Failed to generate manifest.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_484",
+      "english": "Failed to generate mmc-pack.json",
+      "current_vietnamese": "Failed to generate mmc-pack.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_487",
+      "english": "# Format: <path inside zip>|<download link or local path>\\n\\n",
+      "current_vietnamese": "# Format: <path inside zip>|<download link or local path>\\n\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_489",
+      "english": "Packaging %@/%@",
+      "current_vietnamese": "Packaging %@/%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_49",
+      "english": "Image compression failed",
+      "current_vietnamese": "Image compression failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_490",
+      "english": "Export Modpack",
+      "current_vietnamese": "Export Modpack",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_491",
+      "english": "Profile",
+      "current_vietnamese": "Profile",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_492",
+      "english": "Choose Profile",
+      "current_vietnamese": "Choose Profile",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_493",
+      "english": "No available profiles",
+      "current_vietnamese": "No available profiles",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_494",
+      "english": "Please create a game profile first",
+      "current_vietnamese": "Please create a game profile first",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_495",
+      "english": "Invalid profile",
+      "current_vietnamese": "Invalid profile",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_496",
+      "english": "Minecraft %@  |  Loader: %@ %@\\nGame directory: %@",
+      "current_vietnamese": "Minecraft %@  |  Loader: %@ %@\\nGame directory: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_497",
+      "english": "Export Format",
+      "current_vietnamese": "Export Format",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_499",
+      "english": "Modrinth: universal across launchers; CurseForge: compatible with CF clients; MMC: compatible with MultiMC/Prism; Plain Zip: directly packages .minecraft; Link List: FCL simple format",
+      "current_vietnamese": "Modrinth: universal across launchers; CurseForge: compatible with CF clients; MMC: compatible with MultiMC/Prism; Plain Zip: directly packages .minecraft; Link List: FCL simple format",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_50",
+      "english": "Failed to save image",
+      "current_vietnamese": "Failed to save image",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_500",
+      "english": "Modpack Info",
+      "current_vietnamese": "Modpack Info",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_501",
+      "english": "Modpack Name",
+      "current_vietnamese": "Modpack Name",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_502",
+      "english": "Version (e.g., 1.0)",
+      "current_vietnamese": "Version (e.g., 1.0)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_503",
+      "english": "Author",
+      "current_vietnamese": "Author",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_504",
+      "english": "Packaged Content",
+      "current_vietnamese": "Packaged Content",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_505",
+      "english": "Mods (mods/)",
+      "current_vietnamese": "Mods (mods/)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_506",
+      "english": "Config (config/)",
+      "current_vietnamese": "Config (config/)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_507",
+      "english": "Resource Packs (resourcepacks/)",
+      "current_vietnamese": "Resource Packs (resourcepacks/)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_508",
+      "english": "Shaders (shaderpacks/)",
+      "current_vietnamese": "Shaders (shaderpacks/)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_509",
+      "english": "Scripts (kubejs/scripts)",
+      "current_vietnamese": "Scripts (kubejs/scripts)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_51",
+      "english": "Video file does not exist",
+      "current_vietnamese": "Video file does not exist",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_510",
+      "english": "Game Settings (options.txt)",
+      "current_vietnamese": "Game Settings (options.txt)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_511",
+      "english": "Worlds (saves/)",
+      "current_vietnamese": "Worlds (saves/)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_512",
+      "english": "Server List (servers.dat)",
+      "current_vietnamese": "Server List (servers.dat)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_513",
+      "english": "Start Export",
+      "current_vietnamese": "Start Export",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_514",
+      "english": "Unable to Export",
+      "current_vietnamese": "Unable to Export",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_515",
+      "english": "Please choose a profile first",
+      "current_vietnamese": "Please choose a profile first",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_516",
+      "english": "Please select at least one packaged item",
+      "current_vietnamese": "Please select at least one packaged item",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_517",
+      "english": "Exporting modpack",
+      "current_vietnamese": "Exporting modpack",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_518",
+      "english": "Preparing...",
+      "current_vietnamese": "Preparing...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_519",
+      "english": "Export failed",
+      "current_vietnamese": "Export failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_52",
+      "english": "Failed to copy video",
+      "current_vietnamese": "Failed to copy video",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_520",
+      "english": "Cancel Export",
+      "current_vietnamese": "Cancel Export",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_521",
+      "english": "Cancelling...",
+      "current_vietnamese": "Cancelling...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_522",
+      "english": "Export successful",
+      "current_vietnamese": "Export successful",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_523",
+      "english": "Modpack saved to:\\n%@",
+      "current_vietnamese": "Modpack saved to:\\n%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_524",
+      "english": "Share",
+      "current_vietnamese": "Share",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_525",
+      "english": "Import cancelled",
+      "current_vietnamese": "Import cancelled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_526",
+      "english": "File does not exist",
+      "current_vietnamese": "File does not exist",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_527",
+      "english": "Unable to open archive",
+      "current_vietnamese": "Unable to open archive",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_528",
+      "english": "Invalid modpack format. It is missing modrinth.index.json, mmc-pack.json, manifest.json, or the .minecraft directory structure",
+      "current_vietnamese": "Invalid modpack format. It is missing modrinth.index.json, mmc-pack.json, manifest.json, or the .minecraft directory structure",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_529",
+      "english": "Unable to parse MCBBS packmeta/manifest",
+      "current_vietnamese": "Unable to parse MCBBS packmeta/manifest",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_53",
+      "english": "Launcher Background",
+      "current_vietnamese": "Launcher Background",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_530",
+      "english": "Unable to parse mmc-pack.json",
+      "current_vietnamese": "Unable to parse mmc-pack.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_531",
+      "english": "mmc-pack.json is missing the components array",
+      "current_vietnamese": "mmc-pack.json is missing the components array",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_532",
+      "english": "Unable to parse modrinth.index.json",
+      "current_vietnamese": "Unable to parse modrinth.index.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_533",
+      "english": "Unable to parse manifest.json",
+      "current_vietnamese": "Unable to parse manifest.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_534",
+      "english": "Modpack file does not exist",
+      "current_vietnamese": "Modpack file does not exist",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_537",
+      "english": "Downloading %lu mod files",
+      "current_vietnamese": "Downloading %lu mod files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_54",
+      "english": "No Background",
+      "current_vietnamese": "No Background",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_540",
+      "english": "%@ (game files)",
+      "current_vietnamese": "%@ (game files)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_541",
+      "english": "Failed to download game files",
+      "current_vietnamese": "Failed to download game files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_544",
+      "english": "Modpack import complete.\\nThis installation used a Java runtime. Launching the game directly will crash.\\nPlease restart the launcher to release the Java runtime.",
+      "current_vietnamese": "Modpack import complete.\\nThis installation used a Java runtime. Launching the game directly will crash.\\nPlease restart the launcher to release the Java runtime.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_545",
+      "english": "Unable to open the modpack archive",
+      "current_vietnamese": "Unable to open the modpack archive",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_546",
+      "english": "Modpack dependency files",
+      "current_vietnamese": "Modpack dependency files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_547",
+      "english": "Downloading mod %lu/%lu: %@",
+      "current_vietnamese": "Downloading mod %lu/%lu: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_548",
+      "english": "Modpack mods downloaded incompletely: %lu/%lu succeeded, %lu failed",
+      "current_vietnamese": "Modpack mods downloaded incompletely: %lu/%lu succeeded, %lu failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_549",
+      "english": "\\nFailed mods:",
+      "current_vietnamese": "\\nFailed mods:",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_55",
+      "english": "Video Background",
+      "current_vietnamese": "Video Background",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_550",
+      "english": "...and %lu more in total",
+      "current_vietnamese": "...and %lu more in total",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_551",
+      "english": "Missing loader version or game version",
+      "current_vietnamese": "Missing loader version or game version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_552",
+      "english": "%@ endpoints not found",
+      "current_vietnamese": "%@ endpoints not found",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_553",
+      "english": "%@ profile JSON URL is invalid: %@",
+      "current_vietnamese": "%@ profile JSON URL is invalid: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_554",
+      "english": "Unable to construct %@ installer URL",
+      "current_vietnamese": "Unable to construct %@ installer URL",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_555",
+      "english": "This modpack requires the %@ %@ loader, but automatic installation failed. Please install it manually through the download page.",
+      "current_vietnamese": "This modpack requires the %@ %@ loader, but automatic installation failed. Please install it manually through the download page.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_556",
+      "english": "%@ installer.jar download failed. A placeholder JSON has been written. Please install the loader manually.",
+      "current_vietnamese": "%@ installer.jar download failed. A placeholder JSON has been written. Please install the loader manually.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_557",
+      "english": "This modpack requires the %@ %@ loader, but automatic installation failed: %@. Please install it manually through the download page.",
+      "current_vietnamese": "This modpack requires the %@ %@ loader, but automatic installation failed: %@. Please install it manually through the download page.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_558",
+      "english": "%@ direct install failed: %@. A placeholder JSON has been written. Please install the loader manually.",
+      "current_vietnamese": "%@ direct install failed: %@. A placeholder JSON has been written. Please install the loader manually.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_559",
+      "english": "versionId is empty, so a full version cannot be installed",
+      "current_vietnamese": "versionId is empty, so a full version cannot be installed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_56",
+      "english": "No Background (Use Default)",
+      "current_vietnamese": "No Background (Use Default)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_560",
+      "english": "Downloading game files for %@",
+      "current_vietnamese": "Downloading game files for %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_561",
+      "english": "Download flow error (see log)",
+      "current_vietnamese": "Download flow error (see log)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_562",
+      "english": "Timeout downloading %@ game files (30 minutes)",
+      "current_vietnamese": "Timeout downloading %@ game files (30 minutes)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_563",
+      "english": "Failed to download %@ game files: %@",
+      "current_vietnamese": "Failed to download %@ game files: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_564",
+      "english": "Failed to download %@ game files",
+      "current_vietnamese": "Failed to download %@ game files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_566",
+      "english": "Supported formats: Modrinth (.mrpack), CurseForge (.zip), MCBBS, MMC (MultiMC/Prism), Plain ZIP (contains .minecraft directly)",
+      "current_vietnamese": "Supported formats: Modrinth (.mrpack), CurseForge (.zip), MCBBS, MMC (MultiMC/Prism), Plain ZIP (contains .minecraft directly)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_568",
+      "english": "No imported modpacks yet\\nTap the button above to import",
+      "current_vietnamese": "No imported modpacks yet\\nTap the button above to import",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_569",
+      "english": "Invalid file",
+      "current_vietnamese": "Invalid file",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_57",
+      "english": "UI Effect",
+      "current_vietnamese": "UI Effect",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_570",
+      "english": "Please choose a .mrpack or .zip file",
+      "current_vietnamese": "Please choose a .mrpack or .zip file",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_571",
+      "english": "Access denied",
+      "current_vietnamese": "Access denied",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_572",
+      "english": "Unable to access the selected file",
+      "current_vietnamese": "Unable to access the selected file",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_573",
+      "english": "Parse exception: %@",
+      "current_vietnamese": "Parse exception: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_574",
+      "english": "Unable to parse modpack file",
+      "current_vietnamese": "Unable to parse modpack file",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_575",
+      "english": "MCBBS (community standard)",
+      "current_vietnamese": "MCBBS (community standard)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_576",
+      "english": "File: %@\\n",
+      "current_vietnamese": "File: %@\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_577",
+      "english": "Format: %@\\n",
+      "current_vietnamese": "Format: %@\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_578",
+      "english": "Name: %@\\n",
+      "current_vietnamese": "Name: %@\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_579",
+      "english": "Version: %@",
+      "current_vietnamese": "Version: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_581",
+      "english": "Loader: %@",
+      "current_vietnamese": "Loader: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_582",
+      "english": "Mods to download: %ld\\n",
+      "current_vietnamese": "Mods to download: %ld\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_583",
+      "english": "Files to extract: %ld\\n",
+      "current_vietnamese": "Files to extract: %ld\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_584",
+      "english": "\\n⚠️ Note: The %@ %@ loader must be installed manually through the download page, otherwise the game will fail to launch.",
+      "current_vietnamese": "\\n⚠️ Note: The %@ %@ loader must be installed manually through the download page, otherwise the game will fail to launch.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_585",
+      "english": "Import Modpack",
+      "current_vietnamese": "Import Modpack",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_586",
+      "english": "Import exception: %@",
+      "current_vietnamese": "Import exception: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_587",
+      "english": "\\n\\nFailed files (%lu total):",
+      "current_vietnamese": "\\n\\nFailed files (%lu total):",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_588",
+      "english": "The modpack '%@' was imported successfully.",
+      "current_vietnamese": "The modpack '%@' was imported successfully.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_589",
+      "english": "\\n\\nNote: This modpack uses the %@ %@ loader. Please install that loader version manually through the download page, otherwise the game will fail to launch.",
+      "current_vietnamese": "\\n\\nNote: This modpack uses the %@ %@ loader. Please install that loader version manually through the download page, otherwise the game will fail to launch.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_590",
+      "english": "\\n\\nSkipped files (%lu total, not present on the source or server-only):",
+      "current_vietnamese": "\\n\\nSkipped files (%lu total, not present on the source or server-only):",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_591",
+      "english": "Import successful",
+      "current_vietnamese": "Import successful",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_592",
+      "english": "Launch Now",
+      "current_vietnamese": "Launch Now",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_593",
+      "english": "Launch Modpack",
+      "current_vietnamese": "Launch Modpack",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_594",
+      "english": "Profile selected",
+      "current_vietnamese": "Profile selected",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_595",
+      "english": "Switched to modpack profile: %@",
+      "current_vietnamese": "Switched to modpack profile: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_596",
+      "english": "Modpack profile not found",
+      "current_vietnamese": "Modpack profile not found",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_597",
+      "english": "Delete the modpack '%@'? This cannot be undone.",
+      "current_vietnamese": "Delete the modpack '%@'? This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_598",
+      "english": "Deleting modpack...",
+      "current_vietnamese": "Deleting modpack...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_599",
+      "english": "🎮 Let's play together! 🎮",
+      "current_vietnamese": "🎮 Let's play together! 🎮",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_60",
+      "english": "Choose Background Type",
+      "current_vietnamese": "Choose Background Type",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_600",
+      "english": "Room name:",
+      "current_vietnamese": "Room name:",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_601",
+      "english": "ZeroTier Network ID:",
+      "current_vietnamese": "ZeroTier Network ID:",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_602",
+      "english": "Server address:",
+      "current_vietnamese": "Server address:",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_603",
+      "english": "The ZeroTier framework is unavailable and the multiplayer feature cannot be started",
+      "current_vietnamese": "The ZeroTier framework is unavailable and the multiplayer feature cannot be started",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_604",
+      "english": "Node failed to start",
+      "current_vietnamese": "Node failed to start",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_605",
+      "english": "Network ID is empty",
+      "current_vietnamese": "Network ID is empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_606",
+      "english": "Invalid Network ID format: %@",
+      "current_vietnamese": "Invalid Network ID format: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_607",
+      "english": "Failed to parse Network ID",
+      "current_vietnamese": "Failed to parse Network ID",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_608",
+      "english": "Failed to join network",
+      "current_vietnamese": "Failed to join network",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_609",
+      "english": "Unnamed Room",
+      "current_vietnamese": "Unnamed Room",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_61",
+      "english": "Image Background",
+      "current_vietnamese": "Image Background",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_610",
+      "english": "Room object is empty",
+      "current_vietnamese": "Room object is empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_611",
+      "english": "The room's Network ID is empty",
+      "current_vietnamese": "The room's Network ID is empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_612",
+      "english": "The ZeroTier framework is unavailable. Please make sure zt.framework is integrated correctly",
+      "current_vietnamese": "The ZeroTier framework is unavailable. Please make sure zt.framework is integrated correctly",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_613",
+      "english": "Connection cancelled",
+      "current_vietnamese": "Connection cancelled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_614",
+      "english": "Step 1/6: Starting the ZeroTier node...",
+      "current_vietnamese": "Step 1/6: Starting the ZeroTier node...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_615",
+      "english": "Step 2/6: Waiting for the node to come online...",
+      "current_vietnamese": "Step 2/6: Waiting for the node to come online...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_616",
+      "english": "Timed out waiting for the ZeroTier node to come online (%.0fs)",
+      "current_vietnamese": "Timed out waiting for the ZeroTier node to come online (%.0fs)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_617",
+      "english": "Step 3/6: Joining ZeroTier network %@...",
+      "current_vietnamese": "Step 3/6: Joining ZeroTier network %@...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_618",
+      "english": "Step 4/6: Waiting for the network to be ready...",
+      "current_vietnamese": "Step 4/6: Waiting for the network to be ready...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_619",
+      "english": "(Unknown)",
+      "current_vietnamese": "(Unknown)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_62",
+      "english": "Restore Default Background",
+      "current_vietnamese": "Restore Default Background",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_620",
+      "english": "Still waiting for the network to be ready... Your node may not be authorized. Your ZeroTier node ID: %@. Please send this ID to the room owner so they can check the Auth checkbox under Member Devices in the central.zerotier.com console",
+      "current_vietnamese": "Still waiting for the network to be ready... Your node may not be authorized. Your ZeroTier node ID: %@. Please send this ID to the room owner so they can check the Auth checkbox under Member Devices in the central.zerotier.com console",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_621",
+      "english": "Still requesting to join the network. Please wait...",
+      "current_vietnamese": "Still requesting to join the network. Please wait...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_622",
+      "english": "Network access denied. Your ZeroTier Node ID: %@. Please send this ID to the host so they can check the Auth box for your device in Member Devices on the central.zerotier.com dashboard.",
+      "current_vietnamese": "Network access denied. Your ZeroTier Node ID: %@. Please send this ID to the host so they can check the Auth box for your device in Member Devices on the central.zerotier.com dashboard.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_623",
+      "english": "Network access denied. Please ask the host to authorize your device on the central.zerotier.com dashboard.",
+      "current_vietnamese": "Network access denied. Please ask the host to authorize your device on the central.zerotier.com dashboard.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_624",
+      "english": "The network does not exist. Please check that the share code is complete or contact the host to confirm the Network ID.",
+      "current_vietnamese": "The network does not exist. Please check that the share code is complete or contact the host to confirm the Network ID.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_625",
+      "english": "The ZeroTier client version is too old to join the network. Please update zt.framework and try again.",
+      "current_vietnamese": "The ZeroTier client version is too old to join the network. Please update zt.framework and try again.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_626",
+      "english": "The network controller is unreachable. Please try again later or contact the host to check the network status.",
+      "current_vietnamese": "The network controller is unreachable. Please try again later or contact the host to check the network status.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_627",
+      "english": "Joined the network but no IP address was assigned. Your ZeroTier Node ID: %@. Please send this ID to the host so they can check the Auth box for your device in Member Devices on the central.zerotier.com dashboard.",
+      "current_vietnamese": "Joined the network but no IP address was assigned. Your ZeroTier Node ID: %@. Please send this ID to the host so they can check the Auth box for your device in Member Devices on the central.zerotier.com dashboard.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_628",
+      "english": "Joined the network but no IP address was assigned. Your node may not be authorized. Please remind the host to authorize your device in Member Devices on the central.zerotier.com dashboard (check the Auth box).",
+      "current_vietnamese": "Joined the network but no IP address was assigned. Your node may not be authorized. Please remind the host to authorize your device in Member Devices on the central.zerotier.com dashboard (check the Auth box).",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_629",
+      "english": "Timed out waiting for the ZeroTier network to be ready (%.0fs). Please confirm the Network ID is correct and that your node has been authorized on the central.zerotier.com dashboard.",
+      "current_vietnamese": "Timed out waiting for the ZeroTier network to be ready (%.0fs). Please confirm the Network ID is correct and that your node has been authorized on the central.zerotier.com dashboard.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_63",
+      "english": "Clear Background",
+      "current_vietnamese": "Clear Background",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_630",
+      "english": "Joined the ZeroTier network but was not assigned a local IP. The authorization may have failed or the address pool is exhausted.",
+      "current_vietnamese": "Joined the ZeroTier network but was not assigned a local IP. The authorization may have failed or the address pool is exhausted.",
+      "translate": true
+    }
+  ]
+}

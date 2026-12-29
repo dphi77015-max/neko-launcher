@@ -1,0 +1,246 @@
+{
+  "part": 6,
+  "batch": 1,
+  "rows": [
+    {
+      "key": "ame428.gp.key.none",
+      "english": "None (unmapped)",
+      "current_vietnamese": "None (unmapped)",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.key.sheet",
+      "english": "Choose the key to send",
+      "current_vietnamese": "Choose the key to send",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.livehint",
+      "english": "Press gamepad buttons to light them up (live demo)",
+      "current_vietnamese": "Press gamepad buttons to light them up (live demo)",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.restore",
+      "english": "Reset to default",
+      "current_vietnamese": "Reset to default",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.row.subtitle",
+      "english": "Trigger: %@ · Sends: %@",
+      "current_vietnamese": "Trigger: %@ · Sends: %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.schematic.header",
+      "english": "Mapping overview",
+      "current_vietnamese": "Mapping overview",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.keyboard",
+      "english": "Open keyboard",
+      "current_vietnamese": "Open keyboard",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.menu",
+      "english": "Open menu",
+      "current_vietnamese": "Open menu",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.mousemid",
+      "english": "Middle click",
+      "current_vietnamese": "Middle click",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.mousepri",
+      "english": "Left click",
+      "current_vietnamese": "Left click",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.mousesec",
+      "english": "Right click",
+      "current_vietnamese": "Right click",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.scrolldown",
+      "english": "Scroll down",
+      "current_vietnamese": "Scroll down",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.scrollup",
+      "english": "Scroll up",
+      "current_vietnamese": "Scroll up",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.togglectrl",
+      "english": "Toggle controls",
+      "current_vietnamese": "Toggle controls",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.virtualmouse",
+      "english": "Virtual mouse",
+      "current_vietnamese": "Virtual mouse",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.status.connected",
+      "english": "Controller connected: %@",
+      "current_vietnamese": "Controller connected: %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.status.none",
+      "english": "No controller — tap a row to pick inline",
+      "current_vietnamese": "No controller — tap a row to pick inline",
+      "translate": true
+    },
+    {
+      "key": "ame428.import.ftb.empty",
+      "english": "The FTB webmanifest.json does not embed a file list, and the archive contains no installable .minecraft content (fetching the list from the modpacks.ch API is not supported in this build).",
+      "current_vietnamese": "The FTB webmanifest.json does not embed a file list, and the archive contains no installable .minecraft content (fetching the list from the modpacks.ch API is not supported in this build).",
+      "translate": true
+    },
+    {
+      "key": "ame428.import.ftb.malformed",
+      "english": "The FTB webmanifest.json is not a valid JSON object.",
+      "current_vietnamese": "The FTB webmanifest.json is not a valid JSON object.",
+      "translate": true
+    },
+    {
+      "key": "ame428.import.technic.loaderhint",
+      "english": "This Technic pack ships a local loader (bin/modpack.jar). Contents were installed as a plain .minecraft layout; the legacy loader jar cannot be executed automatically on iOS — please install the matching mod loader manually after import.",
+      "current_vietnamese": "This Technic pack ships a local loader (bin/modpack.jar). Contents were installed as a plain .minecraft layout; the legacy loader jar cannot be executed automatically on iOS — please install the matching mod loader manually after import.",
+      "translate": true
+    },
+    {
+      "key": "ame428.import.unrecognized",
+      "english": "Unrecognized modpack format. Expected one of: Modrinth (.mrpack, modrinth.index.json), CurseForge (manifest.json), MultiMC (mmc-pack.json + instance.cfg), Technic (modpack.cfg), FTB (webmanifest.json), or a plain zip with a .minecraft directory layout.",
+      "current_vietnamese": "Unrecognized modpack format. Expected one of: Modrinth (.mrpack, modrinth.index.json), CurseForge (manifest.json), MultiMC (mmc-pack.json + instance.cfg), Technic (modpack.cfg), FTB (webmanifest.json), or a plain zip with a .minecraft directory layout.",
+      "translate": true
+    },
+    {
+      "key": "ame428.integrity.unavailable",
+      "english": "The verification service is unavailable in this build",
+      "current_vietnamese": "The verification service is unavailable in this build",
+      "translate": true
+    },
+    {
+      "key": "ame428.integrity.verify",
+      "english": "Verify & Repair Game Files",
+      "current_vietnamese": "Verify & Repair Game Files",
+      "translate": true
+    },
+    {
+      "key": "ame428.integrity.verify.subtitle",
+      "english": "Check the current game directory against its manifest and re-download missing or corrupted files",
+      "current_vietnamese": "Check the current game directory against its manifest and re-download missing or corrupted files",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.cancel_note",
+      "english": "Cancelling changes nothing.",
+      "current_vietnamese": "Cancelling changes nothing.",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.go",
+      "english": "Start migration",
+      "current_vietnamese": "Start migration",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.into",
+      "english": "Game data under the instance root will be moved into this version's isolated directory (versions/%@/).",
+      "current_vietnamese": "Game data under the instance root will be moved into this version's isolated directory (versions/%@/).",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.items",
+      "english": "Will move: %@",
+      "current_vietnamese": "Will move: %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.outof",
+      "english": "Game data inside this version's isolated directory (versions/%@/) will be moved back to the instance root.",
+      "current_vietnamese": "Game data inside this version's isolated directory (versions/%@/) will be moved back to the instance root.",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.snapshot",
+      "english": "A full backup is taken before moving (Neko Launcher/backups/pre-isolation-<version>-<time>.zip); failures are rolled back automatically — no data is lost.",
+      "current_vietnamese": "A full backup is taken before moving (Neko Launcher/backups/pre-isolation-<version>-<time>.zip); failures are rolled back automatically — no data is lost.",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.title",
+      "english": "Confirm data migration",
+      "current_vietnamese": "Confirm data migration",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.flip.into",
+      "english": "move into isolated dir",
+      "current_vietnamese": "move into isolated dir",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.flip.outof",
+      "english": "move back to instance root",
+      "current_vietnamese": "move back to instance root",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.always",
+      "english": "Always isolate",
+      "current_vietnamese": "Always isolate",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.auto",
+      "english": "Auto (isolate modded versions)",
+      "current_vietnamese": "Auto (isolate modded versions)",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.confirm",
+      "english": "Switching the global default will flip the effective isolation of the following versions (%lu total):",
+      "current_vietnamese": "Switching the global default will flip the effective isolation of the following versions (%lu total):",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.never",
+      "english": "Never isolate",
+      "current_vietnamese": "Never isolate",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.subtitle",
+      "english": "Global default for versions without a per-version override; each version can override it on its detail page.",
+      "current_vietnamese": "Global default for versions without a per-version override; each version can override it on its detail page.",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.title",
+      "english": "Version isolation default",
+      "current_vietnamese": "Version isolation default",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.progress",
+      "english": "Migrating game data…",
+      "current_vietnamese": "Migrating game data…",
+      "translate": true
+    }
+  ]
+}

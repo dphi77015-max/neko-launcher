@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ai.file.file_not_found",
+      "english": "File does not exist",
+      "current_vietnamese": "File does not exist",
+      "translate": true
+    },
+    {
+      "key": "ai.file.file_not_readable",
+      "english": "File does not exist or is not readable",
+      "current_vietnamese": "File does not exist or is not readable",
+      "translate": true
+    },
+    {
+      "key": "ai.file.invalid_regex_fmt",
+      "english": "Invalid regular expression: %@",
+      "current_vietnamese": "Invalid regular expression: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.mkdir_failed_fmt",
+      "english": "Failed to create directory: %@",
+      "current_vietnamese": "Failed to create directory: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.modified",
+      "english": "Modified",
+      "current_vietnamese": "Modified",
+      "translate": true
+    },
+    {
+      "key": "ai.file.oldtext_not_unique_fmt",
+      "english": "oldText is not unique or not found (occurs %lu times)",
+      "current_vietnamese": "oldText is not unique or not found (occurs %lu times)",
+      "translate": true
+    },
+    {
+      "key": "ai.file.param_content_required",
+      "english": "Parameter content is required",
+      "current_vietnamese": "Parameter content is required",
+      "translate": true
+    },
+    {
+      "key": "ai.file.param_newtext_required",
+      "english": "Parameter newText is required",
+      "current_vietnamese": "Parameter newText is required",
+      "translate": true
+    },
+    {
+      "key": "ai.file.param_oldtext_required",
+      "english": "Parameter oldText is required",
+      "current_vietnamese": "Parameter oldText is required",
+      "translate": true
+    },
+    {
+      "key": "ai.file.param_path_required",
+      "english": "Parameter path is required",
+      "current_vietnamese": "Parameter path is required",
+      "translate": true
+    },
+    {
+      "key": "ai.file.pattern_required",
+      "english": "Parameter pattern (regex) is required",
+      "current_vietnamese": "Parameter pattern (regex) is required",
+      "translate": true
+    },
+    {
+      "key": "ai.file.read_failed",
+      "english": "Failed to read the file, or the file does not exist",
+      "current_vietnamese": "Failed to read the file, or the file does not exist",
+      "translate": true
+    },
+    {
+      "key": "ai.file.truncated_head_fmt",
+      "english": "(Content too long, truncated; showing the first %lu characters)\\n%@",
+      "current_vietnamese": "(Content too long, truncated; showing the first %lu characters)\\n%@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.write_failed_fmt",
+      "english": "Failed to write: %@",
+      "current_vietnamese": "Failed to write: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.writeback_failed_fmt",
+      "english": "Failed to write back: %@",
+      "current_vietnamese": "Failed to write back: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.written_fmt",
+      "english": "Written (%lu characters)",
+      "current_vietnamese": "Written (%lu characters)",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.approve",
+      "english": "Approve",
+      "current_vietnamese": "Approve",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.completed",
+      "english": "Completed",
+      "current_vietnamese": "Completed",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.completed_subtitle",
+      "english": "Please restart the game to verify the result",
+      "current_vietnamese": "Please restart the game to verify the result",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.config_saved",
+      "english": "Configuration Saved",
+      "current_vietnamese": "Configuration Saved",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.config_subtitle",
+      "english": "Connect to any OpenAI-compatible API service",
+      "current_vietnamese": "Connect to any OpenAI-compatible API service",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.configured",
+      "english": "Configured",
+      "current_vietnamese": "Configured",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.continue",
+      "english": "Continue",
+      "current_vietnamese": "Continue",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.conversation",
+      "english": "Conversation",
+      "current_vietnamese": "Conversation",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.dash_subtitle",
+      "english": "Analyze first, then repair. All high-risk actions wait for confirmation.",
+      "current_vietnamese": "Analyze first, then repair. All high-risk actions wait for confirmation.",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.dash_title",
+      "english": "AI Repair Dashboard",
+      "current_vietnamese": "AI Repair Dashboard",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.error",
+      "english": "Error",
+      "current_vietnamese": "Error",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.error_subtitle",
+      "english": "You can export the report or roll back changes",
+      "current_vietnamese": "You can export the report or roll back changes",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.executing",
+      "english": "Executing Tool...",
+      "current_vietnamese": "Executing Tool...",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.executing_subtitle",
+      "english": "Performing a controlled repair step",
+      "current_vietnamese": "Performing a controlled repair step",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.exit",
+      "english": "Exit Launcher",
+      "current_vietnamese": "Exit Launcher",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.experimental_message",
+      "english": "The AI crash fix feature is experimental and may be unstable. Please ensure you have made backups before using it. Continue?",
+      "current_vietnamese": "The AI crash fix feature is experimental and may be unstable. Please ensure you have made backups before using it. Continue?",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.experimental_title",
+      "english": "Experimental Feature",
+      "current_vietnamese": "Experimental Feature",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.rollback",
+      "english": "Rollback",
+      "current_vietnamese": "Rollback",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.rollback_sub",
+      "english": "Keep modification traces",
+      "current_vietnamese": "Keep modification traces",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.rollback_value",
+      "english": "Undo once",
+      "current_vietnamese": "Undo once",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.sessions",
+      "english": "Sessions",
+      "current_vietnamese": "Sessions",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.sessions_sub",
+      "english": "Review every fix",
+      "current_vietnamese": "Review every fix",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.sessions_value",
+      "english": "Auto logged",
+      "current_vietnamese": "Auto logged",
+      "translate": true
+    }
+  ]
+}

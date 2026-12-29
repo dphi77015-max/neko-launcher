@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ame369.addon.task_running_body",
+      "english": "An install task is running. Please wait.",
+      "current_vietnamese": "An install task is running. Please wait.",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.author_fmt",
+      "english": "| By: %@",
+      "current_vietnamese": "| By: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.adventure",
+      "english": "Adventure",
+      "current_vietnamese": "Adventure",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.animated",
+      "english": "Animated",
+      "current_vietnamese": "Animated",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.cartoon",
+      "english": "Cartoon",
+      "current_vietnamese": "Cartoon",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.colored",
+      "english": "Colorful",
+      "current_vietnamese": "Colorful",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.combat",
+      "english": "Combat",
+      "current_vietnamese": "Combat",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.creation",
+      "english": "Creation",
+      "current_vietnamese": "Creation",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.decoration",
+      "english": "Decoration",
+      "current_vietnamese": "Decoration",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.economy",
+      "english": "Economy",
+      "current_vietnamese": "Economy",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.education",
+      "english": "Education",
+      "current_vietnamese": "Education",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.equipment",
+      "english": "Equipment",
+      "current_vietnamese": "Equipment",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.exploration",
+      "english": "Exploration",
+      "current_vietnamese": "Exploration",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.extra_large",
+      "english": "Extra Large",
+      "current_vietnamese": "Extra Large",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.fantasy",
+      "english": "Fantasy",
+      "current_vietnamese": "Fantasy",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.food",
+      "english": "Food",
+      "current_vietnamese": "Food",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.game_map",
+      "english": "Game Map",
+      "current_vietnamese": "Game Map",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.game_mechanics",
+      "english": "Game Mechanics",
+      "current_vietnamese": "Game Mechanics",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.hardcore",
+      "english": "Hardcore",
+      "current_vietnamese": "Hardcore",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.horror",
+      "english": "Horror",
+      "current_vietnamese": "Horror",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.library",
+      "english": "Library",
+      "current_vietnamese": "Library",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.lightweight",
+      "english": "Lightweight",
+      "current_vietnamese": "Lightweight",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.magic",
+      "english": "Magic",
+      "current_vietnamese": "Magic",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.map_based",
+      "english": "Map-based",
+      "current_vietnamese": "Map-based",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.mobs",
+      "english": "Mobs",
+      "current_vietnamese": "Mobs",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.multiplayer",
+      "english": "Multiplayer",
+      "current_vietnamese": "Multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.optimization",
+      "english": "Performance",
+      "current_vietnamese": "Performance",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.parchment",
+      "english": "Parchment",
+      "current_vietnamese": "Parchment",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.parkour",
+      "english": "Parkour",
+      "current_vietnamese": "Parkour",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.performance",
+      "english": "Performance",
+      "current_vietnamese": "Performance",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.potent",
+      "english": "Potent",
+      "current_vietnamese": "Potent",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.puzzle",
+      "english": "Puzzle",
+      "current_vietnamese": "Puzzle",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.quests",
+      "english": "Quests",
+      "current_vietnamese": "Quests",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.realistic",
+      "english": "Realistic",
+      "current_vietnamese": "Realistic",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.screenshot",
+      "english": "Screenshot",
+      "current_vietnamese": "Screenshot",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.semi_realistic",
+      "english": "Semi-realistic",
+      "current_vietnamese": "Semi-realistic",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.simplistic",
+      "english": "Simplistic",
+      "current_vietnamese": "Simplistic",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.social",
+      "english": "Social",
+      "current_vietnamese": "Social",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.storage",
+      "english": "Storage",
+      "current_vietnamese": "Storage",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.survival",
+      "english": "Survival",
+      "current_vietnamese": "Survival",
+      "translate": true
+    }
+  ]
+}

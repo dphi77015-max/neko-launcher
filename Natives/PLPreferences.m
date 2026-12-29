@@ -438,8 +438,8 @@ NSString *const PREF_MOD_MIRROR = @"general.mod_mirror";
             // 对未显式选择的设备生效，选过的永不覆盖。注册本键是
             // PLPreferences "只能读写已注册键" 规矩的硬要求（Task143 病历）。
             @"ui_theme_explicit": @NO,
-            // 应用语言："system"=跟随系统，"zh-Hans"=简体中文，"en"=English
-            @"app_language": @"system",
+            // 应用语言仅允许 English / Tiếng Việt；旧的 system 值由 localize() 兼容解析。
+            @"app_language": @"en",
             @"multi_threaded": @NO,
             // 自定义外观颜色（hex 字符串，空串=使用默认深色毛玻璃/白色文字）
             @"text_color": @"",

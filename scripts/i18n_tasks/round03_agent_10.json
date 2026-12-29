@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame432.vdet.modify.confirm_title",
+      "english": "Confirm Install",
+      "current_vietnamese": "Confirm Install",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.current_fmt",
+      "english": "Current %@",
+      "current_vietnamese": "Current %@",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.current_loader",
+      "english": "Current Loader",
+      "current_vietnamese": "Current Loader",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.family.vanilla",
+      "english": "Vanilla",
+      "current_vietnamese": "Vanilla",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.special.keyboard",
+      "english": "Virtual Keyboard",
+      "current_vietnamese": "Virtual Keyboard",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.special.menu",
+      "english": "Main Menu",
+      "current_vietnamese": "Main Menu",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.special.mousemid",
+      "english": "Middle Click",
+      "current_vietnamese": "Middle Click",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.special.mousepri",
+      "english": "Left Click",
+      "current_vietnamese": "Left Click",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.special.mousesec",
+      "english": "Right Click",
+      "current_vietnamese": "Right Click",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.special.none",
+      "english": "None",
+      "current_vietnamese": "None",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.special.scrolldown",
+      "english": "Scroll Down",
+      "current_vietnamese": "Scroll Down",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.special.scrollup",
+      "english": "Scroll Up",
+      "current_vietnamese": "Scroll Up",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.special.toglectrl",
+      "english": "Toggle GUI",
+      "current_vietnamese": "Toggle GUI",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.special.vmouse",
+      "english": "Virtual Mouse",
+      "current_vietnamese": "Virtual Mouse",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.stroke",
+      "english": "Stroke Width",
+      "current_vietnamese": "Stroke Width",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.title",
+      "english": "Control Properties",
+      "current_vietnamese": "Control Properties",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.toast.cloned_fmt",
+      "english": "Duplicated: %@ (offset 8pt)",
+      "current_vietnamese": "Duplicated: %@ (offset 8pt)",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.toast.deleted",
+      "english": "Control deleted",
+      "current_vietnamese": "Control deleted",
+      "translate": true
+    },
+    {
+      "key": "ame436.f.custom.hex.placeholder",
+      "english": "#RRGGBB",
+      "current_vietnamese": "#RRGGBB",
+      "translate": true
+    },
+    {
+      "key": "ame436.f.custom.style",
+      "english": "Palette style (3 presets)",
+      "current_vietnamese": "Palette style (3 presets)",
+      "translate": true
+    },
+    {
+      "key": "ame436.fav.filter_missing_hint",
+      "english": "Entries missing this field are not filtered",
+      "current_vietnamese": "Entries missing this field are not filtered",
+      "translate": true
+    },
+    {
+      "key": "ame436.fav.refresh",
+      "english": "Refresh remote info",
+      "current_vietnamese": "Refresh remote info",
+      "translate": true
+    },
+    {
+      "key": "ame436.fav.refresh_done_fmt",
+      "english": "Refreshed %lu/%lu favorites",
+      "current_vietnamese": "Refreshed %lu/%lu favorites",
+      "translate": true
+    },
+    {
+      "key": "ame436.fav.sort_by_title",
+      "english": "Sort by title",
+      "current_vietnamese": "Sort by title",
+      "translate": true
+    },
+    {
+      "key": "ame436.gamemenu.edit_layout",
+      "english": "Edit Layout (Live)",
+      "current_vietnamese": "Edit Layout (Live)",
+      "translate": true
+    },
+    {
+      "key": "ame436.gyro.enable",
+      "english": "Gyroscope",
+      "current_vietnamese": "Gyroscope",
+      "translate": true
+    },
+    {
+      "key": "ame436.gyro.hint",
+      "english": "All seven parameters apply instantly; collapse the panel and feel it in game",
+      "current_vietnamese": "All seven parameters apply instantly; collapse the panel and feel it in game",
+      "translate": true
+    },
+    {
+      "key": "ame436.gyro.invert_x",
+      "english": "Invert X Axis",
+      "current_vietnamese": "Invert X Axis",
+      "translate": true
+    },
+    {
+      "key": "ame436.gyro.invert_y",
+      "english": "Invert Y Axis",
+      "current_vietnamese": "Invert Y Axis",
+      "translate": true
+    },
+    {
+      "key": "ame436.gyro.sample_rate",
+      "english": "Sample Rate",
+      "current_vietnamese": "Sample Rate",
+      "translate": true
+    },
+    {
+      "key": "ame436.gyro.sensitivity",
+      "english": "Sensitivity",
+      "current_vietnamese": "Sensitivity",
+      "translate": true
+    },
+    {
+      "key": "ame436.gyro.smooth_enable",
+      "english": "Smoothing",
+      "current_vietnamese": "Smoothing",
+      "translate": true
+    },
+    {
+      "key": "ame436.gyro.smooth_window",
+      "english": "Smoothing Window",
+      "current_vietnamese": "Smoothing Window",
+      "translate": true
+    },
+    {
+      "key": "ame436.gyro.title",
+      "english": "Gyro Live Tuner",
+      "current_vietnamese": "Gyro Live Tuner",
+      "translate": true
+    },
+    {
+      "key": "ame436.vlist.empty",
+      "english": "No downloadable versions",
+      "current_vietnamese": "No downloadable versions",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.coach.p1.body",
+      "english": "Drag a control to move it; it lands per the current snap settings on release. Drag a corner handle to scale uniformly.",
+      "current_vietnamese": "Drag a control to move it; it lands per the current snap settings on release. Drag a corner handle to scale uniformly.",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.coach.p1.title",
+      "english": "Drag & Snap",
+      "current_vietnamese": "Drag & Snap",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.coach.p2.body",
+      "english": "Use \\\"+\\\" to create buttons/textboxes/joysticks; select one and edit its name, keycodes, opacity and more in the properties panel.",
+      "current_vietnamese": "Use \\\"+\\\" to create buttons/textboxes/joysticks; select one and edit its name, keycodes, opacity and more in the properties panel.",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.coach.p2.title",
+      "english": "Create & Properties",
+      "current_vietnamese": "Create & Properties",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.coach.p3.body",
+      "english": "Use \\\"Layers\\\" to reorder, rename a control, or focus a single control for editing.",
+      "current_vietnamese": "Use \\\"Layers\\\" to reorder, rename a control, or focus a single control for editing.",
+      "translate": true
+    }
+  ]
+}

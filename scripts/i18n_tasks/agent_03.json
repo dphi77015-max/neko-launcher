@@ -1,0 +1,247 @@
+{
+  "agent": 3,
+  "source_part": 1,
+  "offset": 40,
+  "rows": [
+    {
+      "key": "ai.agent.empty_session",
+      "english": "Session is empty",
+      "current_vietnamese": "Session is empty",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.no_result",
+      "english": "(no result)",
+      "current_vietnamese": "(no result)",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.retries_exhausted_fmt",
+      "english": "Still failing after multiple attempts: %@",
+      "current_vietnamese": "Still failing after multiple attempts: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.round_limit",
+      "english": "The tool call limit for this round has been reached. Please ask the user for more details.",
+      "current_vietnamese": "The tool call limit for this round has been reached. Please ask the user for more details.",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.tool_retries_exhausted_fmt",
+      "english": "Tool %@ kept failing after multiple attempts",
+      "current_vietnamese": "Tool %@ kept failing after multiple attempts",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.unknown_tool_fmt",
+      "english": "Unknown tool: %@",
+      "current_vietnamese": "Unknown tool: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.api.connection_ok",
+      "english": "Connection successful",
+      "current_vietnamese": "Connection successful",
+      "translate": true
+    },
+    {
+      "key": "ai.api.invalid_url",
+      "english": "Invalid API URL",
+      "current_vietnamese": "Invalid API URL",
+      "translate": true
+    },
+    {
+      "key": "ai.api.provider_incomplete",
+      "english": "AI provider configuration is incomplete (missing baseURL or model)",
+      "current_vietnamese": "AI provider configuration is incomplete (missing baseURL or model)",
+      "translate": true
+    },
+    {
+      "key": "ai.api.stopped",
+      "english": "Generation stopped",
+      "current_vietnamese": "Generation stopped",
+      "translate": true
+    },
+    {
+      "key": "ai.ask.no_questions",
+      "english": "No valid questions provided (questions/question parameter missing)",
+      "current_vietnamese": "No valid questions provided (questions/question parameter missing)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.bg_download_fmt",
+      "english": "Added to background downloads: %@ (task ID %@, target directory %@, file %@). Progress can be checked via check_downloads",
+      "current_vietnamese": "Added to background downloads: %@ (task ID %@, target directory %@, file %@). Progress can be checked via check_downloads",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.bg_install_game_fmt",
+      "english": "Started installing MC %@ (version JSON, libraries and assets) in the background. The task will be registered in the Download Center and you can check progress via check_downloads at any time; the corresponding instance will be created and selected automatically once the installation finishes.",
+      "current_vietnamese": "Started installing MC %@ (version JSON, libraries and assets) in the background. The task will be registered in the Download Center and you can check progress via check_downloads at any time; the corresponding instance will be created and selected automatically once the installation finishes.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.bg_install_loader_fmt",
+      "english": "Started installing the %@ loader (MC %@) in the background: the vanilla version will be pre-installed automatically (if missing), the loader version JSON written, and the instance registered%@. Progress is visible in the Download Center or via check_downloads.",
+      "current_vietnamese": "Started installing the %@ loader (MC %@) in the background: the vanilla version will be pre-installed automatically (if missing), the loader version JSON written, and the instance registered%@. Progress is visible in the Download Center or via check_downloads.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.bg_podium_note",
+      "english": ". Podium (or Podium Port) will be installed automatically once the download completes",
+      "current_vietnamese": ". Podium (or Podium Port) will be installed automatically once the download completes",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.bg_task_note",
+      "english": ". The task runs in the background; use check_downloads to check progress.",
+      "current_vietnamese": ". The task runs in the background; use check_downloads to check progress.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.both_sources_unavailable_fmt",
+      "english": "Both the Modrinth official source and the MCIM mirror are unavailable: %@",
+      "current_vietnamese": "Both the Modrinth official source and the MCIM mirror are unavailable: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.cannot_parse_loader_version",
+      "english": "Cannot parse the loader version number",
+      "current_vietnamese": "Cannot parse the loader version number",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.cannot_resolve_folder",
+      "english": "Cannot determine the installation directory",
+      "current_vietnamese": "Cannot determine the installation directory",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.cannot_resolve_mods_dir",
+      "english": "Cannot determine the mods directory",
+      "current_vietnamese": "Cannot determine the mods directory",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.cannot_resolve_target_version",
+      "english": "Cannot resolve the target version id",
+      "current_vietnamese": "Cannot resolve the target version id",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.download_error",
+      "english": "Download error (see the task details in the Download Center)",
+      "current_vietnamese": "Download error (see the task details in the Download Center)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.download_failed",
+      "english": "Download failed",
+      "current_vietnamese": "Download failed",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.download_version_json_failed",
+      "english": "Failed to download the version JSON",
+      "current_vietnamese": "Failed to download the version JSON",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.empty_api_path",
+      "english": "The Modrinth API path is empty",
+      "current_vietnamese": "The Modrinth API path is empty",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.empty_url",
+      "english": "URL is empty",
+      "current_vietnamese": "URL is empty",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.fabric_api_suffix",
+      "english": ", with Fabric API installed automatically",
+      "current_vietnamese": ", with Fabric API installed automatically",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.fetch_profile_failed_fmt",
+      "english": "Failed to fetch the %@ profile",
+      "current_vietnamese": "Failed to fetch the %@ profile",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.game_installed_fmt",
+      "english": "MC %@ vanilla has been installed (version JSON, libraries and assets are all in place), and the corresponding instance has been created and selected.",
+      "current_vietnamese": "MC %@ vanilla has been installed (version JSON, libraries and assets are all in place), and the corresponding instance has been created and selected.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.gui_installer_fmt",
+      "english": "The %@ installer requires the Java GUI installer and cannot yet be fully automated. MC %@ is ready; I have opened the download page for you — please install the %@ loader on that page.",
+      "current_vietnamese": "The %@ installer requires the Java GUI installer and cannot yet be fully automated. MC %@ is ready; I have opened the download page for you — please install the %@ loader on that page.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.gui_installer_no_vanilla_fmt",
+      "english": "The %@ installer requires the Java GUI installer and cannot yet be fully automated. MC %@ vanilla is not installed either; I have opened the download page for you — please install MC vanilla first, then install %@ on that page.",
+      "current_vietnamese": "The %@ installer requires the Java GUI installer and cannot yet be fully automated. MC %@ vanilla is not installed either; I have opened the download page for you — please install MC vanilla first, then install %@ on that page.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.incomplete_download_params",
+      "english": "Incomplete download parameters",
+      "current_vietnamese": "Incomplete download parameters",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.install_game_failed_fmt",
+      "english": "Failed to install MC %@: %@",
+      "current_vietnamese": "Failed to install MC %@: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.install_timeout",
+      "english": "Installation timed out (30 minutes)",
+      "current_vietnamese": "Installation timed out (30 minutes)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.installed_fmt",
+      "english": "Installed %@ into %@ (%@)",
+      "current_vietnamese": "Installed %@ into %@ (%@)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.invalid_download_url",
+      "english": "Invalid download URL",
+      "current_vietnamese": "Invalid download URL",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.invalid_loader_list_url",
+      "english": "Invalid loader version list URL",
+      "current_vietnamese": "Invalid loader version list URL",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.invalid_loader_type",
+      "english": "loaderType must be one of fabric / forge / neoforge / quilt / optifine",
+      "current_vietnamese": "loaderType must be one of fabric / forge / neoforge / quilt / optifine",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.invalid_manifest",
+      "english": "Invalid version manifest format",
+      "current_vietnamese": "Invalid version manifest format",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.invalid_profile_url",
+      "english": "Invalid loader profile URL",
+      "current_vietnamese": "Invalid loader profile URL",
+      "translate": true
+    }
+  ]
+}

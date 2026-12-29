@@ -797,120 +797,41 @@ static NSBundle *ame274_cachedLprojBundle(NSString *langName, NSBundle * __stron
 }
 
 NSString* localize(NSString* key, NSString* comment) {
-    // 检查用户是否在设置中手动选择了语言
-    NSString *langOverride = getPrefObject(@"general.app_language");
-    NSBundle *targetBundle = nil;
+    NSString *override = getPrefObject(@"general.app_language");
+    NSString *language = nil;
+    if ([override isEqualToString:@"en"] || [override isEqualToString:@"vi"]) {
+        language = override;
+    } else {
+        NSArray<NSString *> *preferred = NSLocale.preferredLanguages;
+        language = (preferred.count > 0 && [preferred.firstObject hasPrefix:@"vi"])
+            ? @"vi" : @"en";
+    }
 
-    // ★ Task274-f r2（F9）：目标 bundle 记忆化——键 = langOverride 解析结果（nil = 未设/"system"）。命中复用上次构建的 bundle；失配（首次、system↔语言切换）才重建。偏好本身每次调用重读（锁外），语言切换后键自然失配，无陈旧窗口。
-    NSString *ame274_langKey = (langOverride && ![langOverride isEqualToString:@"system"]) ? langOverride : nil;
+    NSBundle *bundle = nil;
     os_unfair_lock_lock(&ame274_localizeLock);
-    BOOL ame274_keyHit = (ame274_langKey == nil)
-        ? (ame274_localizeKey == nil)
-        : (ame274_localizeKey != nil && [ame274_langKey isEqualToString:ame274_localizeKey]);
-    // ★Task430（一代 issue#23）：覆盖键在场但缓存目标为 nil（旧失败探针遗留）
-    //   → 视为未命中强制重建；重建路径已锚定 en 基座，不再静默滑入系统分支。
-    if (ame274_keyHit && ame274_langKey != nil && ame274_localizeTarget == nil) {
-        ame274_keyHit = NO;
-    }
-    if (ame274_keyHit) {
-        targetBundle = ame274_localizeTarget;
-    }
+    BOOL cacheHit = ame274_localizeKey != nil && [ame274_localizeKey isEqualToString:language];
+    if (cacheHit) bundle = ame274_localizeTarget;
     os_unfair_lock_unlock(&ame274_localizeLock);
-    if (!ame274_keyHit) {
-        if (ame274_langKey) {
-            // 用户手动选择了特定语言，使用对应的 .lproj bundle
-            NSString *lprojPath = [NSBundle.mainBundle pathForResource:ame274_langKey ofType:@"lproj"];
-            if (lprojPath) {
-                targetBundle = [NSBundle bundleWithPath:lprojPath];
-            }
-            // ★Task430（一代 issue#23 "v7 language support is trash"）：覆盖语
-            //   言表缺失（升级换表/偏好迁移/语言码改名/包损坏四类病灶）时原实
-            //   现留 nil → 下滑进"跟随系统语言"分支，用户显式选择被静默丢弃。
-            //   改为锚定 en 基座：if(targetBundle) 分支内建 en→zh-Hans→zh-CN→
-            //   UIKit 四级抢救链，显式选择永不静默降级为系统语言；重建路径一次
-            //   性大日志便于定位坏装（缓存命中路径零日志零开销）。
-            if (targetBundle == nil) {
-                NSLog(@"[Task430] localize: language override '%@' has no matching .lproj in app bundle -- anchoring English (en→zh-Hans→zh-CN rescue chain) instead of silently following the system language", ame274_langKey);
-                targetBundle = ame274_cachedLprojBundle(@"en", &ame274_localizeEn, &ame274_localizeEnProbed);
-            }
+
+    if (!cacheHit || bundle == nil) {
+        NSString *path = [NSBundle.mainBundle pathForResource:language ofType:@"lproj"];
+        bundle = path ? [NSBundle bundleWithPath:path] : nil;
+        if (bundle == nil) {
+            bundle = ame274_cachedLprojBundle(@"en", &ame274_localizeEn, &ame274_localizeEnProbed);
+            NSLog(@"[Localization] %@.lproj missing; using English", language);
         }
         os_unfair_lock_lock(&ame274_localizeLock);
-        ame274_localizeKey = [ame274_langKey copy];
-        ame274_localizeTarget = targetBundle;
+        ame274_localizeKey = [language copy];
+        ame274_localizeTarget = bundle;
         os_unfair_lock_unlock(&ame274_localizeLock);
     }
 
-    NSString *value;
-    if (targetBundle) {
-        value = [targetBundle localizedStringForKey:key value:key table:nil];
-        // 如果用户选择的语言缺少该 key，回退到英文
-        if ([value isEqualToString:key]) {
-            NSBundle *enBundle = ame274_cachedLprojBundle(@"en", &ame274_localizeEn, &ame274_localizeEnProbed);
-            value = [enBundle localizedStringForKey:key value:nil table:nil];
-            if ([value isEqualToString:key]) {
-                // Task191：zh-Hans 兜底（en.lproj 曾因一行值内未转义引号整表解析
-                // 失败，用户手动切换语言后全界面显示 "i18n_str_N" 裸键名——任何
-                // 单一语言表损坏/缺键时，退到最全的 zh-Hans 表而不是把键名
-                // 直接暴露给用户。
-                NSBundle *zhBundle = ame274_cachedLprojBundle(@"zh-Hans", &ame274_localizeZhHans, &ame274_localizeZhHansProbed);
-                value = [zhBundle localizedStringForKey:key value:nil table:nil];
-                if ([value isEqualToString:key]) {
-                    // ★ Task228：zh-Hans 之后追加 zh-CN 一跳。Task227 的 i18n
-                    // 写入曾把 en/zh-Hans/zh-Hant/ja 四个表同时写坏（值内引号
-                    // 未转义 → 整表解析失败），en→zh-Hans 两跳全部失守时，
-                    // 唯一幸存的 zh-CN 表反而无处可退——用户全界面裸键名。
-                    // 兜底线越长，单一坏表把键名漏给用户的概率越低。
-                    value = [ame274_cachedLprojBundle(@"zh-CN", &ame274_localizeZhCN, &ame274_localizeZhCNProbed) localizedStringForKey:key value:nil table:nil];
-                    if (value == nil || [value isEqualToString:key]) {
-                        // 英文也没有，尝试 UIKit 系统翻译
-                        value = [[NSBundle bundleWithIdentifier:@"com.apple.UIKit"] localizedStringForKey:key value:nil table:nil];
-                    }
-                }
-            }
-        }
-    } else {
-        // 跟随系统语言（默认行为）
-        value = NSLocalizedString(key, nil);
-        // ★Task432（P2 语言数组理论面）：preferredLanguages 理论可为空数组（极端
-        //   环境/时序），[0] 直取会 NSRangeException——判空回退 nil 安全路径
-        //   （nil 按非 en 处理 → 走 en 兜底链，语义不回退）。
-        NSArray *ame432_sysLangs = NSLocale.preferredLanguages;
-        NSString *ame432_sysLang = (ame432_sysLangs.count > 0 &&
-                                    [ame432_sysLangs[0] isKindOfClass:[NSString class]])
-                                   ? ame432_sysLangs[0] : nil;
-        if (![ame432_sysLang isEqualToString:@"en"] && [value isEqualToString:key]) {
-            NSBundle *languageBundle = ame274_cachedLprojBundle(@"en", &ame274_localizeEn, &ame274_localizeEnProbed);
-            value = [languageBundle localizedStringForKey:key value:nil table:nil];
-            if ([value isEqualToString:key]) {
-                // Task191：zh-Hans 兜底（同上，系统语言表损坏/缺键时的防线）
-                NSBundle *zhBundle = ame274_cachedLprojBundle(@"zh-Hans", &ame274_localizeZhHans, &ame274_localizeZhHansProbed);
-                value = [zhBundle localizedStringForKey:key value:nil table:nil];
-                if ([value isEqualToString:key]) {
-                    // ★ Task228：同上——zh-Hans 之后追加 zh-CN 一跳（Task227
-                    // 四表同坏事故的兜底加固；zh-CN 是五表对齐后另一张完整简中表）。
-                    value = [ame274_cachedLprojBundle(@"zh-CN", &ame274_localizeZhCN, &ame274_localizeZhCNProbed) localizedStringForKey:key value:nil table:nil];
-                    if (value == nil || [value isEqualToString:key]) {
-                        value = [[NSBundle bundleWithIdentifier:@"com.apple.UIKit"] localizedStringForKey:key value:nil table:nil];
-                    }
-                }
-            }
-        }
+    NSString *value = [bundle localizedStringForKey:key value:nil table:nil];
+    if (value == nil || [value isEqualToString:key]) {
+        NSBundle *english = ame274_cachedLprojBundle(@"en", &ame274_localizeEn, &ame274_localizeEnProbed);
+        value = [english localizedStringForKey:key value:nil table:nil];
     }
-
-    // Task192：localize() 永不返回 nil 加固。
-    // 病历（956ea9b 装机 latestlog.1）：insertObject:atIndex: object cannot be
-    // nil 崩溃 + 数组字面量/pickList 均以 localize() 结果为元素——上方的
-    // UIKit 系统翻译层是唯一可能返回 nil 的出口：
-    //   ① bundleWithIdentifier:@"com.apple.UIKit" 查找失败 → [nil ...] = nil；
-    //   ② 各中间层 [value isEqualToString:key] 对 nil receiver 恒为 NO，
-    //     "未命中"分支永不触发——nil 一路穿透返回。
-    // 修复：任何出口为 nil/空时回落为 key 本身（与既有"裸键显示"语义一致，
-    // 用户至少看到 i18n 键名而不是崩溃/空串）。
-    if (value == nil || [value length] == 0) {
-        return key;
-    }
-
-    return value;
+    return (value.length > 0) ? value : key;
 }
 
 void customNSLog(const char *file, int lineNumber, const char *functionName, NSString *format, ...)

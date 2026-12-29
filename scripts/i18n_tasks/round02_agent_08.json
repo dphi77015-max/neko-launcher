@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ame193.mp.119",
+      "english": "Connect",
+      "current_vietnamese": "Connect",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.12",
+      "english": "Generation failed",
+      "current_vietnamese": "Generation failed",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.120",
+      "english": "Choose a role",
+      "current_vietnamese": "Choose a role",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.121",
+      "english": "Multiplayer status",
+      "current_vietnamese": "Multiplayer status",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.122",
+      "english": "Multiplayer settings",
+      "current_vietnamese": "Multiplayer settings",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.123",
+      "english": "My room",
+      "current_vietnamese": "My room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.124",
+      "english": "Direct connect",
+      "current_vietnamese": "Direct connect",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.125",
+      "english": "The host must open the game to LAN; guests join by entering the share code",
+      "current_vietnamese": "The host must open the game to LAN; guests join by entering the share code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.126",
+      "english": "Show current multiplayer network status",
+      "current_vietnamese": "Show current multiplayer network status",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.127",
+      "english": "After enabling multiplayer you can set a Network ID, which hosts use automatically when opening a room",
+      "current_vietnamese": "After enabling multiplayer you can set a Network ID, which hosts use automatically when opening a room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.128",
+      "english": "Enter the server IP and port; it will be saved to the current profile and auto-joined after the game starts",
+      "current_vietnamese": "Enter the server IP and port; it will be saved to the current profile and auto-joined after the game starts",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.129",
+      "english": "Enable Multiplayer",
+      "current_vietnamese": "Enable Multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.13",
+      "english": "Failed to generate a quick-mode Network ID. Please use Standard Mode instead",
+      "current_vietnamese": "Failed to generate a quick-mode Network ID. Please use Standard Mode instead",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.130",
+      "english": "Node online",
+      "current_vietnamese": "Node online",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.131",
+      "english": "Starting node…",
+      "current_vietnamese": "Starting node…",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.132",
+      "english": "Node not started",
+      "current_vietnamese": "Node not started",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.133",
+      "english": "Preset Network ID",
+      "current_vietnamese": "Preset Network ID",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.134",
+      "english": "Not set",
+      "current_vietnamese": "Not set",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.135",
+      "english": "ZeroTier network creation tutorial",
+      "current_vietnamese": "ZeroTier network creation tutorial",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.136",
+      "english": "Don't know how to create a network? Tap here",
+      "current_vietnamese": "Don't know how to create a network? Tap here",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.137",
+      "english": "No rooms yet (rooms are kept for this session only)",
+      "current_vietnamese": "No rooms yet (rooms are kept for this session only)",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.138",
+      "english": "Server IP",
+      "current_vietnamese": "Server IP",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.139",
+      "english": "Join game",
+      "current_vietnamese": "Join game",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.14",
+      "english": "Quick mode enabled",
+      "current_vietnamese": "Quick mode enabled",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.140",
+      "english": "Be the Host",
+      "current_vietnamese": "Be the Host",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.141",
+      "english": "Create a multiplayer room, open to LAN and generate a share code",
+      "current_vietnamese": "Create a multiplayer room, open to LAN and generate a share code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.142",
+      "english": "Be the Guest",
+      "current_vietnamese": "Be the Guest",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.143",
+      "english": "Enter the share code to join the host's network",
+      "current_vietnamese": "Enter the share code to join the host's network",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.144",
+      "english": "Host mode",
+      "current_vietnamese": "Host mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.145",
+      "english": "Guest mode",
+      "current_vietnamese": "Guest mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.146",
+      "english": "Not started",
+      "current_vietnamese": "Not started",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.147",
+      "english": "Local IP",
+      "current_vietnamese": "Local IP",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.148",
+      "english": "Share code",
+      "current_vietnamese": "Share code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.149",
+      "english": "No rooms yet",
+      "current_vietnamese": "No rooms yet",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.15",
+      "english": "A Network ID was generated automatically, so you can play without registering an account. Note: quick mode is less stable than standard mode, and the IP may change.",
+      "current_vietnamese": "A Network ID was generated automatically, so you can play without registering an account. Note: quick mode is less stable than standard mode, and the IP may change.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.150",
+      "english": "First set the Network ID in Section 0, then choose host or guest mode in the in-game screen",
+      "current_vietnamese": "First set the Network ID in Section 0, then choose host or guest mode in the in-game screen",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.151",
+      "english": "Connection stage",
+      "current_vietnamese": "Connection stage",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.152",
+      "english": "Room code",
+      "current_vietnamese": "Room code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.153",
+      "english": "host",
+      "current_vietnamese": "host",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.154",
+      "english": "this device",
+      "current_vietnamese": "this device",
+      "translate": true
+    }
+  ]
+}

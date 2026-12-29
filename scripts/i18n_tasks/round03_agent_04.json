@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame428.plugin.empty",
+      "english": "No plugins installed",
+      "current_vietnamese": "No plugins installed",
+      "translate": true
+    },
+    {
+      "key": "ame428.plugin.empty.subtitle",
+      "english": "Browse and install from Launcher settings → Plugin Repository",
+      "current_vietnamese": "Browse and install from Launcher settings → Plugin Repository",
+      "translate": true
+    },
+    {
+      "key": "ame428.plugin.running",
+      "english": "Running",
+      "current_vietnamese": "Running",
+      "translate": true
+    },
+    {
+      "key": "ame428.shell.virtual_controls",
+      "english": "Virtual Buttons",
+      "current_vietnamese": "Virtual Buttons",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.button",
+      "english": "Upload & Get Link",
+      "current_vietnamese": "Upload & Get Link",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.copy_link",
+      "english": "Copy Link",
+      "current_vietnamese": "Copy Link",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.deletion_token_copied",
+      "english": "Deletion token copied to clipboard — shown only once",
+      "current_vietnamese": "Deletion token copied to clipboard — shown only once",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.failed_both",
+      "english": "Both endpoints (logshare.cn / mclo.gs) are unreachable",
+      "current_vietnamese": "Both endpoints (logshare.cn / mclo.gs) are unreachable",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.failed_title",
+      "english": "Upload failed",
+      "current_vietnamese": "Upload failed",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.link_copied",
+      "english": "Link copied to clipboard",
+      "current_vietnamese": "Link copied to clipboard",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.no_content",
+      "english": "Log file is empty or missing",
+      "current_vietnamese": "Log file is empty or missing",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.open_browser",
+      "english": "Open in Browser",
+      "current_vietnamese": "Open in Browser",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.share",
+      "english": "Share via System…",
+      "current_vietnamese": "Share via System…",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.success",
+      "english": "Upload successful",
+      "current_vietnamese": "Upload successful",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.uploading",
+      "english": "Uploading log…",
+      "current_vietnamese": "Uploading log…",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.all_ok",
+      "english": "All files are intact. Nothing to repair.",
+      "current_vietnamese": "All files are intact. Nothing to repair.",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.cancelled",
+      "english": "Verification cancelled.",
+      "current_vietnamese": "Verification cancelled.",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.done_title",
+      "english": "Verification Complete",
+      "current_vietnamese": "Verification Complete",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.entry",
+      "english": "Verify & Repair Game Files",
+      "current_vietnamese": "Verify & Repair Game Files",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.failed_title",
+      "english": "Cannot Start Verification",
+      "current_vietnamese": "Cannot Start Verification",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.list_corrupt",
+      "english": "Corrupted files:",
+      "current_vietnamese": "Corrupted files:",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.list_missing",
+      "english": "Missing files:",
+      "current_vietnamese": "Missing files:",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.list_repair_failed",
+      "english": "Failed to repair:",
+      "current_vietnamese": "Failed to repair:",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.more_fmt",
+      "english": "  …and %lu more\\n",
+      "current_vietnamese": "  …and %lu more\\n",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.no_context",
+      "english": "Could not determine the current version context. Please select an installed version first.",
+      "current_vietnamese": "Could not determine the current version context. Please select an installed version first.",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.phase_repair",
+      "english": "Repairing missing files…",
+      "current_vietnamese": "Repairing missing files…",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.phase_verify",
+      "english": "Verifying files…",
+      "current_vietnamese": "Verifying files…",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.progress_fmt",
+      "english": "Verified %lu / %lu",
+      "current_vietnamese": "Verified %lu / %lu",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.repair_progress_fmt",
+      "english": "Repaired %lu / %lu",
+      "current_vietnamese": "Repaired %lu / %lu",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.report_hint_fmt",
+      "english": "Full report written to %@",
+      "current_vietnamese": "Full report written to %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.summary_fmt",
+      "english": "Found %lu missing, %lu corrupted; repaired %lu.",
+      "current_vietnamese": "Found %lu missing, %lu corrupted; repaired %lu.",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.title",
+      "english": "Verify Game Integrity",
+      "current_vietnamese": "Verify Game Integrity",
+      "translate": true
+    },
+    {
+      "key": "ame428.vers.children_fmt",
+      "english": " · %lu derived versions",
+      "current_vietnamese": " · %lu derived versions",
+      "translate": true
+    },
+    {
+      "key": "ame428.vers.json_damaged",
+      "english": "Metadata damaged",
+      "current_vietnamese": "Metadata damaged",
+      "translate": true
+    },
+    {
+      "key": "ame428.vpage.export_modpack",
+      "english": "Export Modpack",
+      "current_vietnamese": "Export Modpack",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.mirror.auto",
+      "english": "Auto (BMCLAPI first in mainland China)",
+      "current_vietnamese": "Auto (BMCLAPI first in mainland China)",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.mirror.manual",
+      "english": "Manual (BMCLAPI)",
+      "current_vietnamese": "Manual (BMCLAPI)",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.mirror.official",
+      "english": "Official",
+      "current_vietnamese": "Official",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.mirror.subtitle",
+      "english": "Whether game file downloads use official servers or the BMCLAPI mirror",
+      "current_vietnamese": "Whether game file downloads use official servers or the BMCLAPI mirror",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.mirror.title",
+      "english": "Download Mirror",
+      "current_vietnamese": "Download Mirror",
+      "translate": true
+    }
+  ]
+}

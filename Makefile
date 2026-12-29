@@ -995,6 +995,13 @@ payload: native dep_mg java jre assets dep_shader_shims dep_openal_shim dep_mith
 	$(call METHOD_DIRCHECK,$(WORKINGDIR)/AngelAuraAmethyst.app/libs_caciocavallo17)
 	cp -R $(SOURCEDIR)/Natives/resources/en.lproj/LaunchScreen.storyboardc $(WORKINGDIR)/AngelAuraAmethyst.app/Base.lproj/ || exit 1
 	cp -R $(SOURCEDIR)/Natives/resources/* $(WORKINGDIR)/AngelAuraAmethyst.app/ || exit 1
+	# Keep exactly the maintained UI locales in the distributed app. The source
+	# tree retains upstream translations for attribution/history, while runtime
+	# bundle lookup cannot select an unrelated third language from the device.
+	for lproj in $(WORKINGDIR)/AngelAuraAmethyst.app/*.lproj; do \
+		[ -d "$$lproj" ] || continue; \
+		case "$${lproj##*/}" in en.lproj|vi.lproj|Base.lproj) ;; *) rm -rf "$$lproj" ;; esac; \
+	done
 	python3 $(SOURCEDIR)/scripts/verify-renderer-catalog.py --stage-zink $(WORKINGDIR)/AngelAuraAmethyst.app
 	cp $(SOURCEDIR)/renderer-repo/index.json $(WORKINGDIR)/AngelAuraAmethyst.app/renderer-catalog.json
 	cp $(SOURCEDIR)/LICENSE $(WORKINGDIR)/AngelAuraAmethyst.app/LICENSE

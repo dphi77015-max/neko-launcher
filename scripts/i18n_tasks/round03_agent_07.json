@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame429.j.toolbar.saveas",
+      "english": "Save a copy",
+      "current_vietnamese": "Save a copy",
+      "translate": true
+    },
+    {
+      "key": "ame429.list.delete_confirm",
+      "english": "Uninstall this renderer plugin? Its entry will disappear from the renderer list on next launch (running sessions are unaffected).",
+      "current_vietnamese": "Uninstall this renderer plugin? Its entry will disappear from the renderer list on next launch (running sessions are unaffected).",
+      "translate": true
+    },
+    {
+      "key": "ame429.list.delete_ok",
+      "english": "Uninstall",
+      "current_vietnamese": "Uninstall",
+      "translate": true
+    },
+    {
+      "key": "ame429.list.section_renderers",
+      "english": "Renderer Plugins (MobileGL plugin packages)",
+      "current_vietnamese": "Renderer Plugins (MobileGL plugin packages)",
+      "translate": true
+    },
+    {
+      "key": "ame429.renderer.installed",
+      "english": "Renderer plugin installed and enabled",
+      "current_vietnamese": "Renderer plugin installed and enabled",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.action.backup",
+      "english": "Back Up a World…",
+      "current_vietnamese": "Back Up a World…",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.action.duplicate",
+      "english": "Duplicate a World…",
+      "current_vietnamese": "Duplicate a World…",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.action.list",
+      "english": "Backup List…",
+      "current_vietnamese": "Backup List…",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.action.trash",
+      "english": "Delete a World…",
+      "current_vietnamese": "Delete a World…",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backup.actions.msg",
+      "english": "Restore target = this instance's saves directory resolved by the isolation decision tree",
+      "current_vietnamese": "Restore target = this instance's saves directory resolved by the isolation decision tree",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backup.empty",
+      "english": "No backups yet",
+      "current_vietnamese": "No backups yet",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backup.fail_fmt",
+      "english": "Backup failed: %@",
+      "current_vietnamese": "Backup failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backup.ok_fmt",
+      "english": "Backup done: %@ (stored in world_backups/)",
+      "current_vietnamese": "Backup done: %@ (stored in world_backups/)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backup.pick.title",
+      "english": "Backups (%lu)",
+      "current_vietnamese": "Backups (%lu)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backupdel.confirm.msg_fmt",
+      "english": "Backup \\\"%@\\\" will be moved to the trash (POJAV_HOME/trash), not hard-deleted.",
+      "current_vietnamese": "Backup \\\"%@\\\" will be moved to the trash (POJAV_HOME/trash), not hard-deleted.",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backupdel.confirm.title",
+      "english": "Delete Backup",
+      "current_vietnamese": "Delete Backup",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backupdel.do",
+      "english": "Delete Backup",
+      "current_vietnamese": "Delete Backup",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backupdel.fail_fmt",
+      "english": "Delete failed: %@",
+      "current_vietnamese": "Delete failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backupdel.ok_fmt",
+      "english": "Moved to trash: %@",
+      "current_vietnamese": "Moved to trash: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.busy",
+      "english": "Working…",
+      "current_vietnamese": "Working…",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.duplicate.fail_fmt",
+      "english": "Duplicate failed: %@",
+      "current_vietnamese": "Duplicate failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.duplicate.ok_fmt",
+      "english": "Duplicated as: %@",
+      "current_vietnamese": "Duplicated as: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.backup_dir",
+      "english": "Failed to create the backup directory",
+      "current_vietnamese": "Failed to create the backup directory",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.dup_name",
+      "english": "No available copy name (999-item limit reached)",
+      "current_vietnamese": "No available copy name (999-item limit reached)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.empty_world",
+      "english": "The world directory is empty; no backup was produced",
+      "current_vietnamese": "The world directory is empty; no backup was produced",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.existing",
+      "english": "Failed to move the existing world with the same name to trash: %@",
+      "current_vietnamese": "Failed to move the existing world with the same name to trash: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.move_failed",
+      "english": "Move/copy failed: %1$@ → %2$@ (%3$@ / %4$@)",
+      "current_vietnamese": "Move/copy failed: %1$@ → %2$@ (%3$@ / %4$@)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.no_gamedir",
+      "english": "Failed to resolve the game directory (PLProfiles decision tree returned empty)",
+      "current_vietnamese": "Failed to resolve the game directory (PLProfiles decision tree returned empty)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.not_a_world",
+      "english": "level.dat is missing — this is not a valid world save",
+      "current_vietnamese": "level.dat is missing — this is not a valid world save",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.read_file",
+      "english": "Failed to read file: %@",
+      "current_vietnamese": "Failed to read file: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.saves_dir",
+      "english": "Failed to create the saves directory",
+      "current_vietnamese": "Failed to create the saves directory",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.trash_dir",
+      "english": "Failed to create the trash directory",
+      "current_vietnamese": "Failed to create the trash directory",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.trash_missing",
+      "english": "Target no longer exists; cannot move to trash",
+      "current_vietnamese": "Target no longer exists; cannot move to trash",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.world_missing",
+      "english": "The world directory does not exist or is no longer valid",
+      "current_vietnamese": "The world directory does not exist or is no longer valid",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_extract",
+      "english": "Failed to extract the backup archive: %@",
+      "current_vietnamese": "Failed to extract the backup archive: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_open",
+      "english": "Failed to open the backup archive: %@",
+      "current_vietnamese": "Failed to open the backup archive: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_slip",
+      "english": "Archive path escapes the staging area (zip-slip blocked)",
+      "current_vietnamese": "Archive path escapes the staging area (zip-slip blocked)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_structure",
+      "english": "Unexpected archive layout: a single top-level world folder is required",
+      "current_vietnamese": "Unexpected archive layout: a single top-level world folder is required",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_verify",
+      "english": "Backup integrity check failed (missing %@): %@",
+      "current_vietnamese": "Backup integrity check failed (missing %@): %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_write",
+      "english": "Failed writing into backup archive (%@): %@",
+      "current_vietnamese": "Failed writing into backup archive (%@): %@",
+      "translate": true
+    }
+  ]
+}

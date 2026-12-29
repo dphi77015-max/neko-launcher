@@ -1,0 +1,246 @@
+{
+  "part": 2,
+  "batch": 1,
+  "rows": [
+    {
+      "key": "ai.fix.tile.safe",
+      "english": "Safe",
+      "current_vietnamese": "Safe",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.safe_sub",
+      "english": "Dangerous actions need approval",
+      "current_vietnamese": "Dangerous actions need approval",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.safe_value",
+      "english": "Manual confirm",
+      "current_vietnamese": "Manual confirm",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tool_failed",
+      "english": "Execution failed",
+      "current_vietnamese": "Execution failed",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tool_requests",
+      "english": "Tool Requests",
+      "current_vietnamese": "Tool Requests",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tool_subtitle",
+      "english": "High-risk actions wait for your confirmation here",
+      "current_vietnamese": "High-risk actions wait for your confirmation here",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tool_success",
+      "english": "%@ executed successfully",
+      "current_vietnamese": "%@ executed successfully",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.waiting_confirm",
+      "english": "Waiting for Confirmation",
+      "current_vietnamese": "Waiting for Confirmation",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.waiting_subtitle",
+      "english": "This action needs your approval before execution",
+      "current_vietnamese": "This action needs your approval before execution",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.created_fmt",
+      "english": "Created and switched to the instance \\\"%@\\\".\\nPath: %@%@",
+      "current_vietnamese": "Created and switched to the instance \\\"%@\\\".\\nPath: %@%@",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.mkdir_failed_fmt",
+      "english": "Failed to create the instance directory: %@",
+      "current_vietnamese": "Failed to create the instance directory: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.no_loader",
+      "english": "no loader",
+      "current_vietnamese": "no loader",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.note_fmt",
+      "english": "(Note: MC %@ %@; continue with install_game_version / install_loader to install)",
+      "current_vietnamese": "(Note: MC %@ %@; continue with install_game_version / install_loader to install)",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.symlink_failed_fmt",
+      "english": "Failed to rebuild the POJAV_GAME_DIR symlink: %@",
+      "current_vietnamese": "Failed to rebuild the POJAV_GAME_DIR symlink: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.unspecified",
+      "english": "unspecified",
+      "current_vietnamese": "unspecified",
+      "translate": true
+    },
+    {
+      "key": "ai.instances.manifest_failed_fmt",
+      "english": "Failed to fetch the version list (both BMCLAPI and the official source are unavailable): %@",
+      "current_vietnamese": "Failed to fetch the version list (both BMCLAPI and the official source are unavailable): %@",
+      "translate": true
+    },
+    {
+      "key": "ai.instances.manifest_malformed",
+      "english": "Malformed version manifest",
+      "current_vietnamese": "Malformed version manifest",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.crash_not_found",
+      "english": "No crash report found",
+      "current_vietnamese": "No crash report found",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.log_not_found",
+      "english": "No log found",
+      "current_vietnamese": "No log found",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.multi_serialize_failed_fmt",
+      "english": "Read %lu logs (serialization failed)",
+      "current_vietnamese": "Read %lu logs (serialization failed)",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.read_error",
+      "english": "(read failed)",
+      "current_vietnamese": "(read failed)",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.read_failed",
+      "english": "Failed to read the log",
+      "current_vietnamese": "Failed to read the log",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.truncated_crash_hdr",
+      "english": "(Crash report too long, truncated; showing the last 6000 characters)\\n",
+      "current_vietnamese": "(Crash report too long, truncated; showing the last 6000 characters)\\n",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.truncated_hdr",
+      "english": "(Too long, truncated; showing the last 4000 characters)\\n",
+      "current_vietnamese": "(Too long, truncated; showing the last 4000 characters)\\n",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.truncated_latest_hdr",
+      "english": "(Log too long, truncated; showing the last 4000 characters)\\n",
+      "current_vietnamese": "(Log too long, truncated; showing the last 4000 characters)\\n",
+      "translate": true
+    },
+    {
+      "key": "ai.net.http_error_fmt",
+      "english": "Request failed (HTTP %ld)",
+      "current_vietnamese": "Request failed (HTTP %ld)",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.game_dir_readonly",
+      "english": "Modifying the game directory key directly is not recommended (it involves rebuilding symlinks); use the create_instance tool to create a new instance",
+      "current_vietnamese": "Modifying the game directory key directly is not recommended (it involves rebuilding symlinks); use the create_instance tool to create a new instance",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.get_result_fmt",
+      "english": "key: %@\\nGlobal value: %@\\nInstance effective value (%@): %@\\nCurrent game directory: %@",
+      "current_vietnamese": "key: %@\\nGlobal value: %@\\nInstance effective value (%@): %@\\nCurrent game directory: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.instance_missing_fmt",
+      "english": "Instance %@ does not exist",
+      "current_vietnamese": "Instance %@ does not exist",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.invalid_graphics_api",
+      "english": "Invalid graphics API value; options are default/prefer_vulkan/prefer_opengl",
+      "current_vietnamese": "Invalid graphics API value; options are default/prefer_vulkan/prefer_opengl",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.invalid_renderer",
+      "english": "Invalid renderer value; options are auto/GL4ES/ANGLE/MobileGL/Zink/MoltenVK/LTW",
+      "current_vietnamese": "Invalid renderer value; options are auto/GL4ES/ANGLE/MobileGL/Zink/MoltenVK/LTW",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.key_value_required",
+      "english": "Parameters key and value are required",
+      "current_vietnamese": "Parameters key and value are required",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.param_key_required",
+      "english": "Parameter key is required",
+      "current_vietnamese": "Parameter key is required",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.serialize_failed",
+      "english": "Failed to serialize the settings table",
+      "current_vietnamese": "Failed to serialize the settings table",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.set_global_fmt",
+      "english": "Set the global %@ to %@.",
+      "current_vietnamese": "Set the global %@ to %@.",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.set_instance_fmt",
+      "english": "Set %@ of instance \\\"%@\\\" to %@.",
+      "current_vietnamese": "Set %@ of instance \\\"%@\\\" to %@.",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.unset",
+      "english": "(not set)",
+      "current_vietnamese": "(not set)",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.unsupported_key_fmt",
+      "english": "Unsupported settings key: %@ (use list_settings to see the available keys)",
+      "current_vietnamese": "Unsupported settings key: %@ (use list_settings to see the available keys)",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.created_fmt",
+      "english": "Created todo #%ld: %@",
+      "current_vietnamese": "Created todo #%ld: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.deleted_fmt",
+      "english": "Deleted todo #%ld",
+      "current_vietnamese": "Deleted todo #%ld",
+      "translate": true
+    }
+  ]
+}

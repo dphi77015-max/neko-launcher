@@ -1,0 +1,246 @@
+{
+  "part": 4,
+  "batch": 1,
+  "rows": [
+    {
+      "key": "ame317.perm.mods.read.desc",
+      "english": "View instance mods & shaders list (file names / enabled / size)",
+      "current_vietnamese": "View instance mods & shaders list (file names / enabled / size)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.mods.read.name",
+      "english": "Read mod list",
+      "current_vietnamese": "Read mod list",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.mods.write.desc",
+      "english": "Toggle / delete mods & shaders (dangerous)",
+      "current_vietnamese": "Toggle / delete mods & shaders (dangerous)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.mods.write.name",
+      "english": "Modify mods & shaders",
+      "current_vietnamese": "Modify mods & shaders",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.net.desc",
+      "english": "Send network requests to arbitrary URLs — high risk",
+      "current_vietnamese": "Send network requests to arbitrary URLs — high risk",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.net.name",
+      "english": "Network access",
+      "current_vietnamese": "Network access",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.notify.desc",
+      "english": "Local notifications / haptics / write clipboard / share / open URLs",
+      "current_vietnamese": "Local notifications / haptics / write clipboard / share / open URLs",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.notify.name",
+      "english": "Notifications & haptics",
+      "current_vietnamese": "Notifications & haptics",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.profile.read.desc",
+      "english": "Read the list of game profiles/instances",
+      "current_vietnamese": "Read the list of game profiles/instances",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.profile.read.name",
+      "english": "Read profiles",
+      "current_vietnamese": "Read profiles",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.profile.write.desc",
+      "english": "Create or delete launcher instance profiles (dangerous: affects your instance registry)",
+      "current_vietnamese": "Create or delete launcher instance profiles (dangerous: affects your instance registry)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.profile.write.name",
+      "english": "Manage instances",
+      "current_vietnamese": "Manage instances",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.renderer.read.desc",
+      "english": "Read the current renderer and backend selection",
+      "current_vietnamese": "Read the current renderer and backend selection",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.renderer.read.name",
+      "english": "Read renderer config",
+      "current_vietnamese": "Read renderer config",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.renderer.write.desc",
+      "english": "Change the graphics renderer/backend — wrong values cause a black screen — high risk",
+      "current_vietnamese": "Change the graphics renderer/backend — wrong values cause a black screen — high risk",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.renderer.write.name",
+      "english": "Switch renderer",
+      "current_vietnamese": "Switch renderer",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.settings.read.desc",
+      "english": "Read launcher preferences (read-only)",
+      "current_vietnamese": "Read launcher preferences (read-only)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.settings.read.name",
+      "english": "Read settings",
+      "current_vietnamese": "Read settings",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.settings.write.desc",
+      "english": "Change launcher preferences — high risk",
+      "current_vietnamese": "Change launcher preferences — high risk",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.settings.write.name",
+      "english": "Modify settings",
+      "current_vietnamese": "Modify settings",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.storage.desc",
+      "english": "Private key-value storage scoped to this plugin",
+      "current_vietnamese": "Private key-value storage scoped to this plugin",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.storage.name",
+      "english": "Private storage",
+      "current_vietnamese": "Private storage",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.dialog.desc",
+      "english": "Display dialogs and toasts on behalf of the plugin",
+      "current_vietnamese": "Display dialogs and toasts on behalf of the plugin",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.dialog.name",
+      "english": "Show dialogs",
+      "current_vietnamese": "Show dialogs",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.nav.desc",
+      "english": "Switch between launcher pages (home/download/versions/accounts/settings/multiplayer/AI)",
+      "current_vietnamese": "Switch between launcher pages (home/download/versions/accounts/settings/multiplayer/AI)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.nav.name",
+      "english": "Launcher navigation",
+      "current_vietnamese": "Launcher navigation",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.rows.desc",
+      "english": "Contribute tappable rows to the launcher home page",
+      "current_vietnamese": "Contribute tappable rows to the launcher home page",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.rows.name",
+      "english": "Add launcher rows",
+      "current_vietnamese": "Add launcher rows",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.theme.desc",
+      "english": "Override launcher color tokens (may change appearance) — high risk",
+      "current_vietnamese": "Override launcher color tokens (may change appearance) — high risk",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.theme.name",
+      "english": "Override theme",
+      "current_vietnamese": "Override theme",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.views.desc",
+      "english": "Find and manipulate launcher UI elements: move, resize, hide, retitle, attach gestures (dangerous: can change interface layout)",
+      "current_vietnamese": "Find and manipulate launcher UI elements: move, resize, hide, retitle, attach gestures (dangerous: can change interface layout)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.views.name",
+      "english": "UI element control",
+      "current_vietnamese": "UI element control",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.worlds.read.desc",
+      "english": "View instance saves (worlds) list & sizes",
+      "current_vietnamese": "View instance saves (worlds) list & sizes",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.worlds.read.name",
+      "english": "Read world list",
+      "current_vietnamese": "Read world list",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.worlds.write.desc",
+      "english": "Rename / delete saves (dangerous, irreversible)",
+      "current_vietnamese": "Rename / delete saves (dangerous, irreversible)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.worlds.write.name",
+      "english": "Modify worlds",
+      "current_vietnamese": "Modify worlds",
+      "translate": true
+    },
+    {
+      "key": "ame317.settings.entry_subtitle",
+      "english": "Install plugin packages, manage permissions and runtime state",
+      "current_vietnamese": "Install plugin packages, manage permissions and runtime state",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.fluent-ui.desc",
+      "english": "Full launcher retheming with Fluent 2 / Apple material tokens: light (brand blue + neutral layers), dark (dark panels) and blend (Fluent skeleton x Apple system colors). Cycles on tap, one tap to reset.",
+      "current_vietnamese": "Full launcher retheming with Fluent 2 / Apple material tokens: light (brand blue + neutral layers), dark (dark panels) and blend (Fluent skeleton x Apple system colors). Cycles on tap, one tap to reset.",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.fluent-ui.name",
+      "english": "Fluent UI Theme",
+      "current_vietnamese": "Fluent UI Theme",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.launch-counter.desc",
+      "english": "Count game launches and the last exit code (stored privately).",
+      "current_vietnamese": "Count game launches and the last exit code (stored privately).",
+      "translate": true
+    }
+  ]
+}

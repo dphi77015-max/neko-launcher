@@ -2544,7 +2544,7 @@
 "welcome.skip" = "Skip";
 "welcome.lang.title" = "Choose Language";
 "welcome.lang.subtitle" = "You can change it anytime in Settings";
-"welcome.lang.more" = "50+ more languages are available in Settings, General, Language";
+"welcome.lang.more" = "Choose English or Vietnamese for the launcher interface.";
 "welcome.source.title" = "Download Source";
 "welcome.source.subtitle" = "Where game files and mods are downloaded from";
 "welcome.source.official.desc" = "Connect directly to Mojang / Modrinth servers";
@@ -3477,7 +3477,7 @@
 "ame369.setpg.more_control_gamepad.subtitle" = "Full sections: key remap, custom mouse, gyroscope and more";
 "ame369.setpg.import_failed_body" = "Import failed: cannot read the selected folder (security scope denied or invalid path).";
 "ame369.setpg.import_result" = "Import Result";
-"ame369.setpg.language.subtitle" = "UI reloads immediately after switching (untranslated languages fall back and are marked)";
+"ame369.setpg.language.subtitle" = "The launcher reloads immediately after switching languages.";
 "ame369.setpg.interface_effects" = "Interface Effects";
 "ame369.setpg.bg_opacity" = "Background Opacity";
 "ame369.setpg.bg_blur" = "Background Blur Intensity";

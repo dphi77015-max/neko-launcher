@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ame192.ai.pc.section_conn",
+      "english": "Connection",
+      "current_vietnamese": "Connection",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.section_params",
+      "english": "Parameters",
+      "current_vietnamese": "Parameters",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.temp_ph",
+      "english": "Leave empty for the default 4096",
+      "current_vietnamese": "Leave empty for the default 4096",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.temperature",
+      "english": "Temperature",
+      "current_vietnamese": "Temperature",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.test",
+      "english": "Test Connection",
+      "current_vietnamese": "Test Connection",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.test_desc",
+      "english": "Test Connection sends a very short \\\\\\\"ping\\\\\\\" request to this provider to verify it works.",
+      "current_vietnamese": "Test Connection sends a very short \\\\\\\"ping\\\\\\\" request to this provider to verify it works.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.test_failed_title",
+      "english": "Cannot Test",
+      "current_vietnamese": "Cannot Test",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.test_fill_first",
+      "english": "Fill in the base URL and model name first.",
+      "current_vietnamese": "Fill in the base URL and model name first.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.testing",
+      "english": "Testing, please wait…",
+      "current_vietnamese": "Testing, please wait…",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.title",
+      "english": "Provider Settings",
+      "current_vietnamese": "Provider Settings",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.unnamed",
+      "english": "Untitled provider",
+      "current_vietnamese": "Untitled provider",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.placeholder_greeting",
+      "english": "Say hi to your AI assistant",
+      "current_vietnamese": "Say hi to your AI assistant",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.placeholder_sub",
+      "english": "Ask about the launcher or anything Minecraft",
+      "current_vietnamese": "Ask about the launcher or anything Minecraft",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.request_failed",
+      "english": "Request Failed",
+      "current_vietnamese": "Request Failed",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.run_anyway",
+      "english": "Run Anyway",
+      "current_vietnamese": "Run Anyway",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.safety_changed",
+      "english": "Safety mode changed",
+      "current_vietnamese": "Safety mode changed",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.day_ago",
+      "english": "%ld d ago",
+      "current_vietnamese": "%ld d ago",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.delete",
+      "english": "Delete",
+      "current_vietnamese": "Delete",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.empty",
+      "english": "No chats yet",
+      "current_vietnamese": "No chats yet",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.empty_new",
+      "english": "No chats yet — tap + in the top-left to start one",
+      "current_vietnamese": "No chats yet — tap + in the top-left to start one",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.empty_search",
+      "english": "No matching chats",
+      "current_vietnamese": "No matching chats",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.hour_ago",
+      "english": "%ld h ago",
+      "current_vietnamese": "%ld h ago",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.just_now",
+      "english": "Just now",
+      "current_vietnamese": "Just now",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.min_ago",
+      "english": "%ld min ago",
+      "current_vietnamese": "%ld min ago",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.msg_count",
+      "english": "%lu messages · %@",
+      "current_vietnamese": "%lu messages · %@",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.new_chat",
+      "english": "New Chat",
+      "current_vietnamese": "New Chat",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.title",
+      "english": "Chats",
+      "current_vietnamese": "Chats",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.title",
+      "english": "AI Assistant",
+      "current_vietnamese": "AI Assistant",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.unknown_error",
+      "english": "Unknown error",
+      "current_vietnamese": "Unknown error",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.1",
+      "english": "Save",
+      "current_vietnamese": "Save",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.10",
+      "english": "Reset to default",
+      "current_vietnamese": "Reset to default",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.11",
+      "english": "This is injected at the beginning of every conversation to define how the Neko Launcher assistant behaves.",
+      "current_vietnamese": "This is injected at the beginning of every conversation to define how the Neko Launcher assistant behaves.",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.2",
+      "english": "(calling tool…)",
+      "current_vietnamese": "(calling tool…)",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.3",
+      "english": "Tool",
+      "current_vietnamese": "Tool",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.4",
+      "english": "\\\\n\\\\n⚙️ Tool: %@",
+      "current_vietnamese": "\\\\n\\\\n⚙️ Tool: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.5",
+      "english": "✅ %@ succeeded",
+      "current_vietnamese": "✅ %@ succeeded",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.6",
+      "english": "❌ %@ failed",
+      "current_vietnamese": "❌ %@ failed",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.7",
+      "english": "⚙️ Tool: %@",
+      "current_vietnamese": "⚙️ Tool: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.8",
+      "english": "Message Neko Launcher…",
+      "current_vietnamese": "Message Neko Launcher…",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.9",
+      "english": "System prompt",
+      "current_vietnamese": "System prompt",
+      "translate": true
+    }
+  ]
+}

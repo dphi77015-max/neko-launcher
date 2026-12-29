@@ -1,0 +1,1768 @@
+{
+  "part": 1,
+  "total_parts": 15,
+  "range": [
+    0,
+    293
+  ],
+  "rows": [
+    {
+      "key": "Always",
+      "english": "Always",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "Cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "Copy",
+      "english": "Copy",
+      "current_vietnamese": "Sao chép",
+      "translate": false
+    },
+    {
+      "key": "Delete",
+      "english": "Delete",
+      "current_vietnamese": "Delete",
+      "translate": true
+    },
+    {
+      "key": "Details",
+      "english": "Details",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "Done",
+      "english": "Done",
+      "current_vietnamese": "Done",
+      "translate": true
+    },
+    {
+      "key": "Edit",
+      "english": "Edit",
+      "current_vietnamese": "Chỉnh sửa",
+      "translate": false
+    },
+    {
+      "key": "Edit profile",
+      "english": "Edit profile",
+      "current_vietnamese": "Edit profile",
+      "translate": true
+    },
+    {
+      "key": "Error",
+      "english": "Error",
+      "current_vietnamese": "Error",
+      "translate": true
+    },
+    {
+      "key": "In game",
+      "english": "In game",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "In menu",
+      "english": "In menu",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "Installed",
+      "english": "Installed",
+      "current_vietnamese": "Đã cài đặt",
+      "translate": false
+    },
+    {
+      "key": "Move",
+      "english": "Move",
+      "current_vietnamese": "Di chuyển",
+      "translate": false
+    },
+    {
+      "key": "News",
+      "english": "News",
+      "current_vietnamese": "Tin tức",
+      "translate": false
+    },
+    {
+      "key": "None",
+      "english": "None",
+      "current_vietnamese": "None",
+      "translate": true
+    },
+    {
+      "key": "OK",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "Old-alpha",
+      "english": "Old-alpha",
+      "current_vietnamese": "Bản Alpha cũ",
+      "translate": false
+    },
+    {
+      "key": "Old-beta",
+      "english": "Old-beta",
+      "current_vietnamese": "Bản Beta cũ",
+      "translate": false
+    },
+    {
+      "key": "Play",
+      "english": "Play",
+      "current_vietnamese": "Chơi",
+      "translate": false
+    },
+    {
+      "key": "Profiles",
+      "english": "Profiles",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "Release",
+      "english": "Release",
+      "current_vietnamese": "Release",
+      "translate": true
+    },
+    {
+      "key": "Releases",
+      "english": "Releases",
+      "current_vietnamese": "Các bản phát hành",
+      "translate": false
+    },
+    {
+      "key": "Remove",
+      "english": "Remove",
+      "current_vietnamese": "Loại bỏ",
+      "translate": false
+    },
+    {
+      "key": "Rename",
+      "english": "Rename",
+      "current_vietnamese": "Rename",
+      "translate": true
+    },
+    {
+      "key": "Resize",
+      "english": "Resize",
+      "current_vietnamese": "Thay đổi kích thước",
+      "translate": false
+    },
+    {
+      "key": "Settings",
+      "english": "Settings",
+      "current_vietnamese": "Thiết lập",
+      "translate": false
+    },
+    {
+      "key": "Share",
+      "english": "Share",
+      "current_vietnamese": "Share",
+      "translate": true
+    },
+    {
+      "key": "Sign in",
+      "english": "Sign in",
+      "current_vietnamese": "Sign in",
+      "translate": true
+    },
+    {
+      "key": "Snapshot",
+      "english": "Snapshot",
+      "current_vietnamese": "Snapshot",
+      "translate": true
+    },
+    {
+      "key": "Unstable",
+      "english": "Unstable",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "Warning",
+      "english": "Warning",
+      "current_vietnamese": "Warning",
+      "translate": true
+    },
+    {
+      "key": "about.credits.body",
+      "english": "Neko Launcher is based on Prisma 2, an AGPL-3.0 iOS launcher derived from Amethyst-iOS-MyRemastered (herbrine8403), which builds on the official PojavLauncher iOS port (PojavLauncherTeam). SDL3 embedding is from ZalithLauncher2. Renderer lineage includes gl4es, Zink/Mesa, MobileGL, ANGLE, and virglrenderer. Thanks to every upstream author and contributor.",
+      "current_vietnamese": "Neko Launcher dựa trên Prisma 2, trình khởi chạy iOS theo giấy phép AGPL-3.0 được phát triển từ Amethyst-iOS-MyRemastered (herbrine8403), dự án dựa trên bản PojavLauncher iOS chính thức (PojavLauncherTeam). Phần tích hợp SDL3 được lấy từ ZalithLauncher2. Các trình kết xuất kế thừa từ gl4es, Zink/Mesa, MobileGL, ANGLE và virglrenderer. Xin cảm ơn mọi tác giả và cộng tác viên của các dự án nguồn.",
+      "translate": false
+    },
+    {
+      "key": "about.credits.kxdw",
+      "english": "Contributor: kxdw (Bilibili @KX_dw) -- community contributor, thanks for the support!",
+      "current_vietnamese": "Contributor: kxdw (Bilibili @KX_dw) -- community contributor, thanks for the support!",
+      "translate": true
+    },
+    {
+      "key": "about.credits.title",
+      "english": "Credits",
+      "current_vietnamese": "Ghi công",
+      "translate": false
+    },
+    {
+      "key": "about.discord.join",
+      "english": "Discord",
+      "current_vietnamese": "Discord",
+      "translate": true
+    },
+    {
+      "key": "about.donate.afdian",
+      "english": "Afdian",
+      "current_vietnamese": "Afdian",
+      "translate": true
+    },
+    {
+      "key": "about.donate.body",
+      "english": "If you find this launcher valuable, consider supporting the project -- every bit helps keep development going.",
+      "current_vietnamese": "If you find this launcher valuable, consider supporting the project -- every bit helps keep development going.",
+      "translate": true
+    },
+    {
+      "key": "about.donate.save_failed",
+      "english": "Failed to save the image.",
+      "current_vietnamese": "Failed to save the image.",
+      "translate": true
+    },
+    {
+      "key": "about.donate.save_title",
+      "english": "Reward Code",
+      "current_vietnamese": "Reward Code",
+      "translate": true
+    },
+    {
+      "key": "about.donate.saved",
+      "english": "Saved to Photos. Open WeChat and scan it from your album.",
+      "current_vietnamese": "Saved to Photos. Open WeChat and scan it from your album.",
+      "translate": true
+    },
+    {
+      "key": "about.donate.star",
+      "english": "Star on GitHub",
+      "current_vietnamese": "Star on GitHub",
+      "translate": true
+    },
+    {
+      "key": "about.donate.star_hint",
+      "english": "Can't donate? A ⭐️ still helps -- every star keeps the updates coming.",
+      "current_vietnamese": "Can't donate? A ⭐️ still helps -- every star keeps the updates coming.",
+      "translate": true
+    },
+    {
+      "key": "about.donate.title",
+      "english": "Support Us",
+      "current_vietnamese": "Support Us",
+      "translate": true
+    },
+    {
+      "key": "about.donate.wechat_code",
+      "english": "WeChat Reward Code",
+      "current_vietnamese": "WeChat Reward Code",
+      "translate": true
+    },
+    {
+      "key": "about.license.body",
+      "english": "This launcher is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). The full license text is the LICENSE file at the repository root; third-party components are covered by their own licenses under ThirdParty/ and Natives/external/ (PojavLauncher: GPLv3, MobileGL: LGPL-3.0, and others as noted there). Source code: https://github.com/dphi77015-max/neko-launcher",
+      "current_vietnamese": "Neko Launcher được cấp phép theo GNU Affero General Public License phiên bản 3.0 (AGPL-3.0). Toàn văn giấy phép nằm trong tệp LICENSE ở thư mục gốc; các thành phần bên thứ ba tuân theo giấy phép riêng trong ThirdParty/ và Natives/external/. Mã nguồn: https://github.com/dphi77015-max/neko-launcher",
+      "translate": false
+    },
+    {
+      "key": "about.license.title",
+      "english": "License",
+      "current_vietnamese": "Giấy phép",
+      "translate": false
+    },
+    {
+      "key": "about.links.title",
+      "english": "Hiiro MC",
+      "current_vietnamese": "Thông tin của Hiiro MC",
+      "translate": false
+    },
+    {
+      "key": "about.nav_title",
+      "english": "About",
+      "current_vietnamese": "Giới thiệu",
+      "translate": false
+    },
+    {
+      "key": "about.qq.copied",
+      "english": "QQ group number copied",
+      "current_vietnamese": "QQ group number copied",
+      "translate": true
+    },
+    {
+      "key": "about.qq.copy",
+      "english": "Copy group number",
+      "current_vietnamese": "Copy group number",
+      "translate": true
+    },
+    {
+      "key": "about.qq.title",
+      "english": "QQ Group",
+      "current_vietnamese": "QQ Group",
+      "translate": true
+    },
+    {
+      "key": "about.update.section",
+      "english": "Launcher Updates",
+      "current_vietnamese": "Launcher Updates",
+      "translate": true
+    },
+    {
+      "key": "account.action.demo_unsupported",
+      "english": "Demo accounts do not support this action.",
+      "current_vietnamese": "Tài khoản dùng thử không hỗ trợ thao tác này.",
+      "translate": false
+    },
+    {
+      "key": "account.default_skin.applied",
+      "english": "Default skin set: %@ (avatar synced)",
+      "current_vietnamese": "Đã đặt skin mặc định: %@ (đã đồng bộ ảnh đại diện)",
+      "translate": false
+    },
+    {
+      "key": "account.default_skin.done",
+      "english": "Avatar updated: %@",
+      "current_vietnamese": "Đã cập nhật ảnh đại diện: %@",
+      "translate": false
+    },
+    {
+      "key": "account.default_skin.failed",
+      "english": "Failed: account file unreadable",
+      "current_vietnamese": "Thất bại: không đọc được tệp tài khoản",
+      "translate": false
+    },
+    {
+      "key": "account.default_skin.hint",
+      "english": "Pick one of the two vanilla default skins (Steve / Alex)",
+      "current_vietnamese": "Chọn một trong hai skin mặc định của Minecraft (Steve / Alex)",
+      "translate": false
+    },
+    {
+      "key": "account.default_skin.title",
+      "english": "Default skin",
+      "current_vietnamese": "Skin mặc định",
+      "translate": false
+    },
+    {
+      "key": "account.error.relogin_required",
+      "english": "Login expired. Please sign in again.",
+      "current_vietnamese": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+      "translate": false
+    },
+    {
+      "key": "account.menu.change_name",
+      "english": "Change gamertag",
+      "current_vietnamese": "Đổi tên người chơi",
+      "translate": false
+    },
+    {
+      "key": "account.menu.change_skin",
+      "english": "Change skin",
+      "current_vietnamese": "Đổi skin",
+      "translate": false
+    },
+    {
+      "key": "account.menu.default_skin",
+      "english": "Default skin",
+      "current_vietnamese": "Skin mặc định",
+      "translate": false
+    },
+    {
+      "key": "account.menu.delete",
+      "english": "Delete account",
+      "current_vietnamese": "Xóa tài khoản",
+      "translate": false
+    },
+    {
+      "key": "account.menu.use",
+      "english": "Use account",
+      "current_vietnamese": "Dùng tài khoản",
+      "translate": false
+    },
+    {
+      "key": "account.name.change.hint",
+      "english": "Enter a new name: 3-16 characters, letters, numbers and underscores only.",
+      "current_vietnamese": "Nhập tên mới: 3–16 ký tự, chỉ gồm chữ cái, số và dấu gạch dưới.",
+      "translate": false
+    },
+    {
+      "key": "account.name.change.title",
+      "english": "Change Game Name",
+      "current_vietnamese": "Đổi tên trong trò chơi",
+      "translate": false
+    },
+    {
+      "key": "account.name.done",
+      "english": "Name changed to %@",
+      "current_vietnamese": "Đã đổi tên thành %@",
+      "translate": false
+    },
+    {
+      "key": "account.name.error.failed",
+      "english": "Name change failed: %@",
+      "current_vietnamese": "Đổi tên thất bại: %@",
+      "translate": false
+    },
+    {
+      "key": "account.name.error.invalid",
+      "english": "Invalid name: use 3-16 letters, numbers and underscores.",
+      "current_vietnamese": "Tên không hợp lệ: dùng 3–16 chữ cái, số và dấu gạch dưới.",
+      "translate": false
+    },
+    {
+      "key": "account.name.error.no_change_available",
+      "english": "No name change available for this account right now.",
+      "current_vietnamese": "Hiện không thể đổi tên cho tài khoản này.",
+      "translate": false
+    },
+    {
+      "key": "account.name.error.not_allowed",
+      "english": "This name is not allowed.",
+      "current_vietnamese": "Tên này không được phép sử dụng.",
+      "translate": false
+    },
+    {
+      "key": "account.name.error.taken",
+      "english": "That name is already taken.",
+      "current_vietnamese": "Tên này đã được sử dụng.",
+      "translate": false
+    },
+    {
+      "key": "account.name.working",
+      "english": "Changing name…",
+      "current_vietnamese": "Đang đổi tên…",
+      "translate": false
+    },
+    {
+      "key": "account.quick_actions.title_fmt",
+      "english": "Account Actions — %@",
+      "current_vietnamese": "Thao tác tài khoản — %@",
+      "translate": false
+    },
+    {
+      "key": "account.skin.done",
+      "english": "Skin updated",
+      "current_vietnamese": "Đã cập nhật skin",
+      "translate": false
+    },
+    {
+      "key": "account.skin.error.forbidden",
+      "english": "Skin change is not allowed for this account.",
+      "current_vietnamese": "Tài khoản này không được phép đổi skin.",
+      "translate": false
+    },
+    {
+      "key": "account.skin.error.invalid_png",
+      "english": "Invalid skin file: a PNG image is required.",
+      "current_vietnamese": "Tệp skin không hợp lệ: cần ảnh PNG.",
+      "translate": false
+    },
+    {
+      "key": "account.skin.error.invalid_png_3p",
+      "english": "Invalid skin file: a 64x64 (or proportional HD) PNG is required.",
+      "current_vietnamese": "Tệp skin không hợp lệ: cần PNG 64×64 (hoặc ảnh HD theo tỷ lệ tương ứng).",
+      "translate": false
+    },
+    {
+      "key": "account.skin.error.request_failed",
+      "english": "Skin request failed. Check your network and try again.",
+      "current_vietnamese": "Không thể yêu cầu đổi skin. Hãy kiểm tra kết nối mạng rồi thử lại.",
+      "translate": false
+    },
+    {
+      "key": "account.skin.error.upload_failed",
+      "english": "Skin upload failed: %@",
+      "current_vietnamese": "Tải skin lên thất bại: %@",
+      "translate": false
+    },
+    {
+      "key": "account.skin.pick_variant.hint",
+      "english": "Classic = Steve (wide) model, Slim = Alex (narrow) model",
+      "current_vietnamese": "Classic = mẫu Steve (rộng), Slim = mẫu Alex (hẹp)",
+      "translate": false
+    },
+    {
+      "key": "account.skin.pick_variant.title",
+      "english": "Choose Skin Model",
+      "current_vietnamese": "Chọn mẫu skin",
+      "translate": false
+    },
+    {
+      "key": "account.skin.uploading",
+      "english": "Uploading skin…",
+      "current_vietnamese": "Đang tải skin lên…",
+      "translate": false
+    },
+    {
+      "key": "account.skin.variant.classic",
+      "english": "Classic (Steve)",
+      "current_vietnamese": "Classic (Steve)",
+      "translate": true
+    },
+    {
+      "key": "account.skin.variant.slim",
+      "english": "Slim (Alex)",
+      "current_vietnamese": "Slim (Alex)",
+      "translate": true
+    },
+    {
+      "key": "account.switch_role.button",
+      "english": "Switch character",
+      "current_vietnamese": "Đổi nhân vật",
+      "translate": false
+    },
+    {
+      "key": "account.switch_role.done",
+      "english": "Switched to %@",
+      "current_vietnamese": "Đã chuyển sang %@",
+      "translate": false
+    },
+    {
+      "key": "account.switch_role.failed",
+      "english": "Switch failed: %@",
+      "current_vietnamese": "Chuyển đổi thất bại: %@",
+      "translate": false
+    },
+    {
+      "key": "account.switch_role.relogin_required",
+      "english": "This server does not allow switching profiles on the current access token, and no login credentials are saved on this device yet. Please log in to this account once more; after that, switching becomes password-free.",
+      "current_vietnamese": "Máy chủ này không cho phép đổi hồ sơ bằng mã truy cập hiện tại và thiết bị chưa lưu thông tin đăng nhập. Hãy đăng nhập lại một lần; sau đó có thể đổi nhân vật mà không cần mật khẩu.",
+      "translate": false
+    },
+    {
+      "key": "account.switch_role.title",
+      "english": "Switch character — %@",
+      "current_vietnamese": "Đổi nhân vật — %@",
+      "translate": false
+    },
+    {
+      "key": "account.switch_role.working",
+      "english": "Switching to %@ …",
+      "current_vietnamese": "Đang chuyển sang %@ …",
+      "translate": false
+    },
+    {
+      "key": "ai.agent.busy",
+      "english": "The previous reply is still in progress; please wait or tap Stop first",
+      "current_vietnamese": "The previous reply is still in progress; please wait or tap Stop first",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.cancelled_by_user",
+      "english": "The user cancelled this operation",
+      "current_vietnamese": "The user cancelled this operation",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.confirm_body_fmt",
+      "english": "This tool needs your confirmation before it runs.\\nArguments: %@",
+      "current_vietnamese": "This tool needs your confirmation before it runs.\\nArguments: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.confirm_title_fmt",
+      "english": "AI requests to run \\\"%@\\\"",
+      "current_vietnamese": "AI requests to run \\\"%@\\\"",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.empty_session",
+      "english": "Session is empty",
+      "current_vietnamese": "Session is empty",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.no_result",
+      "english": "(no result)",
+      "current_vietnamese": "(no result)",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.retries_exhausted_fmt",
+      "english": "Still failing after multiple attempts: %@",
+      "current_vietnamese": "Still failing after multiple attempts: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.round_limit",
+      "english": "The tool call limit for this round has been reached. Please ask the user for more details.",
+      "current_vietnamese": "The tool call limit for this round has been reached. Please ask the user for more details.",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.tool_retries_exhausted_fmt",
+      "english": "Tool %@ kept failing after multiple attempts",
+      "current_vietnamese": "Tool %@ kept failing after multiple attempts",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.unknown_tool_fmt",
+      "english": "Unknown tool: %@",
+      "current_vietnamese": "Unknown tool: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.api.connection_ok",
+      "english": "Connection successful",
+      "current_vietnamese": "Connection successful",
+      "translate": true
+    },
+    {
+      "key": "ai.api.invalid_url",
+      "english": "Invalid API URL",
+      "current_vietnamese": "Invalid API URL",
+      "translate": true
+    },
+    {
+      "key": "ai.api.provider_incomplete",
+      "english": "AI provider configuration is incomplete (missing baseURL or model)",
+      "current_vietnamese": "AI provider configuration is incomplete (missing baseURL or model)",
+      "translate": true
+    },
+    {
+      "key": "ai.api.stopped",
+      "english": "Generation stopped",
+      "current_vietnamese": "Generation stopped",
+      "translate": true
+    },
+    {
+      "key": "ai.ask.no_questions",
+      "english": "No valid questions provided (questions/question parameter missing)",
+      "current_vietnamese": "No valid questions provided (questions/question parameter missing)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.bg_download_fmt",
+      "english": "Added to background downloads: %@ (task ID %@, target directory %@, file %@). Progress can be checked via check_downloads",
+      "current_vietnamese": "Added to background downloads: %@ (task ID %@, target directory %@, file %@). Progress can be checked via check_downloads",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.bg_install_game_fmt",
+      "english": "Started installing MC %@ (version JSON, libraries and assets) in the background. The task will be registered in the Download Center and you can check progress via check_downloads at any time; the corresponding instance will be created and selected automatically once the installation finishes.",
+      "current_vietnamese": "Started installing MC %@ (version JSON, libraries and assets) in the background. The task will be registered in the Download Center and you can check progress via check_downloads at any time; the corresponding instance will be created and selected automatically once the installation finishes.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.bg_install_loader_fmt",
+      "english": "Started installing the %@ loader (MC %@) in the background: the vanilla version will be pre-installed automatically (if missing), the loader version JSON written, and the instance registered%@. Progress is visible in the Download Center or via check_downloads.",
+      "current_vietnamese": "Started installing the %@ loader (MC %@) in the background: the vanilla version will be pre-installed automatically (if missing), the loader version JSON written, and the instance registered%@. Progress is visible in the Download Center or via check_downloads.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.bg_podium_note",
+      "english": ". Podium (or Podium Port) will be installed automatically once the download completes",
+      "current_vietnamese": ". Podium (or Podium Port) will be installed automatically once the download completes",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.bg_task_note",
+      "english": ". The task runs in the background; use check_downloads to check progress.",
+      "current_vietnamese": ". The task runs in the background; use check_downloads to check progress.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.both_sources_unavailable_fmt",
+      "english": "Both the Modrinth official source and the MCIM mirror are unavailable: %@",
+      "current_vietnamese": "Both the Modrinth official source and the MCIM mirror are unavailable: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.cannot_parse_loader_version",
+      "english": "Cannot parse the loader version number",
+      "current_vietnamese": "Cannot parse the loader version number",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.cannot_resolve_folder",
+      "english": "Cannot determine the installation directory",
+      "current_vietnamese": "Cannot determine the installation directory",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.cannot_resolve_mods_dir",
+      "english": "Cannot determine the mods directory",
+      "current_vietnamese": "Cannot determine the mods directory",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.cannot_resolve_target_version",
+      "english": "Cannot resolve the target version id",
+      "current_vietnamese": "Cannot resolve the target version id",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.download_error",
+      "english": "Download error (see the task details in the Download Center)",
+      "current_vietnamese": "Download error (see the task details in the Download Center)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.download_failed",
+      "english": "Download failed",
+      "current_vietnamese": "Download failed",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.download_version_json_failed",
+      "english": "Failed to download the version JSON",
+      "current_vietnamese": "Failed to download the version JSON",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.empty_api_path",
+      "english": "The Modrinth API path is empty",
+      "current_vietnamese": "The Modrinth API path is empty",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.empty_url",
+      "english": "URL is empty",
+      "current_vietnamese": "URL is empty",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.fabric_api_suffix",
+      "english": ", with Fabric API installed automatically",
+      "current_vietnamese": ", with Fabric API installed automatically",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.fetch_profile_failed_fmt",
+      "english": "Failed to fetch the %@ profile",
+      "current_vietnamese": "Failed to fetch the %@ profile",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.game_installed_fmt",
+      "english": "MC %@ vanilla has been installed (version JSON, libraries and assets are all in place), and the corresponding instance has been created and selected.",
+      "current_vietnamese": "MC %@ vanilla has been installed (version JSON, libraries and assets are all in place), and the corresponding instance has been created and selected.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.gui_installer_fmt",
+      "english": "The %@ installer requires the Java GUI installer and cannot yet be fully automated. MC %@ is ready; I have opened the download page for you — please install the %@ loader on that page.",
+      "current_vietnamese": "The %@ installer requires the Java GUI installer and cannot yet be fully automated. MC %@ is ready; I have opened the download page for you — please install the %@ loader on that page.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.gui_installer_no_vanilla_fmt",
+      "english": "The %@ installer requires the Java GUI installer and cannot yet be fully automated. MC %@ vanilla is not installed either; I have opened the download page for you — please install MC vanilla first, then install %@ on that page.",
+      "current_vietnamese": "The %@ installer requires the Java GUI installer and cannot yet be fully automated. MC %@ vanilla is not installed either; I have opened the download page for you — please install MC vanilla first, then install %@ on that page.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.incomplete_download_params",
+      "english": "Incomplete download parameters",
+      "current_vietnamese": "Incomplete download parameters",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.install_game_failed_fmt",
+      "english": "Failed to install MC %@: %@",
+      "current_vietnamese": "Failed to install MC %@: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.install_timeout",
+      "english": "Installation timed out (30 minutes)",
+      "current_vietnamese": "Installation timed out (30 minutes)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.installed_fmt",
+      "english": "Installed %@ into %@ (%@)",
+      "current_vietnamese": "Installed %@ into %@ (%@)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.invalid_download_url",
+      "english": "Invalid download URL",
+      "current_vietnamese": "Invalid download URL",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.invalid_loader_list_url",
+      "english": "Invalid loader version list URL",
+      "current_vietnamese": "Invalid loader version list URL",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.invalid_loader_type",
+      "english": "loaderType must be one of fabric / forge / neoforge / quilt / optifine",
+      "current_vietnamese": "loaderType must be one of fabric / forge / neoforge / quilt / optifine",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.invalid_manifest",
+      "english": "Invalid version manifest format",
+      "current_vietnamese": "Invalid version manifest format",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.invalid_profile_url",
+      "english": "Invalid loader profile URL",
+      "current_vietnamese": "Invalid loader profile URL",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.loader_done_api_failed_fmt",
+      "english": "%@ %@ has been installed (MC %@) and the instance has been created and selected; however, the automatic Fabric API installation failed: %@. Ask me to reinstall it or handle it manually.",
+      "current_vietnamese": "%@ %@ has been installed (MC %@) and the instance has been created and selected; however, the automatic Fabric API installation failed: %@. Ask me to reinstall it or handle it manually.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.loader_done_fabricapi_fmt",
+      "english": "%@ %@ has been installed (MC %@); Fabric API was installed automatically and the instance has been created and selected.",
+      "current_vietnamese": "%@ %@ has been installed (MC %@); Fabric API was installed automatically and the instance has been created and selected.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.manifest_failed_fmt",
+      "english": "Failed to fetch the version manifest (both BMCLAPI and the official source are unavailable): %@",
+      "current_vietnamese": "Failed to fetch the version manifest (both BMCLAPI and the official source are unavailable): %@",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.mcim_source_name",
+      "english": "Modrinth (MCIM mirror)",
+      "current_vietnamese": "Modrinth (MCIM mirror)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.missing_mc_version",
+      "english": "Missing required parameter mcVersion",
+      "current_vietnamese": "Missing required parameter mcVersion",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.missing_query",
+      "english": "Missing required parameter query (search keywords)",
+      "current_vietnamese": "Missing required parameter query (search keywords)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.missing_slug",
+      "english": "Missing required parameter slugOrId",
+      "current_vietnamese": "Missing required parameter slugOrId",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.missing_version",
+      "english": "Missing version id",
+      "current_vietnamese": "Missing version id",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.missing_version_id",
+      "english": "Missing required parameter versionId",
+      "current_vietnamese": "Missing required parameter versionId",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.network_request_failed",
+      "english": "Network request failed",
+      "current_vietnamese": "Network request failed",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.no_files",
+      "english": "The selected version has no available files",
+      "current_vietnamese": "The selected version has no available files",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.no_loader_versions_fmt",
+      "english": "MC %@ has no available %@ loader versions yet",
+      "current_vietnamese": "MC %@ has no available %@ loader versions yet",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.no_results",
+      "english": "No matching projects found",
+      "current_vietnamese": "No matching projects found",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.no_version_for_mc_fmt",
+      "english": "No version compatible with MC %@ was found; retry with versionId specifying a version",
+      "current_vietnamese": "No version compatible with MC %@ was found; retry with versionId specifying a version",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.no_versions",
+      "english": "This project has no available versions",
+      "current_vietnamese": "This project has no available versions",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.not_found_404",
+      "english": "Resource not found (404)",
+      "current_vietnamese": "Resource not found (404)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.note_iris_zink",
+      "english": " Reminder: to run Iris shader packs, it is recommended to switch the renderer to Zink (this can be changed via set_setting).",
+      "current_vietnamese": " Reminder: to run Iris shader packs, it is recommended to switch the renderer to Zink (this can be changed via set_setting).",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.note_join_fmt",
+      "english": ". %@",
+      "current_vietnamese": ". %@",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.note_missing_deps",
+      "english": ". Note: the required (prerequisite) mods for this resource may not be installed yet. It is recommended to launch Minecraft first to test; if it crashes, ask me to read the logs (read_logs) — they will show which prerequisites are missing, and I can install them for you.",
+      "current_vietnamese": ". Note: the required (prerequisite) mods for this resource may not be installed yet. It is recommended to launch Minecraft first to test; if it crashes, ask me to read the logs (read_logs) — they will show which prerequisites are missing, and I can install them for you.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.podium_both_failed",
+      "english": "Neither Podium nor Podium Port could be installed (Modrinth has no compatible version)",
+      "current_vietnamese": "Neither Podium nor Podium Port could be installed (Modrinth has no compatible version)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.podium_failed_note",
+      "english": "Note: Sodium needs Podium or Podium Port (to hide launcher detection, otherwise the game force-crashes); the automatic companion installation failed — ask me to retry or install it manually",
+      "current_vietnamese": "Note: Sodium needs Podium or Podium Port (to hide launcher detection, otherwise the game force-crashes); the automatic companion installation failed — ask me to retry or install it manually",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.podium_installed_fmt",
+      "english": "Automatically installed %@ alongside (it hides Sodium's launcher detection; without it the game force-crashes)",
+      "current_vietnamese": "Automatically installed %@ alongside (it hides Sodium's launcher detection; without it the game force-crashes)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.preinstall_vanilla_failed_fmt",
+      "english": "Failed to pre-install MC %@ vanilla: %@ (cannot continue installing %@)",
+      "current_vietnamese": "Failed to pre-install MC %@ vanilla: %@ (cannot continue installing %@)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.profile_missing_id",
+      "english": "The profile JSON is missing the version id",
+      "current_vietnamese": "The profile JSON is missing the version id",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.quilt_done_fmt",
+      "english": "Quilt %@ has been installed (MC %@); the instance has been created and selected.",
+      "current_vietnamese": "Quilt %@ has been installed (MC %@); the instance has been created and selected.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.register_task_failed",
+      "english": "Failed to register the loader installation task",
+      "current_vietnamese": "Failed to register the loader installation task",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.unknown_reason",
+      "english": "unknown reason",
+      "current_vietnamese": "unknown reason",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.version_missing_in_manifest_fmt",
+      "english": "Version %@ not found in the version manifest",
+      "current_vietnamese": "Version %@ not found in the version manifest",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.version_not_found_fmt",
+      "english": "Version %@ not found",
+      "current_vietnamese": "Version %@ not found",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.version_not_in_manifest",
+      "english": "The version was not found in the version manifest",
+      "current_vietnamese": "The version was not found in the version manifest",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.write_version_json_failed",
+      "english": "Failed to write the version JSON",
+      "current_vietnamese": "Failed to write the version JSON",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl.explanation",
+      "english": "It's like a driver holding a class-B license trying to drive a heavy truck — the license class doesn't match. The game tried to initialize the display through the graphics interface (OpenGL/GLFW/GLX), but the current renderer's support is incomplete or the driver is incompatible.",
+      "current_vietnamese": "It's like a driver holding a class-B license trying to drive a heavy truck — the license class doesn't match. The game tried to initialize the display through the graphics interface (OpenGL/GLFW/GLX), but the current renderer's support is incomplete or the driver is incompatible.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl.sugg1",
+      "english": "Switch to another renderer in the launcher settings (e.g. MobileGL / GL4ES / Auto).",
+      "current_vietnamese": "Switch to another renderer in the launcher settings (e.g. MobileGL / GL4ES / Auto).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl.sugg2",
+      "english": "Update the launcher or the game to a newer version, or lower the OpenGL version requirement.",
+      "current_vietnamese": "Update the launcher or the game to a newer version, or lower the OpenGL version requirement.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl.sugg3",
+      "english": "Reset/restore the default renderer configuration in the settings and try again.",
+      "current_vietnamese": "Reset/restore the default renderer configuration in the settings and try again.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl262.explanation",
+      "english": "Minecraft 26.2 triggered an OpenGL syntax error in the iOS rendering layer — a compatibility issue between the current renderer and this version.",
+      "current_vietnamese": "Minecraft 26.2 triggered an OpenGL syntax error in the iOS rendering layer — a compatibility issue between the current renderer and this version.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl262.sugg1",
+      "english": "Switch this instance's renderer to MoltenVK (set_setting: key=video.renderer, value=MoltenVK).",
+      "current_vietnamese": "Switch this instance's renderer to MoltenVK (set_setting: key=video.renderer, value=MoltenVK).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl262.sugg2",
+      "english": "After switching the renderer, restart the game to verify.",
+      "current_vietnamese": "After switching the renderer, restart the game to verify.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.javaver.explanation",
+      "english": "It's like speaking Mandarin to someone who only speaks a dialect — you're talking past each other. The Java version required by this game version doesn't match the Java the launcher currently provides, so it cannot start.",
+      "current_vietnamese": "It's like speaking Mandarin to someone who only speaks a dialect — you're talking past each other. The Java version required by this game version doesn't match the Java the launcher currently provides, so it cannot start.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.javaver.sugg1",
+      "english": "In the launcher's version manager, confirm the Java version required by this game version and install the matching Java (8/17/21, etc.).",
+      "current_vietnamese": "In the launcher's version manager, confirm the Java version required by this game version and install the matching Java (8/17/21, etc.).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.javaver.sugg2",
+      "english": "Use the launcher's recommended option that picks the Java version automatically.",
+      "current_vietnamese": "Use the launcher's recommended option that picks the Java version automatically.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jit.explanation",
+      "english": "This is caused by JIT (just-in-time compilation) not being enabled correctly: a black screen after launch or an immediate crash.",
+      "current_vietnamese": "This is caused by JIT (just-in-time compilation) not being enabled correctly: a black screen after launch or an immediate crash.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jit.sugg1",
+      "english": "Pick a JIT method in Settings > Debug (Auto / StikDebug / SideStore / StosDebug / JitStreamer-EB / TrollStore / Manual) and relaunch.",
+      "current_vietnamese": "Pick a JIT method in Settings > Debug (Auto / StikDebug / SideStore / StosDebug / JitStreamer-EB / TrollStore / Manual) and relaunch.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jit.sugg2",
+      "english": "If it still fails, report via GitHub Issues or the official QQ group (1126547426) with logs.",
+      "current_vietnamese": "If it still fails, report via GitHub Issues or the official QQ group (1126547426) with logs.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jni.explanation",
+      "english": "JNI is like your \\\"visa\\\" that lets the game (Java) pass through to the native core libraries. If the visa is expired or the paperwork is incomplete (native libraries missing or the wrong version), Java won't be let through and startup fails immediately.",
+      "current_vietnamese": "JNI is like your \\\"visa\\\" that lets the game (Java) pass through to the native core libraries. If the visa is expired or the paperwork is incomplete (native libraries missing or the wrong version), Java won't be let through and startup fails immediately.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jni.sugg1",
+      "english": "Reinstall/re-download the game so the core libraries are fully written to disk.",
+      "current_vietnamese": "Reinstall/re-download the game so the core libraries are fully written to disk.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jni.sugg2",
+      "english": "Make sure a full Java runtime is being used (not a trimmed-down one).",
+      "current_vietnamese": "Make sure a full Java runtime is being used (not a trimmed-down one).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jni.sugg3",
+      "english": "If the native libraries are corrupted, delete that version and reinstall it.",
+      "current_vietnamese": "If the native libraries are corrupted, delete that version and reinstall it.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.launchercrash.explanation",
+      "english": "The launcher itself crashed (rather than the game); developer investigation is needed.",
+      "current_vietnamese": "The launcher itself crashed (rather than the game); developer investigation is needed.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.launchercrash.sugg1",
+      "english": "Report via GitHub Issues (dphi77015-max/neko-launcher) or the official QQ group (1126547426) with latestlog.txt.",
+      "current_vietnamese": "Report via GitHub Issues (dphi77015-max/neko-launcher) or the official QQ group (1126547426) with latestlog.txt.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.launchercrash.sugg2",
+      "english": "Include device model, OS version and repro steps so it can be diagnosed.",
+      "current_vietnamese": "Include device model, OS version and repro steps so it can be diagnosed.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.lwjgl.explanation",
+      "english": "This launcher runs the game on an LWJGL 3.4.1 compatibility layer; some older game/mod combinations may not fit it.",
+      "current_vietnamese": "This launcher runs the game on an LWJGL 3.4.1 compatibility layer; some older game/mod combinations may not fit it.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.lwjgl.sugg1",
+      "english": "Check the compatibility between the game version and the LWJGL version (for older games, use the matching older instance configuration).",
+      "current_vietnamese": "Check the compatibility between the game version and the LWJGL version (for older games, use the matching older instance configuration).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.lwjgl.sugg2",
+      "english": "Report the exact version combination via GitHub Issues or the official QQ group (1126547426).",
+      "current_vietnamese": "Report the exact version combination via GitHub Issues or the official QQ group (1126547426).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.magickeyboard.explanation",
+      "english": "This is a known compatibility issue triggered by tapping the Magic Keyboard on iOS.",
+      "current_vietnamese": "This is a known compatibility issue triggered by tapping the Magic Keyboard on iOS.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.magickeyboard.sugg1",
+      "english": "If it disrupts daily use, report your device model and repro steps via GitHub Issues or the official QQ group (1126547426).",
+      "current_vietnamese": "If it disrupts daily use, report your device model and repro steps via GitHub Issues or the official QQ group (1126547426).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.magickeyboard.sugg2",
+      "english": "Until it is fixed, avoid connecting/clicking the Magic Keyboard, or use touch and the on-screen keyboard instead.",
+      "current_vietnamese": "Until it is fixed, avoid connecting/clicking the Magic Keyboard, or use touch and the on-screen keyboard instead.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.missing_params",
+      "english": "Provide at least one of log or crashReport",
+      "current_vietnamese": "Provide at least one of log or crashReport",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.nomatch.explanation",
+      "english": "No known error type matched, so the cause cannot be pinpointed directly.",
+      "current_vietnamese": "No known error type matched, so the cause cannot be pinpointed directly.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.nomatch.sugg1",
+      "english": "Try launching once more and see whether it reproduces consistently.",
+      "current_vietnamese": "Try launching once more and see whether it reproduces consistently.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.nomatch.sugg2",
+      "english": "Send the full log or the exported crash report to the community/developers for feedback on the forum.",
+      "current_vietnamese": "Send the full log or the exported crash report to the community/developers for feedback on the forum.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.nomatch.sugg3",
+      "english": "Temporarily disable mods and shader packs and check one by one whether a particular resource is causing it.",
+      "current_vietnamese": "Temporarily disable mods and shader packs and check one by one whether a particular resource is causing it.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.oom.explanation",
+      "english": "It's like having only your monthly paycheck while paying rent, utilities and snacks at the same time, until the balance runs dry. The game ran out of memory (available space): when Java tried to allocate more, the system refused, so it crashed.",
+      "current_vietnamese": "It's like having only your monthly paycheck while paying rent, utilities and snacks at the same time, until the balance runs dry. The game ran out of memory (available space): when Java tried to allocate more, the system refused, so it crashed.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.oom.sugg1",
+      "english": "Increase the game's allocated memory in the launcher settings (the -Xmx in the Java arguments — give the \\\"paycheck\\\" a raise).",
+      "current_vietnamese": "Increase the game's allocated memory in the launcher settings (the -Xmx in the Java arguments — give the \\\"paycheck\\\" a raise).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.oom.sugg2",
+      "english": "Disable or reduce installed mods and shader packs to ease the \\\"rent pressure\\\".",
+      "current_vietnamese": "Disable or reduce installed mods and shader packs to ease the \\\"rent pressure\\\".",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.oom.sugg3",
+      "english": "If adjusting memory doesn't help, try lowering the render distance and disabling shaders.",
+      "current_vietnamese": "If adjusting memory doesn't help, try lowering the render distance and disabling shaders.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.range.explanation",
+      "english": "It's like stuffing 5 boxes into a cabinet with only 3 drawers — the numbers don't add up. Some value (version/index/range) went outside its valid range, usually caused by corrupted config files or a version mismatch.",
+      "current_vietnamese": "It's like stuffing 5 boxes into a cabinet with only 3 drawers — the numbers don't add up. Some value (version/index/range) went outside its valid range, usually caused by corrupted config files or a version mismatch.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.range.sugg1",
+      "english": "Delete/reset the related config files of this instance and recreate them.",
+      "current_vietnamese": "Delete/reset the related config files of this instance and recreate them.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.range.sugg2",
+      "english": "Reinstall that game version to avoid mixing in corrupted old configs.",
+      "current_vietnamese": "Reinstall that game version to avoid mixing in corrupted old configs.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.sdl3.explanation",
+      "english": "Minecraft 26.3+ moved from LWJGL to SDL3; this launcher ships the SDL3 path. This error usually means the loader/API mod version or renderer is not a good fit for 26.3.",
+      "current_vietnamese": "Minecraft 26.3+ moved from LWJGL to SDL3; this launcher ships the SDL3 path. This error usually means the loader/API mod version or renderer is not a good fit for 26.3.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.sdl3.sugg1",
+      "english": "Check the 26.3 troubleshooting entries in Help & FAQ (Fabric API/Sodium versions, renderer, etc.); if it still fails, report via GitHub Issues or the official QQ group (1126547426) with logs.",
+      "current_vietnamese": "Check the 26.3 troubleshooting entries in Help & FAQ (Fabric API/Sodium versions, renderer, etc.); if it still fails, report via GitHub Issues or the official QQ group (1126547426) with logs.",
+      "translate": true
+    },
+    {
+      "key": "ai.downloadprobe.no_tasks",
+      "english": "There are no download tasks right now.",
+      "current_vietnamese": "There are no download tasks right now.",
+      "translate": true
+    },
+    {
+      "key": "ai.downloadprobe.serialize_failed",
+      "english": "Failed to serialize the download tasks",
+      "current_vietnamese": "Failed to serialize the download tasks",
+      "translate": true
+    },
+    {
+      "key": "ai.downloadprobe.serialize_failed_fmt",
+      "english": "%lu download tasks in total (serialization failed: %@)",
+      "current_vietnamese": "%lu download tasks in total (serialization failed: %@)",
+      "translate": true
+    },
+    {
+      "key": "ai.file.binary_not_readable",
+      "english": "Binary files cannot be read as text",
+      "current_vietnamese": "Binary files cannot be read as text",
+      "translate": true
+    },
+    {
+      "key": "ai.file.delete_failed_fmt",
+      "english": "Failed to delete: %@",
+      "current_vietnamese": "Failed to delete: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.deleted",
+      "english": "Deleted",
+      "current_vietnamese": "Deleted",
+      "translate": true
+    },
+    {
+      "key": "ai.file.dir_delete_denied",
+      "english": "For safety reasons only files may be deleted; deleting directories is not allowed",
+      "current_vietnamese": "For safety reasons only files may be deleted; deleting directories is not allowed",
+      "translate": true
+    },
+    {
+      "key": "ai.file.dir_not_found",
+      "english": "Directory does not exist",
+      "current_vietnamese": "Directory does not exist",
+      "translate": true
+    },
+    {
+      "key": "ai.file.ext_delete_denied_fmt",
+      "english": "For safety reasons only text-like files can be deleted (.%@ is not supported)",
+      "current_vietnamese": "For safety reasons only text-like files can be deleted (.%@ is not supported)",
+      "translate": true
+    },
+    {
+      "key": "ai.file.file_not_found",
+      "english": "File does not exist",
+      "current_vietnamese": "File does not exist",
+      "translate": true
+    },
+    {
+      "key": "ai.file.file_not_readable",
+      "english": "File does not exist or is not readable",
+      "current_vietnamese": "File does not exist or is not readable",
+      "translate": true
+    },
+    {
+      "key": "ai.file.invalid_regex_fmt",
+      "english": "Invalid regular expression: %@",
+      "current_vietnamese": "Invalid regular expression: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.mkdir_failed_fmt",
+      "english": "Failed to create directory: %@",
+      "current_vietnamese": "Failed to create directory: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.modified",
+      "english": "Modified",
+      "current_vietnamese": "Modified",
+      "translate": true
+    },
+    {
+      "key": "ai.file.oldtext_not_unique_fmt",
+      "english": "oldText is not unique or not found (occurs %lu times)",
+      "current_vietnamese": "oldText is not unique or not found (occurs %lu times)",
+      "translate": true
+    },
+    {
+      "key": "ai.file.param_content_required",
+      "english": "Parameter content is required",
+      "current_vietnamese": "Parameter content is required",
+      "translate": true
+    },
+    {
+      "key": "ai.file.param_newtext_required",
+      "english": "Parameter newText is required",
+      "current_vietnamese": "Parameter newText is required",
+      "translate": true
+    },
+    {
+      "key": "ai.file.param_oldtext_required",
+      "english": "Parameter oldText is required",
+      "current_vietnamese": "Parameter oldText is required",
+      "translate": true
+    },
+    {
+      "key": "ai.file.param_path_required",
+      "english": "Parameter path is required",
+      "current_vietnamese": "Parameter path is required",
+      "translate": true
+    },
+    {
+      "key": "ai.file.pattern_required",
+      "english": "Parameter pattern (regex) is required",
+      "current_vietnamese": "Parameter pattern (regex) is required",
+      "translate": true
+    },
+    {
+      "key": "ai.file.read_failed",
+      "english": "Failed to read the file, or the file does not exist",
+      "current_vietnamese": "Failed to read the file, or the file does not exist",
+      "translate": true
+    },
+    {
+      "key": "ai.file.truncated_head_fmt",
+      "english": "(Content too long, truncated; showing the first %lu characters)\\n%@",
+      "current_vietnamese": "(Content too long, truncated; showing the first %lu characters)\\n%@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.write_failed_fmt",
+      "english": "Failed to write: %@",
+      "current_vietnamese": "Failed to write: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.writeback_failed_fmt",
+      "english": "Failed to write back: %@",
+      "current_vietnamese": "Failed to write back: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.written_fmt",
+      "english": "Written (%lu characters)",
+      "current_vietnamese": "Written (%lu characters)",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.approve",
+      "english": "Approve",
+      "current_vietnamese": "Approve",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.completed",
+      "english": "Completed",
+      "current_vietnamese": "Completed",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.completed_subtitle",
+      "english": "Please restart the game to verify the result",
+      "current_vietnamese": "Please restart the game to verify the result",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.config_saved",
+      "english": "Configuration Saved",
+      "current_vietnamese": "Configuration Saved",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.config_subtitle",
+      "english": "Connect to any OpenAI-compatible API service",
+      "current_vietnamese": "Connect to any OpenAI-compatible API service",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.configured",
+      "english": "Configured",
+      "current_vietnamese": "Configured",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.continue",
+      "english": "Continue",
+      "current_vietnamese": "Continue",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.conversation",
+      "english": "Conversation",
+      "current_vietnamese": "Conversation",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.dash_subtitle",
+      "english": "Analyze first, then repair. All high-risk actions wait for confirmation.",
+      "current_vietnamese": "Analyze first, then repair. All high-risk actions wait for confirmation.",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.dash_title",
+      "english": "AI Repair Dashboard",
+      "current_vietnamese": "AI Repair Dashboard",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.error",
+      "english": "Error",
+      "current_vietnamese": "Error",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.error_subtitle",
+      "english": "You can export the report or roll back changes",
+      "current_vietnamese": "You can export the report or roll back changes",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.executing",
+      "english": "Executing Tool...",
+      "current_vietnamese": "Executing Tool...",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.executing_subtitle",
+      "english": "Performing a controlled repair step",
+      "current_vietnamese": "Performing a controlled repair step",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.exit",
+      "english": "Exit Launcher",
+      "current_vietnamese": "Exit Launcher",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.experimental_message",
+      "english": "The AI crash fix feature is experimental and may be unstable. Please ensure you have made backups before using it. Continue?",
+      "current_vietnamese": "The AI crash fix feature is experimental and may be unstable. Please ensure you have made backups before using it. Continue?",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.experimental_title",
+      "english": "Experimental Feature",
+      "current_vietnamese": "Experimental Feature",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.rollback",
+      "english": "Rollback",
+      "current_vietnamese": "Rollback",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.rollback_sub",
+      "english": "Keep modification traces",
+      "current_vietnamese": "Keep modification traces",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.rollback_value",
+      "english": "Undo once",
+      "current_vietnamese": "Undo once",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.sessions",
+      "english": "Sessions",
+      "current_vietnamese": "Sessions",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.sessions_sub",
+      "english": "Review every fix",
+      "current_vietnamese": "Review every fix",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.sessions_value",
+      "english": "Auto logged",
+      "current_vietnamese": "Auto logged",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.history.title",
+      "english": "Repair History",
+      "current_vietnamese": "Repair History",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.input_placeholder",
+      "english": "Ask me something...",
+      "current_vietnamese": "Ask me something...",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.input_title",
+      "english": "Instructions & notes",
+      "current_vietnamese": "Instructions & notes",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.model_config",
+      "english": "Model Configuration",
+      "current_vietnamese": "Model Configuration",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.model_name",
+      "english": "Model Name",
+      "current_vietnamese": "Model Name",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.modifications",
+      "english": "Modified %lu file(s)",
+      "current_vietnamese": "Modified %lu file(s)",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.not_configured",
+      "english": "Not Configured",
+      "current_vietnamese": "Not Configured",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.please_configure",
+      "english": "Please complete the API configuration and click \\\"Save\\\" button first.",
+      "current_vietnamese": "Please complete the API configuration and click \\\"Save\\\" button first.",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.ready",
+      "english": "Ready",
+      "current_vietnamese": "Ready",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.ready_subtitle",
+      "english": "Waiting for input or automatic analysis",
+      "current_vietnamese": "Waiting for input or automatic analysis",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.reject",
+      "english": "Reject",
+      "current_vietnamese": "Reject",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.restart",
+      "english": "Restart Launcher",
+      "current_vietnamese": "Restart Launcher",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.restart_hint",
+      "english": "Please restart the game to verify the fix. If the issue persists, you can continue the conversation here or file an issue on GitHub.",
+      "current_vietnamese": "Please restart the game to verify the fix. If the issue persists, you can continue the conversation here or file an issue on GitHub.",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.backup",
+      "english": "Backed up before changes",
+      "current_vietnamese": "Backed up before changes",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.backup_sub",
+      "english": "Important files keep recovery data whenever possible",
+      "current_vietnamese": "Important files keep recovery data whenever possible",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.confirm",
+      "english": "High-risk actions require approval",
+      "current_vietnamese": "High-risk actions require approval",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.confirm_sub",
+      "english": "Delete, rename, and Mod actions will not run silently",
+      "current_vietnamese": "Delete, rename, and Mod actions will not run silently",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.title",
+      "english": "Risk Notes",
+      "current_vietnamese": "Risk Notes",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.verify",
+      "english": "Manual verification required",
+      "current_vietnamese": "Manual verification required",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.verify_sub",
+      "english": "Please restart the game to confirm the result",
+      "current_vietnamese": "Please restart the game to confirm the result",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.running",
+      "english": "Running",
+      "current_vietnamese": "Running",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.save",
+      "english": "Save",
+      "current_vietnamese": "Save",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.send",
+      "english": "Send",
+      "current_vietnamese": "Send",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.settings_mode",
+      "english": "You have entered the AI Repair Settings interface. Once configured, click the Send button to start a conversation.",
+      "current_vietnamese": "You have entered the AI Repair Settings interface. Once configured, click the Send button to start a conversation.",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.start_failed",
+      "english": "Start Failed",
+      "current_vietnamese": "Start Failed",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.start_fix",
+      "english": "Start repair",
+      "current_vietnamese": "Start repair",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.starting",
+      "english": "Starting AI fix process...",
+      "current_vietnamese": "Starting AI fix process...",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.stop",
+      "english": "Stop",
+      "current_vietnamese": "Stop",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.stopped",
+      "english": "Stopped",
+      "current_vietnamese": "Stopped",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.stopped_by_user",
+      "english": "Fix stopped by user",
+      "current_vietnamese": "Fix stopped by user",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.stopped_subtitle",
+      "english": "The session has ended; you can start again",
+      "current_vietnamese": "The session has ended; you can start again",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.thinking",
+      "english": "AI is thinking...",
+      "current_vietnamese": "AI is thinking...",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.analyze",
+      "english": "Analyze",
+      "current_vietnamese": "Analyze",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.analyze_sub",
+      "english": "Read crash logs",
+      "current_vietnamese": "Read crash logs",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.analyze_value",
+      "english": "Logs & config",
+      "current_vietnamese": "Logs & config",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.plan",
+      "english": "Plan",
+      "current_vietnamese": "Plan",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.plan_sub",
+      "english": "Generate a low-risk fix plan",
+      "current_vietnamese": "Generate a low-risk fix plan",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.plan_value",
+      "english": "Step-by-step",
+      "current_vietnamese": "Step-by-step",
+      "translate": true
+    }
+  ]
+}

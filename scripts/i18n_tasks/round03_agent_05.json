@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame429.bc.verify.entry",
+      "english": "Verify & Repair Game Files",
+      "current_vietnamese": "Verify & Repair Game Files",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.verify.subtitle",
+      "english": "Scan this instance's game files and repair missing or corrupt ones",
+      "current_vietnamese": "Scan this instance's game files and repair missing or corrupt ones",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.confirm",
+      "english": "Apply",
+      "current_vietnamese": "Apply",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.preview",
+      "english": "Live preview",
+      "current_vietnamese": "Live preview",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.preview.container",
+      "english": "Container",
+      "current_vietnamese": "Container",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.preview.primary",
+      "english": "Primary",
+      "current_vietnamese": "Primary",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.preview.tertiary",
+      "english": "Tertiary",
+      "current_vietnamese": "Tertiary",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.seed",
+      "english": "Seed color",
+      "current_vietnamese": "Seed color",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.sheet.title",
+      "english": "Custom Palette",
+      "current_vietnamese": "Custom Palette",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.style",
+      "english": "Palette style",
+      "current_vietnamese": "Palette style",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.style.natural",
+      "english": "Natural",
+      "current_vietnamese": "Natural",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.style.soft",
+      "english": "Soft",
+      "current_vietnamese": "Soft",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.style.vivid",
+      "english": "Vivid",
+      "current_vietnamese": "Vivid",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.amber",
+      "english": "Amber",
+      "current_vietnamese": "Amber",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.crimson",
+      "english": "Crimson",
+      "current_vietnamese": "Crimson",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.custom",
+      "english": "Custom…",
+      "current_vietnamese": "Custom…",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.dusk",
+      "english": "Dusk Purple",
+      "current_vietnamese": "Dusk Purple",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.embermire",
+      "english": "Embermire (default)",
+      "current_vietnamese": "Embermire (default)",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.follow",
+      "english": "Follow wallpaper",
+      "current_vietnamese": "Follow wallpaper",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.forest",
+      "english": "Forest Green",
+      "current_vietnamese": "Forest Green",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.frozenlake",
+      "english": "Frozen Lake",
+      "current_vietnamese": "Frozen Lake",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.subtitle",
+      "english": "Extract colors from your wallpaper or pick a preset palette",
+      "current_vietnamese": "Extract colors from your wallpaper or pick a preset palette",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.title",
+      "english": "Theme Palette",
+      "current_vietnamese": "Theme Palette",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.analyzing",
+      "english": "Scanning installed components…",
+      "current_vietnamese": "Scanning installed components…",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.change.confirm_fmt",
+      "english": "Switch profile %@ to %@ %@? Nothing is written unless the install succeeds; the existing version is kept.",
+      "current_vietnamese": "Switch profile %@ to %@ %@? Nothing is written unless the install succeeds; the existing version is kept.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.change.confirm_title",
+      "english": "Confirm version change",
+      "current_vietnamese": "Confirm version change",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.clean.viewonly_note",
+      "english": "Vanilla instance: change versions from the game download page.",
+      "current_vietnamese": "Vanilla instance: change versions from the game download page.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.empty",
+      "english": "No components detected (this profile has no installed version).",
+      "current_vietnamese": "No components detected (this profile has no installed version).",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.failed",
+      "english": "Install failed: the profile was left unchanged.",
+      "current_vietnamese": "Install failed: the profile was left unchanged.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.import.button",
+      "english": "Import offline installer…",
+      "current_vietnamese": "Import offline installer…",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.import.fabric_notsupported",
+      "english": "Fabric has no offline installer; tap the Fabric entry to install online.",
+      "current_vietnamese": "Fabric has no offline installer; tap the Fabric entry to install online.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.import.parse_failed",
+      "english": "Could not parse version info from the installer/manifest.",
+      "current_vietnamese": "Could not parse version info from the installer/manifest.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.import.success_fmt",
+      "english": "Offline install finished: %@",
+      "current_vietnamese": "Offline install finished: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.install.success_fmt",
+      "english": "Installed: profile now points to %@",
+      "current_vietnamese": "Installed: profile now points to %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.list.empty",
+      "english": "No versions available",
+      "current_vietnamese": "No versions available",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.list.failed",
+      "english": "Failed to fetch the version list. Check your network and try again.",
+      "current_vietnamese": "Failed to fetch the version list. Check your network and try again.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.list.loading",
+      "english": "Loading version list…",
+      "current_vietnamese": "Loading version list…",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.optifine.viewonly_note",
+      "english": "OptiFine has no remote manifest yet: view only. Import an offline installer to install.",
+      "current_vietnamese": "OptiFine has no remote manifest yet: view only. Import an offline installer to install.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.page.title",
+      "english": "Components",
+      "current_vietnamese": "Components",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.parent_missing_fmt",
+      "english": "Parent version %@ does not exist; install the vanilla/loader version first.",
+      "current_vietnamese": "Parent version %@ does not exist; install the vanilla/loader version first.",
+      "translate": true
+    }
+  ]
+}

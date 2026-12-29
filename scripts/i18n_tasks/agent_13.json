@@ -1,0 +1,247 @@
+{
+  "agent": 13,
+  "source_part": 4,
+  "offset": 40,
+  "rows": [
+    {
+      "key": "ame318.builtin.launch-counter.name",
+      "english": "Launch Stats",
+      "current_vietnamese": "Launch Stats",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.modrinth-hot.desc",
+      "english": "Fetch Modrinth's top five mods by downloads (requires network).",
+      "current_vietnamese": "Fetch Modrinth's top five mods by downloads (requires network).",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.modrinth-hot.name",
+      "english": "Modrinth Trending",
+      "current_vietnamese": "Modrinth Trending",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.plugin-survey.desc",
+      "english": "Full survey of the plugin runtime: ame facade and ameRaw bridge method surface, permission enforcement and exceptions. Report goes to the launcher log (grep Task332-survey).",
+      "current_vietnamese": "Full survey of the plugin runtime: ame facade and ameRaw bridge method surface, permission enforcement and exceptions. Report goes to the launcher log (grep Task332-survey).",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.plugin-survey.name",
+      "english": "Plugin Survey",
+      "current_vietnamese": "Plugin Survey",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.renderer-quickswitch.desc",
+      "english": "Cycle installed renderers and inspect the current backend.",
+      "current_vietnamese": "Cycle installed renderers and inspect the current backend.",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.renderer-quickswitch.name",
+      "english": "Renderer Quick Switch",
+      "current_vietnamese": "Renderer Quick Switch",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.theme-sunset.desc",
+      "english": "Four curated palettes with one-tap apply, cycling and reset. Theme override is high-risk: grant it on the plugin detail page.",
+      "current_vietnamese": "Four curated palettes with one-tap apply, cycling and reset. Theme override is high-risk: grant it on the plugin detail page.",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.theme-sunset.name",
+      "english": "Sunset Themes",
+      "current_vietnamese": "Sunset Themes",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.empty",
+      "english": "No bundled plugins found.",
+      "current_vietnamese": "No bundled plugins found.",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.entry_subtitle",
+      "english": "Browse and one-tap install bundled plugins",
+      "current_vietnamese": "Browse and one-tap install bundled plugins",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.install",
+      "english": "Install",
+      "current_vietnamese": "Install",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.installing",
+      "english": "Installing…",
+      "current_vietnamese": "Installing…",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.nav",
+      "english": "Store",
+      "current_vietnamese": "Store",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.reinstall_body",
+      "english": "This plugin is already installed — reinstalling overwrites it and clears the plugin's private storage.",
+      "current_vietnamese": "This plugin is already installed — reinstalling overwrites it and clears the plugin's private storage.",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.section_title",
+      "english": "Bundled plugins",
+      "current_vietnamese": "Bundled plugins",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.title",
+      "english": "Plugin Store",
+      "current_vietnamese": "Plugin Store",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.zip_failed",
+      "english": "Failed to package the bundled plugin (zip error).",
+      "current_vietnamese": "Failed to package the bundled plugin (zip error).",
+      "translate": true
+    },
+    {
+      "key": "ame321.migrate.done",
+      "english": "Smart merge done: %ld new · %ld updated · %ld unchanged · %ld kept-newer. Restart the launcher to apply.",
+      "current_vietnamese": "Smart merge done: %ld new · %ld updated · %ld unchanged · %ld kept-newer. Restart the launcher to apply.",
+      "translate": true
+    },
+    {
+      "key": "ame321.migrate.done.overwrite",
+      "english": "Migrated %ld files (full overwrite). Restart the launcher to apply.",
+      "current_vietnamese": "Migrated %ld files (full overwrite). Restart the launcher to apply.",
+      "translate": true
+    },
+    {
+      "key": "ame327.plugin.guide.body",
+      "english": "1. Effects - tap the rows in this page's \\\"Plugin rows\\\" section or Settings - \\\"Plugin rows\\\" group to trigger them; they are the features plugins provide.\\n2. Permissions - dangerous permissions (network / theme / renderer write / instance manage / game folder) are denied by default; open the plugin detail page and enable them.\\n3. AI-written plugins - ask the AI assistant \\\"write me a plugin\\\" with your idea; it generates, installs and loads one instantly.",
+      "current_vietnamese": "1. Effects - tap the rows in this page's \\\"Plugin rows\\\" section or Settings - \\\"Plugin rows\\\" group to trigger them; they are the features plugins provide.\\n2. Permissions - dangerous permissions (network / theme / renderer write / instance manage / game folder) are denied by default; open the plugin detail page and enable them.\\n3. AI-written plugins - ask the AI assistant \\\"write me a plugin\\\" with your idea; it generates, installs and loads one instantly.",
+      "translate": true
+    },
+    {
+      "key": "ame327.plugin.guide.title",
+      "english": "How to use plugins",
+      "current_vietnamese": "How to use plugins",
+      "translate": true
+    },
+    {
+      "key": "ame327.plugin.rows.title",
+      "english": "Plugin rows",
+      "current_vietnamese": "Plugin rows",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.download_failed",
+      "english": "Plugin download failed. Check your network and try again.",
+      "current_vietnamese": "Plugin download failed. Check your network and try again.",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.fetch_empty",
+      "english": "Repo index is empty",
+      "current_vietnamese": "Repo index is empty",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.fetch_fail",
+      "english": "Repo unreachable — check network and retry",
+      "current_vietnamese": "Repo unreachable — check network and retry",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.fetching",
+      "english": "Fetching plugin repo index…",
+      "current_vietnamese": "Fetching plugin repo index…",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.install",
+      "english": "Install",
+      "current_vietnamese": "Install",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.section_builtin",
+      "english": "Bundled plugins",
+      "current_vietnamese": "Bundled plugins",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.section_remote",
+      "english": "Official plugin repo",
+      "current_vietnamese": "Official plugin repo",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.sha_mismatch",
+      "english": "Download integrity check failed (sha256 mismatch), install aborted",
+      "current_vietnamese": "Download integrity check failed (sha256 mismatch), install aborted",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.update",
+      "english": "Update",
+      "current_vietnamese": "Update",
+      "translate": true
+    },
+    {
+      "key": "ame345.import.instance_saves",
+      "english": "Saves by instance: %@",
+      "current_vietnamese": "Saves by instance: %@",
+      "translate": true
+    },
+    {
+      "key": "ame345.import.prefs_missing",
+      "english": "Backup carries no launcher preferences file; current settings kept",
+      "current_vietnamese": "Backup carries no launcher preferences file; current settings kept",
+      "translate": true
+    },
+    {
+      "key": "ame345.list.action.import",
+      "english": "Import plugin",
+      "current_vietnamese": "Import plugin",
+      "translate": true
+    },
+    {
+      "key": "ame345.list.hero.count",
+      "english": "%lu installed · %lu running",
+      "current_vietnamese": "%lu installed · %lu running",
+      "translate": true
+    },
+    {
+      "key": "ame345.repo.hero.count",
+      "english": "%lu remote · %lu built-in",
+      "current_vietnamese": "%lu remote · %lu built-in",
+      "translate": true
+    },
+    {
+      "key": "ame347.import.spine_kept",
+      "english": "Launcher preferences in backup are empty/corrupt -- current settings kept",
+      "current_vietnamese": "Launcher preferences in backup are empty/corrupt -- current settings kept",
+      "translate": true
+    },
+    {
+      "key": "ame347.import.spine_v1",
+      "english": "Launcher settings restored from legacy backup preferences (launcher_preferences.plist)",
+      "current_vietnamese": "Launcher settings restored from legacy backup preferences (launcher_preferences.plist)",
+      "translate": true
+    },
+    {
+      "key": "ame348.import.spine_absent",
+      "english": "No launcher settings data in this backup (the older version that exported it did not include settings -- not an import failure) -- current settings kept, files and instances restored",
+      "current_vietnamese": "No launcher settings data in this backup (the older version that exported it did not include settings -- not an import failure) -- current settings kept, files and instances restored",
+      "translate": true
+    }
+  ]
+}

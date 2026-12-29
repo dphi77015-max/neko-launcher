@@ -1,0 +1,1768 @@
+{
+  "part": 2,
+  "total_parts": 15,
+  "range": [
+    293,
+    586
+  ],
+  "rows": [
+    {
+      "key": "ai.fix.tile.safe",
+      "english": "Safe",
+      "current_vietnamese": "Safe",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.safe_sub",
+      "english": "Dangerous actions need approval",
+      "current_vietnamese": "Dangerous actions need approval",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.safe_value",
+      "english": "Manual confirm",
+      "current_vietnamese": "Manual confirm",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tool_failed",
+      "english": "Execution failed",
+      "current_vietnamese": "Execution failed",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tool_requests",
+      "english": "Tool Requests",
+      "current_vietnamese": "Tool Requests",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tool_subtitle",
+      "english": "High-risk actions wait for your confirmation here",
+      "current_vietnamese": "High-risk actions wait for your confirmation here",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tool_success",
+      "english": "%@ executed successfully",
+      "current_vietnamese": "%@ executed successfully",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.waiting_confirm",
+      "english": "Waiting for Confirmation",
+      "current_vietnamese": "Waiting for Confirmation",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.waiting_subtitle",
+      "english": "This action needs your approval before execution",
+      "current_vietnamese": "This action needs your approval before execution",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.created_fmt",
+      "english": "Created and switched to the instance \\\"%@\\\".\\nPath: %@%@",
+      "current_vietnamese": "Created and switched to the instance \\\"%@\\\".\\nPath: %@%@",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.mkdir_failed_fmt",
+      "english": "Failed to create the instance directory: %@",
+      "current_vietnamese": "Failed to create the instance directory: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.no_loader",
+      "english": "no loader",
+      "current_vietnamese": "no loader",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.note_fmt",
+      "english": "(Note: MC %@ %@; continue with install_game_version / install_loader to install)",
+      "current_vietnamese": "(Note: MC %@ %@; continue with install_game_version / install_loader to install)",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.symlink_failed_fmt",
+      "english": "Failed to rebuild the POJAV_GAME_DIR symlink: %@",
+      "current_vietnamese": "Failed to rebuild the POJAV_GAME_DIR symlink: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.instance.unspecified",
+      "english": "unspecified",
+      "current_vietnamese": "unspecified",
+      "translate": true
+    },
+    {
+      "key": "ai.instances.manifest_failed_fmt",
+      "english": "Failed to fetch the version list (both BMCLAPI and the official source are unavailable): %@",
+      "current_vietnamese": "Failed to fetch the version list (both BMCLAPI and the official source are unavailable): %@",
+      "translate": true
+    },
+    {
+      "key": "ai.instances.manifest_malformed",
+      "english": "Malformed version manifest",
+      "current_vietnamese": "Malformed version manifest",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.crash_not_found",
+      "english": "No crash report found",
+      "current_vietnamese": "No crash report found",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.log_not_found",
+      "english": "No log found",
+      "current_vietnamese": "No log found",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.multi_serialize_failed_fmt",
+      "english": "Read %lu logs (serialization failed)",
+      "current_vietnamese": "Read %lu logs (serialization failed)",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.read_error",
+      "english": "(read failed)",
+      "current_vietnamese": "(read failed)",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.read_failed",
+      "english": "Failed to read the log",
+      "current_vietnamese": "Failed to read the log",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.truncated_crash_hdr",
+      "english": "(Crash report too long, truncated; showing the last 6000 characters)\\n",
+      "current_vietnamese": "(Crash report too long, truncated; showing the last 6000 characters)\\n",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.truncated_hdr",
+      "english": "(Too long, truncated; showing the last 4000 characters)\\n",
+      "current_vietnamese": "(Too long, truncated; showing the last 4000 characters)\\n",
+      "translate": true
+    },
+    {
+      "key": "ai.logreader.truncated_latest_hdr",
+      "english": "(Log too long, truncated; showing the last 4000 characters)\\n",
+      "current_vietnamese": "(Log too long, truncated; showing the last 4000 characters)\\n",
+      "translate": true
+    },
+    {
+      "key": "ai.net.http_error_fmt",
+      "english": "Request failed (HTTP %ld)",
+      "current_vietnamese": "Request failed (HTTP %ld)",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.game_dir_readonly",
+      "english": "Modifying the game directory key directly is not recommended (it involves rebuilding symlinks); use the create_instance tool to create a new instance",
+      "current_vietnamese": "Modifying the game directory key directly is not recommended (it involves rebuilding symlinks); use the create_instance tool to create a new instance",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.get_result_fmt",
+      "english": "key: %@\\nGlobal value: %@\\nInstance effective value (%@): %@\\nCurrent game directory: %@",
+      "current_vietnamese": "key: %@\\nGlobal value: %@\\nInstance effective value (%@): %@\\nCurrent game directory: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.instance_missing_fmt",
+      "english": "Instance %@ does not exist",
+      "current_vietnamese": "Instance %@ does not exist",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.invalid_graphics_api",
+      "english": "Invalid graphics API value; options are default/prefer_vulkan/prefer_opengl",
+      "current_vietnamese": "Invalid graphics API value; options are default/prefer_vulkan/prefer_opengl",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.invalid_renderer",
+      "english": "Invalid renderer value; options are auto/GL4ES/ANGLE/MobileGL/Zink/MoltenVK/LTW",
+      "current_vietnamese": "Invalid renderer value; options are auto/GL4ES/ANGLE/MobileGL/Zink/MoltenVK/LTW",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.key_value_required",
+      "english": "Parameters key and value are required",
+      "current_vietnamese": "Parameters key and value are required",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.param_key_required",
+      "english": "Parameter key is required",
+      "current_vietnamese": "Parameter key is required",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.serialize_failed",
+      "english": "Failed to serialize the settings table",
+      "current_vietnamese": "Failed to serialize the settings table",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.set_global_fmt",
+      "english": "Set the global %@ to %@.",
+      "current_vietnamese": "Set the global %@ to %@.",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.set_instance_fmt",
+      "english": "Set %@ of instance \\\"%@\\\" to %@.",
+      "current_vietnamese": "Set %@ of instance \\\"%@\\\" to %@.",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.unset",
+      "english": "(not set)",
+      "current_vietnamese": "(not set)",
+      "translate": true
+    },
+    {
+      "key": "ai.settings.unsupported_key_fmt",
+      "english": "Unsupported settings key: %@ (use list_settings to see the available keys)",
+      "current_vietnamese": "Unsupported settings key: %@ (use list_settings to see the available keys)",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.created_fmt",
+      "english": "Created todo #%ld: %@",
+      "current_vietnamese": "Created todo #%ld: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.deleted_fmt",
+      "english": "Deleted todo #%ld",
+      "current_vietnamese": "Deleted todo #%ld",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.done_tag",
+      "english": "[Done]",
+      "current_vietnamese": "[Done]",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.empty",
+      "english": "The todo list is empty.",
+      "current_vietnamese": "The todo list is empty.",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.invalid_item",
+      "english": "(invalid item)",
+      "current_vietnamese": "(invalid item)",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.list_full",
+      "english": "The todo list is full (200 items); please clean it up first",
+      "current_vietnamese": "The todo list is full (200 items); please clean it up first",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.not_found_fmt",
+      "english": "Todo #%ld does not exist",
+      "current_vietnamese": "Todo #%ld does not exist",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.param_title_required",
+      "english": "Parameter title is required",
+      "current_vietnamese": "Parameter title is required",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.save_failed",
+      "english": "Failed to write todos.json",
+      "current_vietnamese": "Failed to write todos.json",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.summary_fmt",
+      "english": "%lu items in total, %ld of them completed.",
+      "current_vietnamese": "%lu items in total, %ld of them completed.",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.undone_tag",
+      "english": "[Not done]",
+      "current_vietnamese": "[Not done]",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.updated_fmt",
+      "english": "Updated: %@",
+      "current_vietnamese": "Updated: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.tools.path_out_of_bounds",
+      "english": "Path is outside the allowed directory or invalid",
+      "current_vietnamese": "Path is outside the allowed directory or invalid",
+      "translate": true
+    },
+    {
+      "key": "ai.tools.source_line_fmt",
+      "english": "%@\\n(Source: %@)",
+      "current_vietnamese": "%@\\n(Source: %@)",
+      "translate": true
+    },
+    {
+      "key": "ai.tools.unknown_tool_fmt",
+      "english": "Unknown tool: %@",
+      "current_vietnamese": "Unknown tool: %@",
+      "translate": true
+    },
+    {
+      "key": "ame189.ai.safety_ask",
+      "english": "Confirm each write (Ask)",
+      "current_vietnamese": "Confirm each write (Ask)",
+      "translate": true
+    },
+    {
+      "key": "ame189.ai.safety_mode_title",
+      "english": "Default Safety Mode",
+      "current_vietnamese": "Default Safety Mode",
+      "translate": true
+    },
+    {
+      "key": "ame189.ai.safety_safe",
+      "english": "Read-only auto-run (Safe)",
+      "current_vietnamese": "Read-only auto-run (Safe)",
+      "translate": true
+    },
+    {
+      "key": "ame189.ai.safety_yolo",
+      "english": "Auto-approve (YOLO)",
+      "current_vietnamese": "Auto-approve (YOLO)",
+      "translate": true
+    },
+    {
+      "key": "ame189.common.off",
+      "english": "Off",
+      "current_vietnamese": "Off",
+      "translate": true
+    },
+    {
+      "key": "ame189.common.on",
+      "english": "On",
+      "current_vietnamese": "On",
+      "translate": true
+    },
+    {
+      "key": "ame189.common.unknown",
+      "english": "Unknown",
+      "current_vietnamese": "Unknown",
+      "translate": true
+    },
+    {
+      "key": "ame189.common.unknown_device",
+      "english": "Unknown device",
+      "current_vietnamese": "Unknown device",
+      "translate": true
+    },
+    {
+      "key": "ame189.jit.retry",
+      "english": "Retry",
+      "current_vietnamese": "Retry",
+      "translate": true
+    },
+    {
+      "key": "ame189.jit.timeout_msg",
+      "english": "Timed out waiting for JIT (120s). Make sure your JIT enabler app (StikDebug etc.) is installed and can be launched, then retry — or choose a different JIT enabler in Settings.",
+      "current_vietnamese": "Timed out waiting for JIT (120s). Make sure your JIT enabler app (StikDebug etc.) is installed and can be launched, then retry — or choose a different JIT enabler in Settings.",
+      "translate": true
+    },
+    {
+      "key": "ame189.jl.missing_footer",
+      "english": "Tip: delete this instance and re-import it (optionally with a different download source), or complete the missing files in the mod manager.\\nThe game will launch anyway; this reminder shows only once.",
+      "current_vietnamese": "Tip: delete this instance and re-import it (optionally with a different download source), or complete the missing files in the mod manager.\\nThe game will launch anyway; this reminder shows only once.",
+      "translate": true
+    },
+    {
+      "key": "ame189.jl.missing_header",
+      "english": "This modpack import is missing %lu files (%lu failed / %lu skipped). The game may crash or misbehave.\\n\\n",
+      "current_vietnamese": "This modpack import is missing %lu files (%lu failed / %lu skipped). The game may crash or misbehave.\\n\\n",
+      "translate": true
+    },
+    {
+      "key": "ame189.jl.missing_more",
+      "english": "  ...%lu in total\\n",
+      "current_vietnamese": "  ...%lu in total\\n",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.device",
+      "english": "Device",
+      "current_vietnamese": "Device",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.ext_vm",
+      "english": "Extended Virtual Memory",
+      "current_vietnamese": "Extended Virtual Memory",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.game_version",
+      "english": "Game Version",
+      "current_vietnamese": "Game Version",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.jit_attached",
+      "english": "Enabled (attached at launch)",
+      "current_vietnamese": "Enabled (attached at launch)",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.launcher_version",
+      "english": "Launcher Version",
+      "current_vietnamese": "Launcher Version",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.mem_limit",
+      "english": "Increased Memory Limit",
+      "current_vietnamese": "Increased Memory Limit",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.not_selected",
+      "english": "Not Selected",
+      "current_vietnamese": "Not Selected",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.system",
+      "english": "System",
+      "current_vietnamese": "System",
+      "translate": true
+    },
+    {
+      "key": "ame189.svc.ltw_unsupported",
+      "english": "The LTW renderer does not support MC %@:\\n\\n26.x's cloud rendering pipeline needs texture buffers (samplerBuffer), which LTW's ES 3.0 backend on iOS cannot provide — it always crashes at the title screen.\\n\\nSwitch to Zink or MobileGL in Settings → Video → Renderer and retry. LTW still works for 1.21.x and earlier.",
+      "current_vietnamese": "The LTW renderer does not support MC %@:\\n\\n26.x's cloud rendering pipeline needs texture buffers (samplerBuffer), which LTW's ES 3.0 backend on iOS cannot provide — it always crashes at the title screen.\\n\\nSwitch to Zink or MobileGL in Settings → Video → Renderer and retry. LTW still works for 1.21.x and earlier.",
+      "translate": true
+    },
+    {
+      "key": "ame189.uikit.account_repair_msg",
+      "english": "Account tokens are missing from the keychain (common after changing install methods or restoring a backup).\\n\\nTap \\\"Remove account and sign in again\\\" to remove \\\"%@\\\" and open the sign-in page. Signing in restores skins and multiplayer.",
+      "current_vietnamese": "Account tokens are missing from the keychain (common after changing install methods or restoring a backup).\\n\\nTap \\\"Remove account and sign in again\\\" to remove \\\"%@\\\" and open the sign-in page. Signing in restores skins and multiplayer.",
+      "translate": true
+    },
+    {
+      "key": "ame189.uikit.restart_button",
+      "english": "Restart & Launch",
+      "current_vietnamese": "Restart & Launch",
+      "translate": true
+    },
+    {
+      "key": "ame189.uikit.restart_msg",
+      "english": "The mod installer used this session's Java runtime (only one JVM per process).\\n\\nTap \\\"Restart & Launch\\\" to quit. When you reopen the launcher, \\\"%@\\\" will auto-launch with JIT authorization.",
+      "current_vietnamese": "The mod installer used this session's Java runtime (only one JVM per process).\\n\\nTap \\\"Restart & Launch\\\" to quit. When you reopen the launcher, \\\"%@\\\" will auto-launch with JIT authorization.",
+      "translate": true
+    },
+    {
+      "key": "ame189.uikit.restart_title",
+      "english": "Launcher Restart Required",
+      "current_vietnamese": "Launcher Restart Required",
+      "translate": true
+    },
+    {
+      "key": "ame189.utils.mem_clamped",
+      "english": "Memory %dMB exceeds the device limit; clamped to %dMB",
+      "current_vietnamese": "Memory %dMB exceeds the device limit; clamped to %dMB",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.allow",
+      "english": "Allow",
+      "current_vietnamese": "Allow",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.configure_button",
+      "english": "Set Up",
+      "current_vietnamese": "Set Up",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.confirm_title",
+      "english": "Confirm AI Action",
+      "current_vietnamese": "Confirm AI Action",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.default_model",
+      "english": "Default model",
+      "current_vietnamese": "Default model",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.got_it",
+      "english": "Got It",
+      "current_vietnamese": "Got It",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.mode_ask_desc",
+      "english": "Ask\\\\n\\\\nWrites and network requests show a confirmation prompt before running, so you decide case by case.\\\\nThe recommended balance of safety and convenience.",
+      "current_vietnamese": "Ask\\\\n\\\\nWrites and network requests show a confirmation prompt before running, so you decide case by case.\\\\nThe recommended balance of safety and convenience.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.mode_safe_desc",
+      "english": "Safe\\\\n\\\\nOnly read-only operations are allowed; anything that modifies or deletes files is rejected.\\\\nBest for daily use, with maximum protection for your data.",
+      "current_vietnamese": "Safe\\\\n\\\\nOnly read-only operations are allowed; anything that modifies or deletes files is rejected.\\\\nBest for daily use, with maximum protection for your data.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.mode_unknown",
+      "english": "Unknown mode",
+      "current_vietnamese": "Unknown mode",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.mode_yolo_desc",
+      "english": "YOLO\\\\n\\\\nWrites and network requests run immediately without asking.\\\\nFor when you fully trust the AI — use with caution!",
+      "current_vietnamese": "YOLO\\\\n\\\\nWrites and network requests run immediately without asking.\\\\nFor when you fully trust the AI — use with caution!",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.no_provider",
+      "english": "No AI provider configured",
+      "current_vietnamese": "No AI provider configured",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.no_provider_hint",
+      "english": "Go to Settings → AI Assistant to configure an API provider",
+      "current_vietnamese": "Go to Settings → AI Assistant to configure an API provider",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.no_provider_msg",
+      "english": "Configure an API provider in Settings → AI Assistant.",
+      "current_vietnamese": "Configure an API provider in Settings → AI Assistant.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.no_provider_title",
+      "english": "No AI Provider Configured",
+      "current_vietnamese": "No AI Provider Configured",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.ok",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.op_controlled_write",
+      "english": "Controlled write",
+      "current_vietnamese": "Controlled write",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.op_dangerous_write",
+      "english": "Dangerous write",
+      "current_vietnamese": "Dangerous write",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.op_network",
+      "english": "Network access",
+      "current_vietnamese": "Network access",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.op_readonly",
+      "english": "Read-only operation",
+      "current_vietnamese": "Read-only operation",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.op_unknown",
+      "english": "Unknown operation",
+      "current_vietnamese": "Unknown operation",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.add",
+      "english": "+ Add Provider",
+      "current_vietnamese": "+ Add Provider",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.conn_failed",
+      "english": "Connection Failed",
+      "current_vietnamese": "Connection Failed",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.conn_success",
+      "english": "Connection Successful",
+      "current_vietnamese": "Connection Successful",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.context_window",
+      "english": "Context Window",
+      "current_vietnamese": "Context Window",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.ctx_ph",
+      "english": "Leave empty for the default 8192",
+      "current_vietnamese": "Leave empty for the default 8192",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.delete",
+      "english": "Delete",
+      "current_vietnamese": "Delete",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.edit_title",
+      "english": "Edit Provider",
+      "current_vietnamese": "Edit Provider",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.intro",
+      "english": "Works with any OpenAI-compatible API: OpenAI, DeepSeek, Kimi, GLM, Ollama and more. Just fill in the base URL and model name.",
+      "current_vietnamese": "Works with any OpenAI-compatible API: OpenAI, DeepSeek, Kimi, GLM, Ollama and more. Just fill in the base URL and model name.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.key_saved",
+      "english": "Saved — type again to change",
+      "current_vietnamese": "Saved — type again to change",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.max_tokens",
+      "english": "Max Tokens",
+      "current_vietnamese": "Max Tokens",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.model",
+      "english": "Model",
+      "current_vietnamese": "Model",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.model_ph",
+      "english": "e.g. deepseek-chat",
+      "current_vietnamese": "e.g. deepseek-chat",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.name",
+      "english": "Name",
+      "current_vietnamese": "Name",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.name_ph",
+      "english": "e.g. DeepSeek / OpenAI / Ollama",
+      "current_vietnamese": "e.g. DeepSeek / OpenAI / Ollama",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.need_model",
+      "english": "Please enter a model name",
+      "current_vietnamese": "Please enter a model name",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.need_name",
+      "english": "Please enter a provider name",
+      "current_vietnamese": "Please enter a provider name",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.need_url",
+      "english": "Please enter the base URL",
+      "current_vietnamese": "Please enter the base URL",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.new_title",
+      "english": "New Provider",
+      "current_vietnamese": "New Provider",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.no_model",
+      "english": "No model set",
+      "current_vietnamese": "No model set",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.no_url",
+      "english": "No base URL set",
+      "current_vietnamese": "No base URL set",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.notice",
+      "english": "Notice",
+      "current_vietnamese": "Notice",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.ok",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.save",
+      "english": "Save",
+      "current_vietnamese": "Save",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.section_conn",
+      "english": "Connection",
+      "current_vietnamese": "Connection",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.section_params",
+      "english": "Parameters",
+      "current_vietnamese": "Parameters",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.temp_ph",
+      "english": "Leave empty for the default 4096",
+      "current_vietnamese": "Leave empty for the default 4096",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.temperature",
+      "english": "Temperature",
+      "current_vietnamese": "Temperature",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.test",
+      "english": "Test Connection",
+      "current_vietnamese": "Test Connection",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.test_desc",
+      "english": "Test Connection sends a very short \\\\\\\"ping\\\\\\\" request to this provider to verify it works.",
+      "current_vietnamese": "Test Connection sends a very short \\\\\\\"ping\\\\\\\" request to this provider to verify it works.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.test_failed_title",
+      "english": "Cannot Test",
+      "current_vietnamese": "Cannot Test",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.test_fill_first",
+      "english": "Fill in the base URL and model name first.",
+      "current_vietnamese": "Fill in the base URL and model name first.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.testing",
+      "english": "Testing, please wait…",
+      "current_vietnamese": "Testing, please wait…",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.title",
+      "english": "Provider Settings",
+      "current_vietnamese": "Provider Settings",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.unnamed",
+      "english": "Untitled provider",
+      "current_vietnamese": "Untitled provider",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.placeholder_greeting",
+      "english": "Say hi to your AI assistant",
+      "current_vietnamese": "Say hi to your AI assistant",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.placeholder_sub",
+      "english": "Ask about the launcher or anything Minecraft",
+      "current_vietnamese": "Ask about the launcher or anything Minecraft",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.request_failed",
+      "english": "Request Failed",
+      "current_vietnamese": "Request Failed",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.run_anyway",
+      "english": "Run Anyway",
+      "current_vietnamese": "Run Anyway",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.safety_changed",
+      "english": "Safety mode changed",
+      "current_vietnamese": "Safety mode changed",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.day_ago",
+      "english": "%ld d ago",
+      "current_vietnamese": "%ld d ago",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.delete",
+      "english": "Delete",
+      "current_vietnamese": "Delete",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.empty",
+      "english": "No chats yet",
+      "current_vietnamese": "No chats yet",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.empty_new",
+      "english": "No chats yet — tap + in the top-left to start one",
+      "current_vietnamese": "No chats yet — tap + in the top-left to start one",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.empty_search",
+      "english": "No matching chats",
+      "current_vietnamese": "No matching chats",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.hour_ago",
+      "english": "%ld h ago",
+      "current_vietnamese": "%ld h ago",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.just_now",
+      "english": "Just now",
+      "current_vietnamese": "Just now",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.min_ago",
+      "english": "%ld min ago",
+      "current_vietnamese": "%ld min ago",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.msg_count",
+      "english": "%lu messages · %@",
+      "current_vietnamese": "%lu messages · %@",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.new_chat",
+      "english": "New Chat",
+      "current_vietnamese": "New Chat",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.sl.title",
+      "english": "Chats",
+      "current_vietnamese": "Chats",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.title",
+      "english": "AI Assistant",
+      "current_vietnamese": "AI Assistant",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.unknown_error",
+      "english": "Unknown error",
+      "current_vietnamese": "Unknown error",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.1",
+      "english": "Save",
+      "current_vietnamese": "Save",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.10",
+      "english": "Reset to default",
+      "current_vietnamese": "Reset to default",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.11",
+      "english": "This is injected at the beginning of every conversation to define how the Neko Launcher assistant behaves.",
+      "current_vietnamese": "This is injected at the beginning of every conversation to define how the Neko Launcher assistant behaves.",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.2",
+      "english": "(calling tool…)",
+      "current_vietnamese": "(calling tool…)",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.3",
+      "english": "Tool",
+      "current_vietnamese": "Tool",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.4",
+      "english": "\\\\n\\\\n⚙️ Tool: %@",
+      "current_vietnamese": "\\\\n\\\\n⚙️ Tool: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.5",
+      "english": "✅ %@ succeeded",
+      "current_vietnamese": "✅ %@ succeeded",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.6",
+      "english": "❌ %@ failed",
+      "current_vietnamese": "❌ %@ failed",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.7",
+      "english": "⚙️ Tool: %@",
+      "current_vietnamese": "⚙️ Tool: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.8",
+      "english": "Message Neko Launcher…",
+      "current_vietnamese": "Message Neko Launcher…",
+      "translate": true
+    },
+    {
+      "key": "ame193.ai.9",
+      "english": "System prompt",
+      "current_vietnamese": "System prompt",
+      "translate": true
+    },
+    {
+      "key": "ame193.crash.1",
+      "english": "Delete this instance and re-import the modpack (consider retrying with a different download source) %@",
+      "current_vietnamese": "Delete this instance and re-import the modpack (consider retrying with a different download source) %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.crash.2",
+      "english": "— Double-check: %@",
+      "current_vietnamese": "— Double-check: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.crash.3",
+      "english": "FTB component",
+      "current_vietnamese": "FTB component",
+      "translate": true
+    },
+    {
+      "key": "ame193.crash.4",
+      "english": "Missing classes (the matching mod is not installed or the version differs):\\\\n",
+      "current_vietnamese": "Missing classes (the matching mod is not installed or the version differs):\\\\n",
+      "translate": true
+    },
+    {
+      "key": "ame193.crash.5",
+      "english": "\\\\nInferred missing components: %@",
+      "current_vietnamese": "\\\\nInferred missing components: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.crash.6",
+      "english": "\\\\n\\\\nDependency check overridden: %@",
+      "current_vietnamese": "\\\\n\\\\nDependency check overridden: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.1",
+      "english": "All",
+      "current_vietnamese": "All",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.11",
+      "english": "Install verification failed; the following files are missing or corrupt. Please retry the installation: %@",
+      "current_vietnamese": "Install verification failed; the following files are missing or corrupt. Please retry the installation: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.12",
+      "english": "Show all (%ld older versions)",
+      "current_vietnamese": "Show all (%ld older versions)",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.2",
+      "english": "All versions",
+      "current_vietnamese": "All versions",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.3",
+      "english": "Release",
+      "current_vietnamese": "Release",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.4",
+      "english": "Snapshot",
+      "current_vietnamese": "Snapshot",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.5",
+      "english": "Troubleshooting",
+      "current_vietnamese": "Troubleshooting",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.6",
+      "english": "简体中文",
+      "current_vietnamese": "简体中文",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.7",
+      "english": "Provider config",
+      "current_vietnamese": "Provider config",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.8",
+      "english": "Session list",
+      "current_vietnamese": "Session list",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.9",
+      "english": "Markdown rendering",
+      "current_vietnamese": "Markdown rendering",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.jit_not_handled",
+      "english": "%@ did not handle the launch request (not installed or too old?). Please switch to another JIT enabler in Settings and retry.",
+      "current_vietnamese": "%@ did not handle the launch request (not installed or too old?). Please switch to another JIT enabler in Settings and retry.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.1",
+      "english": "Close",
+      "current_vietnamese": "Close",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.10",
+      "english": "Use Quick Mode (no account needed)",
+      "current_vietnamese": "Use Quick Mode (no account needed)",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.100",
+      "english": "Invalid code",
+      "current_vietnamese": "Invalid code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.101",
+      "english": "Failed to parse the share code. Make sure it is complete and correct",
+      "current_vietnamese": "Failed to parse the share code. Make sure it is complete and correct",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.102",
+      "english": "The Network ID in the share code is invalid",
+      "current_vietnamese": "The Network ID in the share code is invalid",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.103",
+      "english": "Invalid share code",
+      "current_vietnamese": "Invalid share code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.104",
+      "english": "The share code is missing the host IP. Make sure the code is complete",
+      "current_vietnamese": "The share code is missing the host IP. Make sure the code is complete",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.105",
+      "english": "Joining multiplayer",
+      "current_vietnamese": "Joining multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.106",
+      "english": "Connecting to the host's ZeroTier network, please wait…",
+      "current_vietnamese": "Connecting to the host's ZeroTier network, please wait…",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.107",
+      "english": "Could not connect to the host's network. Check that the share code is correct and the network is reachable.",
+      "current_vietnamese": "Could not connect to the host's network. Check that the share code is correct and the network is reachable.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.108",
+      "english": "Unknown",
+      "current_vietnamese": "Unknown",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.109",
+      "english": "Failed to start the port forwarder, cannot connect to the host. Try disconnecting and reconnecting.",
+      "current_vietnamese": "Failed to start the port forwarder, cannot connect to the host. Try disconnecting and reconnecting.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.11",
+      "english": "The ZeroTier core is not loaded, so Quick Mode is unavailable.",
+      "current_vietnamese": "The ZeroTier core is not loaded, so Quick Mode is unavailable.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.110",
+      "english": "Connected to the host's network",
+      "current_vietnamese": "Connected to the host's network",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.111",
+      "english": "In Minecraft's multiplayer screen, click “Add Server” and paste the address below to join",
+      "current_vietnamese": "In Minecraft's multiplayer screen, click “Add Server” and paste the address below to join",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.112",
+      "english": "The server address has been copied to the clipboard — just paste it",
+      "current_vietnamese": "The server address has been copied to the clipboard — just paste it",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.113",
+      "english": "The address has been saved to the current profile; the next time you start the game it will connect automatically",
+      "current_vietnamese": "The address has been saved to the current profile; the next time you start the game it will connect automatically",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.114",
+      "english": "Joined multiplayer",
+      "current_vietnamese": "Joined multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.115",
+      "english": "Not connected",
+      "current_vietnamese": "Not connected",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.116",
+      "english": "Connecting",
+      "current_vietnamese": "Connecting",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.117",
+      "english": "Connected",
+      "current_vietnamese": "Connected",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.118",
+      "english": "Disconnect",
+      "current_vietnamese": "Disconnect",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.119",
+      "english": "Connect",
+      "current_vietnamese": "Connect",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.12",
+      "english": "Generation failed",
+      "current_vietnamese": "Generation failed",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.120",
+      "english": "Choose a role",
+      "current_vietnamese": "Choose a role",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.121",
+      "english": "Multiplayer status",
+      "current_vietnamese": "Multiplayer status",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.122",
+      "english": "Multiplayer settings",
+      "current_vietnamese": "Multiplayer settings",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.123",
+      "english": "My room",
+      "current_vietnamese": "My room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.124",
+      "english": "Direct connect",
+      "current_vietnamese": "Direct connect",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.125",
+      "english": "The host must open the game to LAN; guests join by entering the share code",
+      "current_vietnamese": "The host must open the game to LAN; guests join by entering the share code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.126",
+      "english": "Show current multiplayer network status",
+      "current_vietnamese": "Show current multiplayer network status",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.127",
+      "english": "After enabling multiplayer you can set a Network ID, which hosts use automatically when opening a room",
+      "current_vietnamese": "After enabling multiplayer you can set a Network ID, which hosts use automatically when opening a room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.128",
+      "english": "Enter the server IP and port; it will be saved to the current profile and auto-joined after the game starts",
+      "current_vietnamese": "Enter the server IP and port; it will be saved to the current profile and auto-joined after the game starts",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.129",
+      "english": "Enable Multiplayer",
+      "current_vietnamese": "Enable Multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.13",
+      "english": "Failed to generate a quick-mode Network ID. Please use Standard Mode instead",
+      "current_vietnamese": "Failed to generate a quick-mode Network ID. Please use Standard Mode instead",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.130",
+      "english": "Node online",
+      "current_vietnamese": "Node online",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.131",
+      "english": "Starting node…",
+      "current_vietnamese": "Starting node…",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.132",
+      "english": "Node not started",
+      "current_vietnamese": "Node not started",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.133",
+      "english": "Preset Network ID",
+      "current_vietnamese": "Preset Network ID",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.134",
+      "english": "Not set",
+      "current_vietnamese": "Not set",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.135",
+      "english": "ZeroTier network creation tutorial",
+      "current_vietnamese": "ZeroTier network creation tutorial",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.136",
+      "english": "Don't know how to create a network? Tap here",
+      "current_vietnamese": "Don't know how to create a network? Tap here",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.137",
+      "english": "No rooms yet (rooms are kept for this session only)",
+      "current_vietnamese": "No rooms yet (rooms are kept for this session only)",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.138",
+      "english": "Server IP",
+      "current_vietnamese": "Server IP",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.139",
+      "english": "Join game",
+      "current_vietnamese": "Join game",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.14",
+      "english": "Quick mode enabled",
+      "current_vietnamese": "Quick mode enabled",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.140",
+      "english": "Be the Host",
+      "current_vietnamese": "Be the Host",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.141",
+      "english": "Create a multiplayer room, open to LAN and generate a share code",
+      "current_vietnamese": "Create a multiplayer room, open to LAN and generate a share code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.142",
+      "english": "Be the Guest",
+      "current_vietnamese": "Be the Guest",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.143",
+      "english": "Enter the share code to join the host's network",
+      "current_vietnamese": "Enter the share code to join the host's network",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.144",
+      "english": "Host mode",
+      "current_vietnamese": "Host mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.145",
+      "english": "Guest mode",
+      "current_vietnamese": "Guest mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.146",
+      "english": "Not started",
+      "current_vietnamese": "Not started",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.147",
+      "english": "Local IP",
+      "current_vietnamese": "Local IP",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.148",
+      "english": "Share code",
+      "current_vietnamese": "Share code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.149",
+      "english": "No rooms yet",
+      "current_vietnamese": "No rooms yet",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.15",
+      "english": "A Network ID was generated automatically, so you can play without registering an account. Note: quick mode is less stable than standard mode, and the IP may change.",
+      "current_vietnamese": "A Network ID was generated automatically, so you can play without registering an account. Note: quick mode is less stable than standard mode, and the IP may change.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.150",
+      "english": "First set the Network ID in Section 0, then choose host or guest mode in the in-game screen",
+      "current_vietnamese": "First set the Network ID in Section 0, then choose host or guest mode in the in-game screen",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.151",
+      "english": "Connection stage",
+      "current_vietnamese": "Connection stage",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.152",
+      "english": "Room code",
+      "current_vietnamese": "Room code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.153",
+      "english": "host",
+      "current_vietnamese": "host",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.154",
+      "english": "this device",
+      "current_vietnamese": "this device",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.155",
+      "english": "Players",
+      "current_vietnamese": "Players",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.156",
+      "english": "Game port",
+      "current_vietnamese": "Game port",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.16",
+      "english": "Invalid format",
+      "current_vietnamese": "Invalid format",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.17",
+      "english": "The Network ID should be a 16-character hexadecimal string",
+      "current_vietnamese": "The Network ID should be a 16-character hexadecimal string",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.18",
+      "english": "Standard Mode",
+      "current_vietnamese": "Standard Mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.19",
+      "english": "Stable",
+      "current_vietnamese": "Stable",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.2",
+      "english": "Multiplayer core unavailable",
+      "current_vietnamese": "Multiplayer core unavailable",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.20",
+      "english": "Register an account at central.zerotier.com and create an organization to get a fixed Network ID. Stable IPs, member authorization, and a separate network per person.",
+      "current_vietnamese": "Register an account at central.zerotier.com and create an organization to get a fixed Network ID. Stable IPs, member authorization, and a separate network per person.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.21",
+      "english": "Quick Mode",
+      "current_vietnamese": "Quick Mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.22",
+      "english": "Unstable",
+      "current_vietnamese": "Unstable",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.23",
+      "english": "Uses an ad-hoc network to generate a Network ID automatically, no account needed. However, it only provides an IPv6 address, the public network is less secure, and the IP may change.",
+      "current_vietnamese": "Uses an ad-hoc network to generate a Network ID automatically, no account needed. However, it only provides an IPv6 address, the public network is less secure, and the IP may change.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.24",
+      "english": "Register a ZeroTier account",
+      "current_vietnamese": "Register a ZeroTier account",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.25",
+      "english": "Visit central.zerotier.com (the new Central), register and sign in (free; Google/GitHub/Microsoft sign-in supported)",
+      "current_vietnamese": "Visit central.zerotier.com (the new Central), register and sign in (free; Google/GitHub/Microsoft sign-in supported)",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.26",
+      "english": "Create organization",
+      "current_vietnamese": "Create organization",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.27",
+      "english": "After signing in, enter an organization name and click “Create Organization”. The free plan includes one Network Group and one Network",
+      "current_vietnamese": "After signing in, enter an organization name and click “Create Organization”. The free plan includes one Network Group and one Network",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.28",
+      "english": "Get Network ID",
+      "current_vietnamese": "Get Network ID",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.29",
+      "english": "Expand “Networks” in the left sidebar, click the default network (e.g. my-first-network), and copy the 16-character Network ID at the top",
+      "current_vietnamese": "Expand “Networks” in the left sidebar, click the default network (e.g. my-first-network), and copy the 16-character Network ID at the top",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.3",
+      "english": "The ZeroTier core is not loaded, so multiplayer cannot be enabled. Please use a build that contains the real zt.framework.",
+      "current_vietnamese": "The ZeroTier core is not loaded, so multiplayer cannot be enabled. Please use a build that contains the real zt.framework.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.30",
+      "english": "Set network access control",
+      "current_vietnamese": "Set network access control",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.31",
+      "english": "Private (recommended): members must be authorized manually, which is safer; Public: anyone can join directly",
+      "current_vietnamese": "Private (recommended): members must be authorized manually, which is safer; Public: anyone can join directly",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.32",
+      "english": "Fill it in the launcher",
+      "current_vietnamese": "Fill it in the launcher",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.33",
+      "english": "Come back to this page, tap the “Preset Network ID” row, then paste and save",
+      "current_vietnamese": "Come back to this page, tap the “Preset Network ID” row, then paste and save",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.34",
+      "english": "Authorize guest devices",
+      "current_vietnamese": "Authorize guest devices",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.35",
+      "english": "After a guest joins, open the “Member Devices” tab, tap the three-dot menu and choose “Authorize” (required in Private mode; skip in Public mode)",
+      "current_vietnamese": "After a guest joins, open the “Member Devices” tab, tap the three-dot menu and choose “Authorize” (required in Private mode; skip in Public mode)",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.36",
+      "english": "Start multiplayer",
+      "current_vietnamese": "Start multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.37",
+      "english": "After starting the game, open the multiplayer screen from the floating ball and choose “Be the Host” to open a room",
+      "current_vietnamese": "After starting the game, open the multiplayer screen from the floating ball and choose “Be the Host” to open a room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.38",
+      "english": "Tap “Preset Network ID”",
+      "current_vietnamese": "Tap “Preset Network ID”",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.39",
+      "english": "On this page, tap the “Preset Network ID” row",
+      "current_vietnamese": "On this page, tap the “Preset Network ID” row",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.4",
+      "english": "Online service failed to start",
+      "current_vietnamese": "Online service failed to start",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.40",
+      "english": "Choose Quick Mode",
+      "current_vietnamese": "Choose Quick Mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.41",
+      "english": "Tap “Use Quick Mode (no account needed)” and a Network ID will be generated automatically",
+      "current_vietnamese": "Tap “Use Quick Mode (no account needed)” and a Network ID will be generated automatically",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.42",
+      "english": "ZeroTier offers two multiplayer modes. Choose according to your needs:",
+      "current_vietnamese": "ZeroTier offers two multiplayer modes. Choose according to your needs:",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.43",
+      "english": "Note: host and guests must use the same Network ID. In Standard Mode, authorize members in the dashboard (Private) or set the network to Public. In Quick Mode everyone shares the same public network.",
+      "current_vietnamese": "Note: host and guests must use the same Network ID. In Standard Mode, authorize members in the dashboard (Private) or set the network to Public. In Quick Mode everyone shares the same public network.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.44",
+      "english": "ZeroTier multiplayer tutorial",
+      "current_vietnamese": "ZeroTier multiplayer tutorial",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.45",
+      "english": "Open central.zerotier.com (Standard Mode)",
+      "current_vietnamese": "Open central.zerotier.com (Standard Mode)",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.46",
+      "english": "Use Quick Mode",
+      "current_vietnamese": "Use Quick Mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.47",
+      "english": "Got it",
+      "current_vietnamese": "Got it",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.48",
+      "english": "Connection failed",
+      "current_vietnamese": "Connection failed",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.49",
+      "english": "Could not connect to the room. Check that the Network ID is correct and the network is reachable.",
+      "current_vietnamese": "Could not connect to the room. Check that the Network ID is correct and the network is reachable.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.5",
+      "english": "Failed to start the ZeroTier node. Please try again.",
+      "current_vietnamese": "Failed to start the ZeroTier node. Please try again.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.50",
+      "english": "Unnamed room",
+      "current_vietnamese": "Unnamed room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.51",
+      "english": "Disconnect",
+      "current_vietnamese": "Disconnect",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.52",
+      "english": "Join room",
+      "current_vietnamese": "Join room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.53",
+      "english": "Share room",
+      "current_vietnamese": "Share room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.54",
+      "english": "Delete room",
+      "current_vietnamese": "Delete room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.55",
+      "english": "Confirm deletion",
+      "current_vietnamese": "Confirm deletion",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.56",
+      "english": "Are you sure you want to delete the room",
+      "current_vietnamese": "Are you sure you want to delete the room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.57",
+      "english": "This cannot be undone.",
+      "current_vietnamese": "This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.58",
+      "english": "Notice",
+      "current_vietnamese": "Notice",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.59",
+      "english": "Enter the server IP address",
+      "current_vietnamese": "Enter the server IP address",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.6",
+      "english": "The ZeroTier core is not loaded, so the Network ID cannot be set.",
+      "current_vietnamese": "The ZeroTier core is not loaded, so the Network ID cannot be set.",
+      "translate": true
+    }
+  ]
+}

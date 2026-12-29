@@ -1,0 +1,246 @@
+{
+  "part": 10,
+  "batch": 1,
+  "rows": [
+    {
+      "key": "i18n_str_1313",
+      "english": "Current stage: %1$@",
+      "current_vietnamese": "Current stage: %1$@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1314",
+      "english": "Collapse Details",
+      "current_vietnamese": "Collapse Details",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1315",
+      "english": "Retry (%1$ld/%2$ld)",
+      "current_vietnamese": "Retry (%1$ld/%2$ld)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1316",
+      "english": "Link List",
+      "current_vietnamese": "Link List",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1317",
+      "english": "Parsing JSON",
+      "current_vietnamese": "Parsing JSON",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1318",
+      "english": "Unable to fetch the NeoForge version list. Please check your network connection.",
+      "current_vietnamese": "Unable to fetch the NeoForge version list. Please check your network connection.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1319",
+      "english": "Unable to fetch the Forge version list. Please check your network connection or switch download source.",
+      "current_vietnamese": "Unable to fetch the Forge version list. Please check your network connection or switch download source.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_132",
+      "english": "Retries exhausted",
+      "current_vietnamese": "Retries exhausted",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1320",
+      "english": "Parsing JSON and detecting format",
+      "current_vietnamese": "Parsing JSON and detecting format",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1321",
+      "english": "Parsing installation configuration",
+      "current_vietnamese": "Parsing installation configuration",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1322",
+      "english": "Preparing vanilla client files",
+      "current_vietnamese": "Preparing vanilla client files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1323",
+      "english": "Preparing mapping files",
+      "current_vietnamese": "Preparing mapping files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1324",
+      "english": "Building installation tasks",
+      "current_vietnamese": "Building installation tasks",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1325",
+      "english": "Installation artifacts ready",
+      "current_vietnamese": "Installation artifacts ready",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1326",
+      "english": "Installation task complete",
+      "current_vietnamese": "Installation task complete",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1327",
+      "english": "Downloading mapping files",
+      "current_vietnamese": "Downloading mapping files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1328",
+      "english": "Checking vanilla client",
+      "current_vietnamese": "Checking vanilla client",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_133",
+      "english": "Remove",
+      "current_vietnamese": "Remove",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_134",
+      "english": "Calculating...",
+      "current_vietnamese": "Calculating...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_135",
+      "english": "No download tasks",
+      "current_vietnamese": "No download tasks",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_136",
+      "english": "Download Center",
+      "current_vietnamese": "Download Center",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_138",
+      "english": "Downloading",
+      "current_vietnamese": "Downloading",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_139",
+      "english": "No download tasks under the current filter",
+      "current_vietnamese": "No download tasks under the current filter",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_14",
+      "english": "Supports any Yggdrasil-compatible authlib-injector server",
+      "current_vietnamese": "Supports any Yggdrasil-compatible authlib-injector server",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_140",
+      "english": "Switch Download Source",
+      "current_vietnamese": "Switch Download Source",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_141",
+      "english": "Close",
+      "current_vietnamese": "Close",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_142",
+      "english": "Current source: %@",
+      "current_vietnamese": "Current source: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_143",
+      "english": "Failed to switch",
+      "current_vietnamese": "Failed to switch",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_144",
+      "english": "This source does not support resumable downloads. After confirming, the download will restart from the beginning.",
+      "current_vietnamese": "This source does not support resumable downloads. After confirming, the download will restart from the beginning.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_145",
+      "english": "Confirm",
+      "current_vietnamese": "Confirm",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_146",
+      "english": "%@ Download  •  %@",
+      "current_vietnamese": "%@ Download  •  %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_15",
+      "english": "Local Account",
+      "current_vietnamese": "Local Account",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_154",
+      "english": "Alpha",
+      "current_vietnamese": "Alpha",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_155",
+      "english": "Search versions...",
+      "current_vietnamese": "Search versions...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_156",
+      "english": "Import",
+      "current_vietnamese": "Import",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_157",
+      "english": "Download Source",
+      "current_vietnamese": "Download Source",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_16",
+      "english": "Offline mode. Just enter a username (cannot join premium servers)",
+      "current_vietnamese": "Offline mode. Just enter a username (cannot join premium servers)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_160",
+      "english": "Mod Loader",
+      "current_vietnamese": "Mod Loader",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_161",
+      "english": "Sort By",
+      "current_vietnamese": "Sort By",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_162",
+      "english": "Relevance",
+      "current_vietnamese": "Relevance",
+      "translate": true
+    }
+  ]
+}

@@ -2047,25 +2047,9 @@ didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls {
     });
 }
 
-// bundle 内全部语言码（ame202_availableLanguageCodes 同口径：xx.lproj 枚举，
-// Base.lproj 除外，dispatch_once 缓存）
+// Neko Launcher 仅公开维护的两种完整界面语言。
 + (NSArray<NSString *> *)ame_availableLanguageCodes {
-    static NSArray *codes = nil;
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-        NSMutableArray *list = [NSMutableArray array];
-        for (NSString *path in [NSBundle.mainBundle pathsForResourcesOfType:@"lproj"
-                                                                inDirectory:nil]) {
-            NSString *name = path.lastPathComponent;
-            if ([name hasSuffix:@".lproj"] && name.length > 6 &&
-                ![name isEqualToString:@"Base.lproj"]) {
-                [list addObject:[name substringToIndex:name.length - 6]];
-            }
-        }
-        [list sortUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
-        codes = [list copy];
-    });
-    return codes;
+    return @[@"en", @"vi"];
 }
 
 // 语言码 → 原生显示名（★Task449 根修：旧 16 条手写映射只覆盖一小撮语言，
@@ -2317,21 +2301,20 @@ didFinishPicking:(NSArray<PHPickerResult *> *)results {
     };
     self.ame429_paletteRow = ame429_paletteRow;
 
-    // 应用语言（general.app_language；system + 全部内置语言，写后广播重载）
-    // ★Task449：显示名走 NSLocale 全量 + 撞名去重（旧 16 条映射外语言裸码上屏根修）
+    // 应用语言（仅 English / Tiếng Việt；写后广播重载）
     NSArray<NSString *> *builtinCodes = [ZL2LauncherSettingsPage ame_availableLanguageCodes];
-    NSArray<NSString *> *langCodes =
-        [@[@"system"] arrayByAddingObjectsFromArray:builtinCodes];
-    NSMutableArray<NSString *> *langNames =
-        [NSMutableArray arrayWithObject:localize(@"i18n_str_382", nil)];
-    [langNames addObjectsFromArray:
-        [ZL2LauncherSettingsPage ame_languageDisplayNamesForCodes:builtinCodes]];
+    NSArray<NSString *> *langCodes = builtinCodes;
+    NSArray<NSString *> *langNames = @[@"English", @"Tiếng Việt"];
     ZL2SettingRowList *languageRow =
         [[ZL2SettingRowList alloc] initWithTitle:@"" subtitle:nil
                                  options:langNames optionKeys:langCodes];
     languageRow.title = localize(@"i18n_str_2068", nil);
     languageRow.subtitle = localize(@"ame369.setpg.language.subtitle", @"切换后界面立即重载（未翻译语言回退并标记）");
-    NSString *language = ame_pages_stringOr(getPrefObject(@"general.app_language"), @"system");
+    NSString *language = ame_pages_stringOr(getPrefObject(@"general.app_language"), @"en");
+    if (![langCodes containsObject:language]) {
+        NSArray<NSString *> *preferred = NSLocale.preferredLanguages;
+        language = (preferred.count && [preferred.firstObject hasPrefix:@"vi"]) ? @"vi" : @"en";
+    }
     [languageRow ame_reloadSelectedIndex:(NSInteger)[langCodes indexOfObject:language]];
     languageRow.onSelect = ^(NSInteger index) {
         if (index < 0 || (NSUInteger)index >= langCodes.count) return;
@@ -3036,10 +3019,12 @@ didFinishPicking:(NSArray<PHPickerResult *> *)results {
     [self.themeRow ame_reloadSelectedIndex:
         (NSInteger)[@[@"auto", @"light", @"dark"] indexOfObject:theme]];
     // 语言
-    NSArray<NSString *> *langCodes =
-        [@[@"system"] arrayByAddingObjectsFromArray:
-            [ZL2LauncherSettingsPage ame_availableLanguageCodes]];
-    NSString *language = ame_pages_stringOr(getPrefObject(@"general.app_language"), @"system");
+    NSArray<NSString *> *langCodes = [ZL2LauncherSettingsPage ame_availableLanguageCodes];
+    NSString *language = ame_pages_stringOr(getPrefObject(@"general.app_language"), @"en");
+    if (![langCodes containsObject:language]) {
+        NSArray<NSString *> *preferred = NSLocale.preferredLanguages;
+        language = (preferred.count && [preferred.firstObject hasPrefix:@"vi"]) ? @"vi" : @"en";
+    }
     [self.languageRow ame_reloadSelectedIndex:(NSInteger)[langCodes indexOfObject:language]];
     // 效果与两滑条
     BackgroundManager *bg = [BackgroundManager sharedManager];

@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ai.asset.loader_done_api_failed_fmt",
+      "english": "%@ %@ has been installed (MC %@) and the instance has been created and selected; however, the automatic Fabric API installation failed: %@. Ask me to reinstall it or handle it manually.",
+      "current_vietnamese": "%@ %@ has been installed (MC %@) and the instance has been created and selected; however, the automatic Fabric API installation failed: %@. Ask me to reinstall it or handle it manually.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.loader_done_fabricapi_fmt",
+      "english": "%@ %@ has been installed (MC %@); Fabric API was installed automatically and the instance has been created and selected.",
+      "current_vietnamese": "%@ %@ has been installed (MC %@); Fabric API was installed automatically and the instance has been created and selected.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.manifest_failed_fmt",
+      "english": "Failed to fetch the version manifest (both BMCLAPI and the official source are unavailable): %@",
+      "current_vietnamese": "Failed to fetch the version manifest (both BMCLAPI and the official source are unavailable): %@",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.mcim_source_name",
+      "english": "Modrinth (MCIM mirror)",
+      "current_vietnamese": "Modrinth (MCIM mirror)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.missing_mc_version",
+      "english": "Missing required parameter mcVersion",
+      "current_vietnamese": "Missing required parameter mcVersion",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.missing_query",
+      "english": "Missing required parameter query (search keywords)",
+      "current_vietnamese": "Missing required parameter query (search keywords)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.missing_slug",
+      "english": "Missing required parameter slugOrId",
+      "current_vietnamese": "Missing required parameter slugOrId",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.missing_version",
+      "english": "Missing version id",
+      "current_vietnamese": "Missing version id",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.missing_version_id",
+      "english": "Missing required parameter versionId",
+      "current_vietnamese": "Missing required parameter versionId",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.network_request_failed",
+      "english": "Network request failed",
+      "current_vietnamese": "Network request failed",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.no_files",
+      "english": "The selected version has no available files",
+      "current_vietnamese": "The selected version has no available files",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.no_loader_versions_fmt",
+      "english": "MC %@ has no available %@ loader versions yet",
+      "current_vietnamese": "MC %@ has no available %@ loader versions yet",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.no_results",
+      "english": "No matching projects found",
+      "current_vietnamese": "No matching projects found",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.no_version_for_mc_fmt",
+      "english": "No version compatible with MC %@ was found; retry with versionId specifying a version",
+      "current_vietnamese": "No version compatible with MC %@ was found; retry with versionId specifying a version",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.no_versions",
+      "english": "This project has no available versions",
+      "current_vietnamese": "This project has no available versions",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.not_found_404",
+      "english": "Resource not found (404)",
+      "current_vietnamese": "Resource not found (404)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.note_iris_zink",
+      "english": " Reminder: to run Iris shader packs, it is recommended to switch the renderer to Zink (this can be changed via set_setting).",
+      "current_vietnamese": " Reminder: to run Iris shader packs, it is recommended to switch the renderer to Zink (this can be changed via set_setting).",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.note_join_fmt",
+      "english": ". %@",
+      "current_vietnamese": ". %@",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.note_missing_deps",
+      "english": ". Note: the required (prerequisite) mods for this resource may not be installed yet. It is recommended to launch Minecraft first to test; if it crashes, ask me to read the logs (read_logs) — they will show which prerequisites are missing, and I can install them for you.",
+      "current_vietnamese": ". Note: the required (prerequisite) mods for this resource may not be installed yet. It is recommended to launch Minecraft first to test; if it crashes, ask me to read the logs (read_logs) — they will show which prerequisites are missing, and I can install them for you.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.podium_both_failed",
+      "english": "Neither Podium nor Podium Port could be installed (Modrinth has no compatible version)",
+      "current_vietnamese": "Neither Podium nor Podium Port could be installed (Modrinth has no compatible version)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.podium_failed_note",
+      "english": "Note: Sodium needs Podium or Podium Port (to hide launcher detection, otherwise the game force-crashes); the automatic companion installation failed — ask me to retry or install it manually",
+      "current_vietnamese": "Note: Sodium needs Podium or Podium Port (to hide launcher detection, otherwise the game force-crashes); the automatic companion installation failed — ask me to retry or install it manually",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.podium_installed_fmt",
+      "english": "Automatically installed %@ alongside (it hides Sodium's launcher detection; without it the game force-crashes)",
+      "current_vietnamese": "Automatically installed %@ alongside (it hides Sodium's launcher detection; without it the game force-crashes)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.preinstall_vanilla_failed_fmt",
+      "english": "Failed to pre-install MC %@ vanilla: %@ (cannot continue installing %@)",
+      "current_vietnamese": "Failed to pre-install MC %@ vanilla: %@ (cannot continue installing %@)",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.profile_missing_id",
+      "english": "The profile JSON is missing the version id",
+      "current_vietnamese": "The profile JSON is missing the version id",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.quilt_done_fmt",
+      "english": "Quilt %@ has been installed (MC %@); the instance has been created and selected.",
+      "current_vietnamese": "Quilt %@ has been installed (MC %@); the instance has been created and selected.",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.register_task_failed",
+      "english": "Failed to register the loader installation task",
+      "current_vietnamese": "Failed to register the loader installation task",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.unknown_reason",
+      "english": "unknown reason",
+      "current_vietnamese": "unknown reason",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.version_missing_in_manifest_fmt",
+      "english": "Version %@ not found in the version manifest",
+      "current_vietnamese": "Version %@ not found in the version manifest",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.version_not_found_fmt",
+      "english": "Version %@ not found",
+      "current_vietnamese": "Version %@ not found",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.version_not_in_manifest",
+      "english": "The version was not found in the version manifest",
+      "current_vietnamese": "The version was not found in the version manifest",
+      "translate": true
+    },
+    {
+      "key": "ai.asset.write_version_json_failed",
+      "english": "Failed to write the version JSON",
+      "current_vietnamese": "Failed to write the version JSON",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl.explanation",
+      "english": "It's like a driver holding a class-B license trying to drive a heavy truck — the license class doesn't match. The game tried to initialize the display through the graphics interface (OpenGL/GLFW/GLX), but the current renderer's support is incomplete or the driver is incompatible.",
+      "current_vietnamese": "It's like a driver holding a class-B license trying to drive a heavy truck — the license class doesn't match. The game tried to initialize the display through the graphics interface (OpenGL/GLFW/GLX), but the current renderer's support is incomplete or the driver is incompatible.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl.sugg1",
+      "english": "Switch to another renderer in the launcher settings (e.g. MobileGL / GL4ES / Auto).",
+      "current_vietnamese": "Switch to another renderer in the launcher settings (e.g. MobileGL / GL4ES / Auto).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl.sugg2",
+      "english": "Update the launcher or the game to a newer version, or lower the OpenGL version requirement.",
+      "current_vietnamese": "Update the launcher or the game to a newer version, or lower the OpenGL version requirement.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl.sugg3",
+      "english": "Reset/restore the default renderer configuration in the settings and try again.",
+      "current_vietnamese": "Reset/restore the default renderer configuration in the settings and try again.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl262.explanation",
+      "english": "Minecraft 26.2 triggered an OpenGL syntax error in the iOS rendering layer — a compatibility issue between the current renderer and this version.",
+      "current_vietnamese": "Minecraft 26.2 triggered an OpenGL syntax error in the iOS rendering layer — a compatibility issue between the current renderer and this version.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl262.sugg1",
+      "english": "Switch this instance's renderer to MoltenVK (set_setting: key=video.renderer, value=MoltenVK).",
+      "current_vietnamese": "Switch this instance's renderer to MoltenVK (set_setting: key=video.renderer, value=MoltenVK).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.gl262.sugg2",
+      "english": "After switching the renderer, restart the game to verify.",
+      "current_vietnamese": "After switching the renderer, restart the game to verify.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.javaver.explanation",
+      "english": "It's like speaking Mandarin to someone who only speaks a dialect — you're talking past each other. The Java version required by this game version doesn't match the Java the launcher currently provides, so it cannot start.",
+      "current_vietnamese": "It's like speaking Mandarin to someone who only speaks a dialect — you're talking past each other. The Java version required by this game version doesn't match the Java the launcher currently provides, so it cannot start.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.javaver.sugg1",
+      "english": "In the launcher's version manager, confirm the Java version required by this game version and install the matching Java (8/17/21, etc.).",
+      "current_vietnamese": "In the launcher's version manager, confirm the Java version required by this game version and install the matching Java (8/17/21, etc.).",
+      "translate": true
+    }
+  ]
+}

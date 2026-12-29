@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ame192.ai.confirm_title",
+      "english": "Confirm AI Action",
+      "current_vietnamese": "Confirm AI Action",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.default_model",
+      "english": "Default model",
+      "current_vietnamese": "Default model",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.got_it",
+      "english": "Got It",
+      "current_vietnamese": "Got It",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.mode_ask_desc",
+      "english": "Ask\\\\n\\\\nWrites and network requests show a confirmation prompt before running, so you decide case by case.\\\\nThe recommended balance of safety and convenience.",
+      "current_vietnamese": "Ask\\\\n\\\\nWrites and network requests show a confirmation prompt before running, so you decide case by case.\\\\nThe recommended balance of safety and convenience.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.mode_safe_desc",
+      "english": "Safe\\\\n\\\\nOnly read-only operations are allowed; anything that modifies or deletes files is rejected.\\\\nBest for daily use, with maximum protection for your data.",
+      "current_vietnamese": "Safe\\\\n\\\\nOnly read-only operations are allowed; anything that modifies or deletes files is rejected.\\\\nBest for daily use, with maximum protection for your data.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.mode_unknown",
+      "english": "Unknown mode",
+      "current_vietnamese": "Unknown mode",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.mode_yolo_desc",
+      "english": "YOLO\\\\n\\\\nWrites and network requests run immediately without asking.\\\\nFor when you fully trust the AI — use with caution!",
+      "current_vietnamese": "YOLO\\\\n\\\\nWrites and network requests run immediately without asking.\\\\nFor when you fully trust the AI — use with caution!",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.no_provider",
+      "english": "No AI provider configured",
+      "current_vietnamese": "No AI provider configured",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.no_provider_hint",
+      "english": "Go to Settings → AI Assistant to configure an API provider",
+      "current_vietnamese": "Go to Settings → AI Assistant to configure an API provider",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.no_provider_msg",
+      "english": "Configure an API provider in Settings → AI Assistant.",
+      "current_vietnamese": "Configure an API provider in Settings → AI Assistant.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.no_provider_title",
+      "english": "No AI Provider Configured",
+      "current_vietnamese": "No AI Provider Configured",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.ok",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.op_controlled_write",
+      "english": "Controlled write",
+      "current_vietnamese": "Controlled write",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.op_dangerous_write",
+      "english": "Dangerous write",
+      "current_vietnamese": "Dangerous write",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.op_network",
+      "english": "Network access",
+      "current_vietnamese": "Network access",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.op_readonly",
+      "english": "Read-only operation",
+      "current_vietnamese": "Read-only operation",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.op_unknown",
+      "english": "Unknown operation",
+      "current_vietnamese": "Unknown operation",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.add",
+      "english": "+ Add Provider",
+      "current_vietnamese": "+ Add Provider",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.conn_failed",
+      "english": "Connection Failed",
+      "current_vietnamese": "Connection Failed",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.conn_success",
+      "english": "Connection Successful",
+      "current_vietnamese": "Connection Successful",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.context_window",
+      "english": "Context Window",
+      "current_vietnamese": "Context Window",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.ctx_ph",
+      "english": "Leave empty for the default 8192",
+      "current_vietnamese": "Leave empty for the default 8192",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.delete",
+      "english": "Delete",
+      "current_vietnamese": "Delete",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.edit_title",
+      "english": "Edit Provider",
+      "current_vietnamese": "Edit Provider",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.intro",
+      "english": "Works with any OpenAI-compatible API: OpenAI, DeepSeek, Kimi, GLM, Ollama and more. Just fill in the base URL and model name.",
+      "current_vietnamese": "Works with any OpenAI-compatible API: OpenAI, DeepSeek, Kimi, GLM, Ollama and more. Just fill in the base URL and model name.",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.key_saved",
+      "english": "Saved — type again to change",
+      "current_vietnamese": "Saved — type again to change",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.max_tokens",
+      "english": "Max Tokens",
+      "current_vietnamese": "Max Tokens",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.model",
+      "english": "Model",
+      "current_vietnamese": "Model",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.model_ph",
+      "english": "e.g. deepseek-chat",
+      "current_vietnamese": "e.g. deepseek-chat",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.name",
+      "english": "Name",
+      "current_vietnamese": "Name",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.name_ph",
+      "english": "e.g. DeepSeek / OpenAI / Ollama",
+      "current_vietnamese": "e.g. DeepSeek / OpenAI / Ollama",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.need_model",
+      "english": "Please enter a model name",
+      "current_vietnamese": "Please enter a model name",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.need_name",
+      "english": "Please enter a provider name",
+      "current_vietnamese": "Please enter a provider name",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.need_url",
+      "english": "Please enter the base URL",
+      "current_vietnamese": "Please enter the base URL",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.new_title",
+      "english": "New Provider",
+      "current_vietnamese": "New Provider",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.no_model",
+      "english": "No model set",
+      "current_vietnamese": "No model set",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.no_url",
+      "english": "No base URL set",
+      "current_vietnamese": "No base URL set",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.notice",
+      "english": "Notice",
+      "current_vietnamese": "Notice",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.ok",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.pc.save",
+      "english": "Save",
+      "current_vietnamese": "Save",
+      "translate": true
+    }
+  ]
+}

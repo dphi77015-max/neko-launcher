@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame449.filexlate.kind_contents",
+      "english": "Contents directory (HMCL/PCL isolated dir or pure content)",
+      "current_vietnamese": "Contents directory (HMCL/PCL isolated dir or pure content)",
+      "translate": true
+    },
+    {
+      "key": "ame449.filexlate.kind_desktop_mc",
+      "english": "Desktop launcher directory (.minecraft)",
+      "current_vietnamese": "Desktop launcher directory (.minecraft)",
+      "translate": true
+    },
+    {
+      "key": "ame449.filexlate.kind_fmt",
+      "english": "Detected type: %@",
+      "current_vietnamese": "Detected type: %@",
+      "translate": true
+    },
+    {
+      "key": "ame449.filexlate.kind_mc_root",
+      "english": ".minecraft full root",
+      "current_vietnamese": ".minecraft full root",
+      "translate": true
+    },
+    {
+      "key": "ame449.filexlate.kind_multimc",
+      "english": "MultiMC/Prism instance",
+      "current_vietnamese": "MultiMC/Prism instance",
+      "translate": true
+    },
+    {
+      "key": "ame449.filexlate.not_dir",
+      "english": "The selected path is not a folder",
+      "current_vietnamese": "The selected path is not a folder",
+      "translate": true
+    },
+    {
+      "key": "ame449.filexlate.skip_fmt",
+      "english": "\\nSkipped (already present): %ld items (your existing data untouched)",
+      "current_vietnamese": "\\nSkipped (already present): %ld items (your existing data untouched)",
+      "translate": true
+    },
+    {
+      "key": "ame449.filexlate.src_ro",
+      "english": "\\nSource directory left untouched (read-only).",
+      "current_vietnamese": "\\nSource directory left untouched (read-only).",
+      "translate": true
+    },
+    {
+      "key": "ame449.filexlate.tip_full",
+      "english": "\\nNote: launcher config (accounts/settings) in the source directory is not migrated; game data is in place.",
+      "current_vietnamese": "\\nNote: launcher config (accounts/settings) in the source directory is not migrated; game data is in place.",
+      "translate": true
+    },
+    {
+      "key": "ame449.gyro.samples_suffix",
+      "english": " samples",
+      "current_vietnamese": " samples",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.cannot_custom",
+      "english": "Custom game directory instances are not governed by version isolation",
+      "current_vietnamese": "Custom game directory instances are not governed by version isolation",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.cannot_latest",
+      "english": "Online alias (latest-*) resolves only at launch — cannot toggle isolation here",
+      "current_vietnamese": "Online alias (latest-*) resolves only at launch — cannot toggle isolation here",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.cannot_no_version",
+      "english": "Selected instance has no version — cannot toggle isolation",
+      "current_vietnamese": "Selected instance has no version — cannot toggle isolation",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.custom_dir",
+      "english": "Custom game directory — not governed by version isolation (same as the version detail page)",
+      "current_vietnamese": "Custom game directory — not governed by version isolation (same as the version detail page)",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.latest_alias",
+      "english": "Current version is an online alias (latest-*) — resolved online at launch; install a real version to manage isolation",
+      "current_vietnamese": "Current version is an online alias (latest-*) — resolved online at launch; install a real version to manage isolation",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.move_delsrc_fmt",
+      "english": "%@ (source deletion failed, both copies kept)",
+      "current_vietnamese": "%@ (source deletion failed, both copies kept)",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.move_skip_fmt",
+      "english": "%@ (target already exists, skipped)",
+      "current_vietnamese": "%@ (target already exists, skipped)",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.no_profile",
+      "english": "No instance selected — install or select an instance to manage version isolation",
+      "current_vietnamese": "No instance selected — install or select an instance to manage version isolation",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.no_version",
+      "english": "Selected instance has no version — install or select a version to manage isolation",
+      "current_vietnamese": "Selected instance has no version — install or select a version to manage isolation",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.off_fmt",
+      "english": "Not isolated (%@ — shares the data directory with the instance root)",
+      "current_vietnamese": "Not isolated (%@ — shares the data directory with the instance root)",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.on_fmt",
+      "english": "Isolated: data stored separately in versions/%@/ (source: %@)",
+      "current_vietnamese": "Isolated: data stored separately in versions/%@/ (source: %@)",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.src_gamedir",
+      "english": "Instance directory anchor (gameDir)",
+      "current_vietnamese": "Instance directory anchor (gameDir)",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.src_global_always",
+      "english": "Global default · always isolate",
+      "current_vietnamese": "Global default · always isolate",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.src_global_auto_modded",
+      "english": "Global default · auto (mods/loaders detected)",
+      "current_vietnamese": "Global default · auto (mods/loaders detected)",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.src_global_auto_vanilla",
+      "english": "Follow global default · auto (no mods/loaders detected)",
+      "current_vietnamese": "Follow global default · auto (no mods/loaders detected)",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.src_global_never",
+      "english": "Global default · never isolate",
+      "current_vietnamese": "Global default · never isolate",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.src_override_off",
+      "english": "Version-level override · explicitly disabled",
+      "current_vietnamese": "Version-level override · explicitly disabled",
+      "translate": true
+    },
+    {
+      "key": "ame449.iso.src_override_on",
+      "english": "Version-level override · enabled",
+      "current_vietnamese": "Version-level override · enabled",
+      "translate": true
+    },
+    {
+      "key": "ame449.jitgate.magnifier_no_response",
+      "english": "apple-magnifier:// not handled (the TrollStore JIT helper has not taken over; often TrollStore is too old). Update TrollStore, or switch the JIT enabler to stikjit / SideStore / StosDebug in Settings and retry.\\napple-magnifier:// not handled. Update TrollStore or switch the JIT enabler in Settings.",
+      "current_vietnamese": "apple-magnifier:// not handled (the TrollStore JIT helper has not taken over; often TrollStore is too old). Update TrollStore, or switch the JIT enabler to stikjit / SideStore / StosDebug in Settings and retry.\\napple-magnifier:// not handled. Update TrollStore or switch the JIT enabler in Settings.",
+      "translate": true
+    },
+    {
+      "key": "ame449.plugin.mf_not_json",
+      "english": "manifest.json is not a JSON object",
+      "current_vietnamese": "manifest.json is not a JSON object",
+      "translate": true
+    },
+    {
+      "key": "ame449.plugin.mf_unreadable",
+      "english": "manifest.json is unreadable",
+      "current_vietnamese": "manifest.json is unreadable",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.about",
+      "english": "About",
+      "current_vietnamese": "About",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.appearance",
+      "english": "Appearance",
+      "current_vietnamese": "Appearance",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.credits",
+      "english": "Credits",
+      "current_vietnamese": "Credits",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.data",
+      "english": "Data",
+      "current_vietnamese": "Data",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.deps",
+      "english": "Dependencies",
+      "current_vietnamese": "Dependencies",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.gamepad",
+      "english": "Gamepad",
+      "current_vietnamese": "Gamepad",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.gesture",
+      "english": "Gestures",
+      "current_vietnamese": "Gestures",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.jit",
+      "english": "JIT",
+      "current_vietnamese": "JIT",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.manage",
+      "english": "Manage",
+      "current_vietnamese": "Manage",
+      "translate": true
+    }
+  ]
+}

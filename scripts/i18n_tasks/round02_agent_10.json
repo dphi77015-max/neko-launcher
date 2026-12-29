@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ame193.mp.50",
+      "english": "Unnamed room",
+      "current_vietnamese": "Unnamed room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.51",
+      "english": "Disconnect",
+      "current_vietnamese": "Disconnect",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.52",
+      "english": "Join room",
+      "current_vietnamese": "Join room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.53",
+      "english": "Share room",
+      "current_vietnamese": "Share room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.54",
+      "english": "Delete room",
+      "current_vietnamese": "Delete room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.55",
+      "english": "Confirm deletion",
+      "current_vietnamese": "Confirm deletion",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.56",
+      "english": "Are you sure you want to delete the room",
+      "current_vietnamese": "Are you sure you want to delete the room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.57",
+      "english": "This cannot be undone.",
+      "current_vietnamese": "This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.58",
+      "english": "Notice",
+      "current_vietnamese": "Notice",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.59",
+      "english": "Enter the server IP address",
+      "current_vietnamese": "Enter the server IP address",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.6",
+      "english": "The ZeroTier core is not loaded, so the Network ID cannot be set.",
+      "current_vietnamese": "The ZeroTier core is not loaded, so the Network ID cannot be set.",
+      "translate": true
+    },
+    {
+      "key": "ame351.import.saves_rescued",
+      "english": "Rescued %lu world(s) from the backup's legacy layout into the current instance",
+      "current_vietnamese": "Rescued %lu world(s) from the backup's legacy layout into the current instance",
+      "translate": true
+    },
+    {
+      "key": "ame351.instance.no_version",
+      "english": "No version selected",
+      "current_vietnamese": "No version selected",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.also_install_api_fmt",
+      "english": "\\nWill also install %@ API",
+      "current_vietnamese": "\\nWill also install %@ API",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.clear_selection_fmt",
+      "english": "Clear %@ selection",
+      "current_vietnamese": "Clear %@ selection",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.confirm_body_fmt",
+      "english": "Game version %@\\nLoader %@ %@%@",
+      "current_vietnamese": "Game version %@\\nLoader %@ %@%@",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.confirm_body_offline_fmt",
+      "english": "Game version %@\\nLoader %@ %@\\n(direct install via offline installer)",
+      "current_vietnamese": "Game version %@\\nLoader %@ %@\\n(direct install via offline installer)",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.confirm_install",
+      "english": "Confirm Install",
+      "current_vietnamese": "Confirm Install",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.err_all_sources_down",
+      "english": "Installer download failed: neither official nor mirror source is reachable. Switch the download source and retry.",
+      "current_vietnamese": "Installer download failed: neither official nor mirror source is reachable. Switch the download source and retry.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.err_installer_retry",
+      "english": "Installer download or parsing failed. You can retry.",
+      "current_vietnamese": "Installer download or parsing failed. You can retry.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.err_interrupted_retry",
+      "english": "Download interrupted or network error. You can retry the install.",
+      "current_vietnamese": "Download interrupted or network error. You can retry the install.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.err_network_retry",
+      "english": "Network error. You can retry.",
+      "current_vietnamese": "Network error. You can retry.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.install_done",
+      "english": "Install Complete",
+      "current_vietnamese": "Install Complete",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.install_failed",
+      "english": "Install Failed",
+      "current_vietnamese": "Install Failed",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.install_page_fmt",
+      "english": "Install - %@",
+      "current_vietnamese": "Install - %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.install_vanilla",
+      "english": "Install (Vanilla)",
+      "current_vietnamese": "Install (Vanilla)",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.installing",
+      "english": "Installing",
+      "current_vietnamese": "Installing",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.installing_ellipsis",
+      "english": "Installing…",
+      "current_vietnamese": "Installing…",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.list_empty_hint",
+      "english": "No versions available for this game version",
+      "current_vietnamese": "No versions available for this game version",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.list_failed_hint",
+      "english": "List load failed — tap refresh to retry",
+      "current_vietnamese": "List load failed — tap refresh to retry",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.name_a11y",
+      "english": "Custom version name",
+      "current_vietnamese": "Custom version name",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.name_placeholder_fmt",
+      "english": "Version name (default %@)",
+      "current_vietnamese": "Version name (default %@)",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.no_loader_note",
+      "english": "No mod loader available for this version; vanilla can be installed directly.",
+      "current_vietnamese": "No mod loader available for this version; vanilla can be installed directly.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.none_selected",
+      "english": "None selected",
+      "current_vietnamese": "None selected",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.optifine_dl_failed_body",
+      "english": "OptiFine download failed. Check your network and try again.",
+      "current_vietnamese": "OptiFine download failed. Check your network and try again.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.optifine_payload_err",
+      "english": "OptiFine payload error",
+      "current_vietnamese": "OptiFine payload error",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.optifine_refresh_body",
+      "english": "Refresh the OptiFine list and try again.",
+      "current_vietnamese": "Refresh the OptiFine list and try again.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.parent_missing_fmt",
+      "english": "Parent version %@ does not exist. Install vanilla first.",
+      "current_vietnamese": "Parent version %@ does not exist. Install vanilla first.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.refresh_list_fmt",
+      "english": "Refresh %@ list",
+      "current_vietnamese": "Refresh %@ list",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.task_running",
+      "english": "Task in Progress",
+      "current_vietnamese": "Task in Progress",
+      "translate": true
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "part": 14,
+  "batch": 1,
+  "rows": [
+    {
+      "key": "preference.detail.text_scale",
+      "english": "Scales all interface fonts (85–130%) without changing panel sizes.",
+      "current_vietnamese": "Scales all interface fonts (85–130%) without changing panel sizes.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.two_finger_keyboard",
+      "english": "Pick up the keyboard in the game by pressing both fingers.",
+      "current_vietnamese": "Pick up the keyboard in the game by pressing both fingers.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.ui_scale",
+      "english": "Scales panels and cards (85–125%). Text size is controlled separately by text scale.",
+      "current_vietnamese": "Scales panels and cards (85–125%). Text size is controlled separately by text scale.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.ui_theme",
+      "english": "Choose light/dark/system appearance.",
+      "current_vietnamese": "Choose light/dark/system appearance.",
+      "translate": true
+    },
+    {
+      "key": "preference.manage_runtime.default.126",
+      "english": "26.0 and newer",
+      "current_vietnamese": "26.0 and newer",
+      "translate": true
+    },
+    {
+      "key": "preference.manage_runtime.footer.java25",
+      "english": "This is the default version for Minecraft 26.0 and newer.",
+      "current_vietnamese": "This is the default version for Minecraft 26.0 and newer.",
+      "translate": true
+    },
+    {
+      "key": "preference.popup.touch_info.message",
+      "english": "This feature is an iOS compatible scheme for TouchController Mod.\\n\\nProject address：https://github.com/TouchController/TouchController\\n\\nTechnical Note：\\nSince iOS is not supported by the mode, this feature provides a local UDP protocol (Localhost) to connect between launchers and game processes. This connection is used only for internal transfer of control data from the device and never connects the internet, please be careful.\\nThis feature is made by WeiErLiTeo.",
+      "current_vietnamese": "This feature is an iOS compatible scheme for TouchController Mod.\\n\\nProject address：https://github.com/TouchController/TouchController\\n\\nTechnical Note：\\nSince iOS is not supported by the mode, this feature provides a local UDP protocol (Localhost) to connect between launchers and game processes. This connection is used only for internal transfer of control data from the device and never connects the internet, please be careful.\\nThis feature is made by WeiErLiTeo.",
+      "translate": true
+    },
+    {
+      "key": "preference.popup.touch_info.title",
+      "english": "TouchController Fit Description",
+      "current_vietnamese": "TouchController Fit Description",
+      "translate": true
+    },
+    {
+      "key": "preference.profile.jvm_follow_global",
+      "english": "Follow global setting",
+      "current_vietnamese": "Follow global setting",
+      "translate": true
+    },
+    {
+      "key": "preference.profile.title.resolution_scale",
+      "english": "Resolution scale",
+      "current_vietnamese": "Resolution scale",
+      "translate": true
+    },
+    {
+      "key": "preference.section.ai",
+      "english": "AI Agent",
+      "current_vietnamese": "AI Agent",
+      "translate": true
+    },
+    {
+      "key": "preference.section.download",
+      "english": "Download Mirror Policy",
+      "current_vietnamese": "Download Mirror Policy",
+      "translate": true
+    },
+    {
+      "key": "preference.section.footer.ai",
+      "english": "Model provider and behavior for the Neko Launcher AI assistant.",
+      "current_vietnamese": "Model provider and behavior for the Neko Launcher AI assistant.",
+      "translate": true
+    },
+    {
+      "key": "preference.section.footer.control",
+      "english": "Touch, gamepad and virtual control behavior.",
+      "current_vietnamese": "Touch, gamepad and virtual control behavior.",
+      "translate": true
+    },
+    {
+      "key": "preference.section.footer.download",
+      "english": "Download sources and mirror policy for game assets.",
+      "current_vietnamese": "Download sources and mirror policy for game assets.",
+      "translate": true
+    },
+    {
+      "key": "preference.section.footer.general",
+      "english": "General launcher behavior and appearance options.",
+      "current_vietnamese": "General launcher behavior and appearance options.",
+      "translate": true
+    },
+    {
+      "key": "preference.section.footer.java",
+      "english": "Java runtimes and advanced JVM options.",
+      "current_vietnamese": "Java runtimes and advanced JVM options.",
+      "translate": true
+    },
+    {
+      "key": "preference.title.about",
+      "english": "About",
+      "current_vietnamese": "About",
+      "translate": true
+    },
+    {
+      "key": "preference.title.ai_crash_fix",
+      "english": "AI Crash Fix",
+      "current_vietnamese": "AI Crash Fix",
+      "translate": true
+    },
+    {
+      "key": "preference.title.announcement_preview_level",
+      "english": "Announcement Detail Level",
+      "current_vietnamese": "Announcement Detail Level",
+      "translate": true
+    },
+    {
+      "key": "preference.title.app_language",
+      "english": "App Language",
+      "current_vietnamese": "App Language",
+      "translate": true
+    },
+    {
+      "key": "preference.title.appicon-custom",
+      "english": "Custom",
+      "current_vietnamese": "Custom",
+      "translate": true
+    },
+    {
+      "key": "preference.title.assetDownloadSource",
+      "english": "Resource Download Source",
+      "current_vietnamese": "Resource Download Source",
+      "translate": true
+    },
+    {
+      "key": "preference.title.assetSearchSource",
+      "english": "Resource Search Source",
+      "current_vietnamese": "Resource Search Source",
+      "translate": true
+    },
+    {
+      "key": "preference.title.auto_control_update_check",
+      "english": "Auto-check control updates",
+      "current_vietnamese": "Auto-check control updates",
+      "translate": true
+    },
+    {
+      "key": "preference.title.auto_keyboard_sdl",
+      "english": "Auto-Open Keyboard (SDL)",
+      "current_vietnamese": "Auto-Open Keyboard (SDL)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.auto_update_check",
+      "english": "Auto Check for Updates",
+      "current_vietnamese": "Auto Check for Updates",
+      "translate": true
+    },
+    {
+      "key": "preference.title.check_update",
+      "english": "Check for Updates",
+      "current_vietnamese": "Check for Updates",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.about",
+      "english": "Open the about page?",
+      "current_vietnamese": "Open the about page?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.curseforge_api_key",
+      "english": "Save the CurseForge API key?",
+      "current_vietnamese": "Save the CurseForge API key?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.custom_appicon",
+      "english": "Apply the selected app icon?",
+      "current_vietnamese": "Apply the selected app icon?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.custom_mouse_pointer",
+      "english": "Apply the custom pointer?",
+      "current_vietnamese": "Apply the custom pointer?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.data_export",
+      "english": "Export launcher data?",
+      "current_vietnamese": "Export launcher data?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.data_import",
+      "english": "Import launcher data? This may overwrite existing data.",
+      "current_vietnamese": "Import launcher data? This may overwrite existing data.",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.keybind_sync",
+      "english": "Sync keybinds to all instances?",
+      "current_vietnamese": "Sync keybinds to all instances?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.launcher_background",
+      "english": "Apply the selected background?",
+      "current_vietnamese": "Apply the selected background?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.mc_toggle_sprint",
+      "english": "Apply sprint toggle to all instances?",
+      "current_vietnamese": "Apply sprint toggle to all instances?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.memory_limit_help",
+      "english": "Apply the memory limit?",
+      "current_vietnamese": "Apply the memory limit?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.reset_mouse_pointer",
+      "english": "Reset the pointer to default?",
+      "current_vietnamese": "Reset the pointer to default?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.reset_warnings",
+      "english": "Reset all warnings?",
+      "current_vietnamese": "Reset all warnings?",
+      "translate": true
+    }
+  ]
+}

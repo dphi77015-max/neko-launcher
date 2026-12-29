@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ame193.crash.1",
+      "english": "Delete this instance and re-import the modpack (consider retrying with a different download source) %@",
+      "current_vietnamese": "Delete this instance and re-import the modpack (consider retrying with a different download source) %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.crash.2",
+      "english": "— Double-check: %@",
+      "current_vietnamese": "— Double-check: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.crash.3",
+      "english": "FTB component",
+      "current_vietnamese": "FTB component",
+      "translate": true
+    },
+    {
+      "key": "ame193.crash.4",
+      "english": "Missing classes (the matching mod is not installed or the version differs):\\\\n",
+      "current_vietnamese": "Missing classes (the matching mod is not installed or the version differs):\\\\n",
+      "translate": true
+    },
+    {
+      "key": "ame193.crash.5",
+      "english": "\\\\nInferred missing components: %@",
+      "current_vietnamese": "\\\\nInferred missing components: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.crash.6",
+      "english": "\\\\n\\\\nDependency check overridden: %@",
+      "current_vietnamese": "\\\\n\\\\nDependency check overridden: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.1",
+      "english": "All",
+      "current_vietnamese": "All",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.11",
+      "english": "Install verification failed; the following files are missing or corrupt. Please retry the installation: %@",
+      "current_vietnamese": "Install verification failed; the following files are missing or corrupt. Please retry the installation: %@",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.12",
+      "english": "Show all (%ld older versions)",
+      "current_vietnamese": "Show all (%ld older versions)",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.2",
+      "english": "All versions",
+      "current_vietnamese": "All versions",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.3",
+      "english": "Release",
+      "current_vietnamese": "Release",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.4",
+      "english": "Snapshot",
+      "current_vietnamese": "Snapshot",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.5",
+      "english": "Troubleshooting",
+      "current_vietnamese": "Troubleshooting",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.6",
+      "english": "简体中文",
+      "current_vietnamese": "简体中文",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.7",
+      "english": "Provider config",
+      "current_vietnamese": "Provider config",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.8",
+      "english": "Session list",
+      "current_vietnamese": "Session list",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.9",
+      "english": "Markdown rendering",
+      "current_vietnamese": "Markdown rendering",
+      "translate": true
+    },
+    {
+      "key": "ame193.misc.jit_not_handled",
+      "english": "%@ did not handle the launch request (not installed or too old?). Please switch to another JIT enabler in Settings and retry.",
+      "current_vietnamese": "%@ did not handle the launch request (not installed or too old?). Please switch to another JIT enabler in Settings and retry.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.1",
+      "english": "Close",
+      "current_vietnamese": "Close",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.10",
+      "english": "Use Quick Mode (no account needed)",
+      "current_vietnamese": "Use Quick Mode (no account needed)",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.100",
+      "english": "Invalid code",
+      "current_vietnamese": "Invalid code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.101",
+      "english": "Failed to parse the share code. Make sure it is complete and correct",
+      "current_vietnamese": "Failed to parse the share code. Make sure it is complete and correct",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.102",
+      "english": "The Network ID in the share code is invalid",
+      "current_vietnamese": "The Network ID in the share code is invalid",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.103",
+      "english": "Invalid share code",
+      "current_vietnamese": "Invalid share code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.104",
+      "english": "The share code is missing the host IP. Make sure the code is complete",
+      "current_vietnamese": "The share code is missing the host IP. Make sure the code is complete",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.105",
+      "english": "Joining multiplayer",
+      "current_vietnamese": "Joining multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.106",
+      "english": "Connecting to the host's ZeroTier network, please wait…",
+      "current_vietnamese": "Connecting to the host's ZeroTier network, please wait…",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.107",
+      "english": "Could not connect to the host's network. Check that the share code is correct and the network is reachable.",
+      "current_vietnamese": "Could not connect to the host's network. Check that the share code is correct and the network is reachable.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.108",
+      "english": "Unknown",
+      "current_vietnamese": "Unknown",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.109",
+      "english": "Failed to start the port forwarder, cannot connect to the host. Try disconnecting and reconnecting.",
+      "current_vietnamese": "Failed to start the port forwarder, cannot connect to the host. Try disconnecting and reconnecting.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.11",
+      "english": "The ZeroTier core is not loaded, so Quick Mode is unavailable.",
+      "current_vietnamese": "The ZeroTier core is not loaded, so Quick Mode is unavailable.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.110",
+      "english": "Connected to the host's network",
+      "current_vietnamese": "Connected to the host's network",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.111",
+      "english": "In Minecraft's multiplayer screen, click “Add Server” and paste the address below to join",
+      "current_vietnamese": "In Minecraft's multiplayer screen, click “Add Server” and paste the address below to join",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.112",
+      "english": "The server address has been copied to the clipboard — just paste it",
+      "current_vietnamese": "The server address has been copied to the clipboard — just paste it",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.113",
+      "english": "The address has been saved to the current profile; the next time you start the game it will connect automatically",
+      "current_vietnamese": "The address has been saved to the current profile; the next time you start the game it will connect automatically",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.114",
+      "english": "Joined multiplayer",
+      "current_vietnamese": "Joined multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.115",
+      "english": "Not connected",
+      "current_vietnamese": "Not connected",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.116",
+      "english": "Connecting",
+      "current_vietnamese": "Connecting",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.117",
+      "english": "Connected",
+      "current_vietnamese": "Connected",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.118",
+      "english": "Disconnect",
+      "current_vietnamese": "Disconnect",
+      "translate": true
+    }
+  ]
+}

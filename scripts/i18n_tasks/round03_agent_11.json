@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame441.editor.coach.p3.title",
+      "english": "Layers & Focus",
+      "current_vietnamese": "Layers & Focus",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.coach.p4.body",
+      "english": "Apply style presets or save your own to the cabinet; \\\"More\\\" offers preview mode to try controls; saving writes back to the layout file.",
+      "current_vietnamese": "Apply style presets or save your own to the cabinet; \\\"More\\\" offers preview mode to try controls; saving writes back to the layout file.",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.coach.p4.title",
+      "english": "Styles & Preview",
+      "current_vietnamese": "Styles & Preview",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.layer.focus",
+      "english": "Focus This Control",
+      "current_vietnamese": "Focus This Control",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.layer.focus.sub",
+      "english": "Show and edit only this control; the others dim and lock",
+      "current_vietnamese": "Show and edit only this control; the others dim and lock",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.layer.rename",
+      "english": "Rename Control",
+      "current_vietnamese": "Rename Control",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.layer.rename.hint",
+      "english": "The name is written to the name field of the layout JSON and takes effect after saving",
+      "current_vietnamese": "The name is written to the name field of the layout JSON and takes effect after saving",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.layer.unfocus",
+      "english": "Exit Focus",
+      "current_vietnamese": "Exit Focus",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.layer.unfocus.sub",
+      "english": "Restore display and editing of all controls",
+      "current_vietnamese": "Restore display and editing of all controls",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.more.coach",
+      "english": "Replay Onboarding Guide",
+      "current_vietnamese": "Replay Onboarding Guide",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.preview.badge",
+      "english": "Preview · Controls are try-able",
+      "current_vietnamese": "Preview · Controls are try-able",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.preview.enter",
+      "english": "Preview Mode",
+      "current_vietnamese": "Preview Mode",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.preview.enter.sub",
+      "english": "Hide the editing UI, try the controls, exit anytime",
+      "current_vietnamese": "Hide the editing UI, try the controls, exit anytime",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.preview.exit",
+      "english": "Exit Preview",
+      "current_vietnamese": "Exit Preview",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.snap.enable",
+      "english": "Snap",
+      "current_vietnamese": "Snap",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.snap.foot",
+      "english": "With snapping off, nodes land freely (still clamped to the canvas). In \\\"Element Edges\\\" mode, a guide line appears while dragging to align with other controls' edges, and the node lands on the alignment on release.",
+      "current_vietnamese": "With snapping off, nodes land freely (still clamped to the canvas). In \\\"Element Edges\\\" mode, a guide line appears while dragging to align with other controls' edges, and the node lands on the alignment on release.",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.snap.mode",
+      "english": "Snap Mode",
+      "current_vietnamese": "Snap Mode",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.snap.mode.edge",
+      "english": "Element Edges",
+      "current_vietnamese": "Element Edges",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.snap.mode.grid",
+      "english": "Grid 8pt",
+      "current_vietnamese": "Grid 8pt",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.snap.more.sub",
+      "english": "Toggle plus grid / element-edge modes",
+      "current_vietnamese": "Toggle plus grid / element-edge modes",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.snap.title",
+      "english": "Snap Settings",
+      "current_vietnamese": "Snap Settings",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.style.cabinet",
+      "english": "Style Cabinet",
+      "current_vietnamese": "Style Cabinet",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.style.cabinet.empty",
+      "english": "No custom presets yet — save the current style first",
+      "current_vietnamese": "No custom presets yet — save the current style first",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.style.delete.confirm.body_fmt",
+      "english": "The preset \\\"%@\\\" will be deleted. This cannot be undone.",
+      "current_vietnamese": "The preset \\\"%@\\\" will be deleted. This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.style.delete.confirm.title",
+      "english": "Delete Preset",
+      "current_vietnamese": "Delete Preset",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.style.params_fmt",
+      "english": "Buttons %d%% · Background %d%% · Stroke %.1f",
+      "current_vietnamese": "Buttons %d%% · Background %d%% · Stroke %.1f",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.style.save",
+      "english": "Save Current Style as Preset",
+      "current_vietnamese": "Save Current Style as Preset",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.style.save.hint",
+      "english": "Samples the whole-layout button/background opacity and stroke, then names and stores it",
+      "current_vietnamese": "Samples the whole-layout button/background opacity and stroke, then names and stores it",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.toast.focused_fmt",
+      "english": "Focused: %@",
+      "current_vietnamese": "Focused: %@",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.toast.renamed",
+      "english": "Renamed",
+      "current_vietnamese": "Renamed",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.toast.style_applied_fmt",
+      "english": "Preset applied: %@",
+      "current_vietnamese": "Preset applied: %@",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.toast.style_deleted_fmt",
+      "english": "Preset deleted: %@",
+      "current_vietnamese": "Preset deleted: %@",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.toast.style_save_failed",
+      "english": "Failed to write the style cabinet",
+      "current_vietnamese": "Failed to write the style cabinet",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.toast.style_saved_fmt",
+      "english": "Saved to style cabinet: %@",
+      "current_vietnamese": "Saved to style cabinet: %@",
+      "translate": true
+    },
+    {
+      "key": "ame441.editor.toast.unfocused",
+      "english": "Focus exited",
+      "current_vietnamese": "Focus exited",
+      "translate": true
+    },
+    {
+      "key": "ame444.vers.derived_toggle",
+      "english": "Derived versions",
+      "current_vietnamese": "Derived versions",
+      "translate": true
+    },
+    {
+      "key": "ame449.about.deps.angle",
+      "english": "BSD-3-Clause (ANGLE terms)",
+      "current_vietnamese": "BSD-3-Clause (ANGLE terms)",
+      "translate": true
+    },
+    {
+      "key": "ame449.filexlate.content_fmt",
+      "english": "\\nContent layer merged: %ld items (worlds/mods/resource packs → current instance)",
+      "current_vietnamese": "\\nContent layer merged: %ld items (worlds/mods/resource packs → current instance)",
+      "translate": true
+    },
+    {
+      "key": "ame449.filexlate.core_fmt",
+      "english": "\\nCore layer merged: %ld items (versions/libraries/assets, shared by all instances)",
+      "current_vietnamese": "\\nCore layer merged: %ld items (versions/libraries/assets, shared by all instances)",
+      "translate": true
+    },
+    {
+      "key": "ame449.filexlate.kind_content",
+      "english": "Generic content directory",
+      "current_vietnamese": "Generic content directory",
+      "translate": true
+    }
+  ]
+}

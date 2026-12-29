@@ -190,9 +190,14 @@ static const NSInteger ame218_welcomeStepCount = 8;  // Task246：+1 界面风�
                                                  name:Ame223WallpaperChangedNotification
                                                object:nil];
 
-    // 语言初值：跟随当前存储（system 默认）
+    // 语言初值：兼容旧的 system/多语言偏好，但向导只保留 English 与 Tiếng Việt。
     NSString *ame218_lang = getPrefObject(@"general.app_language");
-    self.pickedLanguage = [ame218_lang isKindOfClass:[NSString class]] ? ame218_lang : @"system";
+    if ([ame218_lang isEqualToString:@"en"] || [ame218_lang isEqualToString:@"vi"]) {
+        self.pickedLanguage = ame218_lang;
+    } else {
+        NSArray<NSString *> *preferred = NSLocale.preferredLanguages;
+        self.pickedLanguage = (preferred.count && [preferred.firstObject hasPrefix:@"vi"]) ? @"vi" : @"en";
+    }
     // 下载源初值：当前生效策略（粗控口径读 assetDownloadSource，兜底 speed_first）
     NSString *ame218_src = getPrefObject(@"download.assetDownloadSource");
     if (![ame218_src isKindOfClass:[NSString class]] ||
@@ -617,7 +622,7 @@ static const NSInteger ame218_welcomeStepCount = 8;  // Task246：+1 界面风�
     } else {
         // 语言步进前先把选择落键（即时生效文案基准，但根视图留到完成时重建）
         if (self.stepIndex == 1) {
-            setPrefObject(@"general.app_language", self.pickedLanguage ?: @"system");
+            setPrefObject(@"general.app_language", self.pickedLanguage ?: @"en");
         }
         // JIT 方式即时落键（③：选择即生效，右面板启动链直接消费）
         if (self.stepIndex == 2) {
@@ -659,7 +664,7 @@ static const NSInteger ame218_welcomeStepCount = 8;  // Task246：+1 界面风�
     [self dismissViewControllerAnimated:YES completion:^{
         if (ame218_langChanged) {
             [[NSNotificationCenter defaultCenter] postNotificationName:@"AppLanguageChanged"
-                                                                object:self.pickedLanguage ?: @"system"];
+                                                                object:self.pickedLanguage ?: @"en"];
         }
         // ⑥ 完成步收尾 → 【zl2 灰屏圆圈焦点介绍】→ 关于页（版本/QQ 群/
         // 更新检查都在那里，首次使用者最需要看一眼；跳过路径两者都不弹）。
@@ -914,7 +919,7 @@ static const NSInteger ame218_welcomeStepCount = 8;  // Task246：+1 界面风�
     UIView *ame219_anchor = container.subviews.lastObject;
 
     // ★ Task224（#14）：语言选择改单条标准“设置行”（图标 + Language +
-    //   当前值 + chevron，54pt 固定高 UIButton）——点按弹 ActionSheet 四选
+    //   当前值 + chevron，54pt 固定高 UIButton）——点按弹语言菜单
     //   一。病历：Task223 版是四条挂 UITapGestureRecognizer 的普通视图行，
     //   且步骤叶子高度歧义 → 行渲染在 step bounds 外 = 点不了 + 行被拉得
     //   特别长不像选项行。UIControl 命中测试 + 固定行高 + 步骤高度下限三
@@ -1006,15 +1011,10 @@ static const NSInteger ame218_welcomeStepCount = 8;  // Task246：+1 界面风�
     [self ame224_refreshLangValue];
 }
 
-/// Task224：语言行点按 → ActionSheet（四选项，当前项 ✓ 前缀）。
+/// Task224：语言行点按 → English / Tiếng Việt 菜单。
 - (void)ame224_langRowTapped:(UIButton *)sender {
-    NSArray<NSString *> *ame224_codes = @[@"system", @"zh-Hans", @"zh-Hant", @"en"];
-    NSArray<NSString *> *ame224_names = @[
-        localize(@"i18n_str_382", nil),   // 跟随系统（语言行同键复用）
-        @"简体中文",
-        @"繁體中文",
-        @"English",
-    ];
+    NSArray<NSString *> *ame224_codes = @[@"en", @"vi"];
+    NSArray<NSString *> *ame224_names = @[@"English", @"Tiếng Việt"];
     NSLog(@"[Welcome] Task224 language picker opened (current=%@)", self.pickedLanguage);
     // ★ Task240：换装系统原生 UIMenu（旧 actionSheet 退役）。
     NSMutableArray<NSDictionary *> *ame240_items = [NSMutableArray array];
@@ -1040,12 +1040,10 @@ static const NSInteger ame218_welcomeStepCount = 8;  // Task246：+1 界面风�
 /// Task224：语言行当前值刷新。
 - (void)ame224_refreshLangValue {
     if (self.ame224_langValueLabel == nil) return;
-    NSArray<NSString *> *ame224_codes = @[@"system", @"zh-Hans", @"zh-Hant", @"en"];
-    NSArray<NSString *> *ame224_names = @[
-        localize(@"i18n_str_382", nil), @"简体中文", @"繁體中文", @"English",
-    ];
+    NSArray<NSString *> *ame224_codes = @[@"en", @"vi"];
+    NSArray<NSString *> *ame224_names = @[@"English", @"Tiếng Việt"];
     NSString *ame224_value = ame224_names[0];
-    NSUInteger ame224_i = [ame224_codes indexOfObject:(self.pickedLanguage ?: @"system")];
+    NSUInteger ame224_i = [ame224_codes indexOfObject:(self.pickedLanguage ?: @"en")];
     if (ame224_i != NSNotFound && ame224_i < ame224_names.count) {
         ame224_value = ame224_names[ame224_i];
     }

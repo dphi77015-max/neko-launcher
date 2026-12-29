@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ame369.dl.tab.modpacks",
+      "english": "Modpacks",
+      "current_vietnamese": "Modpacks",
+      "translate": true
+    },
+    {
+      "key": "ame369.dl.tab.plugin_repo",
+      "english": "Plugin Repo",
+      "current_vietnamese": "Plugin Repo",
+      "translate": true
+    },
+    {
+      "key": "ame369.dl.tab.search_by_id",
+      "english": "Search by ID",
+      "current_vietnamese": "Search by ID",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.alpha",
+      "english": "Alpha",
+      "current_vietnamese": "Alpha",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.april",
+      "english": "April Fools",
+      "current_vietnamese": "April Fools",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.beta",
+      "english": "Beta",
+      "current_vietnamese": "Beta",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.old",
+      "english": "Old Versions",
+      "current_vietnamese": "Old Versions",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.snapshot",
+      "english": "Snapshots",
+      "current_vietnamese": "Snapshots",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.version",
+      "english": "Version",
+      "current_vietnamese": "Version",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.date_fmt",
+      "english": "MMM d, yyyy HH:mm:ss",
+      "current_vietnamese": "MMM d, yyyy HH:mm:ss",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.list_failed",
+      "english": "Failed to load the version list. Check your network and retry.",
+      "current_vietnamese": "Failed to load the version list. Check your network and retry.",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.list_timeout",
+      "english": "Version list load timed out. Please retry.",
+      "current_vietnamese": "Version list load timed out. Please retry.",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.no_versions_filtered",
+      "english": "No versions match the filter",
+      "current_vietnamese": "No versions match the filter",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.search_versions_a11y",
+      "english": "Search versions",
+      "current_vietnamese": "Search versions",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.15w14a",
+      "english": "Love and Hugs update — filling the world with peace and rainbows.",
+      "current_vietnamese": "Love and Hugs update — filling the world with peace and rainbows.",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.1rv_pre1",
+      "english": "The future is here! We added modern tech to Minecraft!",
+      "current_vietnamese": "The future is here! We added modern tech to Minecraft!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.20w14infinite",
+      "english": "We added 2 billion (exactly 2,147,483,647) new dimensions!",
+      "current_vietnamese": "We added 2 billion (exactly 2,147,483,647) new dimensions!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.22w13oneblockatatime",
+      "english": "We distilled the game to its purest form: one block at a time.",
+      "current_vietnamese": "We distilled the game to its purest form: one block at a time.",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.23w13a_or_b",
+      "english": "Research shows players love choices, so now you vote on everything!",
+      "current_vietnamese": "Research shows players love choices, so now you vote on everything!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.24w14potato",
+      "english": "The poisonous potato has been ignored and underrated for years, so we gave it an epic buff!",
+      "current_vietnamese": "The poisonous potato has been ignored and underrated for years, so we gave it an epic buff!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.25w14craftmine",
+      "english": "You can now craft anything — even the entire world!",
+      "current_vietnamese": "You can now craft anything — even the entire world!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.26w14a",
+      "english": "Stop tidying your inventory — your items and blocks want to roam with you!",
+      "current_vietnamese": "Stop tidying your inventory — your items and blocks want to roam with you!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.2point0",
+      "english": "We won't update them! If you find bugs, that's on you! XD",
+      "current_vietnamese": "We won't update them! If you find bugs, that's on you! XD",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.3d_shareware",
+      "english": "We dug this “1994 DOS edition” Minecraft out from deep in the basement!",
+      "current_vietnamese": "We dug this “1994 DOS edition” Minecraft out from deep in the basement!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.view_wiki",
+      "english": "View Wiki",
+      "current_vietnamese": "View Wiki",
+      "translate": true
+    },
+    {
+      "key": "ame369.jvm.vulkan_moltenvk_only",
+      "english": "Vulkan API requires the MoltenVK renderer (dual Vulkan-on-Metal ownership = error -1); fell back to the default graphics API.",
+      "current_vietnamese": "Vulkan API requires the MoltenVK renderer (dual Vulkan-on-Metal ownership = error -1); fell back to the default graphics API.",
+      "translate": true
+    },
+    {
+      "key": "ame412.skin.preview.hint",
+      "english": "Drag to rotate · Pinch to zoom",
+      "current_vietnamese": "Drag to rotate · Pinch to zoom",
+      "translate": true
+    },
+    {
+      "key": "ame412.skin.preview.title",
+      "english": "Skin 3D Preview",
+      "current_vietnamese": "Skin 3D Preview",
+      "translate": true
+    },
+    {
+      "key": "ame412.skin.preview.unavailable",
+      "english": "Skin unavailable, showing placeholder model",
+      "current_vietnamese": "Skin unavailable, showing placeholder model",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.avatar.done",
+      "english": "Avatar updated",
+      "current_vietnamese": "Avatar updated",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.avatar.set",
+      "english": "Set as avatar",
+      "current_vietnamese": "Set as avatar",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.bg",
+      "english": "Preview background",
+      "current_vietnamese": "Preview background",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.download",
+      "english": "Download skin",
+      "current_vietnamese": "Download skin",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.download.none",
+      "english": "No skin to save yet",
+      "current_vietnamese": "No skin to save yet",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.pause",
+      "english": "Pause",
+      "current_vietnamese": "Pause",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.refresh",
+      "english": "Refresh skin",
+      "current_vietnamese": "Refresh skin",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.run",
+      "english": "Run",
+      "current_vietnamese": "Run",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.spin.left",
+      "english": "Rotate left",
+      "current_vietnamese": "Rotate left",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.spin.right",
+      "english": "Rotate right",
+      "current_vietnamese": "Rotate right",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.studio.title",
+      "english": "Skin studio",
+      "current_vietnamese": "Skin studio",
+      "translate": true
+    }
+  ]
+}

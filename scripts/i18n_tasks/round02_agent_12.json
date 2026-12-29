@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ame369.asearch.cat.technology",
+      "english": "Technology",
+      "current_vietnamese": "Technology",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.transportation",
+      "english": "Transportation",
+      "current_vietnamese": "Transportation",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.utility",
+      "english": "Utility",
+      "current_vietnamese": "Utility",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.vanilla_like",
+      "english": "Vanilla Style",
+      "current_vietnamese": "Vanilla Style",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.vanilla_plus",
+      "english": "Vanilla+",
+      "current_vietnamese": "Vanilla+",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.worldgen",
+      "english": "World Gen",
+      "current_vietnamese": "World Gen",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.dl_wan_fmt",
+      "english": "%.1f×10K",
+      "current_vietnamese": "%.1f×10K",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.dl_yi_fmt",
+      "english": "%.1f×100M",
+      "current_vietnamese": "%.1f×100M",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.page1",
+      "english": "Page 1",
+      "current_vietnamese": "Page 1",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.results_a11y",
+      "english": "Search Results",
+      "current_vietnamese": "Search Results",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.sort.relevance",
+      "english": "Relevance",
+      "current_vietnamese": "Relevance",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.datapack",
+      "english": "Search Data Packs",
+      "current_vietnamese": "Search Data Packs",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.mod",
+      "english": "Search Mods",
+      "current_vietnamese": "Search Mods",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.modpack",
+      "english": "Search Modpacks",
+      "current_vietnamese": "Search Modpacks",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.resourcepack",
+      "english": "Search Resource Packs",
+      "current_vietnamese": "Search Resource Packs",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.shader",
+      "english": "Search Shaders",
+      "current_vietnamese": "Search Shaders",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.world",
+      "english": "Search Worlds",
+      "current_vietnamese": "Search Worlds",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.unfavorite",
+      "english": "Remove from Favorites",
+      "current_vietnamese": "Remove from Favorites",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.version_list_a11y",
+      "english": "Version List",
+      "current_vietnamese": "Version List",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.ai_request_failed",
+      "english": "AI request failed",
+      "current_vietnamese": "AI request failed",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.ask_prompt_len",
+      "english": "ai.ask prompt must be 1-4000 chars",
+      "current_vietnamese": "ai.ask prompt must be 1-4000 chars",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.bad_download_target",
+      "english": "Invalid URL or target path (must be a relative path inside the launcher sandbox)",
+      "current_vietnamese": "Invalid URL or target path (must be a relative path inside the launcher sandbox)",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.default_rename_denied",
+      "english": "(Default) rename rejected",
+      "current_vietnamese": "(Default) rename rejected",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.file_missing_fmt",
+      "english": "%@ not found: %@",
+      "current_vietnamese": "%@ not found: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.game_running",
+      "english": "The game is already running; exit it before starting again.",
+      "current_vietnamese": "The game is already running; exit it before starting again.",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.home_not_ready",
+      "english": "Home page not ready; cannot start the game.",
+      "current_vietnamese": "Home page not ready; cannot start the game.",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.invalid_regex_fmt",
+      "english": "Invalid regex: %@",
+      "current_vietnamese": "Invalid regex: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.launch_flow_entered",
+      "english": "Launch flow entered (version check → JIT gate → start). Start/exit will be broadcast via the game.starting / game.exited events.",
+      "current_vietnamese": "Launch flow entered (version check → JIT gate → start). Start/exit will be broadcast via the game.starting / game.exited events.",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.layout_missing_fmt",
+      "english": "Layout not found: %@",
+      "current_vietnamese": "Layout not found: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.no_ai_provider",
+      "english": "No AI provider configured: go to AI page → Provider Settings, then retry",
+      "current_vietnamese": "No AI provider configured: go to AI page → Provider Settings, then retry",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.profile_missing_fmt",
+      "english": "Instance profile not found: %@",
+      "current_vietnamese": "Instance profile not found: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.ram_note",
+      "english": "0 = follow default; otherwise heap cap in MB (128-8192)",
+      "current_vietnamese": "0 = follow default; otherwise heap cap in MB (128-8192)",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.ram_out_of_range_fmt",
+      "english": "ram %g out of range (0 or 128-8192)",
+      "current_vietnamese": "ram %g out of range (0 or 128-8192)",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.sheet_items_count",
+      "english": "sheet.items must be 1-12 strings",
+      "current_vietnamese": "sheet.items must be 1-12 strings",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.sheet_items_type",
+      "english": "sheet.items elements must be strings",
+      "current_vietnamese": "sheet.items elements must be strings",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.toggle_failed",
+      "english": "toggle failed",
+      "current_vietnamese": "toggle failed",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.ui_not_ready",
+      "english": "Launcher UI not ready (welcome/onboarding in progress). Try again later.",
+      "current_vietnamese": "Launcher UI not ready (welcome/onboarding in progress). Try again later.",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.unknown_jit_scheme_fmt",
+      "english": "Unknown JIT scheme: %@",
+      "current_vietnamese": "Unknown JIT scheme: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.world_exists_fmt",
+      "english": "A world with the same name already exists: %@",
+      "current_vietnamese": "A world with the same name already exists: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.world_missing_fmt",
+      "english": "World not found: %@",
+      "current_vietnamese": "World not found: %@",
+      "translate": true
+    }
+  ]
+}

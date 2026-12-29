@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame428.about.team",
+      "english": "Authors & Team",
+      "current_vietnamese": "Authors & Team",
+      "translate": true
+    },
+    {
+      "key": "ame428.agg.category_fallback",
+      "english": "This category does not exist on CurseForge; the CurseForge side fell back to unfiltered results.",
+      "current_vietnamese": "This category does not exist on CurseForge; the CurseForge side fell back to unfiltered results.",
+      "translate": true
+    },
+    {
+      "key": "ame428.cf.category_fallback",
+      "english": "This category does not exist on CurseForge; unfiltered results are shown instead.",
+      "current_vietnamese": "This category does not exist on CurseForge; unfiltered results are shown instead.",
+      "translate": true
+    },
+    {
+      "key": "ame428.cf.category_load_failed",
+      "english": "Failed to load CurseForge categories; showing generic categories instead.",
+      "current_vietnamese": "Failed to load CurseForge categories; showing generic categories instead.",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.gesture.longpress",
+      "english": "Long-press Action",
+      "current_vietnamese": "Long-press Action",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.gesture.longpress_delay",
+      "english": "Long-press Delay",
+      "current_vietnamese": "Long-press Delay",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.gesture.longpress_delay.subtitle",
+      "english": "How long you must hold before the long-press action triggers (seconds)",
+      "current_vietnamese": "How long you must hold before the long-press action triggers (seconds)",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.gesture.opt.left",
+      "english": "Mouse Left Button",
+      "current_vietnamese": "Mouse Left Button",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.gesture.opt.none",
+      "english": "No Action",
+      "current_vietnamese": "No Action",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.gesture.opt.right",
+      "english": "Mouse Right Button",
+      "current_vietnamese": "Mouse Right Button",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.gesture.tap",
+      "english": "Tap Action",
+      "current_vietnamese": "Tap Action",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.gyro.invert_y",
+      "english": "Invert Y Axis",
+      "current_vietnamese": "Invert Y Axis",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.gyro.sample_rate",
+      "english": "Sample Rate",
+      "current_vietnamese": "Sample Rate",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.gyro.smoothing",
+      "english": "Smoothing",
+      "current_vietnamese": "Smoothing",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.tc_section",
+      "english": "Virtual Buttons / Touch Layout",
+      "current_vietnamese": "Virtual Buttons / Touch Layout",
+      "translate": true
+    },
+    {
+      "key": "ame428.control.tc_section.subtitle",
+      "english": "TouchController mod channel powering in-game virtual buttons and touch layouts (Disabled / UDP / Static lib)",
+      "current_vietnamese": "TouchController mod channel powering in-game virtual buttons and touch layouts (Disabled / UDP / Static lib)",
+      "translate": true
+    },
+    {
+      "key": "ame428.credit.bmclapi",
+      "english": "Minecraft mirror distribution service; provider of mirrored download routes",
+      "current_vietnamese": "Minecraft mirror distribution service; provider of mirrored download routes",
+      "translate": true
+    },
+    {
+      "key": "ame428.credit.curseforge",
+      "english": "Mod and modpack platform; one of the mod search and download sources",
+      "current_vietnamese": "Mod and modpack platform; one of the mod search and download sources",
+      "translate": true
+    },
+    {
+      "key": "ame428.credit.fcl",
+      "english": "Android Minecraft launcher; design reference for the sign-in form and multiplayer UI",
+      "current_vietnamese": "Android Minecraft launcher; design reference for the sign-in form and multiplayer UI",
+      "translate": true
+    },
+    {
+      "key": "ame428.credit.hmcl",
+      "english": "Cross-platform open-source Minecraft launcher; multiplayer interop and data import reference",
+      "current_vietnamese": "Cross-platform open-source Minecraft launcher; multiplayer interop and data import reference",
+      "translate": true
+    },
+    {
+      "key": "ame428.credit.logshare",
+      "english": "Online game-log sharing service (mclo.gs mirror); provider of the log upload channel",
+      "current_vietnamese": "Online game-log sharing service (mclo.gs mirror); provider of the log upload channel",
+      "translate": true
+    },
+    {
+      "key": "ame428.credit.modrinth",
+      "english": "Open mod and modpack platform; one of the mod search and download sources",
+      "current_vietnamese": "Open mod and modpack platform; one of the mod search and download sources",
+      "translate": true
+    },
+    {
+      "key": "ame428.credit.pcl",
+      "english": "Open-source Minecraft launcher for Windows; its directory layout is supported by data import",
+      "current_vietnamese": "Open-source Minecraft launcher for Windows; its directory layout is supported by data import",
+      "translate": true
+    },
+    {
+      "key": "ame428.credit.pojav",
+      "english": "The foundational open-source project for running Minecraft: Java Edition on iOS/Android; origin of this app's lineage",
+      "current_vietnamese": "The foundational open-source project for running Minecraft: Java Edition on iOS/Android; origin of this app's lineage",
+      "translate": true
+    },
+    {
+      "key": "ame428.credit.zalith2",
+      "english": "Android Minecraft launcher; design reference for this app's settings UI and SDL3 embedding",
+      "current_vietnamese": "Android Minecraft launcher; design reference for this app's settings UI and SDL3 embedding",
+      "translate": true
+    },
+    {
+      "key": "ame428.dep.caciocavallo",
+      "english": "AWT support: pure-Java implementation of Java AWT",
+      "current_vietnamese": "AWT support: pure-Java implementation of Java AWT",
+      "translate": true
+    },
+    {
+      "key": "ame428.dep.gl4es",
+      "english": "Graphics: OpenGL ES to OpenGL translation layer",
+      "current_vietnamese": "Graphics: OpenGL ES to OpenGL translation layer",
+      "translate": true
+    },
+    {
+      "key": "ame428.dep.lwjgl",
+      "english": "Java game development library underlying Minecraft's graphics, audio and input",
+      "current_vietnamese": "Java game development library underlying Minecraft's graphics, audio and input",
+      "translate": true
+    },
+    {
+      "key": "ame428.dep.mesa",
+      "english": "Graphics: OpenGL implementation used by the Zink renderer",
+      "current_vietnamese": "Graphics: OpenGL implementation used by the Zink renderer",
+      "translate": true
+    },
+    {
+      "key": "ame428.dep.metalangle",
+      "english": "Graphics: Metal to OpenGL ES translation layer",
+      "current_vietnamese": "Graphics: Metal to OpenGL ES translation layer",
+      "translate": true
+    },
+    {
+      "key": "ame428.dep.mobileglues",
+      "english": "Graphics: multi-backend renderer family (Vulkan / GLES / OpenGL 4.0)",
+      "current_vietnamese": "Graphics: multi-backend renderer family (Vulkan / GLES / OpenGL 4.0)",
+      "translate": true
+    },
+    {
+      "key": "ame428.dep.openal",
+      "english": "Audio processing library",
+      "current_vietnamese": "Audio processing library",
+      "translate": true
+    },
+    {
+      "key": "ame428.dep.touchcontroller",
+      "english": "Touch control support (communicates with the TouchController mod)",
+      "current_vietnamese": "Touch control support (communicates with the TouchController mod)",
+      "translate": true
+    },
+    {
+      "key": "ame428.download_threads.auto",
+      "english": "Auto (adaptive 16-64)",
+      "current_vietnamese": "Auto (adaptive 16-64)",
+      "translate": true
+    },
+    {
+      "key": "ame428.download_threads.subtitle",
+      "english": "Number of files downloaded at the same time; 0 = automatic",
+      "current_vietnamese": "Number of files downloaded at the same time; 0 = automatic",
+      "translate": true
+    },
+    {
+      "key": "ame428.download_threads.title",
+      "english": "Download Concurrency",
+      "current_vietnamese": "Download Concurrency",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.field.author",
+      "english": "Author",
+      "current_vietnamese": "Author",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.field.author.ph",
+      "english": "Your name",
+      "current_vietnamese": "Your name",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.field.desc",
+      "english": "Description",
+      "current_vietnamese": "Description",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.field.desc.ph",
+      "english": "One line about this pack (optional)",
+      "current_vietnamese": "One line about this pack (optional)",
+      "translate": true
+    }
+  ]
+}

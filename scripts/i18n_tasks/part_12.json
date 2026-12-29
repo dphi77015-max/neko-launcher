@@ -1,0 +1,1774 @@
+{
+  "part": 12,
+  "total_parts": 15,
+  "range": [
+    3225,
+    3519
+  ],
+  "rows": [
+    {
+      "key": "i18n_str_631",
+      "english": "Step 5/6: Starting SOCKS5 proxy...",
+      "current_vietnamese": "Step 5/6: Starting SOCKS5 proxy...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_632",
+      "english": "Failed to start the SOCKS5 proxy",
+      "current_vietnamese": "Failed to start the SOCKS5 proxy",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_633",
+      "english": "Step 6/6: Setting up the proxy and port forwarding...",
+      "current_vietnamese": "Step 6/6: Setting up the proxy and port forwarding...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_634",
+      "english": "The network does not exist. Please check that the Network ID is correct.",
+      "current_vietnamese": "The network does not exist. Please check that the Network ID is correct.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_635",
+      "english": "(Displayed automatically after the host connects to the room)",
+      "current_vietnamese": "(Displayed automatically after the host connects to the room)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_636",
+      "english": "Joining steps:\\n",
+      "current_vietnamese": "Joining steps:\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_637",
+      "english": "1. Enter the ZeroTier Network ID above on the launcher's online play page\\n",
+      "current_vietnamese": "1. Enter the ZeroTier Network ID above on the launcher's online play page\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_638",
+      "english": "2. Tap \\\"Join Room\\\"; the launcher will automatically start the online core and connect\\n",
+      "current_vietnamese": "2. Tap \\\"Join Room\\\"; the launcher will automatically start the online core and connect\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_639",
+      "english": "3. After connecting, launch the game and add the server in MC: %@",
+      "current_vietnamese": "3. After connecting, launch the game and add the server in MC: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_640",
+      "english": "Tip: The host must first connect to the room in the launcher and launch the game (or open a LAN world) before others can join.",
+      "current_vietnamese": "Tip: The host must first connect to the room in the launcher and launch the game (or open a LAN world) before others can join.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_641",
+      "english": "Room name [：:]?\\\\s*(.+)",
+      "current_vietnamese": "Room name [：:]?\\\\s*(.+)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_642",
+      "english": "(?:ZeroTier Network ID|Network\\\\s*ID) [：:]?\\\\s*([0-9a-fA-F]{16})",
+      "current_vietnamese": "(?:ZeroTier Network ID|Network\\\\s*ID) [：:]?\\\\s*([0-9a-fA-F]{16})",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_643",
+      "english": "Server address [：:]?\\\\s*((?:[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}|\\\\[[0-9a-fA-F:]+\\\\])(?::([0-9]{1,5}))?",
+      "current_vietnamese": "Server address [：:]?\\\\s*((?:[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}|\\\\[[0-9a-fA-F:]+\\\\])(?::([0-9]{1,5}))?",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_644",
+      "english": "Imported rooms",
+      "current_vietnamese": "Imported rooms",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_645",
+      "english": "Import from shared text",
+      "current_vietnamese": "Import from shared text",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_65",
+      "english": "Semi-transparent",
+      "current_vietnamese": "Semi-transparent",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_66",
+      "english": "Choose UI Effect",
+      "current_vietnamese": "Choose UI Effect",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_67",
+      "english": "Frosted Glass Effect",
+      "current_vietnamese": "Frosted Glass Effect",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_68",
+      "english": "Semi-transparent Effect",
+      "current_vietnamese": "Semi-transparent Effect",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_694",
+      "english": "Disconnect",
+      "current_vietnamese": "Disconnect",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_70",
+      "english": "Choose Image Source",
+      "current_vietnamese": "Choose Image Source",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_71",
+      "english": "Photo Library",
+      "current_vietnamese": "Photo Library",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_72",
+      "english": "Files",
+      "current_vietnamese": "Files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_73",
+      "english": "Choose Video Source",
+      "current_vietnamese": "Choose Video Source",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_730",
+      "english": "Server address",
+      "current_vietnamese": "Server address",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_74",
+      "english": "Are you sure you want to restore the default background settings? This will clear the custom background and reset UI effect settings.",
+      "current_vietnamese": "Are you sure you want to restore the default background settings? This will clear the custom background and reset UI effect settings.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_75",
+      "english": "Restore",
+      "current_vietnamese": "Restore",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_76",
+      "english": "Are you sure you want to clear the launcher background?",
+      "current_vietnamese": "Are you sure you want to clear the launcher background?",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_77",
+      "english": "Clear",
+      "current_vietnamese": "Clear",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_78",
+      "english": "Processing",
+      "current_vietnamese": "Processing",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_79",
+      "english": "Setting background...",
+      "current_vietnamese": "Setting background...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_791",
+      "english": "File path is empty",
+      "current_vietnamese": "File path is empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_792",
+      "english": "File does not exist or is a directory: %@",
+      "current_vietnamese": "File does not exist or is a directory: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_793",
+      "english": "Could not create the input stream",
+      "current_vietnamese": "Could not create the input stream",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_80",
+      "english": "Success",
+      "current_vietnamese": "Success",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_81",
+      "english": "Image background set",
+      "current_vietnamese": "Image background set",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_82",
+      "english": "Failed to set background",
+      "current_vietnamese": "Failed to set background",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_83",
+      "english": "Setting video background...",
+      "current_vietnamese": "Setting video background...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_832",
+      "english": "SHA1 checksum failed: expected %@, got %@ (%@)",
+      "current_vietnamese": "SHA1 checksum failed: expected %@, got %@ (%@)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_833",
+      "english": "(unreadable)",
+      "current_vietnamese": "(unreadable)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_834",
+      "english": "Zip integrity check failed: EOCD signature not found at the end of the file (%@)",
+      "current_vietnamese": "Zip integrity check failed: EOCD signature not found at the end of the file (%@)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_835",
+      "english": "Invalid download request parameters: candidateURLs and destinationPath must not be empty",
+      "current_vietnamese": "Invalid download request parameters: candidateURLs and destinationPath must not be empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_836",
+      "english": "Download cancelled",
+      "current_vietnamese": "Download cancelled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_837",
+      "english": "Could not create the download task: %@",
+      "current_vietnamese": "Could not create the download task: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_838",
+      "english": "Download data missing (did not receive the complete file)",
+      "current_vietnamese": "Download data missing (did not receive the complete file)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_839",
+      "english": "Download failed (%@): %@",
+      "current_vietnamese": "Download failed (%@): %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_84",
+      "english": "Video background set",
+      "current_vietnamese": "Video background set",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_840",
+      "english": "All %lu download URLs failed (each URL has been retried %lu times)",
+      "current_vietnamese": "All %lu download URLs failed (each URL has been retried %lu times)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_841",
+      "english": "Failed to save the downloaded file: %@",
+      "current_vietnamese": "Failed to save the downloaded file: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_842",
+      "english": "Failed to write the destination file: %@",
+      "current_vietnamese": "Failed to write the destination file: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_843",
+      "english": "(unknown error)",
+      "current_vietnamese": "(unknown error)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_844",
+      "english": "Search settings...",
+      "current_vietnamese": "Search settings...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_85",
+      "english": "Failed to set video background",
+      "current_vietnamese": "Failed to set video background",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_86",
+      "english": "Configure a CurseForge API Key to use the CurseForge resource source. A key configured at runtime overrides the compile-time default. To apply for a key, visit curseforge.com",
+      "current_vietnamese": "Configure a CurseForge API Key to use the CurseForge resource source. A key configured at runtime overrides the compile-time default. To apply for a key, visit curseforge.com",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_863",
+      "english": "%@ settings",
+      "current_vietnamese": "%@ settings",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_864",
+      "english": "Not selected",
+      "current_vietnamese": "Not selected",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_87",
+      "english": "Enter CurseForge API Key",
+      "current_vietnamese": "Enter CurseForge API Key",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_877",
+      "english": "Resource management",
+      "current_vietnamese": "Resource management",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_878",
+      "english": "Component installation",
+      "current_vietnamese": "Component installation",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_879",
+      "english": "Advanced settings",
+      "current_vietnamese": "Advanced settings",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_88",
+      "english": "Save",
+      "current_vietnamese": "Save",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_880",
+      "english": "Server",
+      "current_vietnamese": "Server",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_881",
+      "english": "The game directory determines the isolated location of saves/mods/config files.\\n\\\".\\\" keeps the current game directory for the selected instance;\\ntap to change it to a relative/absolute path for per-version isolation.",
+      "current_vietnamese": "The game directory determines the isolated location of saves/mods/config files.\\n\\\".\\\" keeps the current game directory for the selected instance;\\ntap to change it to a relative/absolute path for per-version isolation.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_882",
+      "english": "Fabric API: dependency library for Fabric mods (only works with the Fabric loader)\\nSodium + Iris Shaders: optimization mod + shader loader (Podium installed alongside)\\nOptiFine: OptiFine optimization mod (only works with Vanilla/Forge)",
+      "current_vietnamese": "Fabric API: dependency library for Fabric mods (only works with the Fabric loader)\\nSodium + Iris Shaders: optimization mod + shader loader (Podium installed alongside)\\nOptiFine: OptiFine optimization mod (only works with Vanilla/Forge)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_883",
+      "english": "Automatically join this server after launching the game (refer to FCL)\\nFormat: host or host:port ([host]:port for IPv6); leave empty to not auto-join",
+      "current_vietnamese": "Automatically join this server after launching the game (refer to FCL)\\nFormat: host or host:port ([host]:port for IPv6); leave empty to not auto-join",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_885",
+      "english": "Only works with Fabric",
+      "current_vietnamese": "Only works with Fabric",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_886",
+      "english": "Only works with Vanilla/Forge",
+      "current_vietnamese": "Only works with Vanilla/Forge",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_889",
+      "english": "(no arguments)",
+      "current_vietnamese": "(no arguments)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_89",
+      "english": "Test",
+      "current_vietnamese": "Test",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_890",
+      "english": "Version name",
+      "current_vietnamese": "Version name",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_891",
+      "english": "Installed",
+      "current_vietnamese": "Installed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_893",
+      "english": "E.g., example.com:25565 (leave empty to not auto-join)",
+      "current_vietnamese": "E.g., example.com:25565 (leave empty to not auto-join)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_894",
+      "english": "No JVM launch arguments have been set",
+      "current_vietnamese": "No JVM launch arguments have been set",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_895",
+      "english": "Clear JVM launch arguments",
+      "current_vietnamese": "Clear JVM launch arguments",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_896",
+      "english": "Clear the current version's JVM launch arguments? This action cannot be undone.",
+      "current_vietnamese": "Clear the current version's JVM launch arguments? This action cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_897",
+      "english": "Set the game directory used by this version.\\n\\n",
+      "current_vietnamese": "Set the game directory used by this version.\\n\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_898",
+      "english": "Restore defaults",
+      "current_vietnamese": "Restore defaults",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_899",
+      "english": "Cannot install",
+      "current_vietnamese": "Cannot install",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_90",
+      "english": "Current source: runtime preference (overrides compile-time default)",
+      "current_vietnamese": "Current source: runtime preference (overrides compile-time default)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_900",
+      "english": "Fabric API only works with the Fabric loader.\\n\\nThe current version is not a Fabric loader, so Fabric API cannot be installed.\\n\\nIf you want to use Fabric, install the Fabric loader from the download page.",
+      "current_vietnamese": "Fabric API only works with the Fabric loader.\\n\\nThe current version is not a Fabric loader, so Fabric API cannot be installed.\\n\\nIf you want to use Fabric, install the Fabric loader from the download page.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_901",
+      "english": "Could not parse the current version's game version number",
+      "current_vietnamese": "Could not parse the current version's game version number",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_902",
+      "english": "Install Fabric API",
+      "current_vietnamese": "Install Fabric API",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_903",
+      "english": "Fabric API is the dependency library for most Fabric mods.\\n\\nIt will download the latest Fabric API for Minecraft %@ into the mods directory.\\n\\nGame version: %@",
+      "current_vietnamese": "Fabric API is the dependency library for most Fabric mods.\\n\\nIt will download the latest Fabric API for Minecraft %@ into the mods directory.\\n\\nGame version: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_904",
+      "english": "Install",
+      "current_vietnamese": "Install",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_905",
+      "english": "OptiFine only works with Vanilla and the Forge loader.\\n\\nThe current version is not compatible with OptiFine.\\n\\nFor the Fabric/Quilt/NeoForge loaders, use other optimization mods (such as Sodium).",
+      "current_vietnamese": "OptiFine only works with Vanilla and the Forge loader.\\n\\nThe current version is not compatible with OptiFine.\\n\\nFor the Fabric/Quilt/NeoForge loaders, use other optimization mods (such as Sodium).",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_906",
+      "english": "OptiFine is an optimization mod for Minecraft that provides shader support and high frame rates.\\n\\n",
+      "current_vietnamese": "OptiFine is an optimization mod for Minecraft that provides shader support and high frame rates.\\n\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_907",
+      "english": "It will download the latest OptiFine for Minecraft %@ and install it as a version patch (refer to FCL/HMCL):\\n",
+      "current_vietnamese": "It will download the latest OptiFine for Minecraft %@ and install it as a version patch (refer to FCL/HMCL):\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_91",
+      "english": "Current source: compile-time default (will switch to runtime preference after saving)",
+      "current_vietnamese": "Current source: compile-time default (will switch to runtime preference after saving)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_911",
+      "english": "Game version: %@",
+      "current_vietnamese": "Game version: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_912",
+      "english": "It will download the latest OptiFine for Minecraft %@ into the mods directory (Forge loader method).\\n\\n",
+      "current_vietnamese": "It will download the latest OptiFine for Minecraft %@ into the mods directory (Forge loader method).\\n\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_913",
+      "english": "Game version: %@ (currently a Forge loader)",
+      "current_vietnamese": "Game version: %@ (currently a Forge loader)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_914",
+      "english": "Install OptiFine",
+      "current_vietnamese": "Install OptiFine",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_915",
+      "english": "Searching for a Fabric API compatible with %@...",
+      "current_vietnamese": "Searching for a Fabric API compatible with %@...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_916",
+      "english": "Fabric API not found: %@",
+      "current_vietnamese": "Fabric API not found: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_917",
+      "english": "No search results",
+      "current_vietnamese": "No search results",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_918",
+      "english": "Installation failed",
+      "current_vietnamese": "Installation failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_919",
+      "english": "No suitable Fabric API project found",
+      "current_vietnamese": "No suitable Fabric API project found",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_92",
+      "english": "Current source: Info.plist",
+      "current_vietnamese": "Current source: Info.plist",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_920",
+      "english": "Fetching the Fabric API version list...",
+      "current_vietnamese": "Fetching the Fabric API version list...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_921",
+      "english": "Failed to fetch Fabric API versions: %@",
+      "current_vietnamese": "Failed to fetch Fabric API versions: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_922",
+      "english": "Invalid Fabric API file information",
+      "current_vietnamese": "Invalid Fabric API file information",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_923",
+      "english": "Failed to download Fabric API: %@",
+      "current_vietnamese": "Failed to download Fabric API: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_924",
+      "english": "Saved: %@",
+      "current_vietnamese": "Saved: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_925",
+      "english": "Fabric API has been installed into the mods directory:\\n%@",
+      "current_vietnamese": "Fabric API has been installed into the mods directory:\\n%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_926",
+      "english": "Write failed",
+      "current_vietnamese": "Write failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_927",
+      "english": "Failed to write the file: %@",
+      "current_vietnamese": "Failed to write the file: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_928",
+      "english": "Querying OptiFine versions compatible with %@...",
+      "current_vietnamese": "Querying OptiFine versions compatible with %@...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_929",
+      "english": "No OptiFine version for Minecraft %@ found",
+      "current_vietnamese": "No OptiFine version for Minecraft %@ found",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_93",
+      "english": "No API Key is currently configured, so the CurseForge resource source will be unavailable",
+      "current_vietnamese": "No API Key is currently configured, so the CurseForge resource source will be unavailable",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_930",
+      "english": "Downloading OptiFine %@ %@",
+      "current_vietnamese": "Downloading OptiFine %@ %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_931",
+      "english": "Failed to download OptiFine: %@",
+      "current_vietnamese": "Failed to download OptiFine: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_932",
+      "english": "OptiFine %@ %@ has been installed into the mods directory",
+      "current_vietnamese": "OptiFine %@ %@ has been installed into the mods directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_933",
+      "english": "No version information found for Vanilla %@",
+      "current_vietnamese": "No version information found for Vanilla %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_934",
+      "english": "No version information found for Vanilla %@.\\n\\nPlease install Vanilla %@ from the download page first, then install OptiFine.",
+      "current_vietnamese": "No version information found for Vanilla %@.\\n\\nPlease install Vanilla %@ from the download page first, then install OptiFine.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_935",
+      "english": "Failed to write the jar",
+      "current_vietnamese": "Failed to write the jar",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_936",
+      "english": "Failed to write the OptiFine jar: %@",
+      "current_vietnamese": "Failed to write the OptiFine jar: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_937",
+      "english": "Failed to write the version JSON: %@",
+      "current_vietnamese": "Failed to write the version JSON: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_938",
+      "english": "Version ID: %@",
+      "current_vietnamese": "Version ID: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_939",
+      "english": "OptiFine %@ %@ has been installed as a standalone version\\n\\nVersion ID: %@\\n\\nIt has been switched to automatically; you can launch the game directly.",
+      "current_vietnamese": "OptiFine %@ %@ has been installed as a standalone version\\n\\nVersion ID: %@\\n\\nIt has been switched to automatically; you can launch the game directly.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_94",
+      "english": "Saved",
+      "current_vietnamese": "Saved",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_940",
+      "english": "Select renderer",
+      "current_vietnamese": "Select renderer",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_941",
+      "english": "Prefer Vulkan",
+      "current_vietnamese": "Prefer Vulkan",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_942",
+      "english": "Prefer OpenGL",
+      "current_vietnamese": "Prefer OpenGL",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_943",
+      "english": "Default",
+      "current_vietnamese": "Default",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_944",
+      "english": "Select graphics API",
+      "current_vietnamese": "Select graphics API",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_945",
+      "english": "In-game OpenGL/Vulkan switching for MC 26.2+",
+      "current_vietnamese": "In-game OpenGL/Vulkan switching for MC 26.2+",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_946",
+      "english": "Select Java version",
+      "current_vietnamese": "Select Java version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_948",
+      "english": "Allocate memory",
+      "current_vietnamese": "Allocate memory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_949",
+      "english": "Device total memory: %ld MB\\nMaximum allocatable: %ld MB",
+      "current_vietnamese": "Device total memory: %ld MB\\nMaximum allocatable: %ld MB",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_95",
+      "english": "Runtime key cleared",
+      "current_vietnamese": "Runtime key cleared",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_951",
+      "english": "Failed to create the resourcepacks directory. Please check the storage permission.",
+      "current_vietnamese": "Failed to create the resourcepacks directory. Please check the storage permission.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_952",
+      "english": "SOCKS5 proxy is already running",
+      "current_vietnamese": "SOCKS5 proxy is already running",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_953",
+      "english": "The ZeroTier framework is unavailable, so the SOCKS5 proxy cannot be started",
+      "current_vietnamese": "The ZeroTier framework is unavailable, so the SOCKS5 proxy cannot be started",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_954",
+      "english": "Failed to create socket (errno=%d)",
+      "current_vietnamese": "Failed to create socket (errno=%d)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_955",
+      "english": "Failed to get the actual listening port",
+      "current_vietnamese": "Failed to get the actual listening port",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_956",
+      "english": "Failed to bind port %u (errno=%d), and no fallback ports are available",
+      "current_vietnamese": "Failed to bind port %u (errno=%d), and no fallback ports are available",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_957",
+      "english": "Listen failed (errno=%d)",
+      "current_vietnamese": "Listen failed (errno=%d)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_958",
+      "english": "Server details",
+      "current_vietnamese": "Server details",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_96",
+      "english": "✗ Invalid key: no API Key provided",
+      "current_vietnamese": "✗ Invalid key: no API Key provided",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_960",
+      "english": "Join server",
+      "current_vietnamese": "Join server",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_961",
+      "english": "Download server file pack",
+      "current_vietnamese": "Download server file pack",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_962",
+      "english": "%@ · %@\\nDownloads: %@  Follows: %@\\nAuthor: %@",
+      "current_vietnamese": "%@ · %@\\nDownloads: %@  Follows: %@\\nAuthor: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_963",
+      "english": "(No address provided, please wait for the details to load)",
+      "current_vietnamese": "(No address provided, please wait for the details to load)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_964",
+      "english": "No server address to copy",
+      "current_vietnamese": "No server address to copy",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_965",
+      "english": "Copied",
+      "current_vietnamese": "Copied",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_966",
+      "english": "No server address, cannot join",
+      "current_vietnamese": "No server address, cannot join",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_967",
+      "english": "Saved to the current profile (%@)\\nIt will auto-join after launching the game: %@",
+      "current_vietnamese": "Saved to the current profile (%@)\\nIt will auto-join after launching the game: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_968",
+      "english": "Joined successfully",
+      "current_vietnamese": "Joined successfully",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_969",
+      "english": "This server is associated with a modpack (ID: %@), but no direct server pack download link was provided.\\nPlease search for this ID on the modpack download page.",
+      "current_vietnamese": "This server is associated with a modpack (ID: %@), but no direct server pack download link was provided.\\nPlease search for this ID on the modpack download page.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_97",
+      "english": "Unknown error",
+      "current_vietnamese": "Unknown error",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_970",
+      "english": "This server has no downloadable server file pack",
+      "current_vietnamese": "This server has no downloadable server file pack",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_971",
+      "english": "Downloading %.0f%% (%lld / %lld bytes)",
+      "current_vietnamese": "Downloading %.0f%% (%lld / %lld bytes)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_972",
+      "english": "Server file pack saved to the Caches/server_packs directory",
+      "current_vietnamese": "Server file pack saved to the Caches/server_packs directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_973",
+      "english": "Search servers...",
+      "current_vietnamese": "Search servers...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_974",
+      "english": "Loading",
+      "current_vietnamese": "Loading",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_975",
+      "english": "No servers",
+      "current_vietnamese": "No servers",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_976",
+      "english": "No matching server projects. Try switching the source or changing your search terms.",
+      "current_vietnamese": "No matching server projects. Try switching the source or changing your search terms.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_977",
+      "english": "[%@·%@] Downloads:%@",
+      "current_vietnamese": "[%@·%@] Downloads:%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_978",
+      "english": "Missing server ID",
+      "current_vietnamese": "Missing server ID",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_979",
+      "english": "Failed to get the details",
+      "current_vietnamese": "Failed to get the details",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_98",
+      "english": "✗ Invalid key: %@",
+      "current_vietnamese": "✗ Invalid key: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_980",
+      "english": "Server address is empty",
+      "current_vietnamese": "Server address is empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_981",
+      "english": "No profile selected",
+      "current_vietnamese": "No profile selected",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_982",
+      "english": "This server has no downloadable server modpack",
+      "current_vietnamese": "This server has no downloadable server modpack",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_989",
+      "english": "Could not find the host's multiplayer server (host not seen within 15s). Make sure the host is still online (room page open) and both networks work, then retry.",
+      "current_vietnamese": "Could not find the host's multiplayer server (host not seen within 15s). Make sure the host is still online (room page open) and both networks work, then retry.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_99",
+      "english": "✓ Key is valid",
+      "current_vietnamese": "✓ Key is valid",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_990",
+      "english": "The host refused the connection (PingHostRst)",
+      "current_vietnamese": "The host refused the connection (PingHostRst)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_991",
+      "english": "The guest's EasyTier crashed (GuestEasytierCrash)",
+      "current_vietnamese": "The guest's EasyTier crashed (GuestEasytierCrash)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_992",
+      "english": "The host's EasyTier crashed (HostEasytierCrash)",
+      "current_vietnamese": "The host's EasyTier crashed (HostEasytierCrash)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_993",
+      "english": "The MC server refused the connection (PingServerRst)",
+      "current_vietnamese": "The MC server refused the connection (PingServerRst)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_994",
+      "english": "The Scaffolding protocol returned invalid data",
+      "current_vietnamese": "The Scaffolding protocol returned invalid data",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_995",
+      "english": "Unknown error (type=%ld)",
+      "current_vietnamese": "Unknown error (type=%ld)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_996",
+      "english": "Terracotta initialization failed",
+      "current_vietnamese": "Terracotta initialization failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_997",
+      "english": "Creating room...",
+      "current_vietnamese": "Creating room...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_998",
+      "english": "Could not start hosting (make sure there is no active session)",
+      "current_vietnamese": "Could not start hosting (make sure there is no active session)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_999",
+      "english": "Invalid invite code format",
+      "current_vietnamese": "Invalid invite code format",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_ame467_srg_missing",
+      "english": "The NeoForge mapping jar (%@), which is generated locally by installer processors, is missing.\\n\\nReinstall NeoForge from version management, or re-import this instance, then launch the game again.",
+      "current_vietnamese": "The NeoForge mapping jar (%@), which is generated locally by installer processors, is missing.\\n\\nReinstall NeoForge from version management, or re-import this instance, then launch the game again.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_ame467_srg_missing_title",
+      "english": "Cannot launch: NeoForge mapped artifacts missing",
+      "current_vietnamese": "Cannot launch: NeoForge mapped artifacts missing",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_ext_vm_disabled",
+      "english": "Ext. Virtual Memory: Not Enabled",
+      "current_vietnamese": "Ext. Virtual Memory: Not Enabled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_ext_vm_enabled",
+      "english": "Ext. Virtual Memory: Enabled",
+      "current_vietnamese": "Ext. Virtual Memory: Enabled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_jit26_not_ready",
+      "english": "JIT26 debugger is not ready: the JIT breakpoint went unanswered. Please re-enable JIT with the Universal script assigned in StikDebug, then tap Play again.",
+      "current_vietnamese": "JIT26 debugger is not ready: the JIT breakpoint went unanswered. Please re-enable JIT with the Universal script assigned in StikDebug, then tap Play again.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_jit26_pending",
+      "english": "JIT: Enabled (debugger will attach on launch)",
+      "current_vietnamese": "JIT: Enabled (debugger will attach on launch)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_mem_limit_disabled",
+      "english": "Ext. Memory Limit: Not Enabled",
+      "current_vietnamese": "Ext. Memory Limit: Not Enabled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_mem_limit_enabled",
+      "english": "Ext. Memory Limit: Enabled",
+      "current_vietnamese": "Ext. Memory Limit: Enabled",
+      "translate": true
+    },
+    {
+      "key": "init.migrateDir",
+      "english": "The Neko Launcher data directory is now %@. All of your existing data has been moved to the new location.",
+      "current_vietnamese": "Đường dẫn dữ liệu của Neko Launcher bây giờ là %@. Tất cả dữ liệu đã có của bạn đã được chuyển đến địa chỉ mới.",
+      "translate": false
+    },
+    {
+      "key": "java.error.missing_main_class",
+      "english": "%@ is missing main class attribute. If this is a mod, put it into the “mods” folder of your selected instance.",
+      "current_vietnamese": "%@ thiếu thuộc tính lớp chính (main class). Nếu đây là mod, hãy đặt tệp đó vào thư mục “mods” của phiên bản đã chọn.",
+      "translate": false
+    },
+    {
+      "key": "java.error.missing_runtime",
+      "english": "%@ requires Java %d or later to run. Please install it first and specify it in Manage Runtimes.",
+      "current_vietnamese": "%@ cần Java %d trở lên để chạy. Hãy cài đặt phiên bản Java phù hợp trong mục Quản lý môi trường chạy.",
+      "translate": false
+    },
+    {
+      "key": "jvm.preset.custom",
+      "english": "Custom",
+      "current_vietnamese": "Custom",
+      "translate": true
+    },
+    {
+      "key": "jvm.preset.custom_args",
+      "english": "Custom JVM arguments",
+      "current_vietnamese": "Custom JVM arguments",
+      "translate": true
+    },
+    {
+      "key": "jvm.preset.memory",
+      "english": "Memory saver",
+      "current_vietnamese": "Memory saver",
+      "translate": true
+    },
+    {
+      "key": "jvm.preset.normal",
+      "english": "Normal (default)",
+      "current_vietnamese": "Normal (default)",
+      "translate": true
+    },
+    {
+      "key": "jvm.preset.performance",
+      "english": "Performance first",
+      "current_vietnamese": "Performance first",
+      "translate": true
+    },
+    {
+      "key": "jvm.preset.title",
+      "english": "JVM preset",
+      "current_vietnamese": "JVM preset",
+      "translate": true
+    },
+    {
+      "key": "launch.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "launch.cancel_confirm_message",
+      "english": "Canceling will terminate the current game loading process and return to the launcher.",
+      "current_vietnamese": "Canceling will terminate the current game loading process and return to the launcher.",
+      "translate": true
+    },
+    {
+      "key": "launch.cancel_confirm_no",
+      "english": "Keep waiting",
+      "current_vietnamese": "Keep waiting",
+      "translate": true
+    },
+    {
+      "key": "launch.cancel_confirm_title",
+      "english": "Cancel launch?",
+      "current_vietnamese": "Cancel launch?",
+      "translate": true
+    },
+    {
+      "key": "launch.cancel_confirm_yes",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "launch.complete",
+      "english": "Launch complete!",
+      "current_vietnamese": "Launch complete!",
+      "translate": true
+    },
+    {
+      "key": "launch.elapsed",
+      "english": "Elapsed 0s",
+      "current_vietnamese": "Elapsed 0s",
+      "translate": true
+    },
+    {
+      "key": "launch.elapsed_minutes",
+      "english": "Elapsed %.0fm %.0fs",
+      "current_vietnamese": "Elapsed %.0fm %.0fs",
+      "translate": true
+    },
+    {
+      "key": "launch.elapsed_seconds",
+      "english": "Elapsed %.0fs",
+      "current_vietnamese": "Elapsed %.0fs",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.0",
+      "english": "Preparing the runtime…",
+      "current_vietnamese": "Preparing the runtime…",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.1",
+      "english": "Starting the Java Virtual Machine…",
+      "current_vietnamese": "Starting the Java Virtual Machine…",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.2",
+      "english": "Loading Minecraft and mods…",
+      "current_vietnamese": "Loading Minecraft and mods…",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.3",
+      "english": "Initializing resources…",
+      "current_vietnamese": "Initializing resources…",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.4",
+      "english": "Opening the game window…",
+      "current_vietnamese": "Opening the game window…",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.config_jvm",
+      "english": "Configuring JVM parameters...",
+      "current_vietnamese": "Configuring JVM parameters...",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.entering",
+      "english": "Entering game...",
+      "current_vietnamese": "Entering game...",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.init_env",
+      "english": "Initializing environment...",
+      "current_vietnamese": "Initializing environment...",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.init_mc",
+      "english": "Initializing Minecraft...",
+      "current_vietnamese": "Initializing Minecraft...",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.load_assets",
+      "english": "Loading assets...",
+      "current_vietnamese": "Loading assets...",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.load_jre",
+      "english": "Loading Java runtime...",
+      "current_vietnamese": "Loading Java runtime...",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.load_libs",
+      "english": "Loading game libraries...",
+      "current_vietnamese": "Loading game libraries...",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.preparing",
+      "english": "Preparing...",
+      "current_vietnamese": "Preparing...",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.start_jvm",
+      "english": "Starting Java virtual machine...",
+      "current_vietnamese": "Starting Java virtual machine...",
+      "translate": true
+    },
+    {
+      "key": "launch.stage.verify_files",
+      "english": "Verifying game files...",
+      "current_vietnamese": "Verifying game files...",
+      "translate": true
+    },
+    {
+      "key": "launch.title",
+      "english": "Starting Minecraft",
+      "current_vietnamese": "Starting Minecraft",
+      "translate": true
+    },
+    {
+      "key": "launch.total_minutes",
+      "english": "Total %.0fm %.0fs",
+      "current_vietnamese": "Total %.0fm %.0fs",
+      "translate": true
+    },
+    {
+      "key": "launch.total_seconds",
+      "english": "Total %.1fs",
+      "current_vietnamese": "Total %.1fs",
+      "translate": true
+    },
+    {
+      "key": "launch.ui.icon.import",
+      "english": "Import Icon",
+      "current_vietnamese": "Import Icon",
+      "translate": true
+    },
+    {
+      "key": "launch.ui.icon.import.subtitle",
+      "english": "Pick a photo, crop it, and use it as the app icon",
+      "current_vietnamese": "Pick a photo, crop it, and use it as the app icon",
+      "translate": true
+    },
+    {
+      "key": "launcher.jit.stikjit_unhandled",
+      "english": "stikjit:// was not handled (StikDebug not installed?). Install StikDebug and retry, or switch to another JIT enabler.",
+      "current_vietnamese": "Không có ứng dụng nào xử lý stikjit:// (chưa cài StikDebug?). Hãy cài StikDebug rồi thử lại, hoặc chọn công cụ JIT khác.",
+      "translate": false
+    },
+    {
+      "key": "launcher.jit.trollstore_unhandled",
+      "english": "apple-magnifier:// was not handled (TrollStore JIT helper did not take over; often an outdated TrollStore). Update TrollStore, or switch to stikjit / SideStore / StosDebug in Settings and retry.",
+      "current_vietnamese": "Không có ứng dụng nào xử lý apple-magnifier:// (TrollStore JIT helper không hoạt động; có thể TrollStore đã cũ). Hãy cập nhật TrollStore hoặc chọn stikjit / SideStore / StosDebug trong Cài đặt rồi thử lại.",
+      "translate": false
+    },
+    {
+      "key": "launcher.mcl.downloading_file",
+      "english": "Downloading %@",
+      "current_vietnamese": "Đang tải xuống%@",
+      "translate": false
+    },
+    {
+      "key": "launcher.mcl.error_download",
+      "english": "Failed to download %@: %@",
+      "current_vietnamese": "Không thể tải xuống %@:%@",
+      "translate": false
+    },
+    {
+      "key": "launcher.menu.custom_controls",
+      "english": "Custom controls",
+      "current_vietnamese": "Tùy chỉnh điều khiển",
+      "translate": false
+    },
+    {
+      "key": "launcher.menu.execute_jar",
+      "english": "Execute .jar",
+      "current_vietnamese": "Chạy tệp .jar",
+      "translate": false
+    },
+    {
+      "key": "launcher.menu.import_modpack",
+      "english": "Import modpack",
+      "current_vietnamese": "Import modpack",
+      "translate": true
+    },
+    {
+      "key": "launcher.menu.install_jar",
+      "english": "Install .jar",
+      "current_vietnamese": "Cài đặt tệp .jar",
+      "translate": false
+    },
+    {
+      "key": "launcher.wait_jit.message",
+      "english": "Neko Launcher relies on JIT(Just-in-time) compilation for Java to work at maximum performance",
+      "current_vietnamese": "Neko Launcher phụ thuộc vào JIT để Java hoạt động ở mức tối đa hiệu năng.",
+      "translate": false
+    },
+    {
+      "key": "launcher.wait_jit.title",
+      "english": "Waiting for JIT(Just-in-time)",
+      "current_vietnamese": "Đang đợi JIT",
+      "translate": false
+    },
+    {
+      "key": "launcher.wait_jit_trollstore.message",
+      "english": "If you still see this message, please enable URL Scheme in TrollStore.",
+      "current_vietnamese": "Nếu thông báo này vẫn xuất hiện, hãy bật URL Scheme trong TrollStore.",
+      "translate": false
+    },
+    {
+      "key": "login.3rdparty.2fa.code",
+      "english": "Authentication code",
+      "current_vietnamese": "Authentication code",
+      "translate": true
+    },
+    {
+      "key": "login.3rdparty.2fa.empty",
+      "english": "Authentication code cannot be empty",
+      "current_vietnamese": "Authentication code cannot be empty",
+      "translate": true
+    },
+    {
+      "key": "login.3rdparty.2fa.message",
+      "english": "Please enter your two-factor authentication code",
+      "current_vietnamese": "Please enter your two-factor authentication code",
+      "translate": true
+    },
+    {
+      "key": "login.3rdparty.2fa.title",
+      "english": "Two-Factor Authentication",
+      "current_vietnamese": "Two-Factor Authentication",
+      "translate": true
+    },
+    {
+      "key": "login.3rdparty.progress.auth",
+      "english": "(1/2) Authenticating with third-party server",
+      "current_vietnamese": "(1/2) Authenticating with third-party server",
+      "translate": true
+    },
+    {
+      "key": "login.3rdparty.progress.refresh",
+      "english": "(2/2) Refreshing third-party authentication",
+      "current_vietnamese": "(2/2) Refreshing third-party authentication",
+      "translate": true
+    },
+    {
+      "key": "login.3rdparty.stale.message",
+      "english": "Skins and server authentication may not work. Re-login on this account to restore full access.",
+      "current_vietnamese": "Skins and server authentication may not work. Re-login on this account to restore full access.",
+      "translate": true
+    },
+    {
+      "key": "login.3rdparty.stale.title",
+      "english": "Signed in with an expired session",
+      "current_vietnamese": "Signed in with an expired session",
+      "translate": true
+    },
+    {
+      "key": "login.alert.field.password",
+      "english": "Password",
+      "current_vietnamese": "Password",
+      "translate": true
+    },
+    {
+      "key": "login.alert.field.server",
+      "english": "Server Address",
+      "current_vietnamese": "Server Address",
+      "translate": true
+    },
+    {
+      "key": "login.alert.field.username",
+      "english": "Username",
+      "current_vietnamese": "Tên người dùng",
+      "translate": false
+    },
+    {
+      "key": "login.cancelled",
+      "english": "Sign-in cancelled",
+      "current_vietnamese": "Sign-in cancelled",
+      "translate": true
+    },
+    {
+      "key": "login.error.cancelled",
+      "english": "Login cancelled",
+      "current_vietnamese": "Login cancelled",
+      "translate": true
+    },
+    {
+      "key": "login.error.fields.empty",
+      "english": "Please fill in all fields",
+      "current_vietnamese": "Please fill in all fields",
+      "translate": true
+    },
+    {
+      "key": "login.error.invalid_credentials",
+      "english": "Invalid username or password",
+      "current_vietnamese": "Invalid username or password",
+      "translate": true
+    },
+    {
+      "key": "login.error.invalid_response",
+      "english": "Invalid server response",
+      "current_vietnamese": "Invalid server response",
+      "translate": true
+    },
+    {
+      "key": "login.error.invalid_server",
+      "english": "Invalid server address",
+      "current_vietnamese": "Invalid server address",
+      "translate": true
+    },
+    {
+      "key": "login.error.token_expired",
+      "english": "Authentication token has expired, please log in again",
+      "current_vietnamese": "Authentication token has expired, please log in again",
+      "translate": true
+    },
+    {
+      "key": "login.error.token_missing",
+      "english": "Access token or client token is missing",
+      "current_vietnamese": "Access token or client token is missing",
+      "translate": true
+    },
+    {
+      "key": "login.error.username.outOfRange",
+      "english": "Username must be at least 3 characters and a maximum of 16 characters",
+      "current_vietnamese": "Tên người dùng phải có từ 3 đến 16 kí tự",
+      "translate": false
+    },
+    {
+      "key": "login.jit.checking",
+      "english": "Checking for JIT",
+      "current_vietnamese": "Kiểm tra cho JIT",
+      "translate": false
+    },
+    {
+      "key": "login.jit.enabled",
+      "english": "JIT has been enabled",
+      "current_vietnamese": "JIT đã được bật",
+      "translate": false
+    },
+    {
+      "key": "login.jit.fail",
+      "english": "JIT could not be enabled.",
+      "current_vietnamese": "Không thể bật JIT.",
+      "translate": false
+    },
+    {
+      "key": "login.jit.fail.description",
+      "english": "No integrations could be used to automatically enable JIT on your device, and it must now be enabled manually. Errors have been logged to latestlog.txt.",
+      "current_vietnamese": "Không thể sử dụng tích hợp nào để tự động bật JIT trên thiết bị của bạn và giờ đây nó phải được bật theo cách thủ công. Lỗi đã được ghi vào latestlog.txt.",
+      "translate": false
+    },
+    {
+      "key": "login.jit.fail.description_unsupported",
+      "english": "An unsupported installation method has been detected. Please reinstall using one of supported methods.",
+      "current_vietnamese": "Phương thức cài đặt này không được hỗ trợ. Hãy cài đặt lại bằng một trong các phương thức được hỗ trợ.",
+      "translate": false
+    },
+    {
+      "key": "login.jit.fail.title",
+      "english": "JIT could not be enabled on your device.",
+      "current_vietnamese": "Không thể bật JIT trên thiết bị của bạn.",
+      "translate": false
+    },
+    {
+      "key": "login.menu.sendlogs",
+      "english": "Send your logs",
+      "current_vietnamese": "Gửi nhật kí của bạn",
+      "translate": false
+    },
+    {
+      "key": "login.msa.error.xsts.krverify",
+      "english": "Your account needs to be verified by your parents before you can continue.\\nError code: 2148916236 or 2148916237",
+      "current_vietnamese": "Tài khoản của bạn cần được xác nhận bởi bố mẹ của bạn.\\nMã lỗi: 2148916236 hoặc 2148916237.",
+      "translate": false
+    },
+    {
+      "key": "login.msa.error.xsts.noxbox",
+      "english": "Xbox Live is currently unavailable in your country.\\nError code: 2148916235",
+      "current_vietnamese": "Xbox Live không khả dụng ở quốc gia của bạn.\\nMã lỗi: 2148916235",
+      "translate": false
+    },
+    {
+      "key": "login.msa.error.xsts.noxboxacc",
+      "english": "An Xbox profile is not registered for this Microsoft account. Please make sure that you have made an Xbox profile.\\nError code: 2148916233",
+      "current_vietnamese": "Chưa có một hồ sơ Xbox được đăng kí cho tài khoản Microsoft này. Hãy chắc chắn rằng bạn đã tạo một hồ sơ.\\nMã lỗi: 2148916233",
+      "translate": false
+    },
+    {
+      "key": "login.msa.error.xsts.underage",
+      "english": "Your account needs to be linked to a parent account before you can continue.\\nError code: 2148916238",
+      "current_vietnamese": "Tài khoản của bạn cần được liên kết với một tài khoản phụ huynh.\\nMã lỗi: 2148916238",
+      "translate": false
+    },
+    {
+      "key": "login.msa.progress.acquireAccessToken",
+      "english": "(1/6) Acquiring the Access token",
+      "current_vietnamese": "(1/5) Đang nhận Khoá truy cập",
+      "translate": false
+    },
+    {
+      "key": "login.msa.progress.acquireMCToken",
+      "english": "(5/6) Acquiring the Minecraft token",
+      "current_vietnamese": "(4/5) Đang nhận Khoá Minecraft",
+      "translate": false
+    },
+    {
+      "key": "login.msa.progress.acquireXBLToken",
+      "english": "(2/6) Acquiring the Xbox Live token",
+      "current_vietnamese": "(2/5) Đang nhận Khoá Xbox Live",
+      "translate": false
+    },
+    {
+      "key": "login.msa.progress.acquireXSTS",
+      "english": "(3/6) Acquiring XSTS",
+      "current_vietnamese": "Đang nhận XSTS",
+      "translate": false
+    },
+    {
+      "key": "login.msa.progress.acquireXboxProfile",
+      "english": "(4/6) Acquiring the Xbox profile",
+      "current_vietnamese": "(3/5) Đang nhận Hồ sơ Xbox",
+      "translate": false
+    },
+    {
+      "key": "login.msa.progress.checkMCProfile",
+      "english": "(6/6) Checking the Minecraft profile",
+      "current_vietnamese": "(5/5) Kiểm tra hồ sơ Minecraft",
+      "translate": false
+    },
+    {
+      "key": "login.option.3rdparty",
+      "english": "Third-party account",
+      "current_vietnamese": "Third-party account",
+      "translate": true
+    },
+    {
+      "key": "login.option.add",
+      "english": "Add account",
+      "current_vietnamese": "Thêm tài khoản",
+      "translate": false
+    },
+    {
+      "key": "login.option.demo",
+      "english": "Demo account",
+      "current_vietnamese": "Tài Khoản Demo",
+      "translate": false
+    },
+    {
+      "key": "login.option.local",
+      "english": "Local account",
+      "current_vietnamese": "Tài khoản nội bộ",
+      "translate": false
+    },
+    {
+      "key": "login.option.microsoft",
+      "english": "Microsoft account",
+      "current_vietnamese": "Tài khoản Microsoft",
+      "translate": false
+    },
+    {
+      "key": "login.option.select",
+      "english": "Select account",
+      "current_vietnamese": "Chọn tài khoản",
+      "translate": false
+    },
+    {
+      "key": "login.thirdparty.profiles.title",
+      "english": "Choose a character to log in",
+      "current_vietnamese": "Choose a character to log in",
+      "translate": true
+    },
+    {
+      "key": "login.thirdparty.servers.remove.confirm",
+      "english": "Remove",
+      "current_vietnamese": "Remove",
+      "translate": true
+    },
+    {
+      "key": "login.thirdparty.servers.remove.title",
+      "english": "Remove this server?",
+      "current_vietnamese": "Remove this server?",
+      "translate": true
+    },
+    {
+      "key": "login.thirdparty.servers.title",
+      "english": "Saved servers",
+      "current_vietnamese": "Saved servers",
+      "translate": true
+    },
+    {
+      "key": "login.title",
+      "english": "Sign In",
+      "current_vietnamese": "Sign In",
+      "translate": true
+    },
+    {
+      "key": "login.warn.message.demomode",
+      "english": "As a replacement to offline and local mode, demo mode will allow you to sign into a Microsoft account that does not own the game and play the Java Edition trial, introduced in 1.3.1 and newer versions. Older versions contain the full game, as the official launcher does not place these restrictions. See our website to learn more about this transition from offline mode.",
+      "current_vietnamese": "Chế độ chơi thử sẽ thay thế các chế độ ngoại tuyến và nội bộ. Nó cho phép bạn đăng nhập bằng tài khoản Microsoft chưa mua trò chơi và chơi bản chơi thử, được thêm vào từ phiên bản 1.3.1. Các phiên bản cũ hơn vẫn có bản đầy đủ, vì trình khởi chạy chính thức không đặt bất kì giới hạn nào. Xem trang web của chúng tôi để biết thêm về sự chuyển dời từ chế độ ngoại tuyến.",
+      "translate": false
+    },
+    {
+      "key": "login.warn.message.legacy_device",
+      "english": "To run the next major release, a device capable of running iOS 14 is required.",
+      "current_vietnamese": "Để chạy bản phát hành chính tiếp theo, cần có một thiết bị có khả năng chạy iOS 14.",
+      "translate": false
+    },
+    {
+      "key": "login.warn.message.legacy_ios",
+      "english": "To run the next major release, this device needs to be running iOS 14 or later.",
+      "current_vietnamese": "Để chạy bản phát hành chính tiếp theo, thiết bị này cần chạy iOS 14 trở lên.",
+      "translate": false
+    },
+    {
+      "key": "login.warn.message.limited_ram",
+      "english": "We recommend leaving auto RAM enabled to prevent instability and performance issues.",
+      "current_vietnamese": "Chúng tôi khuyên bạn nên bật RAM tự động để tránh các vấn đề về hiệu suất và tính không ổn định.",
+      "translate": false
+    },
+    {
+      "key": "login.warn.message.localmode",
+      "english": "The updated launcher supports offline mode and can be used to download games. \\nYou can still play with an offline account, but it is recommended to support the official version. \\nYou can purchase the official Minecraft at https://minecraft.net.",
+      "current_vietnamese": "Bạn có thể tiếp tục chơi các phiên bản đã cài đặt, nhưng bạn không còn có thể tải xuống Minecraft nếu không có tài khoản trả phí. Sẽ không có hỗ trợ nào được cung cấp cho các sự cố với tài khoản cục bộ hoặc các phương tiện khác để mua Minecraft.",
+      "translate": false
+    },
+    {
+      "key": "login.warn.title.demomode",
+      "english": "Your account is Demo",
+      "current_vietnamese": "Tài khoản của bạn là Demo",
+      "translate": false
+    },
+    {
+      "key": "login.warn.title.legacy_device",
+      "english": "The next release of Neko Launcher will not be compatible with this device.",
+      "current_vietnamese": "Bản phát hành tiếp theo của Neko Launcher sẽ không tương thích với thiết bị này.",
+      "translate": false
+    },
+    {
+      "key": "login.warn.title.legacy_ios",
+      "english": "The next release of Neko Launcher will require a system update.",
+      "current_vietnamese": "Bản phát hành tiếp theo của Neko Launcher sẽ yêu cầu cập nhật hệ thống.",
+      "translate": false
+    },
+    {
+      "key": "login.warn.title.limited_ram",
+      "english": "This device has a limited amount of memory available.",
+      "current_vietnamese": "Thiết bị này có một lượng bộ nhớ khả dụng hạn chế.",
+      "translate": false
+    },
+    {
+      "key": "login.warn.title.localmode",
+      "english": "About Local Mode",
+      "current_vietnamese": "Chế độ ngoại tuyến bây giờ là Chế độ nội bộ.",
+      "translate": false
+    },
+    {
+      "key": "mc_news.load_failed",
+      "english": "Failed to load",
+      "current_vietnamese": "Failed to load",
+      "translate": true
+    },
+    {
+      "key": "mc_news.read_more",
+      "english": "Read more",
+      "current_vietnamese": "Read more",
+      "translate": true
+    },
+    {
+      "key": "mc_news.retry",
+      "english": "Retry",
+      "current_vietnamese": "Retry",
+      "translate": true
+    }
+  ]
+}

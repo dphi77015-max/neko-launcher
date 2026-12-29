@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame428.export.field.name",
+      "english": "Pack name",
+      "current_vietnamese": "Pack name",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.field.name.ph",
+      "english": "Defaults to the instance name",
+      "current_vietnamese": "Defaults to the instance name",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.field.version",
+      "english": "Version",
+      "current_vietnamese": "Version",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.field.version.ph",
+      "english": "e.g. 1.0",
+      "current_vietnamese": "e.g. 1.0",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.files.count",
+      "english": "%d file(s) · %@",
+      "current_vietnamese": "%d file(s) · %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.files.invert",
+      "english": "Invert",
+      "current_vietnamese": "Invert",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.files.none",
+      "english": "Directory not present — enabling it has no effect",
+      "current_vietnamese": "Directory not present — enabling it has no effect",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.files.selectall",
+      "english": "All",
+      "current_vietnamese": "All",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.files.unsupported",
+      "english": "Packing this directory is not supported yet",
+      "current_vietnamese": "Packing this directory is not supported yet",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.fmt.curseforge.desc",
+      "english": "manifest.json manifest format, importable by CurseForge-compatible launchers.",
+      "current_vietnamese": "manifest.json manifest format, importable by CurseForge-compatible launchers.",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.fmt.curseforge.title",
+      "english": "CurseForge .zip (manifest)",
+      "current_vietnamese": "CurseForge .zip (manifest)",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.fmt.linklist.desc",
+      "english": "One mod path and download link per line, the lightweight format FCL imports.",
+      "current_vietnamese": "One mod path and download link per line, the lightweight format FCL imports.",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.fmt.linklist.title",
+      "english": "Link list .txt",
+      "current_vietnamese": "Link list .txt",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.fmt.mmc.desc",
+      "english": "mmc-pack.json + instance.cfg, importable by MultiMC / Prism Launcher.",
+      "current_vietnamese": "mmc-pack.json + instance.cfg, importable by MultiMC / Prism Launcher.",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.fmt.mmc.title",
+      "english": "MultiMC / Prism .zip",
+      "current_vietnamese": "MultiMC / Prism .zip",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.fmt.modrinth.desc",
+      "english": "Smallest standard format; during export each local mod is matched on Modrinth by SHA-1 and replaced with a download link when found.",
+      "current_vietnamese": "Smallest standard format; during export each local mod is matched on Modrinth by SHA-1 and replaced with a download link when found.",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.fmt.modrinth.title",
+      "english": "Modrinth .mrpack",
+      "current_vietnamese": "Modrinth .mrpack",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.fmt.plainzip.desc",
+      "english": "Packs the .minecraft directory directly, compatible with HMCL / PojavLauncher.",
+      "current_vietnamese": "Packs the .minecraft directory directly, compatible with HMCL / PojavLauncher.",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.fmt.plainzip.title",
+      "english": "Plain .zip",
+      "current_vietnamese": "Plain .zip",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.lookup",
+      "english": "Resolving Modrinth download links (SHA-1 lookup)…",
+      "current_vietnamese": "Resolving Modrinth download links (SHA-1 lookup)…",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.lookup.done",
+      "english": "Export finished (%ld mod(s) resolved to download links; misses were embedded in overrides)",
+      "current_vietnamese": "Export finished (%ld mod(s) resolved to download links; misses were embedded in overrides)",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.next",
+      "english": "Next",
+      "current_vietnamese": "Next",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.prev",
+      "english": "Back",
+      "current_vietnamese": "Back",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.profile",
+      "english": "Instance",
+      "current_vietnamese": "Instance",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.profile.none",
+      "english": "No instance available — create or import one first.",
+      "current_vietnamese": "No instance available — create or import one first.",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.selected",
+      "english": "Selected",
+      "current_vietnamese": "Selected",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.step1",
+      "english": "Format",
+      "current_vietnamese": "Format",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.step2",
+      "english": "Info",
+      "current_vietnamese": "Info",
+      "translate": true
+    },
+    {
+      "key": "ame428.export.step3",
+      "english": "Files",
+      "current_vietnamese": "Files",
+      "translate": true
+    },
+    {
+      "key": "ame428.festival_effects.subtitle",
+      "english": "Play themed effects on the home screen during festivals (snow, fireworks, fireflies and more)",
+      "current_vietnamese": "Play themed effects on the home screen during festivals (snow, fireworks, fireflies and more)",
+      "translate": true
+    },
+    {
+      "key": "ame428.festival_effects.title",
+      "english": "Festival Effects",
+      "current_vietnamese": "Festival Effects",
+      "translate": true
+    },
+    {
+      "key": "ame428.gamemenu.virtual_controls",
+      "english": "Virtual Buttons / Touch Layout",
+      "current_vietnamese": "Virtual Buttons / Touch Layout",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.a",
+      "english": "Button A",
+      "current_vietnamese": "Button A",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.b",
+      "english": "Button B",
+      "current_vietnamese": "Button B",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.back",
+      "english": "BACK",
+      "current_vietnamese": "BACK",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.dpad_down",
+      "english": "D-pad down",
+      "current_vietnamese": "D-pad down",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.dpad_left",
+      "english": "D-pad left",
+      "current_vietnamese": "D-pad left",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.dpad_right",
+      "english": "D-pad right",
+      "current_vietnamese": "D-pad right",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.dpad_up",
+      "english": "D-pad up",
+      "current_vietnamese": "D-pad up",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.guide",
+      "english": "Guide",
+      "current_vietnamese": "Guide",
+      "translate": true
+    }
+  ]
+}

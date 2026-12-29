@@ -1,0 +1,246 @@
+{
+  "part": 11,
+  "batch": 1,
+  "rows": [
+    {
+      "key": "i18n_str_331",
+      "english": "Merry Christmas! 🎄",
+      "current_vietnamese": "Merry Christmas! 🎄",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_332",
+      "english": "Happy Chinese New Year! 🎆",
+      "current_vietnamese": "Happy Chinese New Year! 🎆",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_333",
+      "english": "Happy Chinese New Year! 🧨",
+      "current_vietnamese": "Happy Chinese New Year! 🧨",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_334",
+      "english": "Happy Chinese New Year! 🎇",
+      "current_vietnamese": "Happy Chinese New Year! 🎇",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_335",
+      "english": "Happy Lantern Festival! 🏮",
+      "current_vietnamese": "Happy Lantern Festival! 🏮",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_336",
+      "english": "Wishing you peace on Dragon Boat Festival! 🐲",
+      "current_vietnamese": "Wishing you peace on Dragon Boat Festival! 🐲",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_337",
+      "english": "Happy Qixi Festival! 💕",
+      "current_vietnamese": "Happy Qixi Festival! 💕",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_338",
+      "english": "Happy Mid-Autumn Festival! 🌕",
+      "current_vietnamese": "Happy Mid-Autumn Festival! 🌕",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_339",
+      "english": "Wishing you peace on Double Ninth Festival! 🏔️",
+      "current_vietnamese": "Wishing you peace on Double Ninth Festival! 🏔️",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_34",
+      "english": "Created At",
+      "current_vietnamese": "Created At",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_340",
+      "english": "Happy Chinese New Year's Eve! 🎇",
+      "current_vietnamese": "Happy Chinese New Year's Eve! 🎇",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_341",
+      "english": "It's getting late, remember to rest 🌙",
+      "current_vietnamese": "It's getting late, remember to rest 🌙",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_342",
+      "english": "Good morning! A beautiful day is beginning ☀️",
+      "current_vietnamese": "Good morning! A beautiful day is beginning ☀️",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_343",
+      "english": "Good afternoon! Don't forget to have lunch 🍚",
+      "current_vietnamese": "Good afternoon! Don't forget to have lunch 🍚",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_344",
+      "english": "Good afternoon! Keep it up today too 💪",
+      "current_vietnamese": "Good afternoon! Keep it up today too 💪",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_345",
+      "english": "Good evening! Time to relax 🌃",
+      "current_vietnamese": "Good evening! Time to relax 🌃",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_346",
+      "english": "Coming Soon",
+      "current_vietnamese": "Coming Soon",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_347",
+      "english": "Detecting...",
+      "current_vietnamese": "Detecting...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_348",
+      "english": "Checking for updates...",
+      "current_vietnamese": "Checking for updates...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_349",
+      "english": "Home",
+      "current_vietnamese": "Home",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_35",
+      "english": "Choose Resource Pack Version",
+      "current_vietnamese": "Choose Resource Pack Version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_351",
+      "english": "Players",
+      "current_vietnamese": "Players",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_352",
+      "english": "Welcome back, %@!",
+      "current_vietnamese": "Welcome back, %@!",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_353",
+      "english": "Go to Downloads",
+      "current_vietnamese": "Go to Downloads",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_354",
+      "english": "Loading latest news...",
+      "current_vietnamese": "Loading latest news...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_355",
+      "english": "Tap to view official Minecraft news",
+      "current_vietnamese": "Tap to view official Minecraft news",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_356",
+      "english": "Tap to enter ✨",
+      "current_vietnamese": "Tap to enter ✨",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_357",
+      "english": "Not Logged In",
+      "current_vietnamese": "Not Logged In",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_358",
+      "english": "Detection failed",
+      "current_vietnamese": "Detection failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_359",
+      "english": "Welcome to the Neko Launcher beta!",
+      "current_vietnamese": "Welcome to the Neko Launcher beta!",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_36",
+      "english": "Choose Data Pack Version",
+      "current_vietnamese": "Choose Data Pack Version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_360",
+      "english": "Welcome to Neko Launcher!",
+      "current_vietnamese": "Welcome to Neko Launcher!",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_361",
+      "english": "New version found: v%@",
+      "current_vietnamese": "New version found: v%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_362",
+      "english": "Welcome to Neko Launcher! You are up to date.",
+      "current_vietnamese": "Welcome to Neko Launcher! You are up to date.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_363",
+      "english": "Failed to switch game directory: unable to create symbolic link\\n\\n%@",
+      "current_vietnamese": "Failed to switch game directory: unable to create symbolic link\\n\\n%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_364",
+      "english": "Java Runtime %@",
+      "current_vietnamese": "Java Runtime %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_365",
+      "english": "Extracting runtime",
+      "current_vietnamese": "Extracting runtime",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_366",
+      "english": "Extracting: %@",
+      "current_vietnamese": "Extracting: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_367",
+      "english": "The current system version does not support the color picker (requires iOS 14+)",
+      "current_vietnamese": "The current system version does not support the color picker (requires iOS 14+)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_368",
+      "english": "Unable to get the selected image",
+      "current_vietnamese": "Unable to get the selected image",
+      "translate": true
+    }
+  ]
+}

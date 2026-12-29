@@ -1,0 +1,1774 @@
+{
+  "part": 15,
+  "total_parts": 15,
+  "range": [
+    4105,
+    4399
+  ],
+  "rows": [
+    {
+      "key": "prisma.interface_style.native",
+      "english": "Native",
+      "current_vietnamese": "Native",
+      "translate": true
+    },
+    {
+      "key": "prisma.interface_style.pseudo_glass",
+      "english": "Pseudo Liquid Glass",
+      "current_vietnamese": "Pseudo Liquid Glass",
+      "translate": true
+    },
+    {
+      "key": "prisma.ui_zoom.reset",
+      "english": "Reset",
+      "current_vietnamese": "Reset",
+      "translate": true
+    },
+    {
+      "key": "profile.detail.separate_preference",
+      "english": "Enable this option to isolate any changes made in settings. Doing a Reset will restore to global settings instead of default settings.",
+      "current_vietnamese": "Bật để tách các thay đổi cài đặt cho phiên bản này. Khôi phục sẽ đưa cài đặt về mặc định thay vì dùng cài đặt chung.",
+      "translate": false
+    },
+    {
+      "key": "profile.error.name_exists",
+      "english": "A profile with that name already exists. Please use another name.",
+      "current_vietnamese": "Đã có hồ sơ cùng tên. Vui lòng chọn tên khác.",
+      "translate": false
+    },
+    {
+      "key": "profile.isolation.applying",
+      "english": "Applying isolation…",
+      "current_vietnamese": "Applying isolation…",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.choice_keep",
+      "english": "Enable only (data stays shared)",
+      "current_vietnamese": "Enable only (data stays shared)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.choice_migrate",
+      "english": "Migrate & enable (recommended)",
+      "current_vietnamese": "Migrate & enable (recommended)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.choice_prompt",
+      "english": "Choose how to enable isolation for this version. Your data is never lost either way.",
+      "current_vietnamese": "Choose how to enable isolation for this version. Your data is never lost either way.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.custom",
+      "english": "Custom path… (advanced)",
+      "current_vietnamese": "Custom path… (advanced)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.disabled_note",
+      "english": "Isolation turned off. Your data was NOT moved back (multiple isolated versions cannot be merged safely) — it stays in the version's folder and remains reachable via a custom path or the Files app.",
+      "current_vietnamese": "Isolation turned off. Your data was NOT moved back (multiple isolated versions cannot be merged safely) — it stays in the version's folder and remains reachable via a custom path or the Files app.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.enabled_nomove",
+      "english": "Isolation enabled at %@ without migrating data. Your saves and mods stay in the shared folder; you can migrate anytime from version settings.",
+      "current_vietnamese": "Isolation enabled at %@ without migrating data. Your saves and mods stay in the shared folder; you can migrate anytime from version settings.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.isolate",
+      "english": "Isolate this version (versions/%@, auto-migrate data)",
+      "current_vietnamese": "Isolate this version (versions/%@, auto-migrate data)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.keep_isolated",
+      "english": "Keep in Isolated Folder",
+      "current_vietnamese": "Keep in Isolated Folder",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.legacy_upgraded",
+      "english": "\\nLegacy layout upgraded: %ld item(s) moved into versions/<id>/game.",
+      "current_vietnamese": "\\nLegacy layout upgraded: %ld item(s) moved into versions/<id>/game.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.migrate_failed",
+      "english": "Failed to enable isolation: %@",
+      "current_vietnamese": "Failed to enable isolation: %@",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.migrated",
+      "english": "Isolation enabled. Migrated %ld item(s), skipped %ld (already present: %@).",
+      "current_vietnamese": "Isolation enabled. Migrated %ld item(s), skipped %ld (already present: %@).",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.migrated_clean",
+      "english": "Isolation enabled at %@. No legacy data needed migration.",
+      "current_vietnamese": "Isolation enabled at %@. No legacy data needed migration.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.migrating",
+      "english": "Migrating data…",
+      "current_vietnamese": "Migrating data…",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.moveback",
+      "english": "Move Back to Shared",
+      "current_vietnamese": "Move Back to Shared",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.moveback_prompt",
+      "english": "Move the isolated data (saves, mods, configs) back to the shared directory? Existing items are skipped, never overwritten.",
+      "current_vietnamese": "Move the isolated data (saves, mods, configs) back to the shared directory? Existing items are skipped, never overwritten.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.moved_back",
+      "english": "Moved back %ld item(s), skipped %ld.",
+      "current_vietnamese": "Moved back %ld item(s), skipped %ld.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.none",
+      "english": "No isolation (shared instance directory)",
+      "current_vietnamese": "No isolation (shared instance directory)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.not_selected",
+      "english": "Not selected — launch uses the selected instance",
+      "current_vietnamese": "Not selected — launch uses the selected instance",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.select_now",
+      "english": "Select This Instance",
+      "current_vietnamese": "Select This Instance",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.select_prompt",
+      "english": "Set '%@' as the selected instance? Launching currently uses '%@'.",
+      "current_vietnamese": "Set '%@' as the selected instance? Launching currently uses '%@'.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.state_isolated",
+      "english": "Isolated → versions/%@",
+      "current_vietnamese": "Isolated → versions/%@",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.state_none",
+      "english": "Not isolated (shared)",
+      "current_vietnamese": "Not isolated (shared)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.subtitle",
+      "english": "Choose how this version (%@) stores its game data",
+      "current_vietnamese": "Choose how this version (%@) stores its game data",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.title",
+      "english": "Version Isolation",
+      "current_vietnamese": "Version Isolation",
+      "translate": true
+    },
+    {
+      "key": "profile.section.instance",
+      "english": "Game Instance settings",
+      "current_vietnamese": "Cài đặt phiên bản trò chơi",
+      "translate": false
+    },
+    {
+      "key": "profile.section.profiles",
+      "english": "Profiles in this instance",
+      "current_vietnamese": "Hồ sơ trong phiên bản này",
+      "translate": false
+    },
+    {
+      "key": "profile.title.create",
+      "english": "Create new profile",
+      "current_vietnamese": "Tạo hồ sơ mới",
+      "translate": false
+    },
+    {
+      "key": "profile.title.install_fabric_quilt",
+      "english": "Install Fabric/Quilt",
+      "current_vietnamese": "Cài đặt Fabric/Quilt",
+      "translate": false
+    },
+    {
+      "key": "profile.title.separate_preference",
+      "english": "Isolate settings",
+      "current_vietnamese": "Tách cài đặt",
+      "translate": false
+    },
+    {
+      "key": "profile.touchcontroller.global_off",
+      "english": "Enabled (off in Settings)",
+      "current_vietnamese": "Enabled (off in Settings)",
+      "translate": true
+    },
+    {
+      "key": "resman.common.batch_delete",
+      "english": "Batch Delete",
+      "current_vietnamese": "Batch Delete",
+      "translate": true
+    },
+    {
+      "key": "resman.common.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "resman.common.cannot_import",
+      "english": "Unable to Import",
+      "current_vietnamese": "Unable to Import",
+      "translate": true
+    },
+    {
+      "key": "resman.common.close",
+      "english": "Close",
+      "current_vietnamese": "Close",
+      "translate": true
+    },
+    {
+      "key": "resman.common.confirm_delete",
+      "english": "Confirm Deletion",
+      "current_vietnamese": "Confirm Deletion",
+      "translate": true
+    },
+    {
+      "key": "resman.common.delete",
+      "english": "Delete",
+      "current_vietnamese": "Delete",
+      "translate": true
+    },
+    {
+      "key": "resman.common.delete_complete_failures",
+      "english": "Delete finished, %ld failed",
+      "current_vietnamese": "Delete finished, %ld failed",
+      "translate": true
+    },
+    {
+      "key": "resman.common.delete_failed",
+      "english": "Delete Failed",
+      "current_vietnamese": "Delete Failed",
+      "translate": true
+    },
+    {
+      "key": "resman.common.delete_message",
+      "english": "Are you sure you want to delete %@?",
+      "current_vietnamese": "Are you sure you want to delete %@?",
+      "translate": true
+    },
+    {
+      "key": "resman.common.delete_message_irreversible",
+      "english": "Are you sure you want to delete %@?\\nThis action cannot be undone.",
+      "current_vietnamese": "Are you sure you want to delete %@?\\nThis action cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "resman.common.deselect_all",
+      "english": "Deselect All",
+      "current_vietnamese": "Deselect All",
+      "translate": true
+    },
+    {
+      "key": "resman.common.disable",
+      "english": "Disable",
+      "current_vietnamese": "Disable",
+      "translate": true
+    },
+    {
+      "key": "resman.common.disabled_format",
+      "english": "%@ · Disabled",
+      "current_vietnamese": "%@ · Disabled",
+      "translate": true
+    },
+    {
+      "key": "resman.common.disabled_tag",
+      "english": "Disabled",
+      "current_vietnamese": "Disabled",
+      "translate": true
+    },
+    {
+      "key": "resman.common.done",
+      "english": "Done",
+      "current_vietnamese": "Done",
+      "translate": true
+    },
+    {
+      "key": "resman.common.enable",
+      "english": "Enable",
+      "current_vietnamese": "Enable",
+      "translate": true
+    },
+    {
+      "key": "resman.common.go_download",
+      "english": "Go to Downloads",
+      "current_vietnamese": "Go to Downloads",
+      "translate": true
+    },
+    {
+      "key": "resman.common.import_failed",
+      "english": "Import Failed",
+      "current_vietnamese": "Import Failed",
+      "translate": true
+    },
+    {
+      "key": "resman.common.import_result",
+      "english": "Import finished (%1$ld succeeded, %2$ld failed)",
+      "current_vietnamese": "Import finished (%1$ld succeeded, %2$ld failed)",
+      "translate": true
+    },
+    {
+      "key": "resman.common.notice",
+      "english": "Notice",
+      "current_vietnamese": "Notice",
+      "translate": true
+    },
+    {
+      "key": "resman.common.ok",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "resman.common.operation_failed",
+      "english": "Operation Failed",
+      "current_vietnamese": "Operation Failed",
+      "translate": true
+    },
+    {
+      "key": "resman.common.pack_format",
+      "english": "Format %@",
+      "current_vietnamese": "Format %@",
+      "translate": true
+    },
+    {
+      "key": "resman.common.refresh",
+      "english": "Refresh",
+      "current_vietnamese": "Refresh",
+      "translate": true
+    },
+    {
+      "key": "resman.common.select",
+      "english": "Select",
+      "current_vietnamese": "Select",
+      "translate": true
+    },
+    {
+      "key": "resman.common.select_all",
+      "english": "Select All",
+      "current_vietnamese": "Select All",
+      "translate": true
+    },
+    {
+      "key": "resman.common.selected_count",
+      "english": "%ld Selected",
+      "current_vietnamese": "%ld Selected",
+      "translate": true
+    },
+    {
+      "key": "resman.common.unknown_error",
+      "english": "Unknown error",
+      "current_vietnamese": "Unknown error",
+      "translate": true
+    },
+    {
+      "key": "resman.common.unknown_file",
+      "english": "Unknown file",
+      "current_vietnamese": "Unknown file",
+      "translate": true
+    },
+    {
+      "key": "resman.datapacks.dir_not_found",
+      "english": "Unable to locate the datapacks directory",
+      "current_vietnamese": "Unable to locate the datapacks directory",
+      "translate": true
+    },
+    {
+      "key": "resman.datapacks.empty",
+      "english": "No data packs found",
+      "current_vietnamese": "No data packs found",
+      "translate": true
+    },
+    {
+      "key": "resman.datapacks.import",
+      "english": "Import Data Packs",
+      "current_vietnamese": "Import Data Packs",
+      "translate": true
+    },
+    {
+      "key": "resman.datapacks.picker_title",
+      "english": "Select data pack files",
+      "current_vietnamese": "Select data pack files",
+      "translate": true
+    },
+    {
+      "key": "resman.datapacks.search_empty",
+      "english": "No matching data packs",
+      "current_vietnamese": "No matching data packs",
+      "translate": true
+    },
+    {
+      "key": "resman.datapacks.search_placeholder",
+      "english": "Search local data packs...",
+      "current_vietnamese": "Search local data packs...",
+      "translate": true
+    },
+    {
+      "key": "resman.datapacks.tip",
+      "english": "Tip: data packs must be placed under saves/<World>/datapacks/ to take effect. Move them into the target world directory manually.",
+      "current_vietnamese": "Tip: data packs must be placed under saves/<World>/datapacks/ to take effect. Move them into the target world directory manually.",
+      "translate": true
+    },
+    {
+      "key": "resman.datapacks.title",
+      "english": "Manage Data Packs",
+      "current_vietnamese": "Manage Data Packs",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.badge.loader_mismatch",
+      "english": "Incompatible with %@ profile",
+      "current_vietnamese": "Incompatible with %@ profile",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.batch.delete_message",
+      "english": "Delete the %ld selected mods?\\nThis action cannot be undone.",
+      "current_vietnamese": "Delete the %ld selected mods?\\nThis action cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.batch.result_message",
+      "english": "%1$ld succeeded, %2$ld failed.",
+      "current_vietnamese": "%1$ld succeeded, %2$ld failed.",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.batch.toggle_complete",
+      "english": "Batch %@ Complete",
+      "current_vietnamese": "Batch %@ Complete",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.check_update",
+      "english": "Check for Updates",
+      "current_vietnamese": "Check for Updates",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.cross_profile.switch",
+      "english": "Switch to that instance",
+      "current_vietnamese": "Switch to that instance",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.cross_profile.text",
+      "english": "%1$@ was downloaded to instance \\\\u201c%2$@\\\\u201d (this page is showing \\\\u201c%3$@\\\\u201d)",
+      "current_vietnamese": "%1$@ was downloaded to instance \\\\u201c%2$@\\\\u201d (this page is showing \\\\u201c%3$@\\\\u201d)",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.dir_not_found",
+      "english": "Unable to locate the mods directory",
+      "current_vietnamese": "Unable to locate the mods directory",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.download",
+      "english": "Download",
+      "current_vietnamese": "Download",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.download_count",
+      "english": "%@ downloads",
+      "current_vietnamese": "%@ downloads",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.empty",
+      "english": "No mods yet",
+      "current_vietnamese": "No mods yet",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.filter.all",
+      "english": "All",
+      "current_vietnamese": "All",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.filter.disabled",
+      "english": "Disabled",
+      "current_vietnamese": "Disabled",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.filter.enabled",
+      "english": "Enabled",
+      "current_vietnamese": "Enabled",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.folder.caption",
+      "english": "Mods folder — new .jar files go here",
+      "current_vietnamese": "Mods folder — new .jar files go here",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.folder.import",
+      "english": "Import mods into this folder",
+      "current_vietnamese": "Open mods folder in Files",
+      "translate": false
+    },
+    {
+      "key": "resman.mods.import",
+      "english": "Import Mods",
+      "current_vietnamese": "Import Mods",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.link_unavailable",
+      "english": "Link Unavailable",
+      "current_vietnamese": "Link Unavailable",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.link_unavailable_message",
+      "english": "This mod has no available online link.",
+      "current_vietnamese": "This mod has no available online link.",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.no_local_for_update",
+      "english": "There are no local mods to check for updates.",
+      "current_vietnamese": "There are no local mods to check for updates.",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.no_version_info",
+      "english": "Unable to get the current version info.",
+      "current_vietnamese": "Unable to get the current version info.",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.none_selected",
+      "english": "No mods selected",
+      "current_vietnamese": "No mods selected",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.picker_title",
+      "english": "Select mod files",
+      "current_vietnamese": "Select mod files",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.processing",
+      "english": "Processing...",
+      "current_vietnamese": "Processing...",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.profile_chip",
+      "english": "Profile: %@ ▾",
+      "current_vietnamese": "Profile: %@ ▾",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.profile_follow",
+      "english": "Follow the selected profile",
+      "current_vietnamese": "Follow the selected profile",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.profile_picker.title",
+      "english": "Choose the profile to manage",
+      "current_vietnamese": "Choose the profile to manage",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.search_empty",
+      "english": "No matching mods",
+      "current_vietnamese": "No matching mods",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.search_placeholder",
+      "english": "Search local mods...",
+      "current_vietnamese": "Search local mods...",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.sort.modified",
+      "english": "Date Modified",
+      "current_vietnamese": "Date Modified",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.sort.name",
+      "english": "Name",
+      "current_vietnamese": "Name",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.title",
+      "english": "Manage Mods",
+      "current_vietnamese": "Manage Mods",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.all_latest",
+      "english": "All mods are up to date",
+      "current_vietnamese": "All mods are up to date",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.all_latest_skipped",
+      "english": "All recognized mods are up to date\\n(%ld unrecognized and skipped)",
+      "current_vietnamese": "All recognized mods are up to date\\n(%ld unrecognized and skipped)",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.checking",
+      "english": "Checking for updates...",
+      "current_vietnamese": "Checking for updates...",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.checking_progress",
+      "english": "Checking for updates (%1$ld/%2$ld)",
+      "current_vietnamese": "Checking for updates (%1$ld/%2$ld)",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.done_message",
+      "english": "%1$ld succeeded / %2$ld failed / %3$ld skipped",
+      "current_vietnamese": "%1$ld succeeded / %2$ld failed / %3$ld skipped",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.done_title",
+      "english": "Update Complete",
+      "current_vietnamese": "Update Complete",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.downloading",
+      "english": "Downloading updates (%1$ld/%2$ld)",
+      "current_vietnamese": "Downloading updates (%1$ld/%2$ld)",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.failed_title",
+      "english": "Update Failed",
+      "current_vietnamese": "Update Failed",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.found_title",
+      "english": "%ld mods can be updated",
+      "current_vietnamese": "%ld mods can be updated",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.latest",
+      "english": "Latest",
+      "current_vietnamese": "Latest",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.more_total",
+      "english": "...%ld items in total",
+      "current_vietnamese": "...%ld items in total",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.replacing",
+      "english": "Replacing files...",
+      "current_vietnamese": "Replacing files...",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.skipped_line",
+      "english": "\\n%ld mods unrecognized and skipped",
+      "current_vietnamese": "\\n%ld mods unrecognized and skipped",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.temp_dir_failed",
+      "english": "Unable to create a temporary directory: %@",
+      "current_vietnamese": "Unable to create a temporary directory: %@",
+      "translate": true
+    },
+    {
+      "key": "resman.mods.update.update_all",
+      "english": "Update All",
+      "current_vietnamese": "Update All",
+      "translate": true
+    },
+    {
+      "key": "resman.resourcepacks.dir_not_found",
+      "english": "Unable to locate the resourcepacks directory",
+      "current_vietnamese": "Unable to locate the resourcepacks directory",
+      "translate": true
+    },
+    {
+      "key": "resman.resourcepacks.empty",
+      "english": "No resource packs found",
+      "current_vietnamese": "No resource packs found",
+      "translate": true
+    },
+    {
+      "key": "resman.resourcepacks.import",
+      "english": "Import Resource Packs",
+      "current_vietnamese": "Import Resource Packs",
+      "translate": true
+    },
+    {
+      "key": "resman.resourcepacks.picker_title",
+      "english": "Select resource pack files",
+      "current_vietnamese": "Select resource pack files",
+      "translate": true
+    },
+    {
+      "key": "resman.resourcepacks.search_empty",
+      "english": "No matching resource packs",
+      "current_vietnamese": "No matching resource packs",
+      "translate": true
+    },
+    {
+      "key": "resman.resourcepacks.search_placeholder",
+      "english": "Search local resource packs...",
+      "current_vietnamese": "Search local resource packs...",
+      "translate": true
+    },
+    {
+      "key": "resman.resourcepacks.title",
+      "english": "Manage Resource Packs",
+      "current_vietnamese": "Manage Resource Packs",
+      "translate": true
+    },
+    {
+      "key": "resman.shaders.batch_delete_message",
+      "english": "Delete the %ld selected shader packs?\\nThis action cannot be undone.",
+      "current_vietnamese": "Delete the %ld selected shader packs?\\nThis action cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "resman.shaders.delete_selected",
+      "english": "Delete Selected",
+      "current_vietnamese": "Delete Selected",
+      "translate": true
+    },
+    {
+      "key": "resman.shaders.dir_not_found",
+      "english": "Unable to locate the shaderpacks directory",
+      "current_vietnamese": "Unable to locate the shaderpacks directory",
+      "translate": true
+    },
+    {
+      "key": "resman.shaders.empty",
+      "english": "No shader packs yet",
+      "current_vietnamese": "No shader packs yet",
+      "translate": true
+    },
+    {
+      "key": "resman.shaders.import",
+      "english": "Import Shaders",
+      "current_vietnamese": "Import Shaders",
+      "translate": true
+    },
+    {
+      "key": "resman.shaders.none_selected",
+      "english": "No shaders selected",
+      "current_vietnamese": "No shaders selected",
+      "translate": true
+    },
+    {
+      "key": "resman.shaders.picker_title",
+      "english": "Select shader pack files",
+      "current_vietnamese": "Select shader pack files",
+      "translate": true
+    },
+    {
+      "key": "resman.shaders.search_empty",
+      "english": "No local shaders found",
+      "current_vietnamese": "No local shaders found",
+      "translate": true
+    },
+    {
+      "key": "resman.shaders.search_placeholder",
+      "english": "Search local shaders...",
+      "current_vietnamese": "Search local shaders...",
+      "translate": true
+    },
+    {
+      "key": "resman.shaders.title",
+      "english": "Manage Shaders",
+      "current_vietnamese": "Manage Shaders",
+      "translate": true
+    },
+    {
+      "key": "resman.worlds.delete_message",
+      "english": "Are you sure you want to delete the world %@?\\nThis action cannot be undone.",
+      "current_vietnamese": "Are you sure you want to delete the world %@?\\nThis action cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "resman.worlds.dir_not_found",
+      "english": "Unable to locate the saves directory",
+      "current_vietnamese": "Unable to locate the saves directory",
+      "translate": true
+    },
+    {
+      "key": "resman.worlds.empty",
+      "english": "No worlds found",
+      "current_vietnamese": "No worlds found",
+      "translate": true
+    },
+    {
+      "key": "resman.worlds.import",
+      "english": "Import Worlds",
+      "current_vietnamese": "Import Worlds",
+      "translate": true
+    },
+    {
+      "key": "resman.worlds.importing",
+      "english": "Importing",
+      "current_vietnamese": "Importing",
+      "translate": true
+    },
+    {
+      "key": "resman.worlds.last_played",
+      "english": "Last played %@",
+      "current_vietnamese": "Last played %@",
+      "translate": true
+    },
+    {
+      "key": "resman.worlds.picker_title",
+      "english": "Select world zip files",
+      "current_vietnamese": "Select world zip files",
+      "translate": true
+    },
+    {
+      "key": "resman.worlds.search_empty",
+      "english": "No matching worlds",
+      "current_vietnamese": "No matching worlds",
+      "translate": true
+    },
+    {
+      "key": "resman.worlds.search_placeholder",
+      "english": "Search local worlds...",
+      "current_vietnamese": "Search local worlds...",
+      "translate": true
+    },
+    {
+      "key": "resman.worlds.title",
+      "english": "Manage Worlds",
+      "current_vietnamese": "Manage Worlds",
+      "translate": true
+    },
+    {
+      "key": "spdt",
+      "english": "",
+      "current_vietnamese": "",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.button.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.button.hideDetail",
+      "english": "Hide Details",
+      "current_vietnamese": "Hide Details",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.button.minimize",
+      "english": "Minimize",
+      "current_vietnamese": "Minimize",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.button.pause",
+      "english": "Pause",
+      "current_vietnamese": "Pause",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.button.resume",
+      "english": "Resume",
+      "current_vietnamese": "Resume",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.button.retry",
+      "english": "Retry",
+      "current_vietnamese": "Retry",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.button.retryWithCount",
+      "english": "Retry (%1$ld/%2$ld)",
+      "current_vietnamese": "Retry (%1$ld/%2$ld)",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.button.viewDetail",
+      "english": "View Details",
+      "current_vietnamese": "View Details",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.errorDetail.domainCode",
+      "english": "Domain: %1$@ (code %2$ld)",
+      "current_vietnamese": "Domain: %1$@ (code %2$ld)",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.errorDetail.retry",
+      "english": "Retried: %1$ld/%2$ld",
+      "current_vietnamese": "Retried: %1$ld/%2$ld",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.errorDetail.stage",
+      "english": "Current stage: %@",
+      "current_vietnamese": "Current stage: %@",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.errorDetail.title",
+      "english": "Error Details",
+      "current_vietnamese": "Error Details",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.errorDetail.underlying",
+      "english": "Underlying error: %1$@",
+      "current_vietnamese": "Underlying error: %1$@",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.eta.format",
+      "english": "About %1$@ remaining",
+      "current_vietnamese": "About %1$@ remaining",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.eta.hours",
+      "english": "%ld hr",
+      "current_vietnamese": "%ld hr",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.eta.hoursMinutes",
+      "english": "%1$ld hr %2$ld min",
+      "current_vietnamese": "%1$ld hr %2$ld min",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.eta.minutes",
+      "english": "%ld min",
+      "current_vietnamese": "%ld min",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.eta.minutesSeconds",
+      "english": "%1$ld min %2$ld sec",
+      "current_vietnamese": "%1$ld min %2$ld sec",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.eta.seconds",
+      "english": "%ld sec",
+      "current_vietnamese": "%ld sec",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.fileCount.format",
+      "english": "%1$ld/%2$ld files · %3$@/%4$@",
+      "current_vietnamese": "%1$ld/%2$ld files · %3$@/%4$@",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.fileCount.onlyCount",
+      "english": "%1$ld/%2$ld files",
+      "current_vietnamese": "%1$ld/%2$ld files",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.stage.running",
+      "english": "Running",
+      "current_vietnamese": "Running",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.state.cancelled",
+      "english": "Cancelled",
+      "current_vietnamese": "Cancelled",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.state.completed",
+      "english": "Completed",
+      "current_vietnamese": "Completed",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.state.downloading",
+      "english": "Downloading",
+      "current_vietnamese": "Downloading",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.state.failed",
+      "english": "Failed",
+      "current_vietnamese": "Failed",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.state.paused",
+      "english": "Paused",
+      "current_vietnamese": "Paused",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.state.pending",
+      "english": "Pending",
+      "current_vietnamese": "Pending",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.total.indeterminate",
+      "english": "In Progress",
+      "current_vietnamese": "In Progress",
+      "translate": true
+    },
+    {
+      "key": "taskProgress.total.title",
+      "english": "Total Progress",
+      "current_vietnamese": "Total Progress",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.downloadAssets",
+      "english": "Download assets",
+      "current_vietnamese": "Download assets",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.downloadClient",
+      "english": "Download client",
+      "current_vietnamese": "Download client",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.downloadDependencies",
+      "english": "Download dependencies",
+      "current_vietnamese": "Download dependencies",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.downloadFile",
+      "english": "Download file",
+      "current_vietnamese": "Download file",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.downloadGameFiles",
+      "english": "Download game files",
+      "current_vietnamese": "Download game files",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.downloadInstaller",
+      "english": "Download installer",
+      "current_vietnamese": "Download installer",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.downloadLibraries",
+      "english": "Download libraries",
+      "current_vietnamese": "Download libraries",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.downloadLoaderLibraries",
+      "english": "Download loader libraries",
+      "current_vietnamese": "Download loader libraries",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.downloadVersionJSON",
+      "english": "Download version JSON",
+      "current_vietnamese": "Download version JSON",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.extractFiles",
+      "english": "Extract files",
+      "current_vietnamese": "Extract files",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.fetchLoaderProfile",
+      "english": "Fetch loader profile",
+      "current_vietnamese": "Fetch loader profile",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.fetchVersionManifest",
+      "english": "Fetch version manifest",
+      "current_vietnamese": "Fetch version manifest",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.finalizeConfig",
+      "english": "Finalize configuration",
+      "current_vietnamese": "Finalize configuration",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.installLoader",
+      "english": "Install loader",
+      "current_vietnamese": "Install loader",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.parseModpack",
+      "english": "Parse modpack",
+      "current_vietnamese": "Parse modpack",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.resolveDependencies",
+      "english": "Resolve dependencies",
+      "current_vietnamese": "Resolve dependencies",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.verifyIntegrity",
+      "english": "Verify integrity",
+      "current_vietnamese": "Verify integrity",
+      "translate": true
+    },
+    {
+      "key": "taskStage.title.writeVersionJSON",
+      "english": "Write version JSON",
+      "current_vietnamese": "Write version JSON",
+      "translate": true
+    },
+    {
+      "key": "terracotta.error.no_public_peer",
+      "english": "No public EasyTier server is reachable. Check your network (Wi-Fi/cellular/proxy) and retry; if the network is fine, the host is probably offline.",
+      "current_vietnamese": "No public EasyTier server is reachable. Check your network (Wi-Fi/cellular/proxy) and retry; if the network is fine, the host is probably offline.",
+      "translate": true
+    },
+    {
+      "key": "terracotta.stage.precheck",
+      "english": "Checking multiplayer connectivity…",
+      "current_vietnamese": "Checking multiplayer connectivity…",
+      "translate": true
+    },
+    {
+      "key": "terracotta.stage.retry",
+      "english": "Retrying host connection (attempt %lu/2)…",
+      "current_vietnamese": "Retrying host connection (attempt %lu/2)…",
+      "translate": true
+    },
+    {
+      "key": "vm.scan.cleanup",
+      "english": "Clean up junk",
+      "current_vietnamese": "Clean up junk",
+      "translate": true
+    },
+    {
+      "key": "vm.scan.no_orphan",
+      "english": "No restorable versions: every version in the folder is referenced by an instance.",
+      "current_vietnamese": "No restorable versions: every version in the folder is referenced by an instance.",
+      "translate": true
+    },
+    {
+      "key": "vm.scan.orphan_msg",
+      "english": "Found %lu version(s) not referenced by any instance. Pick one to restore:",
+      "current_vietnamese": "Found %lu version(s) not referenced by any instance. Pick one to restore:",
+      "translate": true
+    },
+    {
+      "key": "vm.scan.restore",
+      "english": "Scan & restore versions",
+      "current_vietnamese": "Scan & restore versions",
+      "translate": true
+    },
+    {
+      "key": "vm.scan.title",
+      "english": "Scan versions",
+      "current_vietnamese": "Scan versions",
+      "translate": true
+    },
+    {
+      "key": "welcome.back",
+      "english": "Back",
+      "current_vietnamese": "Quay lại",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.import",
+      "english": "Import from Backup",
+      "current_vietnamese": "Nhập từ bản sao lưu",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.import.desc",
+      "english": "Pick a previously exported Neko Launcher-backup zip",
+      "current_vietnamese": "Chọn tệp ZIP sao lưu Neko Launcher đã xuất trước đó",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.action",
+      "english": "Migrate",
+      "current_vietnamese": "Di chuyển",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.action.sync",
+      "english": "Sync",
+      "current_vietnamese": "Đồng bộ",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.confirm",
+      "english": "Legacy data will be merged into this app (same-name files overwritten). Restart the launcher afterwards.",
+      "current_vietnamese": "Dữ liệu cũ sẽ được gộp vào ứng dụng này (tệp trùng tên sẽ bị ghi đè). Hãy khởi động lại launcher sau đó.",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.confirm.overwrite",
+      "english": "Full overwrite",
+      "current_vietnamese": "Ghi đè toàn bộ",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.confirm.smart",
+      "english": "Smart merge (recommended)",
+      "current_vietnamese": "Gộp thông minh (khuyên dùng)",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.desc",
+      "english": "Legacy (air bundle) data (~%@) can be migrated with one tap",
+      "current_vietnamese": "Có thể di chuyển dữ liệu cũ (gói air, khoảng %@) chỉ bằng một lần chạm",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.desc.sync",
+      "english": "The source changed since the last migration — incremental sync keeps the newer side.",
+      "current_vietnamese": "Nguồn đã thay đổi kể từ lần di chuyển trước — đồng bộ tăng dần sẽ giữ lại dữ liệu mới hơn.",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.desc2",
+      "english": "Source: %1$@ · Size %2$@. One-tap migration into this launcher (source data is kept untouched).",
+      "current_vietnamese": "Nguồn: %1$@ · Dung lượng: %2$@. Di chuyển vào launcher này chỉ bằng một lần chạm (dữ liệu nguồn được giữ nguyên).",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.kind.legacy",
+      "english": "Previous launcher (Air/upstream)",
+      "current_vietnamese": "Launcher trước đây (Air/bản nguồn)",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.kind.plugins",
+      "english": "Neko Launcher (plugins era)",
+      "current_vietnamese": "Neko Launcher (thời kỳ plugin)",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.kind.prisma1",
+      "english": "Neko Launcher 1.x (legacy)",
+      "current_vietnamese": "Neko Launcher 1.x (cũ)",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.kind.prisma2",
+      "english": "Neko Launcher early layout",
+      "current_vietnamese": "Bố cục Neko Launcher đời đầu",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.title",
+      "english": "Previous install data detected",
+      "current_vietnamese": "Đã phát hiện dữ liệu từ bản cài đặt trước",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.sibling.title.sync",
+      "english": "Old data has updates",
+      "current_vietnamese": "Dữ liệu cũ đã thay đổi",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.skip",
+      "english": "Skip",
+      "current_vietnamese": "Bỏ qua",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.skip.desc",
+      "english": "Later via Settings, General, Import from Backup",
+      "current_vietnamese": "Có thể nhập sau tại Cài đặt > Chung > Nhập từ bản sao lưu",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.subtitle",
+      "english": "Restore from an old launcher or a backup file",
+      "current_vietnamese": "Khôi phục từ launcher cũ hoặc tệp sao lưu",
+      "translate": false
+    },
+    {
+      "key": "welcome.data.title",
+      "english": "Data Migration",
+      "current_vietnamese": "Di chuyển dữ liệu",
+      "translate": false
+    },
+    {
+      "key": "welcome.done.start",
+      "english": "Get Started",
+      "current_vietnamese": "Bắt đầu",
+      "translate": false
+    },
+    {
+      "key": "welcome.done.subtitle",
+      "english": "Enjoy the game. Visit the About page for Hiiro MC's links and update checks.",
+      "current_vietnamese": "Chúc bạn chơi vui vẻ. Trang Giới thiệu có liên kết và mục kiểm tra cập nhật.",
+      "translate": false
+    },
+    {
+      "key": "welcome.done.title",
+      "english": "All Set!",
+      "current_vietnamese": "Đã sẵn sàng!",
+      "translate": false
+    },
+    {
+      "key": "welcome.env.lc.copied",
+      "english": "Copied",
+      "current_vietnamese": "Đã sao chép",
+      "translate": false
+    },
+    {
+      "key": "welcome.env.lc.copy",
+      "english": "Copy %@",
+      "current_vietnamese": "Sao chép %@",
+      "translate": false
+    },
+    {
+      "key": "welcome.env.lc.current",
+      "english": "Current bundle ID",
+      "current_vietnamese": "Bundle ID hiện tại",
+      "translate": false
+    },
+    {
+      "key": "welcome.env.lc.detected",
+      "english": "Running inside LiveContainer",
+      "current_vietnamese": "Đang chạy trong LiveContainer",
+      "translate": false
+    },
+    {
+      "key": "welcome.env.lc.host",
+      "english": "LiveContainer bundle ID",
+      "current_vietnamese": "Bundle ID của LiveContainer",
+      "translate": false
+    },
+    {
+      "key": "welcome.env.lc.mismatch.body",
+      "english": "JIT enabler tools identify apps by bundle ID. The current ID (%1$@) is not LiveContainer's (%2$@). Open the app's settings in LiveContainer, turn on “Use LiveContainer’s bundle ID”, then restart this launcher.",
+      "current_vietnamese": "Công cụ JIT nhận diện ứng dụng bằng Bundle ID. ID hiện tại (%1$@) không phải ID của LiveContainer (%2$@). Mở cài đặt ứng dụng trong LiveContainer, bật “Use LiveContainer’s bundle ID”, rồi khởi động lại launcher này.",
+      "translate": false
+    },
+    {
+      "key": "welcome.env.lc.mismatch.title",
+      "english": "Please open “use livecontainer's bundle id” in livecontainer",
+      "current_vietnamese": "Hãy bật “Use LiveContainer’s bundle ID” trong LiveContainer",
+      "translate": false
+    },
+    {
+      "key": "welcome.env.lc.ok",
+      "english": "LiveContainer's bundle ID is in use: %@ — JIT tools can find the app by this ID.",
+      "current_vietnamese": "Đang dùng Bundle ID của LiveContainer: %@ — công cụ JIT có thể tìm thấy ứng dụng này.",
+      "translate": false
+    },
+    {
+      "key": "welcome.env.notlc",
+      "english": "Standard install (LiveContainer not detected)",
+      "current_vietnamese": "Cài đặt thông thường (không phát hiện LiveContainer)",
+      "translate": false
+    },
+    {
+      "key": "welcome.env.subtitle",
+      "english": "Detect your install environment and pick how JIT gets enabled.",
+      "current_vietnamese": "Nhận diện môi trường cài đặt và chọn cách bật JIT.",
+      "translate": false
+    },
+    {
+      "key": "welcome.env.title",
+      "english": "Environment & JIT",
+      "current_vietnamese": "Môi trường & JIT",
+      "translate": false
+    },
+    {
+      "key": "welcome.focus.accounts.body",
+      "english": "Add and manage Microsoft, third-party and offline accounts. Tap the ⋯ button for advanced actions: change skin, change game name, or pick a default skin for offline accounts.",
+      "current_vietnamese": "Thêm và quản lý tài khoản Microsoft, bên thứ ba và ngoại tuyến. Chạm nút ⋯ để đổi skin, tên trong trò chơi hoặc skin mặc định cho tài khoản ngoại tuyến.",
+      "translate": false
+    },
+    {
+      "key": "welcome.focus.accounts.title",
+      "english": "Accounts & Skins",
+      "current_vietnamese": "Tài khoản & Skin",
+      "translate": false
+    },
+    {
+      "key": "welcome.focus.isolation.body",
+      "english": "Each version can keep its own saves, mods and configs. In version settings choose 'Isolate this version' — data lives separately from the version files and is never mixed or lost.",
+      "current_vietnamese": "Mỗi phiên bản có thể dùng thế giới, mod và cấu hình riêng. Trong cài đặt phiên bản, chọn “Cô lập phiên bản” để tách dữ liệu khỏi tệp trò chơi.",
+      "translate": false
+    },
+    {
+      "key": "welcome.focus.isolation.title",
+      "english": "Version Isolation",
+      "current_vietnamese": "Cô lập phiên bản",
+      "translate": false
+    },
+    {
+      "key": "welcome.focus.multiplayer.body",
+      "english": "Play with friends over the network: create or join a room from the multiplayer menu, or direct-connect with an IP and port.",
+      "current_vietnamese": "Chơi cùng bạn bè qua mạng: tạo hoặc tham gia phòng trong menu Nhiều người chơi, hoặc kết nối trực tiếp bằng IP và cổng.",
+      "translate": false
+    },
+    {
+      "key": "welcome.focus.multiplayer.title",
+      "english": "Multiplayer",
+      "current_vietnamese": "Nhiều người chơi",
+      "translate": false
+    },
+    {
+      "key": "welcome.focus.sidebar.body",
+      "english": "All launcher settings live in the sidebar on the right — renderer, memory, appearance, background and more. Everything is one tap away.",
+      "current_vietnamese": "Mọi cài đặt launcher nằm trong thanh bên phải — trình kết xuất, bộ nhớ, giao diện, hình nền và nhiều mục khác.",
+      "translate": false
+    },
+    {
+      "key": "welcome.focus.sidebar.title",
+      "english": "Settings Sidebar",
+      "current_vietnamese": "Thanh bên cài đặt",
+      "translate": false
+    },
+    {
+      "key": "welcome.focus.versions.body",
+      "english": "Download and manage game versions from here. Pick a version, install Fabric or Forge, and fine-tune per-version settings before launching.",
+      "current_vietnamese": "Tải và quản lý phiên bản trò chơi tại đây. Chọn phiên bản, cài Fabric hoặc Forge và tinh chỉnh cài đặt trước khi khởi chạy.",
+      "translate": false
+    },
+    {
+      "key": "welcome.focus.versions.title",
+      "english": "Version Management",
+      "current_vietnamese": "Quản lý phiên bản",
+      "translate": false
+    },
+    {
+      "key": "welcome.hero.subtitle",
+      "english": "A Minecraft: Java Edition launcher for iOS",
+      "current_vietnamese": "Trình khởi chạy Minecraft: Java Edition dành cho iOS",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.community.hint",
+      "english": "Find Hiiro MC's links and information at https://beacons.ai/hiiro_mc/home.",
+      "current_vietnamese": "Xem các liên kết và thông tin của Hiiro MC tại https://beacons.ai/hiiro_mc/home.",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.community.title",
+      "english": "Join the Community",
+      "current_vietnamese": "Liên kết của Hiiro MC",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f1.body",
+      "english": "MetalGlues/Metallum, Zink+FSR upscaling, ANGLE, VirGL and gl4es — plus frame-time forensics and on-device root-cause fixes (modpack 30fps unlock, background GPU park, JNA re-signing).",
+      "current_vietnamese": "MetalGlues/Metallum, Zink + nâng độ phân giải FSR, ANGLE, VirGL và gl4es — cùng phân tích thời gian khung hình và các bản sửa lỗi trực tiếp trên thiết bị.",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f1.title",
+      "english": "Renderer matrix & device-level tuning",
+      "current_vietnamese": "Nhiều trình kết xuất và tinh chỉnh theo thiết bị",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f2.body",
+      "english": "Full-path virtual keyboard typing, input auto-recovery after backgrounding, gamepad/joystick four-way fix, and keybind protection that never washes your custom binds.",
+      "current_vietnamese": "Bàn phím ảo nhập liệu đầy đủ, tự khôi phục đầu vào sau khi chạy nền, sửa lỗi tay cầm/joystick và bảo vệ các phím tùy chỉnh.",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f2.title",
+      "english": "Deep input chain",
+      "current_vietnamese": "Chuỗi xử lý đầu vào chuyên sâu",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f3.body",
+      "english": "Version isolation with data/metadata separation, automatic backup before modpack re-import, and launch-time asset integrity healing.",
+      "current_vietnamese": "Cô lập dữ liệu theo phiên bản, tự sao lưu trước khi nhập lại modpack và tự sửa tính toàn vẹn tài nguyên khi khởi chạy.",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f3.title",
+      "english": "Data safety first",
+      "current_vietnamese": "Ưu tiên an toàn dữ liệu",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f4.body",
+      "english": "3-thread zip compression with section picker (worlds/mods/config/…) and full progress: stages, files, speed and ETA.",
+      "current_vietnamese": "Nén ZIP bằng 3 luồng, cho phép chọn thư mục (thế giới/mod/cấu hình…) và theo dõi đầy đủ giai đoạn, tệp, tốc độ, thời gian còn lại.",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f4.title",
+      "english": "Parallel export engine",
+      "current_vietnamese": "Công cụ xuất song song",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f5.body",
+      "english": "Liquid Glass interface style, wallpaper-adaptive text contrast, separate interface & text scaling, Bing/user wallpaper.",
+      "current_vietnamese": "Liquid Glass, màu chữ thích ứng với hình nền, điều chỉnh riêng tỷ lệ giao diện và chữ, hình nền Bing hoặc do người dùng chọn.",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f5.title",
+      "english": "Appearance system",
+      "current_vietnamese": "Hệ thống giao diện",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f6.body",
+      "english": "Built-in FAQ tab, crash forensics pipeline and device-log anchors — most issues are diagnosed from your latestlog in one round.",
+      "current_vietnamese": "Có sẵn mục FAQ, phân tích sự cố và nhật ký thiết bị — nhiều vấn đề có thể được chẩn đoán từ latestlog.txt.",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.f6.title",
+      "english": "Deep diagnostics",
+      "current_vietnamese": "Chẩn đoán chuyên sâu",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.focus_hint",
+      "english": "Next: a quick tour of the launcher",
+      "current_vietnamese": "Tiếp theo: tham quan nhanh launcher",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.next_hint",
+      "english": "Next, we'll open the About page -- version info, Hiiro MC's links and update checks live there.",
+      "current_vietnamese": "Tiếp theo, bạn sẽ xem nhanh các mục trong launcher.",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.subtitle",
+      "english": "What makes this fork different — features we built that you won't find upstream.",
+      "current_vietnamese": "Những điểm khác biệt của bản này và các tính năng được phát triển thêm.",
+      "translate": false
+    },
+    {
+      "key": "welcome.intro.title",
+      "english": "Meet Neko Launcher",
+      "current_vietnamese": "Khám phá Neko Launcher",
+      "translate": false
+    },
+    {
+      "key": "welcome.jit.enable_now",
+      "english": "Enable now",
+      "current_vietnamese": "Bật ngay",
+      "translate": false
+    },
+    {
+      "key": "welcome.jit.hint",
+      "english": "JIT enabler tools identify the app by its bundle ID. If the launcher doesn't respond after switching tools, install that tool first.",
+      "current_vietnamese": "Công cụ bật JIT nhận diện ứng dụng bằng Bundle ID. Nếu launcher không phản hồi sau khi đổi công cụ, hãy cài công cụ đó trước.",
+      "translate": false
+    },
+    {
+      "key": "welcome.jit.hint.lc",
+      "english": "Under LiveContainer, JIT tools target the host bundle ID — see the environment card above.",
+      "current_vietnamese": "Trong LiveContainer, công cụ JIT dùng Bundle ID của ứng dụng chủ — xem thẻ môi trường ở trên.",
+      "translate": false
+    },
+    {
+      "key": "welcome.jit.status.off",
+      "english": "JIT not enabled — the launcher will try to enable it when a game starts.",
+      "current_vietnamese": "JIT chưa bật — launcher sẽ thử bật khi khởi chạy trò chơi.",
+      "translate": false
+    },
+    {
+      "key": "welcome.jit.status.on",
+      "english": "JIT enabled",
+      "current_vietnamese": "JIT đã bật",
+      "translate": false
+    },
+    {
+      "key": "welcome.jit.subtitle",
+      "english": "Pick how JIT gets enabled (changeable anytime in Settings).",
+      "current_vietnamese": "Chọn cách bật JIT (có thể đổi bất cứ lúc nào trong Cài đặt).",
+      "translate": false
+    },
+    {
+      "key": "welcome.jit.title",
+      "english": "JIT",
+      "current_vietnamese": "JIT",
+      "translate": true
+    },
+    {
+      "key": "welcome.lang.more",
+      "english": "50+ more languages are available in Settings, General, Language",
+      "current_vietnamese": "Có hơn 50 ngôn ngữ khác trong Cài đặt > Chung > Ngôn ngữ",
+      "translate": false
+    },
+    {
+      "key": "welcome.lang.row.title",
+      "english": "Language",
+      "current_vietnamese": "Ngôn ngữ",
+      "translate": false
+    },
+    {
+      "key": "welcome.lang.subtitle",
+      "english": "You can change it anytime in Settings",
+      "current_vietnamese": "Bạn có thể đổi ngôn ngữ bất cứ lúc nào trong Cài đặt",
+      "translate": false
+    },
+    {
+      "key": "welcome.lang.title",
+      "english": "Choose Language",
+      "current_vietnamese": "Chọn ngôn ngữ",
+      "translate": false
+    },
+    {
+      "key": "welcome.next",
+      "english": "Next",
+      "current_vietnamese": "Tiếp theo",
+      "translate": false
+    },
+    {
+      "key": "welcome.skip",
+      "english": "Skip",
+      "current_vietnamese": "Bỏ qua",
+      "translate": false
+    },
+    {
+      "key": "welcome.source.mirror.desc",
+      "english": "BMCLAPI / MCIM acceleration, recommended in China",
+      "current_vietnamese": "Tăng tốc qua BMCLAPI / MCIM; khuyên dùng tại Trung Quốc",
+      "translate": false
+    },
+    {
+      "key": "welcome.source.official.desc",
+      "english": "Connect directly to Mojang / Modrinth servers",
+      "current_vietnamese": "Kết nối trực tiếp đến máy chủ Mojang / Modrinth",
+      "translate": false
+    },
+    {
+      "key": "welcome.source.speed.desc",
+      "english": "Races official vs mirror at startup and picks the faster",
+      "current_vietnamese": "So sánh tốc độ nguồn chính thức và máy chủ phản chiếu khi khởi động",
+      "translate": false
+    },
+    {
+      "key": "welcome.source.subtitle",
+      "english": "Where game files and mods are downloaded from",
+      "current_vietnamese": "Nguồn dùng để tải tệp trò chơi và mod",
+      "translate": false
+    },
+    {
+      "key": "welcome.source.title",
+      "english": "Download Source",
+      "current_vietnamese": "Nguồn tải xuống",
+      "translate": false
+    },
+    {
+      "key": "welcome.style.liquid.desc",
+      "english": "Native system Liquid Glass (iOS 26+); menus render with real system glass",
+      "current_vietnamese": "Liquid Glass gốc của hệ thống (iOS 26+); menu dùng hiệu ứng kính hệ thống",
+      "translate": false
+    },
+    {
+      "key": "welcome.style.native.desc",
+      "english": "Stock system popups, plain and stable",
+      "current_vietnamese": "Cửa sổ hệ thống mặc định, đơn giản và ổn định",
+      "translate": false
+    },
+    {
+      "key": "welcome.style.preview",
+      "english": "Preview Sample Menu",
+      "current_vietnamese": "Xem trước menu",
+      "translate": false
+    },
+    {
+      "key": "welcome.style.preview.hint",
+      "english": "Tap a card to pick a style; tap Preview to pop a real sample menu in the current style",
+      "current_vietnamese": "Chạm thẻ để chọn kiểu; chạm Xem trước để mở menu mẫu theo kiểu hiện tại",
+      "translate": false
+    },
+    {
+      "key": "welcome.style.pseudo.desc",
+      "english": "Custom frost glass: snapshot-based refraction that works on every iOS version",
+      "current_vietnamese": "Kính mờ tùy chỉnh, dùng hiệu ứng khúc xạ từ ảnh chụp màn hình và hỗ trợ mọi phiên bản iOS",
+      "translate": false
+    },
+    {
+      "key": "welcome.style.subtitle",
+      "english": "Pick the glass material for popups and menus. Changeable anytime in Settings - Interface Style",
+      "current_vietnamese": "Chọn hiệu ứng kính cho cửa sổ và menu. Có thể đổi trong Cài đặt > Kiểu giao diện.",
+      "translate": false
+    },
+    {
+      "key": "welcome.style.title",
+      "english": "Interface Style",
+      "current_vietnamese": "Kiểu giao diện",
+      "translate": false
+    },
+    {
+      "key": "提示",
+      "english": "Notice",
+      "current_vietnamese": "Notice",
+      "translate": true
+    }
+  ]
+}

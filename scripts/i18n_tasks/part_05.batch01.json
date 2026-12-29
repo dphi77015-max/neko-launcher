@@ -1,0 +1,246 @@
+{
+  "part": 5,
+  "batch": 1,
+  "rows": [
+    {
+      "key": "ame369.setpg.version_no",
+      "english": "Version",
+      "current_vietnamese": "Version",
+      "translate": true
+    },
+    {
+      "key": "ame369.settab.about",
+      "english": "About",
+      "current_vietnamese": "About",
+      "translate": true
+    },
+    {
+      "key": "ame369.settab.control_manager",
+      "english": "Control Manager",
+      "current_vietnamese": "Control Manager",
+      "translate": true
+    },
+    {
+      "key": "ame369.settab.controls",
+      "english": "Controls",
+      "current_vietnamese": "Controls",
+      "translate": true
+    },
+    {
+      "key": "ame369.settab.debug",
+      "english": "Debug",
+      "current_vietnamese": "Debug",
+      "translate": true
+    },
+    {
+      "key": "ame369.settab.game",
+      "english": "Game",
+      "current_vietnamese": "Game",
+      "translate": true
+    },
+    {
+      "key": "ame369.settab.gamepad",
+      "english": "Gamepad",
+      "current_vietnamese": "Gamepad",
+      "translate": true
+    },
+    {
+      "key": "ame369.settab.java_manager",
+      "english": "Java Manager",
+      "current_vietnamese": "Java Manager",
+      "translate": true
+    },
+    {
+      "key": "ame369.settab.launcher",
+      "english": "Launcher",
+      "current_vietnamese": "Launcher",
+      "translate": true
+    },
+    {
+      "key": "ame369.settab.renderer",
+      "english": "Renderer",
+      "current_vietnamese": "Renderer",
+      "translate": true
+    },
+    {
+      "key": "ame369.shell.dl_tasks_fmt",
+      "english": "%ld download tasks in progress",
+      "current_vietnamese": "%ld download tasks in progress",
+      "translate": true
+    },
+    {
+      "key": "ame369.shell.nav_a11y",
+      "english": "Navigation",
+      "current_vietnamese": "Navigation",
+      "translate": true
+    },
+    {
+      "key": "ame369.shell.tab.accounts",
+      "english": "Accounts",
+      "current_vietnamese": "Accounts",
+      "translate": true
+    },
+    {
+      "key": "ame369.shell.tab.downloads",
+      "english": "Downloads",
+      "current_vietnamese": "Downloads",
+      "translate": true
+    },
+    {
+      "key": "ame369.shell.tab.files",
+      "english": "Files",
+      "current_vietnamese": "Files",
+      "translate": true
+    },
+    {
+      "key": "ame369.shell.tab.settings",
+      "english": "Settings",
+      "current_vietnamese": "Settings",
+      "translate": true
+    },
+    {
+      "key": "ame369.shell.tab.terracotta",
+      "english": "Terracotta Multiplayer",
+      "current_vietnamese": "Terracotta Multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame369.shell.tab.versions",
+      "english": "Versions",
+      "current_vietnamese": "Versions",
+      "translate": true
+    },
+    {
+      "key": "ame369.vers.chip.vanilla",
+      "english": "Vanilla",
+      "current_vietnamese": "Vanilla",
+      "translate": true
+    },
+    {
+      "key": "ame369.vers.vanilla_count_fmt",
+      "english": "Vanilla (%ld)",
+      "current_vietnamese": "Vanilla (%ld)",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.add_server",
+      "english": "Add Server",
+      "current_vietnamese": "Add Server",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.delete_version",
+      "english": "Delete Version",
+      "current_vietnamese": "Delete Version",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.edit_server",
+      "english": "Edit Server",
+      "current_vietnamese": "Edit Server",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.edit_summary",
+      "english": "Edit Summary",
+      "current_vietnamese": "Edit Summary",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.full_instance_settings",
+      "english": "Full Instance Settings",
+      "current_vietnamese": "Full Instance Settings",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.ip_address",
+      "english": "IP Address",
+      "current_vietnamese": "IP Address",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.jvm_args",
+      "english": "JVM Arguments",
+      "current_vietnamese": "JVM Arguments",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.jvm_args_hint",
+      "english": "Leave empty to fall back to global java.java_args (launch-chain fallback per PLProfiles)",
+      "current_vietnamese": "Leave empty to fall back to global java.java_args (launch-chain fallback per PLProfiles)",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.memory_hint",
+      "english": "Drag to adjust this instance's JVM heap (from 512 MB)",
+      "current_vietnamese": "Drag to adjust this instance's JVM heap (from 512 MB)",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.no_screenshots",
+      "english": "No screenshots yet",
+      "current_vietnamese": "No screenshots yet",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.no_servers",
+      "english": "No servers yet",
+      "current_vietnamese": "No servers yet",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.open_game_dir",
+      "english": "Open Game Directory",
+      "current_vietnamese": "Open Game Directory",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.rename_instance",
+      "english": "Rename Instance",
+      "current_vietnamese": "Rename Instance",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.rename_world",
+      "english": "Rename World",
+      "current_vietnamese": "Rename World",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.renderer_override",
+      "english": "Renderer Override",
+      "current_vietnamese": "Renderer Override",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.renderer_override_hint",
+      "english": "Override the renderer for this instance (saved to the instance; other instances unaffected)",
+      "current_vietnamese": "Override the renderer for this instance (saved to the instance; other instances unaffected)",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.server_address",
+      "english": "Server Address",
+      "current_vietnamese": "Server Address",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.server_join_hint",
+      "english": "FCL style: auto-join this server after launch; leave empty to skip",
+      "current_vietnamese": "FCL style: auto-join this server after launch; leave empty to skip",
+      "translate": true
+    },
+    {
+      "key": "ame369.vpage.unnamed_server",
+      "english": "Unnamed Server",
+      "current_vietnamese": "Unnamed Server",
+      "translate": true
+    },
+    {
+      "key": "ame412.skin.preview.button",
+      "english": "3D Preview",
+      "current_vietnamese": "3D Preview",
+      "translate": true
+    }
+  ]
+}

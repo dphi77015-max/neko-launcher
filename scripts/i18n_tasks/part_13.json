@@ -1,0 +1,1768 @@
+{
+  "part": 13,
+  "total_parts": 15,
+  "range": [
+    3519,
+    3812
+  ],
+  "rows": [
+    {
+      "key": "mc_news.title",
+      "english": "Minecraft News",
+      "current_vietnamese": "Minecraft News",
+      "translate": true
+    },
+    {
+      "key": "mem_help.button",
+      "english": "Paid Developer Certificate",
+      "current_vietnamese": "Paid Developer Certificate",
+      "translate": true
+    },
+    {
+      "key": "mem_help.message",
+      "english": "·Increased Memory Limit entitlement, enable via GetMoreRAM\\nlets iOS allocate more memory to the launcher, usually up to 6GB\\n\\n·Extended Virtual Addressing entitlement, see below for how to enable\\ngives iOS more memory addressing for the launcher, usually up to 7GB with improved stability\\n\\nA paid developer certificate is recommended: installing with it grants both entitlements automatically and supports JIT",
+      "current_vietnamese": "·Increased Memory Limit entitlement, enable via GetMoreRAM\\nlets iOS allocate more memory to the launcher, usually up to 6GB\\n\\n·Extended Virtual Addressing entitlement, see below for how to enable\\ngives iOS more memory addressing for the launcher, usually up to 7GB with improved stability\\n\\nA paid developer certificate is recommended: installing with it grants both entitlements automatically and supports JIT",
+      "translate": true
+    },
+    {
+      "key": "mem_help.title",
+      "english": "About Memory Limit",
+      "current_vietnamese": "About Memory Limit",
+      "translate": true
+    },
+    {
+      "key": "memory.adjust_message",
+      "english": "Device max memory: %ld MB\\nMax allocatable: %ld MB\\nSee the launcher user guide for memory tuning.",
+      "current_vietnamese": "Device max memory: %ld MB\\nMax allocatable: %ld MB\\nSee the launcher user guide for memory tuning.",
+      "translate": true
+    },
+    {
+      "key": "memory.adjust_title",
+      "english": "Adjust Memory Allocation",
+      "current_vietnamese": "Adjust Memory Allocation",
+      "translate": true
+    },
+    {
+      "key": "memory.apply",
+      "english": "Apply",
+      "current_vietnamese": "Apply",
+      "translate": true
+    },
+    {
+      "key": "memory.auto_row",
+      "english": "Auto-allocate memory",
+      "current_vietnamese": "Auto-allocate memory",
+      "translate": true
+    },
+    {
+      "key": "mods.toggle.dest_exists",
+      "english": "A file with the target name already exists: %@. Remove the duplicate (e.g. via the Files app or swipe-delete), then try again.",
+      "current_vietnamese": "A file with the target name already exists: %@. Remove the duplicate (e.g. via the Files app or swipe-delete), then try again.",
+      "translate": true
+    },
+    {
+      "key": "mods.toggle.failed",
+      "english": "Could not toggle this mod",
+      "current_vietnamese": "Could not toggle this mod",
+      "translate": true
+    },
+    {
+      "key": "mods.toggle.source_missing",
+      "english": "The mod file no longer exists (it may have been updated or removed outside the launcher): %@. The list will rescan.",
+      "current_vietnamese": "The mod file no longer exists (it may have been updated or removed outside the launcher): %@. The list will rescan.",
+      "translate": true
+    },
+    {
+      "key": "mp.close",
+      "english": "Close",
+      "current_vietnamese": "Close",
+      "translate": true
+    },
+    {
+      "key": "mp.connect.failed",
+      "english": "Connection Failed",
+      "current_vietnamese": "Connection Failed",
+      "translate": true
+    },
+    {
+      "key": "mp.connect.failed_msg",
+      "english": "Could not connect to the ZeroTier network. Check that the Network ID is correct and the network is reachable.",
+      "current_vietnamese": "Could not connect to the ZeroTier network. Check that the Network ID is correct and the network is reachable.",
+      "translate": true
+    },
+    {
+      "key": "mp.connect.port_forward_failed_msg",
+      "english": "The port forwarder failed to start, so the host cannot be reached. Try disconnecting and reconnecting.",
+      "current_vietnamese": "The port forwarder failed to start, so the host cannot be reached. Try disconnecting and reconnecting.",
+      "translate": true
+    },
+    {
+      "key": "mp.core.unavailable_msg",
+      "english": "The ZeroTier multiplayer core is not loaded. Please use a build that includes the real zt.framework.",
+      "current_vietnamese": "The ZeroTier multiplayer core is not loaded. Please use a build that includes the real zt.framework.",
+      "translate": true
+    },
+    {
+      "key": "mp.core.unavailable_title",
+      "english": "Multiplayer Core Unavailable",
+      "current_vietnamese": "Multiplayer Core Unavailable",
+      "translate": true
+    },
+    {
+      "key": "mp.direct.error.ip_empty",
+      "english": "Enter a server IP address",
+      "current_vietnamese": "Enter a server IP address",
+      "translate": true
+    },
+    {
+      "key": "mp.direct.error.ip_invalid",
+      "english": "Invalid IP address format. Check your input.",
+      "current_vietnamese": "Invalid IP address format. Check your input.",
+      "translate": true
+    },
+    {
+      "key": "mp.direct.error.no_profile",
+      "english": "No profile found. Select a game profile first.",
+      "current_vietnamese": "No profile found. Select a game profile first.",
+      "translate": true
+    },
+    {
+      "key": "mp.direct.error_title",
+      "english": "Notice",
+      "current_vietnamese": "Notice",
+      "translate": true
+    },
+    {
+      "key": "mp.direct.ip_placeholder",
+      "english": "Server IP",
+      "current_vietnamese": "Server IP",
+      "translate": true
+    },
+    {
+      "key": "mp.direct.join_button",
+      "english": "Join Game",
+      "current_vietnamese": "Join Game",
+      "translate": true
+    },
+    {
+      "key": "mp.direct.success_msg_prefix",
+      "english": "Server added",
+      "current_vietnamese": "Server added",
+      "translate": true
+    },
+    {
+      "key": "mp.direct.success_title",
+      "english": "Server Added",
+      "current_vietnamese": "Server Added",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.code_placeholder",
+      "english": "Paste the share code here",
+      "current_vietnamese": "Paste the share code here",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.connected_msg",
+      "english": "Connected to the host's multiplayer network",
+      "current_vietnamese": "Connected to the host's multiplayer network",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.connected_title",
+      "english": "Joined Multiplayer",
+      "current_vietnamese": "Joined Multiplayer",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.connecting_msg",
+      "english": "Connecting to the host's ZeroTier network, please wait...",
+      "current_vietnamese": "Connecting to the host's ZeroTier network, please wait...",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.connecting_title",
+      "english": "Joining Multiplayer",
+      "current_vietnamese": "Joining Multiplayer",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.error.empty",
+      "english": "Enter the share code provided by the host",
+      "current_vietnamese": "Enter the share code provided by the host",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.error.invalid_code",
+      "english": "Could not parse the share code. Make sure it is complete.",
+      "current_vietnamese": "Could not parse the share code. Make sure it is complete.",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.error.invalid_network_id",
+      "english": "The Network ID in the share code is invalid",
+      "current_vietnamese": "The Network ID in the share code is invalid",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.error_title",
+      "english": "Invalid Input",
+      "current_vietnamese": "Invalid Input",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.input_msg",
+      "english": "Enter the share code provided by the host",
+      "current_vietnamese": "Enter the share code provided by the host",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.input_title",
+      "english": "Enter Share Code",
+      "current_vietnamese": "Enter Share Code",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.join_button",
+      "english": "Join",
+      "current_vietnamese": "Join",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.server_address",
+      "english": "Server Address",
+      "current_vietnamese": "Server Address",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.tip.add_server",
+      "english": "In the Minecraft Multiplayer screen, tap \\\"Add Server\\\" and paste this address to join",
+      "current_vietnamese": "In the Minecraft Multiplayer screen, tap \\\"Add Server\\\" and paste this address to join",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.tip.address_copied",
+      "english": "The server address has been copied to the clipboard — just paste it",
+      "current_vietnamese": "The server address has been copied to the clipboard — just paste it",
+      "translate": true
+    },
+    {
+      "key": "mp.guest.tip.auto_saved",
+      "english": "The address was saved to the current profile; the game will connect automatically next launch",
+      "current_vietnamese": "The address was saved to the current profile; the game will connect automatically next launch",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.fast_step1_desc",
+      "english": "On this page, tap the \\\"Preset Network ID\\\" row",
+      "current_vietnamese": "On this page, tap the \\\"Preset Network ID\\\" row",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.fast_step1_title",
+      "english": "Tap \\\"Preset Network ID\\\"",
+      "current_vietnamese": "Tap \\\"Preset Network ID\\\"",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.fast_step2_desc",
+      "english": "Tap \\\"Use Quick Mode (no sign-up)\\\" and a Network ID will be generated automatically",
+      "current_vietnamese": "Tap \\\"Use Quick Mode (no sign-up)\\\" and a Network ID will be generated automatically",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.fast_step2_title",
+      "english": "Choose Quick Mode",
+      "current_vietnamese": "Choose Quick Mode",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.fast_step3_desc",
+      "english": "Launch the game, open the multiplayer panel from the floating ball, and pick \\\"Host\\\" to open a room",
+      "current_vietnamese": "Launch the game, open the multiplayer panel from the floating ball, and pick \\\"Host\\\" to open a room",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.fast_step3_title",
+      "english": "Start Playing",
+      "current_vietnamese": "Start Playing",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.intro",
+      "english": "ZeroTier offers two multiplayer modes. Pick the one you need:",
+      "current_vietnamese": "ZeroTier offers two multiplayer modes. Pick the one you need:",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.mode_fast",
+      "english": "Quick Mode",
+      "current_vietnamese": "Quick Mode",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.mode_fast_desc",
+      "english": "Generates a Network ID automatically via an ad-hoc network — no account needed. IPv6-only, on a public network with weaker security; the IP may change.",
+      "current_vietnamese": "Generates a Network ID automatically via an ad-hoc network — no account needed. IPv6-only, on a public network with weaker security; the IP may change.",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.mode_standard",
+      "english": "Standard Mode",
+      "current_vietnamese": "Standard Mode",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.mode_standard_desc",
+      "english": "Register an account at central.zerotier.com and create an organization to get a fixed Network ID. Stable IP, access control, and a private network per person.",
+      "current_vietnamese": "Register an account at central.zerotier.com and create an organization to get a fixed Network ID. Stable IP, access control, and a private network per person.",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.note",
+      "english": "Note: host and guests must use the same Network ID. In Standard mode, authorize members in the dashboard (Private) or set the network to Public. Quick mode shares one public network for everyone.",
+      "current_vietnamese": "Note: host and guests must use the same Network ID. In Standard mode, authorize members in the dashboard (Private) or set the network to Public. Quick mode shares one public network for everyone.",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.open_website",
+      "english": "Open central.zerotier.com (Standard mode)",
+      "current_vietnamese": "Open central.zerotier.com (Standard mode)",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.stable",
+      "english": "Stable",
+      "current_vietnamese": "Stable",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step1_desc",
+      "english": "Go to central.zerotier.com (the new Central), register and sign in (free; Google/GitHub/Microsoft sign-in supported)",
+      "current_vietnamese": "Go to central.zerotier.com (the new Central), register and sign in (free; Google/GitHub/Microsoft sign-in supported)",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step1_title",
+      "english": "Register a ZeroTier Account",
+      "current_vietnamese": "Register a ZeroTier Account",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step2_desc",
+      "english": "After signing in, enter an organization name and tap \\\"Create Organization\\\". The free plan includes one Network Group and one Network",
+      "current_vietnamese": "After signing in, enter an organization name and tap \\\"Create Organization\\\". The free plan includes one Network Group and one Network",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step2_title",
+      "english": "Create an Organization",
+      "current_vietnamese": "Create an Organization",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step3_desc",
+      "english": "Expand \\\"Networks\\\" in the left sidebar, click the default network (e.g. my-first-network), and copy the 16-character Network ID at the top",
+      "current_vietnamese": "Expand \\\"Networks\\\" in the left sidebar, click the default network (e.g. my-first-network), and copy the 16-character Network ID at the top",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step3_title",
+      "english": "Get the Network ID",
+      "current_vietnamese": "Get the Network ID",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step4_desc",
+      "english": "Private (recommended): safer, members must be authorized manually; Public: anyone can join directly",
+      "current_vietnamese": "Private (recommended): safer, members must be authorized manually; Public: anyone can join directly",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step4_title",
+      "english": "Set Network Access Control",
+      "current_vietnamese": "Set Network Access Control",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step5_desc",
+      "english": "Come back to this page, tap the \\\"Preset Network ID\\\" row, then paste and save",
+      "current_vietnamese": "Come back to this page, tap the \\\"Preset Network ID\\\" row, then paste and save",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step5_title",
+      "english": "Fill It into the Launcher",
+      "current_vietnamese": "Fill It into the Launcher",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step6_desc",
+      "english": "After a guest joins, open the \\\"Member Devices\\\" tab, tap the three-dot menu and choose \\\"Authorize\\\" (needed for Private mode; skip for Public)",
+      "current_vietnamese": "After a guest joins, open the \\\"Member Devices\\\" tab, tap the three-dot menu and choose \\\"Authorize\\\" (needed for Private mode; skip for Public)",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step6_title",
+      "english": "Authorize Guest Devices",
+      "current_vietnamese": "Authorize Guest Devices",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step7_desc",
+      "english": "Launch the game, open the multiplayer panel from the floating ball, and pick \\\"Host\\\" to open a room",
+      "current_vietnamese": "Launch the game, open the multiplayer panel from the floating ball, and pick \\\"Host\\\" to open a room",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.step7_title",
+      "english": "Start Playing",
+      "current_vietnamese": "Start Playing",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.title",
+      "english": "ZeroTier Multiplayer Guide",
+      "current_vietnamese": "ZeroTier Multiplayer Guide",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.unstable",
+      "english": "Unstable",
+      "current_vietnamese": "Unstable",
+      "translate": true
+    },
+    {
+      "key": "mp.guide.use_fast_mode",
+      "english": "Use Quick Mode",
+      "current_vietnamese": "Use Quick Mode",
+      "translate": true
+    },
+    {
+      "key": "mp.host.connected_msg",
+      "english": "Connected to the multiplayer network. Open the world to LAN in Minecraft, then enter the port",
+      "current_vietnamese": "Connected to the multiplayer network. Open the world to LAN in Minecraft, then enter the port",
+      "translate": true
+    },
+    {
+      "key": "mp.host.connected_title",
+      "english": "Multiplayer Started",
+      "current_vietnamese": "Multiplayer Started",
+      "translate": true
+    },
+    {
+      "key": "mp.host.connecting_msg",
+      "english": "Connecting to the ZeroTier network, please wait...",
+      "current_vietnamese": "Connecting to the ZeroTier network, please wait...",
+      "translate": true
+    },
+    {
+      "key": "mp.host.connecting_title",
+      "english": "Starting Multiplayer",
+      "current_vietnamese": "Starting Multiplayer",
+      "translate": true
+    },
+    {
+      "key": "mp.host.copy_code",
+      "english": "Copy Code",
+      "current_vietnamese": "Copy Code",
+      "translate": true
+    },
+    {
+      "key": "mp.host.default_room_name",
+      "english": "My Multiplayer Room",
+      "current_vietnamese": "My Multiplayer Room",
+      "translate": true
+    },
+    {
+      "key": "mp.host.generate_code",
+      "english": "Generate Share Code",
+      "current_vietnamese": "Generate Share Code",
+      "translate": true
+    },
+    {
+      "key": "mp.host.ip_changed_msg",
+      "english": "Your ZeroTier IP has changed and the previously shared code is no longer valid. Send the new share code to your guests.",
+      "current_vietnamese": "Your ZeroTier IP has changed and the previously shared code is no longer valid. Send the new share code to your guests.",
+      "translate": true
+    },
+    {
+      "key": "mp.host.ip_changed_title",
+      "english": "Host IP Changed",
+      "current_vietnamese": "Host IP Changed",
+      "translate": true
+    },
+    {
+      "key": "mp.host.local_ip",
+      "english": "Local IP",
+      "current_vietnamese": "Local IP",
+      "translate": true
+    },
+    {
+      "key": "mp.host.no_local_ip",
+      "english": "Could not get the local ZeroTier IP. Check the network connection and retry",
+      "current_vietnamese": "Could not get the local ZeroTier IP. Check the network connection and retry",
+      "translate": true
+    },
+    {
+      "key": "mp.host.no_network_id_msg",
+      "english": "The host must set a preset ZeroTier Network ID first. Set it in the launcher's multiplayer screen and come back.",
+      "current_vietnamese": "The host must set a preset ZeroTier Network ID first. Set it in the launcher's multiplayer screen and come back.",
+      "translate": true
+    },
+    {
+      "key": "mp.host.no_network_id_title",
+      "english": "Network ID Not Set",
+      "current_vietnamese": "Network ID Not Set",
+      "translate": true
+    },
+    {
+      "key": "mp.host.port_empty_msg",
+      "english": "Enter the LAN port number",
+      "current_vietnamese": "Enter the LAN port number",
+      "translate": true
+    },
+    {
+      "key": "mp.host.port_empty_title",
+      "english": "Port Empty",
+      "current_vietnamese": "Port Empty",
+      "translate": true
+    },
+    {
+      "key": "mp.host.port_invalid_msg",
+      "english": "The port must be between 1 and 65535",
+      "current_vietnamese": "The port must be between 1 and 65535",
+      "translate": true
+    },
+    {
+      "key": "mp.host.port_invalid_title",
+      "english": "Invalid Port",
+      "current_vietnamese": "Invalid Port",
+      "translate": true
+    },
+    {
+      "key": "mp.host.port_placeholder",
+      "english": "Port (e.g. 54321)",
+      "current_vietnamese": "Port (e.g. 54321)",
+      "translate": true
+    },
+    {
+      "key": "mp.host.server_address",
+      "english": "Server Address",
+      "current_vietnamese": "Server Address",
+      "translate": true
+    },
+    {
+      "key": "mp.host.share_button",
+      "english": "Share...",
+      "current_vietnamese": "Share...",
+      "translate": true
+    },
+    {
+      "key": "mp.host.share_code_failed",
+      "english": "Failed to Generate Share Code",
+      "current_vietnamese": "Failed to Generate Share Code",
+      "translate": true
+    },
+    {
+      "key": "mp.host.share_code_ready",
+      "english": "Share code ready! Send the following code to your guests:",
+      "current_vietnamese": "Share code ready! Send the following code to your guests:",
+      "translate": true
+    },
+    {
+      "key": "mp.host.share_code_title",
+      "english": "Share Code Generated",
+      "current_vietnamese": "Share Code Generated",
+      "translate": true
+    },
+    {
+      "key": "mp.host.tip.copy_or_share",
+      "english": "Use the buttons below to copy or share the code",
+      "current_vietnamese": "Use the buttons below to copy or share the code",
+      "translate": true
+    },
+    {
+      "key": "mp.host.tip.create_world",
+      "english": "Create a world in Minecraft and use \\\"Open to LAN\\\"",
+      "current_vietnamese": "Create a world in Minecraft and use \\\"Open to LAN\\\"",
+      "translate": true
+    },
+    {
+      "key": "mp.host.tip.manual_port",
+      "english": "After opening to LAN, Minecraft shows the port in chat — enter it below",
+      "current_vietnamese": "After opening to LAN, Minecraft shows the port in chat — enter it below",
+      "translate": true
+    },
+    {
+      "key": "mp.host.tip.wait_guest",
+      "english": "Guests enter this code to join your multiplayer network",
+      "current_vietnamese": "Guests enter this code to join your multiplayer network",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.guest_desc",
+      "english": "Enter a share code to join the host's multiplayer network",
+      "current_vietnamese": "Enter a share code to join the host's multiplayer network",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.guest_title",
+      "english": "Be a Guest",
+      "current_vietnamese": "Be a Guest",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.host_desc",
+      "english": "Create a multiplayer room and generate a share code after opening to LAN",
+      "current_vietnamese": "Create a multiplayer room and generate a share code after opening to LAN",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.host_title",
+      "english": "Be the Host",
+      "current_vietnamese": "Be the Host",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.section.role",
+      "english": "Choose a Role",
+      "current_vietnamese": "Choose a Role",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.section.role_footer",
+      "english": "The host opens the world to LAN in Minecraft; guests join with the share code",
+      "current_vietnamese": "The host opens the world to LAN in Minecraft; guests join with the share code",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.section.status",
+      "english": "Multiplayer Status",
+      "current_vietnamese": "Multiplayer Status",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.section.status_footer",
+      "english": "Shows the current multiplayer network status",
+      "current_vietnamese": "Shows the current multiplayer network status",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.connected",
+      "english": "Connected",
+      "current_vietnamese": "Connected",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.disconnected",
+      "english": "Disconnected",
+      "current_vietnamese": "Disconnected",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.guest_mode",
+      "english": "Guest Mode",
+      "current_vietnamese": "Guest Mode",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.host_mode",
+      "english": "Host Mode",
+      "current_vietnamese": "Host Mode",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.idle",
+      "english": "Not Started",
+      "current_vietnamese": "Not Started",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.local_ip",
+      "english": "Local IP",
+      "current_vietnamese": "Local IP",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.network_id",
+      "english": "Network ID",
+      "current_vietnamese": "Network ID",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.server_address",
+      "english": "Server Address",
+      "current_vietnamese": "Server Address",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.share_code",
+      "english": "Share Code",
+      "current_vietnamese": "Share Code",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.tc_players",
+      "english": "Players",
+      "current_vietnamese": "Players",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.tc_port",
+      "english": "Game port",
+      "current_vietnamese": "Game port",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.tc_role_host",
+      "english": "host",
+      "current_vietnamese": "host",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.tc_role_local",
+      "english": "this device",
+      "current_vietnamese": "this device",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.tc_room_code",
+      "english": "Room code",
+      "current_vietnamese": "Room code",
+      "translate": true
+    },
+    {
+      "key": "mp.ingame.status.tc_stage",
+      "english": "Connection stage",
+      "current_vietnamese": "Connection stage",
+      "translate": true
+    },
+    {
+      "key": "mp.network_id.adhoc_failed_msg",
+      "english": "Could not generate a Quick Mode Network ID. Use Standard mode instead",
+      "current_vietnamese": "Could not generate a Quick Mode Network ID. Use Standard mode instead",
+      "translate": true
+    },
+    {
+      "key": "mp.network_id.adhoc_failed_title",
+      "english": "Generation Failed",
+      "current_vietnamese": "Generation Failed",
+      "translate": true
+    },
+    {
+      "key": "mp.network_id.adhoc_success_msg",
+      "english": "A Network ID was generated automatically — no account needed. Note: Quick Mode is less stable than Standard Mode and the IP may change.",
+      "current_vietnamese": "A Network ID was generated automatically — no account needed. Note: Quick Mode is less stable than Standard Mode and the IP may change.",
+      "translate": true
+    },
+    {
+      "key": "mp.network_id.adhoc_success_title",
+      "english": "Quick Mode Enabled",
+      "current_vietnamese": "Quick Mode Enabled",
+      "translate": true
+    },
+    {
+      "key": "mp.network_id.invalid_msg",
+      "english": "The Network ID must be a 16-character hexadecimal string",
+      "current_vietnamese": "The Network ID must be a 16-character hexadecimal string",
+      "translate": true
+    },
+    {
+      "key": "mp.network_id.invalid_title",
+      "english": "Invalid Network ID",
+      "current_vietnamese": "Invalid Network ID",
+      "translate": true
+    },
+    {
+      "key": "mp.network_id.message",
+      "english": "Create a network at central.zerotier.com, then enter the 16-character Network ID here. It is used automatically when hosting",
+      "current_vietnamese": "Create a network at central.zerotier.com, then enter the 16-character Network ID here. It is used automatically when hosting",
+      "translate": true
+    },
+    {
+      "key": "mp.network_id.placeholder",
+      "english": "16-character hex Network ID",
+      "current_vietnamese": "16-character hex Network ID",
+      "translate": true
+    },
+    {
+      "key": "mp.network_id.title",
+      "english": "Set Network ID",
+      "current_vietnamese": "Set Network ID",
+      "translate": true
+    },
+    {
+      "key": "mp.network_id.use_adhoc",
+      "english": "Use Quick Mode (no sign-up)",
+      "current_vietnamese": "Use Quick Mode (no sign-up)",
+      "translate": true
+    },
+    {
+      "key": "mp.node.start_failed_msg",
+      "english": "The ZeroTier node failed to start. Please retry.",
+      "current_vietnamese": "The ZeroTier node failed to start. Please retry.",
+      "translate": true
+    },
+    {
+      "key": "mp.node.start_failed_title",
+      "english": "Online Service Start Failed",
+      "current_vietnamese": "Online Service Start Failed",
+      "translate": true
+    },
+    {
+      "key": "mp.room.action.connect",
+      "english": "Connect Room",
+      "current_vietnamese": "Connect Room",
+      "translate": true
+    },
+    {
+      "key": "mp.room.action.delete",
+      "english": "Delete Room",
+      "current_vietnamese": "Delete Room",
+      "translate": true
+    },
+    {
+      "key": "mp.room.action.disconnect",
+      "english": "Disconnect",
+      "current_vietnamese": "Disconnect",
+      "translate": true
+    },
+    {
+      "key": "mp.room.action.share",
+      "english": "Share Room",
+      "current_vietnamese": "Share Room",
+      "translate": true
+    },
+    {
+      "key": "mp.room.button.connect",
+      "english": "Connect",
+      "current_vietnamese": "Connect",
+      "translate": true
+    },
+    {
+      "key": "mp.room.button.connecting",
+      "english": "Connecting",
+      "current_vietnamese": "Connecting",
+      "translate": true
+    },
+    {
+      "key": "mp.room.button.disconnect",
+      "english": "Disconnect",
+      "current_vietnamese": "Disconnect",
+      "translate": true
+    },
+    {
+      "key": "mp.room.delete.button",
+      "english": "Delete",
+      "current_vietnamese": "Delete",
+      "translate": true
+    },
+    {
+      "key": "mp.room.delete.confirm_prefix",
+      "english": "Are you sure you want to delete the room",
+      "current_vietnamese": "Are you sure you want to delete the room",
+      "translate": true
+    },
+    {
+      "key": "mp.room.delete.confirm_title",
+      "english": "Confirm Deletion",
+      "current_vietnamese": "Confirm Deletion",
+      "translate": true
+    },
+    {
+      "key": "mp.room.delete.confirm_warning",
+      "english": "This action cannot be undone.",
+      "current_vietnamese": "This action cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "mp.room.network_id",
+      "english": "Network ID",
+      "current_vietnamese": "Network ID",
+      "translate": true
+    },
+    {
+      "key": "mp.room.server_address",
+      "english": "Server Address",
+      "current_vietnamese": "Server Address",
+      "translate": true
+    },
+    {
+      "key": "mp.room.status.connected",
+      "english": "Connected",
+      "current_vietnamese": "Connected",
+      "translate": true
+    },
+    {
+      "key": "mp.room.status.connecting",
+      "english": "Connecting",
+      "current_vietnamese": "Connecting",
+      "translate": true
+    },
+    {
+      "key": "mp.room.status.disconnected",
+      "english": "Disconnected",
+      "current_vietnamese": "Disconnected",
+      "translate": true
+    },
+    {
+      "key": "mp.room.status.error",
+      "english": "Error",
+      "current_vietnamese": "Error",
+      "translate": true
+    },
+    {
+      "key": "mp.room.unnamed",
+      "english": "Unnamed Room",
+      "current_vietnamese": "Unnamed Room",
+      "translate": true
+    },
+    {
+      "key": "mp.rooms.empty",
+      "english": "No rooms yet (rooms are kept for this session only)",
+      "current_vietnamese": "No rooms yet (rooms are kept for this session only)",
+      "translate": true
+    },
+    {
+      "key": "mp.rooms.empty_msg",
+      "english": "Set the Network ID first, then choose Host or Guest in the in-game multiplayer panel",
+      "current_vietnamese": "Set the Network ID first, then choose Host or Guest in the in-game multiplayer panel",
+      "translate": true
+    },
+    {
+      "key": "mp.rooms.empty_title",
+      "english": "No Rooms",
+      "current_vietnamese": "No Rooms",
+      "translate": true
+    },
+    {
+      "key": "mp.section.direct",
+      "english": "Direct Connect",
+      "current_vietnamese": "Direct Connect",
+      "translate": true
+    },
+    {
+      "key": "mp.section.direct_footer",
+      "english": "Enter the server IP and port; it is saved to the current profile and joined automatically on launch",
+      "current_vietnamese": "Enter the server IP and port; it is saved to the current profile and joined automatically on launch",
+      "translate": true
+    },
+    {
+      "key": "mp.section.rooms",
+      "english": "My Rooms",
+      "current_vietnamese": "My Rooms",
+      "translate": true
+    },
+    {
+      "key": "mp.section.settings",
+      "english": "Multiplayer Settings",
+      "current_vietnamese": "Multiplayer Settings",
+      "translate": true
+    },
+    {
+      "key": "mp.section.settings_footer",
+      "english": "After enabling multiplayer you can set the Network ID used automatically when hosting",
+      "current_vietnamese": "After enabling multiplayer you can set the Network ID used automatically when hosting",
+      "translate": true
+    },
+    {
+      "key": "mp.settings.enable_multiplayer",
+      "english": "Enable Multiplayer",
+      "current_vietnamese": "Enable Multiplayer",
+      "translate": true
+    },
+    {
+      "key": "mp.settings.node_offline",
+      "english": "Node Not Running",
+      "current_vietnamese": "Node Not Running",
+      "translate": true
+    },
+    {
+      "key": "mp.settings.node_online",
+      "english": "Node Online",
+      "current_vietnamese": "Node Online",
+      "translate": true
+    },
+    {
+      "key": "mp.settings.node_starting",
+      "english": "Node starting...",
+      "current_vietnamese": "Node starting...",
+      "translate": true
+    },
+    {
+      "key": "mp.settings.not_set",
+      "english": "Not Set",
+      "current_vietnamese": "Not Set",
+      "translate": true
+    },
+    {
+      "key": "mp.settings.preset_network_id",
+      "english": "Preset Network ID",
+      "current_vietnamese": "Preset Network ID",
+      "translate": true
+    },
+    {
+      "key": "mp.settings.zt_guide",
+      "english": "ZeroTier Network Setup Guide",
+      "current_vietnamese": "ZeroTier Network Setup Guide",
+      "translate": true
+    },
+    {
+      "key": "mp.settings.zt_guide_desc",
+      "english": "Don't know how to create a network? Tap here",
+      "current_vietnamese": "Don't know how to create a network? Tap here",
+      "translate": true
+    },
+    {
+      "key": "mp.sharecode.invalid",
+      "english": "Invalid share code",
+      "current_vietnamese": "Invalid share code",
+      "translate": true
+    },
+    {
+      "key": "mp.sharecode.missing_host",
+      "english": "The share code is missing the host IP. Make sure it is complete.",
+      "current_vietnamese": "The share code is missing the host IP. Make sure it is complete.",
+      "translate": true
+    },
+    {
+      "key": "mp.unknown",
+      "english": "Unknown",
+      "current_vietnamese": "Unknown",
+      "translate": true
+    },
+    {
+      "key": "neko.jre.archive_invalid",
+      "english": "Invalid Java runtime archive.",
+      "current_vietnamese": "Tệp nén Java runtime không hợp lệ.",
+      "translate": false
+    },
+    {
+      "key": "neko.jre.wrong_arch",
+      "english": "The runtime targets %@. Choose an arm64 iOS runtime.",
+      "current_vietnamese": "Java runtime dành cho kiến trúc %@. Hãy chọn bản iOS arm64.",
+      "translate": false
+    },
+    {
+      "key": "neko.jre.wrong_os",
+      "english": "The runtime targets %@. Choose an iOS runtime.",
+      "current_vietnamese": "Java runtime dành cho nền tảng %@. Hãy chọn bản iOS.",
+      "translate": false
+    },
+    {
+      "key": "neko.renderer.catalog_invalid",
+      "english": "The bundled renderer catalog could not be read.",
+      "current_vietnamese": "Không đọc được danh mục trình kết xuất đi kèm ứng dụng.",
+      "translate": false
+    },
+    {
+      "key": "neko.renderer.name.mobilegl2611",
+      "english": "MobileGL (November build)",
+      "current_vietnamese": "MobileGL (bản tháng 11)",
+      "translate": false
+    },
+    {
+      "key": "neko.renderer.name.mobileglues",
+      "english": "MobileGlues for iOS",
+      "current_vietnamese": "MobileGlues cho iOS",
+      "translate": false
+    },
+    {
+      "key": "neko.renderer.name.zink26",
+      "english": "Zink (Mesa 26.3.1)",
+      "current_vietnamese": "Zink (Mesa 26.3.1)",
+      "translate": true
+    },
+    {
+      "key": "neko.renderer.summary.mobilegl2611",
+      "english": "Earlier MobileGL build for compatibility testing.",
+      "current_vietnamese": "Bản MobileGL cũ dùng để kiểm tra tính tương thích.",
+      "translate": false
+    },
+    {
+      "key": "neko.renderer.summary.mobileglues",
+      "english": "MobileGlues with ANGLE, FSR 1 and resolution settings.",
+      "current_vietnamese": "MobileGlues hỗ trợ ANGLE, FSR 1 và tuỳ chỉnh độ phân giải.",
+      "translate": false
+    },
+    {
+      "key": "neko.renderer.summary.zink26",
+      "english": "Runs OpenGL through Vulkan and MoltenVK. This package appears alongside the bundled Zink renderer.",
+      "current_vietnamese": "Chạy OpenGL qua Vulkan và MoltenVK. Gói này xuất hiện cạnh bản Zink có sẵn.",
+      "translate": false
+    },
+    {
+      "key": "preference.auto",
+      "english": "Auto",
+      "current_vietnamese": "Auto",
+      "translate": true
+    },
+    {
+      "key": "preference.auto_select",
+      "english": "Auto",
+      "current_vietnamese": "Auto",
+      "translate": true
+    },
+    {
+      "key": "preference.debug.jit_enabler.auto",
+      "english": "Auto (recommended)",
+      "current_vietnamese": "Auto (recommended)",
+      "translate": true
+    },
+    {
+      "key": "preference.debug.jit_enabler.builtin",
+      "english": "Built-in (launcher JIT tool)",
+      "current_vietnamese": "Built-in (launcher JIT tool)",
+      "translate": true
+    },
+    {
+      "key": "preference.debug.jit_enabler.jitstreamer",
+      "english": "JitStreamer-EB",
+      "current_vietnamese": "JitStreamer-EB",
+      "translate": true
+    },
+    {
+      "key": "preference.debug.jit_enabler.manual",
+      "english": "Manual (attach a debugger yourself)",
+      "current_vietnamese": "Manual (attach a debugger yourself)",
+      "translate": true
+    },
+    {
+      "key": "preference.debug.jit_enabler.sidestore",
+      "english": "SideStore",
+      "current_vietnamese": "SideStore",
+      "translate": true
+    },
+    {
+      "key": "preference.debug.jit_enabler.stikjit",
+      "english": "StikDebug / StikJIT",
+      "current_vietnamese": "StikDebug / StikJIT",
+      "translate": true
+    },
+    {
+      "key": "preference.debug.jit_enabler.stosdebug",
+      "english": "StosDebug",
+      "current_vietnamese": "StosDebug",
+      "translate": true
+    },
+    {
+      "key": "preference.debug.jit_enabler.trollstore",
+      "english": "TrollStore",
+      "current_vietnamese": "TrollStore",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.about",
+      "english": "Version info, QQ group, launcher updates, license and credits",
+      "current_vietnamese": "Version info, QQ group, launcher updates, license and credits",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.ai_crash_fix",
+      "english": "Configure and use AI assistant to automatically diagnose and fix game crash issues",
+      "current_vietnamese": "Configure and use AI assistant to automatically diagnose and fix game crash issues",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.allocated_memory",
+      "english": "Controls how much memory is given to Minecraft",
+      "current_vietnamese": "Điều chỉnh số lượng bộ nhớ được cung cấp cho Minecraft",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.allow_microphone",
+      "english": "Enable this only if you are using voice chat mod. Silent switch option will be ignored, and audio quality from other apps will be affected.",
+      "current_vietnamese": "Chỉ bật nếu bạn dùng mod trò chuyện thoại. Khi bật, tùy chọn im lặng sẽ bị bỏ qua và chất lượng âm thanh từ ứng dụng khác có thể bị ảnh hưởng.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.ame291_builtin_jit",
+      "english": "Pairing file, LocalDevVPN status and built-in JIT enablement (iOS 26+ helper track).",
+      "current_vietnamese": "Quản lý tệp ghép đôi, kết nối LocalDevVPN và bật JIT tích hợp.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.angle_depth_clear_fix_mode",
+      "english": "Workaround for depth buffer clearing issues when using ANGLE ES driver.",
+      "current_vietnamese": "Cách khắc phục tạm thời lỗi xóa bộ đệm độ sâu khi dùng trình điều khiển ANGLE ES.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.announcement_preview_level",
+      "english": "How much detail announcements show on the home screen.",
+      "current_vietnamese": "How much detail announcements show on the home screen.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.app_language",
+      "english": "Set the launcher interface language. 'System' follows the device language.",
+      "current_vietnamese": "Set the launcher interface language. 'System' follows the device language.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.appicon",
+      "english": "Allows you to choose between different Home Screen icons for Neko Launcher.",
+      "current_vietnamese": "Cho phép bạn thay đổi icon màn hình chính cho Neko Launcher.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.assetDownloadSource",
+      "english": "Source policy for mod / shader / resource pack file CDN downloads. Mirror first uses the MCIM mirror.",
+      "current_vietnamese": "Source policy for mod / shader / resource pack file CDN downloads. Mirror first uses the MCIM mirror.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.assetSearchSource",
+      "english": "Source policy for Modrinth / CurseForge API queries. Mirror first uses the MCIM mirror.",
+      "current_vietnamese": "Source policy for Modrinth / CurseForge API queries. Mirror first uses the MCIM mirror.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.auto_control_update_check",
+      "english": "Silently checks the control repository after launch and notifies you when installed control layouts have updates (you download them from the control repository page)",
+      "current_vietnamese": "Silently checks the control repository after launch and notifies you when installed control layouts have updates (you download them from the control repository page)",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.auto_keyboard_sdl",
+      "english": "Automatically enables the SDL software keyboard when a text field needs input in game",
+      "current_vietnamese": "Automatically enables the SDL software keyboard when a text field needs input in game",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.auto_ram",
+      "english": "Enables automatic RAM adjuster",
+      "current_vietnamese": "Bật tự động điều chỉnh RAM",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.auto_update_check",
+      "english": "Check for new releases automatically when the launcher starts. A silent in-app notification appears only when a newer version is available (tap to open the release page); no popup when up to date.",
+      "current_vietnamese": "Check for new releases automatically when the launcher starts. A silent in-app notification appears only when a newer version is available (tap to open the release page); no popup when up to date.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.button_scale",
+      "english": "Upscale them if buttons are too small, usually needed for iPad users.",
+      "current_vietnamese": "Tăng lên nếu nút quá nhỏ, đặc biệt với người dùng iPad.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.check_sha",
+      "english": "This option forces launcher to check the file hash if it's available. Prevents broken downloads.",
+      "current_vietnamese": "Cài đặt này buộc trình khởi chạy kiểm tra hàm băm của thư viện nếu nó có sẵn. Ngăn chặn tải xuống bị hỏng.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.check_update",
+      "english": "Check GitHub Releases for the latest stable version of Neko Launcher",
+      "current_vietnamese": "Check GitHub Releases for the latest stable version of Neko Launcher",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.cosmetica",
+      "english": "Enable capes from Cosmetica (previously Arc). For more information please visit https://cosmetica.cc. Requires OptiFine.",
+      "current_vietnamese": "Sử dụng áo choàng từ dịch vụ Cosmetica (trước đây là Arc). Để biết thêm thông tin, truy cập https://cosmetica.cc. Yêu cầu có OptiFine",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.curseforge_api_key",
+      "english": "Set a CurseForge API key for browsing/downloading CurseForge mods and modpacks. The built-in default key is used when unset.",
+      "current_vietnamese": "Set a CurseForge API key for browsing/downloading CurseForge mods and modpacks. The built-in default key is used when unset.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.custom_accent_color",
+      "english": "Custom accent color for buttons, switches and other controls.",
+      "current_vietnamese": "Custom accent color for buttons, switches and other controls.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.custom_appicon",
+      "english": "Select a custom image to use as the app icon",
+      "current_vietnamese": "Select a custom image to use as the app icon",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.custom_card_color",
+      "english": "Custom card background color.",
+      "current_vietnamese": "Custom card background color.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.custom_controls",
+      "english": "Custom game control layout, drag and drop button position and size",
+      "current_vietnamese": "Custom game control layout, drag and drop button position and size",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.custom_env",
+      "english": "This option is under construction. Create and edit custom_env.txt in the meantime.",
+      "current_vietnamese": "Tùy chọn này đang được xây dựng. Trong khi chờ đợi, hãy tạo và chỉnh sửa custom_env.txt.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.custom_gl_version",
+      "english": "Override the reported OpenGL version. Useful for compatibility with mods that require specific GL versions.",
+      "current_vietnamese": "Ghi đè phiên bản OpenGL được báo cáo. Có thể hữu ích với mod yêu cầu phiên bản OpenGL cụ thể.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.custom_mouse_pointer",
+      "english": "Select a custom image as the in-game mouse pointer appearance.",
+      "current_vietnamese": "Select a custom image as the in-game mouse pointer appearance.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.custom_text_color",
+      "english": "Custom primary text color, applied in both light and dark modes.",
+      "current_vietnamese": "Custom primary text color, applied in both light and dark modes.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.data_export",
+      "english": "Pack the entire launcher data (instances, saves, mods, accounts, settings) into a zip backup. Save it anywhere via the Files app before migrating to a new app identity.",
+      "current_vietnamese": "Pack the entire launcher data (instances, saves, mods, accounts, settings) into a zip backup. Save it anywhere via the Files app before migrating to a new app identity.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.data_import",
+      "english": "Restore a previously exported backup zip into this launcher. Takes effect after a restart.",
+      "current_vietnamese": "Restore a previously exported backup zip into this launcher. Takes effect after a restart.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.data_sibling_import",
+      "english": "Detect an old air-build app's data folder sitting next to this app (LiveContainer sibling layout) and merge it in with one tap. Same migration as the welcome wizard, always available here.",
+      "current_vietnamese": "Detect an old air-build app's data folder sitting next to this app (LiveContainer sibling layout) and merge it in with one tap. Same migration as the welcome wizard, always available here.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.debug_always_attached_jit",
+      "english": "Debug option: keep the JIT26 debugger attached after launch (to service later breakpoints, for JIT/dyld troubleshooting). Only effective with the Universal JIT script.",
+      "current_vietnamese": "Bật nếu mod cần tải tệp .dylib khi chạy. Không đóng cửa sổ PiP của StikDebug trong lúc chơi.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.debug_auto_correction",
+      "english": "Enable auto correction when typing text in game.",
+      "current_vietnamese": "Cho phép tự động sửa khi nhập văn bản trong game.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.debug_hide_home_indicator",
+      "english": "This will disable home indicator locking. You will need to use Guided Access to hide and lock home indicator at the same time.",
+      "current_vietnamese": "Tùy chọn này sẽ tắt khoá thanh điều hướng. Sử dụng tính năng \\\"Truy cập được hướng dẫn\\\" để ẩn và khoá thanh điều hướng cùng lúc.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.debug_ipad_ui",
+      "english": "Unlock iPad-exclusive UI (alert, keyboard, etc.) if enabled or iPhone UI if disabled.",
+      "current_vietnamese": "Mở khóa giao diện người dùng mở rộng cho iPad (thông báo, bàn phím,..) nếu được bật hoặc giao diện iPhone bị tắt.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.debug_logging",
+      "english": "Logs internal settings and actions to latestlog.txt, and (from the next game session) enables verbose renderer diagnostics: texture/draw attribution probes, shader and uniform-block traces, and GL backend logs. This helps the developers find display issues much easier, but Minecraft may run slower as the logs will be written to more often.",
+      "current_vietnamese": "Ghi lại những cài đặt và hoạt động vào tệp latestlog.txt. Nó có thể giúp các nhà phát triển phát hiện ra lỗi dễ dàng hơn, nhưng Minecraft có thể chạy chậm hơn vì nhật kí được ghi lại thường xuyên hơn.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.debug_show_layout_bounds",
+      "english": "Show Clip Borders, Margins",
+      "current_vietnamese": "Hiển thị ranh giới, lề",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.debug_show_layout_overlap",
+      "english": "Override each view with light yellow colors, the deeper the color will overlay",
+      "current_vietnamese": "Đặt màu nền cho mỗi vùng để phát hiện những vùng bị chồng.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.debug_skip_wait_jit",
+      "english": "This does not allow you to launch without JIT, instead this skips debugger check, because check fails on certain jailbreaks.",
+      "current_vietnamese": "Tùy chọn này không cho phép chạy trò chơi mà không có JIT, thay vào đó trình khởi chạy sẽ bỏ qua việc kiểm tra. Hữu ích nếu kiểm tra thất bại với một số trình jailbreak.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.defaultGamepadCtrl",
+      "english": "Controller layout used when starting the game",
+      "current_vietnamese": "Controller layout used when starting the game",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.defaultTouchCtrl",
+      "english": "Touch control layout used when starting the game",
+      "current_vietnamese": "Touch control layout used when starting the game",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.disable_game_vsync",
+      "english": "Minecraft enables VSync by default, which caps FPS at the screen refresh rate (60 or 120). When enabled, the launcher forces VSync off so the game can exceed the refresh rate. Turn off if you prefer VSync or want to reduce heat/battery drain.",
+      "current_vietnamese": "Minecraft enables VSync by default, which caps FPS at the screen refresh rate (60 or 120). When enabled, the launcher forces VSync off so the game can exceed the refresh rate. Turn off if you prefer VSync or want to reduce heat/battery drain.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.disable_haptics",
+      "english": "Disable haptic feedback (vibration) effects in the game to save battery.",
+      "current_vietnamese": "Disable haptic feedback (vibration) effects in the game to save battery.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.download_source",
+      "english": "Choose the download source for game resources. BMCLAPI mirror provides faster download speeds in Asia Countries.",
+      "current_vietnamese": "Choose the download source for game resources. BMCLAPI mirror provides faster download speeds in Asia Countries.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.enable_altkit",
+      "english": "When enabled, Neko Launcher will try to connect to local AltServers to enable JIT.",
+      "current_vietnamese": "Khi được bật, Neko Launcher sẽ cố gắng kết nối với Máy chủ thay thế cục bộ để bật JIT.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.enable_ext_compute_shader",
+      "english": "Enable compute shader extension. May break some shaders.",
+      "current_vietnamese": "Bật GL_ARB_compute_shader cho các phép tính trên GPU. Một số gói shader yêu cầu tính năng này.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.enable_ext_direct_state_access",
+      "english": "Enable direct state access extension for safer object manipulation.",
+      "current_vietnamese": "Bật GL_ARB_direct_state_access để quản lý đối tượng OpenGL hiện đại và cải thiện hiệu năng.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.enable_ext_timer_query",
+      "english": "Enable GL_EXT_disjoint_timer_query extension for GPU timer queries.",
+      "current_vietnamese": "Bật GL_EXT_timer_query để đo thời gian xử lý trên GPU.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.enable_no_error",
+      "english": "Controls GL_NO_ERROR behavior. 0=Default, 1=Always no error, 2=Never.",
+      "current_vietnamese": "Kiểm soát cách xử lý lỗi biên dịch shader.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.env_variables",
+      "english": "Set custom environment variables when launching Minecraft. Be careful, this can make the game crash if modified incorrectly.",
+      "current_vietnamese": "Đặt biến môi trường tùy chỉnh khi khởi chạy Minecraft. Thay đổi sai có thể khiến trò chơi bị lỗi.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.fileSource",
+      "english": "Source policy for game files, libraries and assets (Mojang distribution). Mirror first uses the BMCLAPI mirror.",
+      "current_vietnamese": "Source policy for game files, libraries and assets (Mojang distribution). Mirror first uses the BMCLAPI mirror.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.fluid_button_slide",
+      "english": "When enabled, the W/A/S/D keys form a continuous eight-direction slide pad: slide from the center outward (diagonals press two keys at once) instead of tapping each key separately. Applies immediately in-game when the settings page closes.",
+      "current_vietnamese": "When enabled, the W/A/S/D keys form a continuous eight-direction slide pad: slide from the center outward (diagonals press two keys at once) instead of tapping each key separately. Applies immediately in-game when the settings page closes.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.fsr1_setting",
+      "english": "AMD FidelityFX Super Resolution 1.0 upscaling. Picking a preset lowers the render resolution (Ultra Quality 77% / Quality 67% / Balanced 59% / Performance 50%) and the renderer upscales it back to the full-resolution surface. Only works with the MobileGL (built-in FSR1) and Zink (EASU) renderers. The mg family (Vulkan / ES / OpenGL 4.0 backends), MoltenVK and gl4es do not support launcher-side FSR -- for those renderers use the Resolution scaler in Video settings instead.",
+      "current_vietnamese": "Chất lượng nâng cấp hình ảnh AMD FidelityFX Super Resolution 1.0. Giúp tăng hiệu năng khi giảm độ phân giải.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.fsr_rcas_sharpness",
+      "english": "RCAS sharpening strength applied after FSR upscaling (mpv scale). Default 0.2; higher = sharper; Off = upscale only. Takes effect on next launch.",
+      "current_vietnamese": "RCAS sharpening strength applied after FSR upscaling (mpv scale). Default 0.2; higher = sharper; Off = upscale only. Takes effect on next launch.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.fullscreen_airplay",
+      "english": "Allows presenting fullscreen game window on the external display rather than mirroring everything on screen.",
+      "current_vietnamese": "Cho phép chiếu toàn màn hình cửa sổ game thay vì chiếu mọi thứ trên màn hình ngoài.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.gesture_hotbar",
+      "english": "Enables gestures, such as touch the hotbar slot, swap items between hand, throw items",
+      "current_vietnamese": "Cho phép các cử chỉ, chẳng hạn như chạm vào khe thanh nóng, trao đổi vật phẩm giữa các tay, ném vật phẩm",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.gesture_mouse",
+      "english": "Enables gestures, such as tap to place block, hold to break block, scrolling with 2 fingers",
+      "current_vietnamese": "Bật các cử chỉ, chẳng hạn như nhấn để đặt khối, giữ để phá khối, cuộn bằng 2",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.gyroscope_enable",
+      "english": "Enabling this will allow you to turn in game by turning your device",
+      "current_vietnamese": "Kích hoạt tính năng này sẽ cho phép bạn tham gia trò chơi bằng cách xoay thiết bị của mình",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.gyroscope_invert_x_axis",
+      "english": "Inverts the X-axis of the gyroscope",
+      "current_vietnamese": "Đảo ngược trục X của con quay hồi chuyển",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.gyroscope_sensitivity",
+      "english": "Adjust the sensitivity of gyroscope controls",
+      "current_vietnamese": "Điều chỉnh độ nhạy của điều khiển bằng con quay hồi chuyển",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.hardware_hide",
+      "english": "Enable the behaviour of automatically disabling the on-screen control overlay when a mouse or game controller is connected.",
+      "current_vietnamese": "Bật hành vi tự động tắt lớp phủ điều khiển trên màn hình khi chuột hoặc bộ điều khiển trò chơi được kết nối.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.hidden_sidebar",
+      "english": "Allows you to hide the sidebar on the main menu by default and when rotating.",
+      "current_vietnamese": "Cho phép bạn ẩn thanh bên trên menu chính theo mặc định và khi xoay.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.interface_style",
+      "english": "Auto follows the system (Liquid Glass on iOS 26+). Native keeps the classic look. Liquid Glass uses layered glass surfaces.",
+      "current_vietnamese": "Auto follows the system (Liquid Glass on iOS 26+). Native keeps the classic look. Liquid Glass uses layered glass surfaces.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.javaVersion",
+      "english": "Java runtime used to launch this instance",
+      "current_vietnamese": "Java runtime used to launch this instance",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.java_args",
+      "english": "Pass arguments to Java when launching Minecraft. Be careful, this can make the game crash if modified incorrectly.",
+      "current_vietnamese": "Truyền đối số cho Java khi khởi chạy Minecraft. Hãy cẩn thận, điều này có thể khiến trò chơi bị sập nếu sửa đổi không đúng cách.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.jit26_script_disable",
+      "english": "Stop sending UniversalJIT26.js to the JIT tool when launching the game (plain debugger-attach JIT). Only turn this on if your tool doesn't support scripts or the script misbehaves; devices that need system-level memory mapping (TXM) may fail to launch the game with this enabled.",
+      "current_vietnamese": "Stop sending UniversalJIT26.js to the JIT tool when launching the game (plain debugger-attach JIT). Only turn this on if your tool doesn't support scripts or the script misbehaves; devices that need system-level memory mapping (TXM) may fail to launch the game with this enabled.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.jit_enabler",
+      "english": "Choose the app used to enable JIT. Built-in uses the launcher's own JIT helper (iOS 26+). If you don't have StikDebug installed, pick SideStore, StosDebug, JitStreamer-EB or TrollStore instead, otherwise tapping Launch does nothing. Auto (default) prefers the built-in helper when available, then tries TrollStore, StikDebug, then SideStore depending on your device.",
+      "current_vietnamese": "Choose the app used to enable JIT. Built-in uses the launcher's own JIT helper (iOS 26+). If you don't have StikDebug installed, pick SideStore, StosDebug, JitStreamer-EB or TrollStore instead, otherwise tapping Launch does nothing. Auto (default) prefers the built-in helper when available, then tries TrollStore, StikDebug, then SideStore depending on your device.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.jitstreamer_server",
+      "english": "This option gives custom access to JitStreamer servers for JIT addresses.",
+      "current_vietnamese": "Cho phép thay đổi địa chỉ IP của máy chủ JitStreamer với những máy chủ tự do. Bỏ qua tùy chọn này nếu bạn sử dụng máy chủ JitStreamer mặc định.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.jvm_preset",
+      "english": "Preset JVM argument profile: memory saver (aggressive heap shrink), normal (current defaults), performance first (G1 region tuning), or custom",
+      "current_vietnamese": "Preset JVM argument profile: memory saver (aggressive heap shrink), normal (current defaults), performance first (G1 region tuning), or custom",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.jvm_preset_custom_args",
+      "english": "Extra JVM arguments used when the preset is set to Custom",
+      "current_vietnamese": "Extra JVM arguments used when the preset is set to Custom",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.keybind_sync",
+      "english": "Synchronizes the launcher's keybind settings into every instance's options.txt",
+      "current_vietnamese": "Synchronizes the launcher's keybind settings into every instance's options.txt",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.launcher_background",
+      "english": "Set a launcher background (image/video), or restore the default solid color.",
+      "current_vietnamese": "Set a launcher background (image/video), or restore the default solid color.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.legacy_compatibility",
+      "english": "Use a slim memory profile for Classic/Indev/Alpha/Beta versions (192 MB heap, 64 MB initial heap, 16 MB code cache) so they can still start on memory-limited iOS devices. Turn off to treat them like modern versions.",
+      "current_vietnamese": "Use a slim memory profile for Classic/Indev/Alpha/Beta versions (192 MB heap, 64 MB initial heap, 16 MB code cache) so they can still start on memory-limited iOS devices. Turn off to treat them like modern versions.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.lwjglVersion",
+      "english": "LWJGL version override for this instance",
+      "current_vietnamese": "LWJGL version override for this instance",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.manage_runtime",
+      "english": "Manage Java runtimes: view, download and delete each version.",
+      "current_vietnamese": "Manage Java runtimes: view, download and delete each version.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.max_glsl_cache_size",
+      "english": "Maximum number of compiled GLSL shaders to cache. 0 disables caching.",
+      "current_vietnamese": "Dung lượng tối đa của bộ nhớ đệm shader GLSL (MB). Bộ nhớ đệm lớn hơn giúp tải lại shader nhanh hơn. Đặt 0 để tắt.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.mc_toggle_sprint",
+      "english": "Toggles the sprint latch in every instance's options.txt (press once, keep sprinting)",
+      "current_vietnamese": "Toggles the sprint latch in every instance's options.txt (press once, keep sprinting)",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.memory_limit_help",
+      "english": "Learn why iOS memory limits cause modpack crashes and how to fix it",
+      "current_vietnamese": "Learn why iOS memory limits cause modpack crashes and how to fix it",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.mirror_codecache_disable",
+      "english": "Stop passing -XX:+MirrorMappedCodeCache to the JVM and use the plain non-mirrored code cache track. Self-rescue for SIGBUS at StubRoutines::call_stub on iOS 27 + StikJIT (mirror-mapped CodeCache RW/RX views non-adjacent). Off = no behavior change.",
+      "current_vietnamese": "Stop passing -XX:+MirrorMappedCodeCache to the JVM and use the plain non-mirrored code cache track. Self-rescue for SIGBUS at StubRoutines::call_stub on iOS 27 + StikJIT (mirror-mapped CodeCache RW/RX views non-adjacent). Off = no behavior change.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.modLoaderSource",
+      "english": "Source policy for Fabric / Forge / NeoForge meta, maven and installer downloads. Mirror first uses the BMCLAPI mirror.",
+      "current_vietnamese": "Source policy for Fabric / Forge / NeoForge meta, maven and installer downloads. Mirror first uses the BMCLAPI mirror.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.mod_mirror",
+      "english": "Unified mirror control for mods, shaders, resource packs, datapacks, modpacks and worlds. A selection writes to both the search and download policies. Fastest First probes official vs MCIM and uses the quicker endpoint (result cached for 24 hours).",
+      "current_vietnamese": "Unified mirror control for mods, shaders, resource packs, datapacks, modpacks and worlds. A selection writes to both the search and download policies. Fastest First probes official vs MCIM and uses the quicker endpoint (result cached for 24 hours).",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.mod_touch_enable",
+      "english": "Enable TouchController mod support. Note that enabling：will disable \\\"Swipe shortcuts\\\".",
+      "current_vietnamese": "Enable TouchController mod support. Note that enabling：will disable \\\"Swipe shortcuts\\\".",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.mouse_scale",
+      "english": "Change the size of the virtual mouse",
+      "current_vietnamese": "Đổi kích thước chuột ảo",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.mouse_speed",
+      "english": "Change the speed of the virtual mouse",
+      "current_vietnamese": "Chỉnh tốc độ của chuột ảo",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.multi_threaded",
+      "english": "Download game assets with multiple threads for higher speed. Some mirrors may not support it.",
+      "current_vietnamese": "Download game assets with multiple threads for higher speed. Some mirrors may not support it.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.multidraw_mode",
+      "english": "Multi-draw backend preference order (MobileGL 'multidrawOrder'). Auto = the renderer's default ladder (native/EXT first, then batched indirect); Indirect = GPU indirect family first (lowest translation overhead); Emulated = CPU unrolled loops first (most conservative fallback). Only effective with the MobileGL renderer.",
+      "current_vietnamese": "Chế độ kết xuất đa lệnh vẽ gián tiếp để cải thiện hiệu năng.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.news_url",
+      "english": "Set the URL for the news page",
+      "current_vietnamese": "Set the URL for the news page",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.performance_hud",
+      "english": "When available, show the performance monitoring overlay.",
+      "current_vietnamese": "Hiển thị lớp phủ theo dõi hiệu năng nếu có.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.press_duration",
+      "english": "Trigger press duration for destroying blocks and dropping items.",
+      "current_vietnamese": "Khoảng thời gian chạm giữ để phá khối và ném đồ vật.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.pseudo_glass_transparency",
+      "english": "Adjusts how see-through pseudo glass panels are: 0% is the most frosted, 100% is the most transparent. Default 50%.",
+      "current_vietnamese": "Adjusts how see-through pseudo glass panels are: 0% is the most frosted, 100% is the most transparent. Default 50%.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.recording_hide",
+      "english": "Hides controls from screenshot and screen recording while they remain visible on the screen.",
+      "current_vietnamese": "Ẩn các nút điều khiển trong ảnh chụp màn hình và bản ghi màn hình nhưng vẫn hiển thị trên màn hình.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.renderer",
+      "english": "Change the OpenGL render engine to use. Zink is temporarily disabled on iOS 16 and later to diagnose issues.",
+      "current_vietnamese": "Thay đổi kết xuất OpenGL được sử dụng",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.renderer_backend",
+      "english": "Backend selection for the mg renderer (floating popup). Vulkan direct (default): MobileGL translates desktop GL straight to Vulkan/MoltenVK. GLES backend: MobileGL translates desktop GL to OpenGL ES through the built-in ANGLE. OpenGL 4.0: MobileGL with the GL 4.0 profile. The GLES and OpenGL 4.0 backends support the FSR 1.0 preset linkage (FSR presets live in Video settings); Vulkan direct does not support FSR. Applies whenever the renderer is set to mg; each game can pick mg in its own game settings page.",
+      "current_vietnamese": "Backend selection for the mg renderer (floating popup). Vulkan direct (default): MobileGL translates desktop GL straight to Vulkan/MoltenVK. GLES backend: MobileGL translates desktop GL to OpenGL ES through the built-in ANGLE. OpenGL 4.0: MobileGL with the GL 4.0 profile. The GLES and OpenGL 4.0 backends support the FSR 1.0 preset linkage (FSR presets live in Video settings); Vulkan direct does not support FSR. Applies whenever the renderer is set to mg; each game can pick mg in its own game settings page.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.reset_mouse_pointer",
+      "english": "Reset the mouse pointer to its default appearance.",
+      "current_vietnamese": "Reset the mouse pointer to its default appearance.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.reset_news_url",
+      "english": "Reset the news URL to its default value",
+      "current_vietnamese": "Reset the news URL to its default value",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.resolution",
+      "english": "Allows you to decrease the game resolution.",
+      "current_vietnamese": "Cho phép thay đổi độ phân giải trò chơi.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.safety_mode",
+      "english": "How strictly the AI assistant guards risky operations",
+      "current_vietnamese": "How strictly the AI assistant guards risky operations",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.scroll_speed",
+      "english": "Scroll step multiplier for on-screen scroll buttons and gamepad scroll keys; a real mouse wheel is unaffected",
+      "current_vietnamese": "Scroll step multiplier for on-screen scroll buttons and gamepad scroll keys; a real mouse wheel is unaffected",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.silence_other_audio",
+      "english": "Enable to allow Neko Launcher to pause audio from other apps, such as Music, when launching the game.",
+      "current_vietnamese": "Bật để cho phép Neko Launcher tạm dừng âm thanh từ các ứng dụng khác, chẳng hạn như Âm nhạc, khi khởi chạy trò chơi.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.silence_with_switch",
+      "english": "Enable to disable audio when Silent Mode is on. Headphones and external speakers are not affected.",
+      "current_vietnamese": "Bật để tắt âm thanh khi Chế độ im lặng được bật. Tai nghe và loa ngoài không bị ảnh hưởng.",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.slideable_hotbar",
+      "english": "Make the hotbar slideable like the mouse wheel",
+      "current_vietnamese": "Làm thanh vật phẩm có thể trượt, hoạt động như cuộn nút giữa chuột",
+      "translate": false
+    },
+    {
+      "key": "preference.detail.text_auto_contrast",
+      "english": "Automatically flips text color based on wallpaper brightness so text stays readable on any background.",
+      "current_vietnamese": "Automatically flips text color based on wallpaper brightness so text stays readable on any background.",
+      "translate": true
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame432.layouts.create",
+      "english": "New Layout",
+      "current_vietnamese": "New Layout",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.create.error.duplicate",
+      "english": "A layout with this name already exists",
+      "current_vietnamese": "A layout with this name already exists",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.create.error.empty",
+      "english": "Layout name cannot be empty",
+      "current_vietnamese": "Layout name cannot be empty",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.create.error.write",
+      "english": "Failed to write layout (disk or permission)",
+      "current_vietnamese": "Failed to write layout (disk or permission)",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.create.name.placeholder",
+      "english": "Layout name",
+      "current_vietnamese": "Layout name",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.create.subtitle",
+      "english": "Create an empty layout from the factory template",
+      "current_vietnamese": "Create an empty layout from the factory template",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete",
+      "english": "Delete Layout",
+      "current_vietnamese": "Delete Layout",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.confirm",
+      "english": "Delete layout “%@”? This cannot be undone.",
+      "current_vietnamese": "Delete layout “%@”? This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.confirm.default",
+      "english": "\\n\\nNote: this is the current default layout; the factory custom.json will fall back after deletion.",
+      "current_vietnamese": "\\n\\nNote: this is the current default layout; the factory custom.json will fall back after deletion.",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.error.empty",
+      "english": "No deletable layouts",
+      "current_vietnamese": "No deletable layouts",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.error.failed",
+      "english": "Delete failed (file missing or in use)",
+      "current_vietnamese": "Delete failed (file missing or in use)",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.pick",
+      "english": "Pick a layout to delete",
+      "current_vietnamese": "Pick a layout to delete",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.subtitle",
+      "english": "Pick from list + confirm before deletion",
+      "current_vietnamese": "Pick from list + confirm before deletion",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.empty",
+      "english": "No layout cards yet",
+      "current_vietnamese": "No layout cards yet",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.empty.subtitle",
+      "english": "Use New Layout / Import Layout File below, or the Control Repo",
+      "current_vietnamese": "Use New Layout / Import Layout File below, or the Control Repo",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import",
+      "english": "Import Layout File",
+      "current_vietnamese": "Import Layout File",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import.default.name",
+      "english": "Imported Layout",
+      "current_vietnamese": "Imported Layout",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import.done",
+      "english": "Imported: %@",
+      "current_vietnamese": "Imported: %@",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import.error.copy",
+      "english": "Cannot write to the controlmap directory",
+      "current_vietnamese": "Cannot write to the controlmap directory",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import.error.parse",
+      "english": "Not a parseable layout JSON (or version above supported)",
+      "current_vietnamese": "Not a parseable layout JSON (or version above supported)",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import.subtitle",
+      "english": "Import a .json (validated as parseable before entering controlmap)",
+      "current_vietnamese": "Import a .json (validated as parseable before entering controlmap)",
+      "translate": true
+    },
+    {
+      "key": "ame432.searchid.gallery",
+      "english": "Screenshots",
+      "current_vietnamese": "Screenshots",
+      "translate": true
+    },
+    {
+      "key": "ame432.searchid.go_download",
+      "english": "Go to Download",
+      "current_vietnamese": "Go to Download",
+      "translate": true
+    },
+    {
+      "key": "ame432.searchid.mcmod",
+      "english": "Search mcmod.cn (Chinese docs)",
+      "current_vietnamese": "Search mcmod.cn (Chinese docs)",
+      "translate": true
+    },
+    {
+      "key": "ame432.settab.ai_tail",
+      "english": "AI Settings",
+      "current_vietnamese": "AI Settings",
+      "translate": true
+    },
+    {
+      "key": "ame432.settab.debug_tail",
+      "english": "Debug",
+      "current_vietnamese": "Debug",
+      "translate": true
+    },
+    {
+      "key": "ame432.theme.mode.subtitle",
+      "english": "Follow System / Light / Dark",
+      "current_vietnamese": "Follow System / Light / Dark",
+      "translate": true
+    },
+    {
+      "key": "ame432.theme.mode.title",
+      "english": "Light & Dark Mode",
+      "current_vietnamese": "Light & Dark Mode",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.delete_confirm",
+      "english": "Delete data pack “%@”? This cannot be undone.",
+      "current_vietnamese": "Delete data pack “%@”? This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.dir_tag",
+      "english": "Folder",
+      "current_vietnamese": "Folder",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.empty",
+      "english": "No data packs yet. Tap top-right to import a zip or folder.",
+      "current_vietnamese": "No data packs yet. Tap top-right to import a zip or folder.",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.entry",
+      "english": "Data Packs",
+      "current_vietnamese": "Data Packs",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.entry_hint",
+      "english": "Managed per world directory",
+      "current_vietnamese": "Managed per world directory",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.import",
+      "english": "Import data pack",
+      "current_vietnamese": "Import data pack",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.no_world",
+      "english": "No saves yet (data packs live in each world's directory)",
+      "current_vietnamese": "No saves yet (data packs live in each world's directory)",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.pick_world",
+      "english": "Choose a world to manage data packs",
+      "current_vietnamese": "Choose a world to manage data packs",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.world_fmt",
+      "english": "World: %@",
+      "current_vietnamese": "World: %@",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify",
+      "english": "Change Loader",
+      "current_vietnamese": "Change Loader",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.confirm_body",
+      "english": "Install %@ %@ (MC %@) for instance “%@”? After success the instance points to the new version entity; the old one is kept.",
+      "current_vietnamese": "Install %@ %@ (MC %@) for instance “%@”? After success the instance points to the new version entity; the old one is kept.",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.confirm_install",
+      "english": "Install",
+      "current_vietnamese": "Install",
+      "translate": true
+    }
+  ]
+}

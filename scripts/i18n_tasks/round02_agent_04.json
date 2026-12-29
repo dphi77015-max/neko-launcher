@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ai.fix.history.title",
+      "english": "Repair History",
+      "current_vietnamese": "Repair History",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.input_placeholder",
+      "english": "Ask me something...",
+      "current_vietnamese": "Ask me something...",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.input_title",
+      "english": "Instructions & notes",
+      "current_vietnamese": "Instructions & notes",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.model_config",
+      "english": "Model Configuration",
+      "current_vietnamese": "Model Configuration",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.model_name",
+      "english": "Model Name",
+      "current_vietnamese": "Model Name",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.modifications",
+      "english": "Modified %lu file(s)",
+      "current_vietnamese": "Modified %lu file(s)",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.not_configured",
+      "english": "Not Configured",
+      "current_vietnamese": "Not Configured",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.please_configure",
+      "english": "Please complete the API configuration and click \\\"Save\\\" button first.",
+      "current_vietnamese": "Please complete the API configuration and click \\\"Save\\\" button first.",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.ready",
+      "english": "Ready",
+      "current_vietnamese": "Ready",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.ready_subtitle",
+      "english": "Waiting for input or automatic analysis",
+      "current_vietnamese": "Waiting for input or automatic analysis",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.reject",
+      "english": "Reject",
+      "current_vietnamese": "Reject",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.restart",
+      "english": "Restart Launcher",
+      "current_vietnamese": "Restart Launcher",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.restart_hint",
+      "english": "Please restart the game to verify the fix. If the issue persists, you can continue the conversation here or file an issue on GitHub.",
+      "current_vietnamese": "Please restart the game to verify the fix. If the issue persists, you can continue the conversation here or file an issue on GitHub.",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.backup",
+      "english": "Backed up before changes",
+      "current_vietnamese": "Backed up before changes",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.backup_sub",
+      "english": "Important files keep recovery data whenever possible",
+      "current_vietnamese": "Important files keep recovery data whenever possible",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.confirm",
+      "english": "High-risk actions require approval",
+      "current_vietnamese": "High-risk actions require approval",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.confirm_sub",
+      "english": "Delete, rename, and Mod actions will not run silently",
+      "current_vietnamese": "Delete, rename, and Mod actions will not run silently",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.title",
+      "english": "Risk Notes",
+      "current_vietnamese": "Risk Notes",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.verify",
+      "english": "Manual verification required",
+      "current_vietnamese": "Manual verification required",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.risk.verify_sub",
+      "english": "Please restart the game to confirm the result",
+      "current_vietnamese": "Please restart the game to confirm the result",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.running",
+      "english": "Running",
+      "current_vietnamese": "Running",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.save",
+      "english": "Save",
+      "current_vietnamese": "Save",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.send",
+      "english": "Send",
+      "current_vietnamese": "Send",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.settings_mode",
+      "english": "You have entered the AI Repair Settings interface. Once configured, click the Send button to start a conversation.",
+      "current_vietnamese": "You have entered the AI Repair Settings interface. Once configured, click the Send button to start a conversation.",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.start_failed",
+      "english": "Start Failed",
+      "current_vietnamese": "Start Failed",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.start_fix",
+      "english": "Start repair",
+      "current_vietnamese": "Start repair",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.starting",
+      "english": "Starting AI fix process...",
+      "current_vietnamese": "Starting AI fix process...",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.stop",
+      "english": "Stop",
+      "current_vietnamese": "Stop",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.stopped",
+      "english": "Stopped",
+      "current_vietnamese": "Stopped",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.stopped_by_user",
+      "english": "Fix stopped by user",
+      "current_vietnamese": "Fix stopped by user",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.stopped_subtitle",
+      "english": "The session has ended; you can start again",
+      "current_vietnamese": "The session has ended; you can start again",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.thinking",
+      "english": "AI is thinking...",
+      "current_vietnamese": "AI is thinking...",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.analyze",
+      "english": "Analyze",
+      "current_vietnamese": "Analyze",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.analyze_sub",
+      "english": "Read crash logs",
+      "current_vietnamese": "Read crash logs",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.analyze_value",
+      "english": "Logs & config",
+      "current_vietnamese": "Logs & config",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.plan",
+      "english": "Plan",
+      "current_vietnamese": "Plan",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.plan_sub",
+      "english": "Generate a low-risk fix plan",
+      "current_vietnamese": "Generate a low-risk fix plan",
+      "translate": true
+    },
+    {
+      "key": "ai.fix.tile.plan_value",
+      "english": "Step-by-step",
+      "current_vietnamese": "Step-by-step",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.allow",
+      "english": "Allow",
+      "current_vietnamese": "Allow",
+      "translate": true
+    },
+    {
+      "key": "ame192.ai.configure_button",
+      "english": "Set Up",
+      "current_vietnamese": "Set Up",
+      "translate": true
+    }
+  ]
+}

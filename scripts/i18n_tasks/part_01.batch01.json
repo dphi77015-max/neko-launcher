@@ -1,0 +1,246 @@
+{
+  "part": 1,
+  "batch": 1,
+  "rows": [
+    {
+      "key": "Always",
+      "english": "Always",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "Cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "Delete",
+      "english": "Delete",
+      "current_vietnamese": "Delete",
+      "translate": true
+    },
+    {
+      "key": "Details",
+      "english": "Details",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "Done",
+      "english": "Done",
+      "current_vietnamese": "Done",
+      "translate": true
+    },
+    {
+      "key": "Edit profile",
+      "english": "Edit profile",
+      "current_vietnamese": "Edit profile",
+      "translate": true
+    },
+    {
+      "key": "Error",
+      "english": "Error",
+      "current_vietnamese": "Error",
+      "translate": true
+    },
+    {
+      "key": "In game",
+      "english": "In game",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "In menu",
+      "english": "In menu",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "None",
+      "english": "None",
+      "current_vietnamese": "None",
+      "translate": true
+    },
+    {
+      "key": "OK",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "Profiles",
+      "english": "Profiles",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "Release",
+      "english": "Release",
+      "current_vietnamese": "Release",
+      "translate": true
+    },
+    {
+      "key": "Rename",
+      "english": "Rename",
+      "current_vietnamese": "Rename",
+      "translate": true
+    },
+    {
+      "key": "Share",
+      "english": "Share",
+      "current_vietnamese": "Share",
+      "translate": true
+    },
+    {
+      "key": "Sign in",
+      "english": "Sign in",
+      "current_vietnamese": "Sign in",
+      "translate": true
+    },
+    {
+      "key": "Snapshot",
+      "english": "Snapshot",
+      "current_vietnamese": "Snapshot",
+      "translate": true
+    },
+    {
+      "key": "Unstable",
+      "english": "Unstable",
+      "current_vietnamese": null,
+      "translate": true
+    },
+    {
+      "key": "Warning",
+      "english": "Warning",
+      "current_vietnamese": "Warning",
+      "translate": true
+    },
+    {
+      "key": "about.credits.kxdw",
+      "english": "Contributor: kxdw (Bilibili @KX_dw) -- community contributor, thanks for the support!",
+      "current_vietnamese": "Contributor: kxdw (Bilibili @KX_dw) -- community contributor, thanks for the support!",
+      "translate": true
+    },
+    {
+      "key": "about.discord.join",
+      "english": "Discord",
+      "current_vietnamese": "Discord",
+      "translate": true
+    },
+    {
+      "key": "about.donate.afdian",
+      "english": "Afdian",
+      "current_vietnamese": "Afdian",
+      "translate": true
+    },
+    {
+      "key": "about.donate.body",
+      "english": "If you find this launcher valuable, consider supporting the project -- every bit helps keep development going.",
+      "current_vietnamese": "If you find this launcher valuable, consider supporting the project -- every bit helps keep development going.",
+      "translate": true
+    },
+    {
+      "key": "about.donate.save_failed",
+      "english": "Failed to save the image.",
+      "current_vietnamese": "Failed to save the image.",
+      "translate": true
+    },
+    {
+      "key": "about.donate.save_title",
+      "english": "Reward Code",
+      "current_vietnamese": "Reward Code",
+      "translate": true
+    },
+    {
+      "key": "about.donate.saved",
+      "english": "Saved to Photos. Open WeChat and scan it from your album.",
+      "current_vietnamese": "Saved to Photos. Open WeChat and scan it from your album.",
+      "translate": true
+    },
+    {
+      "key": "about.donate.star",
+      "english": "Star on GitHub",
+      "current_vietnamese": "Star on GitHub",
+      "translate": true
+    },
+    {
+      "key": "about.donate.star_hint",
+      "english": "Can't donate? A ⭐️ still helps -- every star keeps the updates coming.",
+      "current_vietnamese": "Can't donate? A ⭐️ still helps -- every star keeps the updates coming.",
+      "translate": true
+    },
+    {
+      "key": "about.donate.title",
+      "english": "Support Us",
+      "current_vietnamese": "Support Us",
+      "translate": true
+    },
+    {
+      "key": "about.donate.wechat_code",
+      "english": "WeChat Reward Code",
+      "current_vietnamese": "WeChat Reward Code",
+      "translate": true
+    },
+    {
+      "key": "about.qq.copied",
+      "english": "QQ group number copied",
+      "current_vietnamese": "QQ group number copied",
+      "translate": true
+    },
+    {
+      "key": "about.qq.copy",
+      "english": "Copy group number",
+      "current_vietnamese": "Copy group number",
+      "translate": true
+    },
+    {
+      "key": "about.qq.title",
+      "english": "QQ Group",
+      "current_vietnamese": "QQ Group",
+      "translate": true
+    },
+    {
+      "key": "about.update.section",
+      "english": "Launcher Updates",
+      "current_vietnamese": "Launcher Updates",
+      "translate": true
+    },
+    {
+      "key": "account.skin.variant.classic",
+      "english": "Classic (Steve)",
+      "current_vietnamese": "Classic (Steve)",
+      "translate": true
+    },
+    {
+      "key": "account.skin.variant.slim",
+      "english": "Slim (Alex)",
+      "current_vietnamese": "Slim (Alex)",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.busy",
+      "english": "The previous reply is still in progress; please wait or tap Stop first",
+      "current_vietnamese": "The previous reply is still in progress; please wait or tap Stop first",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.cancelled_by_user",
+      "english": "The user cancelled this operation",
+      "current_vietnamese": "The user cancelled this operation",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.confirm_body_fmt",
+      "english": "This tool needs your confirmation before it runs.\\nArguments: %@",
+      "current_vietnamese": "This tool needs your confirmation before it runs.\\nArguments: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.agent.confirm_title_fmt",
+      "english": "AI requests to run \\\"%@\\\"",
+      "current_vietnamese": "AI requests to run \\\"%@\\\"",
+      "translate": true
+    }
+  ]
+}

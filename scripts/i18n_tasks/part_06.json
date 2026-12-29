@@ -1,0 +1,1768 @@
+{
+  "part": 6,
+  "total_parts": 15,
+  "range": [
+    1466,
+    1759
+  ],
+  "rows": [
+    {
+      "key": "ame428.gp.key.none",
+      "english": "None (unmapped)",
+      "current_vietnamese": "None (unmapped)",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.key.sheet",
+      "english": "Choose the key to send",
+      "current_vietnamese": "Choose the key to send",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.livehint",
+      "english": "Press gamepad buttons to light them up (live demo)",
+      "current_vietnamese": "Press gamepad buttons to light them up (live demo)",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.restore",
+      "english": "Reset to default",
+      "current_vietnamese": "Reset to default",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.row.subtitle",
+      "english": "Trigger: %@ · Sends: %@",
+      "current_vietnamese": "Trigger: %@ · Sends: %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.schematic.header",
+      "english": "Mapping overview",
+      "current_vietnamese": "Mapping overview",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.keyboard",
+      "english": "Open keyboard",
+      "current_vietnamese": "Open keyboard",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.menu",
+      "english": "Open menu",
+      "current_vietnamese": "Open menu",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.mousemid",
+      "english": "Middle click",
+      "current_vietnamese": "Middle click",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.mousepri",
+      "english": "Left click",
+      "current_vietnamese": "Left click",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.mousesec",
+      "english": "Right click",
+      "current_vietnamese": "Right click",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.scrolldown",
+      "english": "Scroll down",
+      "current_vietnamese": "Scroll down",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.scrollup",
+      "english": "Scroll up",
+      "current_vietnamese": "Scroll up",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.togglectrl",
+      "english": "Toggle controls",
+      "current_vietnamese": "Toggle controls",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.spec.virtualmouse",
+      "english": "Virtual mouse",
+      "current_vietnamese": "Virtual mouse",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.status.connected",
+      "english": "Controller connected: %@",
+      "current_vietnamese": "Controller connected: %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.status.none",
+      "english": "No controller — tap a row to pick inline",
+      "current_vietnamese": "No controller — tap a row to pick inline",
+      "translate": true
+    },
+    {
+      "key": "ame428.import.ftb.empty",
+      "english": "The FTB webmanifest.json does not embed a file list, and the archive contains no installable .minecraft content (fetching the list from the modpacks.ch API is not supported in this build).",
+      "current_vietnamese": "The FTB webmanifest.json does not embed a file list, and the archive contains no installable .minecraft content (fetching the list from the modpacks.ch API is not supported in this build).",
+      "translate": true
+    },
+    {
+      "key": "ame428.import.ftb.malformed",
+      "english": "The FTB webmanifest.json is not a valid JSON object.",
+      "current_vietnamese": "The FTB webmanifest.json is not a valid JSON object.",
+      "translate": true
+    },
+    {
+      "key": "ame428.import.technic.loaderhint",
+      "english": "This Technic pack ships a local loader (bin/modpack.jar). Contents were installed as a plain .minecraft layout; the legacy loader jar cannot be executed automatically on iOS — please install the matching mod loader manually after import.",
+      "current_vietnamese": "This Technic pack ships a local loader (bin/modpack.jar). Contents were installed as a plain .minecraft layout; the legacy loader jar cannot be executed automatically on iOS — please install the matching mod loader manually after import.",
+      "translate": true
+    },
+    {
+      "key": "ame428.import.unrecognized",
+      "english": "Unrecognized modpack format. Expected one of: Modrinth (.mrpack, modrinth.index.json), CurseForge (manifest.json), MultiMC (mmc-pack.json + instance.cfg), Technic (modpack.cfg), FTB (webmanifest.json), or a plain zip with a .minecraft directory layout.",
+      "current_vietnamese": "Unrecognized modpack format. Expected one of: Modrinth (.mrpack, modrinth.index.json), CurseForge (manifest.json), MultiMC (mmc-pack.json + instance.cfg), Technic (modpack.cfg), FTB (webmanifest.json), or a plain zip with a .minecraft directory layout.",
+      "translate": true
+    },
+    {
+      "key": "ame428.integrity.unavailable",
+      "english": "The verification service is unavailable in this build",
+      "current_vietnamese": "The verification service is unavailable in this build",
+      "translate": true
+    },
+    {
+      "key": "ame428.integrity.verify",
+      "english": "Verify & Repair Game Files",
+      "current_vietnamese": "Verify & Repair Game Files",
+      "translate": true
+    },
+    {
+      "key": "ame428.integrity.verify.subtitle",
+      "english": "Check the current game directory against its manifest and re-download missing or corrupted files",
+      "current_vietnamese": "Check the current game directory against its manifest and re-download missing or corrupted files",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.cancel_note",
+      "english": "Cancelling changes nothing.",
+      "current_vietnamese": "Cancelling changes nothing.",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.go",
+      "english": "Start migration",
+      "current_vietnamese": "Start migration",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.into",
+      "english": "Game data under the instance root will be moved into this version's isolated directory (versions/%@/).",
+      "current_vietnamese": "Game data under the instance root will be moved into this version's isolated directory (versions/%@/).",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.items",
+      "english": "Will move: %@",
+      "current_vietnamese": "Will move: %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.outof",
+      "english": "Game data inside this version's isolated directory (versions/%@/) will be moved back to the instance root.",
+      "current_vietnamese": "Game data inside this version's isolated directory (versions/%@/) will be moved back to the instance root.",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.snapshot",
+      "english": "A full backup is taken before moving (Neko Launcher/backups/pre-isolation-<version>-<time>.zip); failures are rolled back automatically — no data is lost.",
+      "current_vietnamese": "A full backup is taken before moving (Neko Launcher/backups/pre-isolation-<version>-<time>.zip); failures are rolled back automatically — no data is lost.",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.confirm.title",
+      "english": "Confirm data migration",
+      "current_vietnamese": "Confirm data migration",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.flip.into",
+      "english": "move into isolated dir",
+      "current_vietnamese": "move into isolated dir",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.flip.outof",
+      "english": "move back to instance root",
+      "current_vietnamese": "move back to instance root",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.always",
+      "english": "Always isolate",
+      "current_vietnamese": "Always isolate",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.auto",
+      "english": "Auto (isolate modded versions)",
+      "current_vietnamese": "Auto (isolate modded versions)",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.confirm",
+      "english": "Switching the global default will flip the effective isolation of the following versions (%lu total):",
+      "current_vietnamese": "Switching the global default will flip the effective isolation of the following versions (%lu total):",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.never",
+      "english": "Never isolate",
+      "current_vietnamese": "Never isolate",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.subtitle",
+      "english": "Global default for versions without a per-version override; each version can override it on its detail page.",
+      "current_vietnamese": "Global default for versions without a per-version override; each version can override it on its detail page.",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.global.title",
+      "english": "Version isolation default",
+      "current_vietnamese": "Version isolation default",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.progress",
+      "english": "Migrating game data…",
+      "current_vietnamese": "Migrating game data…",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.result.failed_fmt",
+      "english": "Migration did not complete; data has been restored: %@",
+      "current_vietnamese": "Migration did not complete; data has been restored: %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.custom_note",
+      "english": "Custom path · not governed by version isolation",
+      "current_vietnamese": "Custom path · not governed by version isolation",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.disable",
+      "english": "Disable for this version",
+      "current_vietnamese": "Disable for this version",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.enable",
+      "english": "Enable for this version",
+      "current_vietnamese": "Enable for this version",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.follow_global",
+      "english": "Follow global",
+      "current_vietnamese": "Follow global",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.sheet_msg",
+      "english": "Where version %@ keeps its game data (versions/%@/ = isolated; instance root = shared).",
+      "current_vietnamese": "Where version %@ keeps its game data (versions/%@/ = isolated; instance root = shared).",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.title",
+      "english": "Version Isolation",
+      "current_vietnamese": "Version Isolation",
+      "translate": true
+    },
+    {
+      "key": "ame428.platform.aggregate",
+      "english": "Aggregate",
+      "current_vietnamese": "Aggregate",
+      "translate": true
+    },
+    {
+      "key": "ame428.plugin.empty",
+      "english": "No plugins installed",
+      "current_vietnamese": "No plugins installed",
+      "translate": true
+    },
+    {
+      "key": "ame428.plugin.empty.subtitle",
+      "english": "Browse and install from Launcher settings → Plugin Repository",
+      "current_vietnamese": "Browse and install from Launcher settings → Plugin Repository",
+      "translate": true
+    },
+    {
+      "key": "ame428.plugin.running",
+      "english": "Running",
+      "current_vietnamese": "Running",
+      "translate": true
+    },
+    {
+      "key": "ame428.shell.virtual_controls",
+      "english": "Virtual Buttons",
+      "current_vietnamese": "Virtual Buttons",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.button",
+      "english": "Upload & Get Link",
+      "current_vietnamese": "Upload & Get Link",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.copy_link",
+      "english": "Copy Link",
+      "current_vietnamese": "Copy Link",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.deletion_token_copied",
+      "english": "Deletion token copied to clipboard — shown only once",
+      "current_vietnamese": "Deletion token copied to clipboard — shown only once",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.failed_both",
+      "english": "Both endpoints (logshare.cn / mclo.gs) are unreachable",
+      "current_vietnamese": "Both endpoints (logshare.cn / mclo.gs) are unreachable",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.failed_title",
+      "english": "Upload failed",
+      "current_vietnamese": "Upload failed",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.link_copied",
+      "english": "Link copied to clipboard",
+      "current_vietnamese": "Link copied to clipboard",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.no_content",
+      "english": "Log file is empty or missing",
+      "current_vietnamese": "Log file is empty or missing",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.open_browser",
+      "english": "Open in Browser",
+      "current_vietnamese": "Open in Browser",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.share",
+      "english": "Share via System…",
+      "current_vietnamese": "Share via System…",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.success",
+      "english": "Upload successful",
+      "current_vietnamese": "Upload successful",
+      "translate": true
+    },
+    {
+      "key": "ame428.upload.uploading",
+      "english": "Uploading log…",
+      "current_vietnamese": "Uploading log…",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.all_ok",
+      "english": "All files are intact. Nothing to repair.",
+      "current_vietnamese": "All files are intact. Nothing to repair.",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.cancelled",
+      "english": "Verification cancelled.",
+      "current_vietnamese": "Verification cancelled.",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.done_title",
+      "english": "Verification Complete",
+      "current_vietnamese": "Verification Complete",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.entry",
+      "english": "Verify & Repair Game Files",
+      "current_vietnamese": "Verify & Repair Game Files",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.failed_title",
+      "english": "Cannot Start Verification",
+      "current_vietnamese": "Cannot Start Verification",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.list_corrupt",
+      "english": "Corrupted files:",
+      "current_vietnamese": "Corrupted files:",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.list_missing",
+      "english": "Missing files:",
+      "current_vietnamese": "Missing files:",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.list_repair_failed",
+      "english": "Failed to repair:",
+      "current_vietnamese": "Failed to repair:",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.more_fmt",
+      "english": "  …and %lu more\\n",
+      "current_vietnamese": "  …and %lu more\\n",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.no_context",
+      "english": "Could not determine the current version context. Please select an installed version first.",
+      "current_vietnamese": "Could not determine the current version context. Please select an installed version first.",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.phase_repair",
+      "english": "Repairing missing files…",
+      "current_vietnamese": "Repairing missing files…",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.phase_verify",
+      "english": "Verifying files…",
+      "current_vietnamese": "Verifying files…",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.progress_fmt",
+      "english": "Verified %lu / %lu",
+      "current_vietnamese": "Verified %lu / %lu",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.repair_progress_fmt",
+      "english": "Repaired %lu / %lu",
+      "current_vietnamese": "Repaired %lu / %lu",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.report_hint_fmt",
+      "english": "Full report written to %@",
+      "current_vietnamese": "Full report written to %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.summary_fmt",
+      "english": "Found %lu missing, %lu corrupted; repaired %lu.",
+      "current_vietnamese": "Found %lu missing, %lu corrupted; repaired %lu.",
+      "translate": true
+    },
+    {
+      "key": "ame428.verify.title",
+      "english": "Verify Game Integrity",
+      "current_vietnamese": "Verify Game Integrity",
+      "translate": true
+    },
+    {
+      "key": "ame428.vers.children_fmt",
+      "english": " · %lu derived versions",
+      "current_vietnamese": " · %lu derived versions",
+      "translate": true
+    },
+    {
+      "key": "ame428.vers.json_damaged",
+      "english": "Metadata damaged",
+      "current_vietnamese": "Metadata damaged",
+      "translate": true
+    },
+    {
+      "key": "ame428.vpage.export_modpack",
+      "english": "Export Modpack",
+      "current_vietnamese": "Export Modpack",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.mirror.auto",
+      "english": "Auto (BMCLAPI first in mainland China)",
+      "current_vietnamese": "Auto (BMCLAPI first in mainland China)",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.mirror.manual",
+      "english": "Manual (BMCLAPI)",
+      "current_vietnamese": "Manual (BMCLAPI)",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.mirror.official",
+      "english": "Official",
+      "current_vietnamese": "Official",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.mirror.subtitle",
+      "english": "Whether game file downloads use official servers or the BMCLAPI mirror",
+      "current_vietnamese": "Whether game file downloads use official servers or the BMCLAPI mirror",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.mirror.title",
+      "english": "Download Mirror",
+      "current_vietnamese": "Download Mirror",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.verify.entry",
+      "english": "Verify & Repair Game Files",
+      "current_vietnamese": "Verify & Repair Game Files",
+      "translate": true
+    },
+    {
+      "key": "ame429.bc.verify.subtitle",
+      "english": "Scan this instance's game files and repair missing or corrupt ones",
+      "current_vietnamese": "Scan this instance's game files and repair missing or corrupt ones",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.confirm",
+      "english": "Apply",
+      "current_vietnamese": "Apply",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.preview",
+      "english": "Live preview",
+      "current_vietnamese": "Live preview",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.preview.container",
+      "english": "Container",
+      "current_vietnamese": "Container",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.preview.primary",
+      "english": "Primary",
+      "current_vietnamese": "Primary",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.preview.tertiary",
+      "english": "Tertiary",
+      "current_vietnamese": "Tertiary",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.seed",
+      "english": "Seed color",
+      "current_vietnamese": "Seed color",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.sheet.title",
+      "english": "Custom Palette",
+      "current_vietnamese": "Custom Palette",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.style",
+      "english": "Palette style",
+      "current_vietnamese": "Palette style",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.style.natural",
+      "english": "Natural",
+      "current_vietnamese": "Natural",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.style.soft",
+      "english": "Soft",
+      "current_vietnamese": "Soft",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.custom.style.vivid",
+      "english": "Vivid",
+      "current_vietnamese": "Vivid",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.amber",
+      "english": "Amber",
+      "current_vietnamese": "Amber",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.bubblegum",
+      "english": "Bubblegum",
+      "current_vietnamese": "Kẹo cao su",
+      "translate": false
+    },
+    {
+      "key": "ame429.f.palette.crimson",
+      "english": "Crimson",
+      "current_vietnamese": "Crimson",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.custom",
+      "english": "Custom…",
+      "current_vietnamese": "Custom…",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.dusk",
+      "english": "Dusk Purple",
+      "current_vietnamese": "Dusk Purple",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.embermire",
+      "english": "Embermire (default)",
+      "current_vietnamese": "Embermire (default)",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.follow",
+      "english": "Follow wallpaper",
+      "current_vietnamese": "Follow wallpaper",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.forest",
+      "english": "Forest Green",
+      "current_vietnamese": "Forest Green",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.frozenlake",
+      "english": "Frozen Lake",
+      "current_vietnamese": "Frozen Lake",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.subtitle",
+      "english": "Extract colors from your wallpaper or pick a preset palette",
+      "current_vietnamese": "Extract colors from your wallpaper or pick a preset palette",
+      "translate": true
+    },
+    {
+      "key": "ame429.f.palette.title",
+      "english": "Theme Palette",
+      "current_vietnamese": "Theme Palette",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.analyzing",
+      "english": "Scanning installed components…",
+      "current_vietnamese": "Scanning installed components…",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.change.confirm_fmt",
+      "english": "Switch profile %@ to %@ %@? Nothing is written unless the install succeeds; the existing version is kept.",
+      "current_vietnamese": "Switch profile %@ to %@ %@? Nothing is written unless the install succeeds; the existing version is kept.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.change.confirm_title",
+      "english": "Confirm version change",
+      "current_vietnamese": "Confirm version change",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.clean.viewonly_note",
+      "english": "Vanilla instance: change versions from the game download page.",
+      "current_vietnamese": "Vanilla instance: change versions from the game download page.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.empty",
+      "english": "No components detected (this profile has no installed version).",
+      "current_vietnamese": "No components detected (this profile has no installed version).",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.failed",
+      "english": "Install failed: the profile was left unchanged.",
+      "current_vietnamese": "Install failed: the profile was left unchanged.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.import.button",
+      "english": "Import offline installer…",
+      "current_vietnamese": "Import offline installer…",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.import.fabric_notsupported",
+      "english": "Fabric has no offline installer; tap the Fabric entry to install online.",
+      "current_vietnamese": "Fabric has no offline installer; tap the Fabric entry to install online.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.import.parse_failed",
+      "english": "Could not parse version info from the installer/manifest.",
+      "current_vietnamese": "Could not parse version info from the installer/manifest.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.import.success_fmt",
+      "english": "Offline install finished: %@",
+      "current_vietnamese": "Offline install finished: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.install.success_fmt",
+      "english": "Installed: profile now points to %@",
+      "current_vietnamese": "Installed: profile now points to %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.list.empty",
+      "english": "No versions available",
+      "current_vietnamese": "No versions available",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.list.failed",
+      "english": "Failed to fetch the version list. Check your network and try again.",
+      "current_vietnamese": "Failed to fetch the version list. Check your network and try again.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.list.loading",
+      "english": "Loading version list…",
+      "current_vietnamese": "Loading version list…",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.optifine.viewonly_note",
+      "english": "OptiFine has no remote manifest yet: view only. Import an offline installer to install.",
+      "current_vietnamese": "OptiFine has no remote manifest yet: view only. Import an offline installer to install.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.page.title",
+      "english": "Components",
+      "current_vietnamese": "Components",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.parent_missing_fmt",
+      "english": "Parent version %@ does not exist; install the vanilla/loader version first.",
+      "current_vietnamese": "Parent version %@ does not exist; install the vanilla/loader version first.",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.row.viewonly",
+      "english": "View only",
+      "current_vietnamese": "View only",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.type.clean",
+      "english": "Vanilla (clean install)",
+      "current_vietnamese": "Vanilla (clean install)",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.type.fabric",
+      "english": "Fabric (incl. Quilt)",
+      "current_vietnamese": "Fabric (incl. Quilt)",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.row.title",
+      "english": "Components / Update loader",
+      "current_vietnamese": "Components / Update loader",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.close.body",
+      "english": "This layout has unsaved changes. Confirming will save it under the same file name and exit.",
+      "current_vietnamese": "This layout has unsaved changes. Confirming will save it under the same file name and exit.",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.close.save_exit",
+      "english": "Save and exit",
+      "current_vietnamese": "Save and exit",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.close.title",
+      "english": "Exit editor",
+      "current_vietnamese": "Exit editor",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.entry.drag_edit",
+      "english": "Drag-edit layout",
+      "current_vietnamese": "Drag-edit layout",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.kind.button",
+      "english": "Button",
+      "current_vietnamese": "Button",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.kind.drawer",
+      "english": "Drawer",
+      "current_vietnamese": "Drawer",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.kind.joystick",
+      "english": "Joystick",
+      "current_vietnamese": "Joystick",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.kind.subbutton",
+      "english": "Sub-button",
+      "current_vietnamese": "Sub-button",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.backward",
+      "english": "Move backward",
+      "current_vietnamese": "Move backward",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.foot",
+      "english": "Layer order is also written back to the layout JSON's array order, so it matches in-game.",
+      "current_vietnamese": "Layer order is also written back to the layout JSON's array order, so it matches in-game.",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.forward",
+      "english": "Move forward",
+      "current_vietnamese": "Move forward",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.none",
+      "english": "Tap a control node first",
+      "current_vietnamese": "Tap a control node first",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.title",
+      "english": "Layer order",
+      "current_vietnamese": "Layer order",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.to_back",
+      "english": "Send to back",
+      "current_vietnamese": "Send to back",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.to_front",
+      "english": "Bring to front",
+      "current_vietnamese": "Bring to front",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.load.error",
+      "english": "Failed to read the layout file; check the JSON files inside controlmap",
+      "current_vietnamese": "Failed to read the layout file; check the JSON files inside controlmap",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.more.discard",
+      "english": "Discard changes and exit",
+      "current_vietnamese": "Discard changes and exit",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.more.hint",
+      "english": "Drag nodes to move; they land per the snap settings on release (toggle and modes in \\\"More\\\"). Drag a corner handle to scale uniformly. Use \\\"Layers\\\" to reorder, rename, or focus; \\\"Styles\\\" to reskin the whole layout or save custom presets; \\\"Preview\\\" to try the controls.",
+      "current_vietnamese": "Drag nodes to move; they land per the snap settings on release (toggle and modes in \\\"More\\\"). Drag a corner handle to scale uniformly. Use \\\"Layers\\\" to reorder, rename, or focus; \\\"Styles\\\" to reskin the whole layout or save custom presets; \\\"Preview\\\" to try the controls.",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.more.title",
+      "english": "More",
+      "current_vietnamese": "More",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.save.error.json",
+      "english": "Layout data could not be serialized to JSON; nothing was written.",
+      "current_vietnamese": "Layout data could not be serialized to JSON; nothing was written.",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.save.error.json_title",
+      "english": "Save failed",
+      "current_vietnamese": "Save failed",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.save.error.name",
+      "english": "Invalid file name (empty or contains path separators)",
+      "current_vietnamese": "Invalid file name (empty or contains path separators)",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.save.error.write_title",
+      "english": "Write failed",
+      "current_vietnamese": "Write failed",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.default",
+      "english": "Default",
+      "current_vietnamese": "Default",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.default.sub",
+      "english": "Opaque buttons · 30% dark fill · 1pt stroke",
+      "current_vietnamese": "Opaque buttons · 30% dark fill · 1pt stroke",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.foot",
+      "english": "Applied to the whole layout: writes opacity, background alpha and stroke width for every control; colors stay unchanged.",
+      "current_vietnamese": "Applied to the whole layout: writes opacity, background alpha and stroke width for every control; colors stay unchanged.",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.minimal",
+      "english": "Minimal",
+      "current_vietnamese": "Minimal",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.minimal.sub",
+      "english": "85% buttons · 7% light fill · no stroke",
+      "current_vietnamese": "85% buttons · 7% light fill · no stroke",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.title",
+      "english": "Style presets",
+      "current_vietnamese": "Style presets",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.translucent",
+      "english": "Translucent",
+      "current_vietnamese": "Translucent",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.translucent.sub",
+      "english": "55% buttons · 12% light fill · 0.5pt stroke",
+      "current_vietnamese": "55% buttons · 12% light fill · 0.5pt stroke",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.title.dirty",
+      "english": "Unsaved",
+      "current_vietnamese": "Unsaved",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.toast.copy_ok",
+      "english": "Copy saved: %@.json",
+      "current_vietnamese": "Copy saved: %@.json",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.toast.save_ok",
+      "english": "Saved: %@.json",
+      "current_vietnamese": "Saved: %@.json",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.toast.style_applied",
+      "english": "Style applied to the whole layout",
+      "current_vietnamese": "Style applied to the whole layout",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.toolbar.save",
+      "english": "Save",
+      "current_vietnamese": "Save",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.toolbar.saveas",
+      "english": "Save a copy",
+      "current_vietnamese": "Save a copy",
+      "translate": true
+    },
+    {
+      "key": "ame429.list.delete_confirm",
+      "english": "Uninstall this renderer plugin? Its entry will disappear from the renderer list on next launch (running sessions are unaffected).",
+      "current_vietnamese": "Uninstall this renderer plugin? Its entry will disappear from the renderer list on next launch (running sessions are unaffected).",
+      "translate": true
+    },
+    {
+      "key": "ame429.list.delete_ok",
+      "english": "Uninstall",
+      "current_vietnamese": "Uninstall",
+      "translate": true
+    },
+    {
+      "key": "ame429.list.section_renderers",
+      "english": "Renderer Plugins (MobileGL plugin packages)",
+      "current_vietnamese": "Renderer Plugins (MobileGL plugin packages)",
+      "translate": true
+    },
+    {
+      "key": "ame429.renderer.installed",
+      "english": "Renderer plugin installed and enabled",
+      "current_vietnamese": "Renderer plugin installed and enabled",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.action.backup",
+      "english": "Back Up a World…",
+      "current_vietnamese": "Back Up a World…",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.action.duplicate",
+      "english": "Duplicate a World…",
+      "current_vietnamese": "Duplicate a World…",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.action.list",
+      "english": "Backup List…",
+      "current_vietnamese": "Backup List…",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.action.trash",
+      "english": "Delete a World…",
+      "current_vietnamese": "Delete a World…",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backup.actions.msg",
+      "english": "Restore target = this instance's saves directory resolved by the isolation decision tree",
+      "current_vietnamese": "Restore target = this instance's saves directory resolved by the isolation decision tree",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backup.empty",
+      "english": "No backups yet",
+      "current_vietnamese": "No backups yet",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backup.fail_fmt",
+      "english": "Backup failed: %@",
+      "current_vietnamese": "Backup failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backup.ok_fmt",
+      "english": "Backup done: %@ (stored in world_backups/)",
+      "current_vietnamese": "Backup done: %@ (stored in world_backups/)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backup.pick.title",
+      "english": "Backups (%lu)",
+      "current_vietnamese": "Backups (%lu)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backupdel.confirm.msg_fmt",
+      "english": "Backup \\\"%@\\\" will be moved to the trash (POJAV_HOME/trash), not hard-deleted.",
+      "current_vietnamese": "Backup \\\"%@\\\" will be moved to the trash (POJAV_HOME/trash), not hard-deleted.",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backupdel.confirm.title",
+      "english": "Delete Backup",
+      "current_vietnamese": "Delete Backup",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backupdel.do",
+      "english": "Delete Backup",
+      "current_vietnamese": "Delete Backup",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backupdel.fail_fmt",
+      "english": "Delete failed: %@",
+      "current_vietnamese": "Delete failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.backupdel.ok_fmt",
+      "english": "Moved to trash: %@",
+      "current_vietnamese": "Moved to trash: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.busy",
+      "english": "Working…",
+      "current_vietnamese": "Working…",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.duplicate.fail_fmt",
+      "english": "Duplicate failed: %@",
+      "current_vietnamese": "Duplicate failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.duplicate.ok_fmt",
+      "english": "Duplicated as: %@",
+      "current_vietnamese": "Duplicated as: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.backup_dir",
+      "english": "Failed to create the backup directory",
+      "current_vietnamese": "Failed to create the backup directory",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.dup_name",
+      "english": "No available copy name (999-item limit reached)",
+      "current_vietnamese": "No available copy name (999-item limit reached)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.empty_world",
+      "english": "The world directory is empty; no backup was produced",
+      "current_vietnamese": "The world directory is empty; no backup was produced",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.existing",
+      "english": "Failed to move the existing world with the same name to trash: %@",
+      "current_vietnamese": "Failed to move the existing world with the same name to trash: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.move_failed",
+      "english": "Move/copy failed: %1$@ → %2$@ (%3$@ / %4$@)",
+      "current_vietnamese": "Move/copy failed: %1$@ → %2$@ (%3$@ / %4$@)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.no_gamedir",
+      "english": "Failed to resolve the game directory (PLProfiles decision tree returned empty)",
+      "current_vietnamese": "Failed to resolve the game directory (PLProfiles decision tree returned empty)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.not_a_world",
+      "english": "level.dat is missing — this is not a valid world save",
+      "current_vietnamese": "level.dat is missing — this is not a valid world save",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.read_file",
+      "english": "Failed to read file: %@",
+      "current_vietnamese": "Failed to read file: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.saves_dir",
+      "english": "Failed to create the saves directory",
+      "current_vietnamese": "Failed to create the saves directory",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.trash_dir",
+      "english": "Failed to create the trash directory",
+      "current_vietnamese": "Failed to create the trash directory",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.trash_missing",
+      "english": "Target no longer exists; cannot move to trash",
+      "current_vietnamese": "Target no longer exists; cannot move to trash",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.world_missing",
+      "english": "The world directory does not exist or is no longer valid",
+      "current_vietnamese": "The world directory does not exist or is no longer valid",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_extract",
+      "english": "Failed to extract the backup archive: %@",
+      "current_vietnamese": "Failed to extract the backup archive: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_open",
+      "english": "Failed to open the backup archive: %@",
+      "current_vietnamese": "Failed to open the backup archive: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_slip",
+      "english": "Archive path escapes the staging area (zip-slip blocked)",
+      "current_vietnamese": "Archive path escapes the staging area (zip-slip blocked)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_structure",
+      "english": "Unexpected archive layout: a single top-level world folder is required",
+      "current_vietnamese": "Unexpected archive layout: a single top-level world folder is required",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_verify",
+      "english": "Backup integrity check failed (missing %@): %@",
+      "current_vietnamese": "Backup integrity check failed (missing %@): %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.err.zip_write",
+      "english": "Failed writing into backup archive (%@): %@",
+      "current_vietnamese": "Failed writing into backup archive (%@): %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.host.placeholder",
+      "english": "e.g. 127.0.0.1",
+      "current_vietnamese": "e.g. 127.0.0.1",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.host.subtitle",
+      "english": "Hostname or IP; leave empty to disable the proxy",
+      "current_vietnamese": "Hostname or IP; leave empty to disable the proxy",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.host.title",
+      "english": "Proxy Host",
+      "current_vietnamese": "Proxy Host",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.http",
+      "english": "HTTP",
+      "current_vietnamese": "HTTP",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.off",
+      "english": "Off",
+      "current_vietnamese": "Off",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.port.placeholder",
+      "english": "e.g. 1080",
+      "current_vietnamese": "e.g. 1080",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.port.subtitle",
+      "english": "1-65535; invalid values are treated as unset",
+      "current_vietnamese": "1-65535; invalid values are treated as unset",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.port.title",
+      "english": "Proxy Port",
+      "current_vietnamese": "Proxy Port",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.socks",
+      "english": "SOCKS5",
+      "current_vietnamese": "SOCKS5",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.subtitle",
+      "english": "Proxy channel for launcher downloads and in-game networking (SOCKS5)",
+      "current_vietnamese": "Proxy channel for launcher downloads and in-game networking (SOCKS5)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.title",
+      "english": "Download Proxy",
+      "current_vietnamese": "Download Proxy",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.restore.confirm.msg_fmt",
+      "english": "This will extract \\\"%@\\\" into this instance's saves directory; an existing world with the same name is moved to the trash first.",
+      "current_vietnamese": "This will extract \\\"%@\\\" into this instance's saves directory; an existing world with the same name is moved to the trash first.",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.restore.confirm.title",
+      "english": "Restore Backup",
+      "current_vietnamese": "Restore Backup",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.restore.do",
+      "english": "Restore This Backup",
+      "current_vietnamese": "Restore This Backup",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.restore.fail_fmt",
+      "english": "Restore failed: %@",
+      "current_vietnamese": "Restore failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.restore.ok_fmt",
+      "english": "World restored: %@ (previous copy moved to trash)",
+      "current_vietnamese": "World restored: %@ (previous copy moved to trash)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.row.title",
+      "english": "World Backups",
+      "current_vietnamese": "World Backups",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.sheet.message",
+      "english": "Instance: %@ · Deleted or overwritten worlds go to the trash, never hard-deleted",
+      "current_vietnamese": "Instance: %@ · Deleted or overwritten worlds go to the trash, never hard-deleted",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.sheet.title",
+      "english": "World Backups",
+      "current_vietnamese": "World Backups",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.trash.confirm.msg_fmt",
+      "english": "World \\\"%@\\\" will be moved to the trash (POJAV_HOME/trash/timestamp folder) and can be recovered manually.",
+      "current_vietnamese": "World \\\"%@\\\" will be moved to the trash (POJAV_HOME/trash/timestamp folder) and can be recovered manually.",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.trash.confirm.title",
+      "english": "Delete World",
+      "current_vietnamese": "Delete World",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.trash.fail_fmt",
+      "english": "Delete failed: %@",
+      "current_vietnamese": "Delete failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.trash.ok_fmt",
+      "english": "Moved to trash: %@",
+      "current_vietnamese": "Moved to trash: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.world.none",
+      "english": "No worlds found for this instance",
+      "current_vietnamese": "No worlds found for this instance",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.world.title",
+      "english": "Choose a World",
+      "current_vietnamese": "Choose a World",
+      "translate": true
+    },
+    {
+      "key": "ame432.about.license.title",
+      "english": "Open-source Licenses",
+      "current_vietnamese": "Open-source Licenses",
+      "translate": true
+    },
+    {
+      "key": "ame432.about.license.view",
+      "english": "View full license text",
+      "current_vietnamese": "View full license text",
+      "translate": true
+    },
+    {
+      "key": "ame432.f.palette.jade",
+      "english": "Jade Breeze",
+      "current_vietnamese": "Jade Breeze",
+      "translate": true
+    },
+    {
+      "key": "ame432.f.palette.rosy",
+      "english": "Rosy Sunset",
+      "current_vietnamese": "Rosy Sunset",
+      "translate": true
+    },
+    {
+      "key": "ame432.f.palette.subtitle",
+      "english": "Follow wallpaper, or pick a named palette (incl. Jade Breeze / Rosy Sunset)",
+      "current_vietnamese": "Follow wallpaper, or pick a named palette (incl. Jade Breeze / Rosy Sunset)",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.button",
+      "english": "Import Folder",
+      "current_vietnamese": "Import Folder",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.failed",
+      "english": "Failed to pack folder: %@",
+      "current_vietnamese": "Failed to pack folder: %@",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.failed.plain",
+      "english": "Failed to pack folder",
+      "current_vietnamese": "Failed to pack folder",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.failed.title",
+      "english": "Cannot Import Folder",
+      "current_vietnamese": "Cannot Import Folder",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.packing",
+      "english": "Packing folder…",
+      "current_vietnamese": "Packing folder…",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.unrecognized",
+      "english": "Not a MultiMC/Prism instance (mmc-pack.json / instance.cfg not found)",
+      "current_vietnamese": "Not a MultiMC/Prism instance (mmc-pack.json / instance.cfg not found)",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.card.buttons",
+      "english": "%lu buttons",
+      "current_vietnamese": "%lu buttons",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.card.current",
+      "english": "Current default · %@",
+      "current_vietnamese": "Current default · %@",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.card.current.short",
+      "english": "Current default",
+      "current_vietnamese": "Current default",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.card.unparsed",
+      "english": "Layout file unparsable",
+      "current_vietnamese": "Layout file unparsable",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.create",
+      "english": "New Layout",
+      "current_vietnamese": "New Layout",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.create.error.duplicate",
+      "english": "A layout with this name already exists",
+      "current_vietnamese": "A layout with this name already exists",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.create.error.empty",
+      "english": "Layout name cannot be empty",
+      "current_vietnamese": "Layout name cannot be empty",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.create.error.write",
+      "english": "Failed to write layout (disk or permission)",
+      "current_vietnamese": "Failed to write layout (disk or permission)",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.create.name.placeholder",
+      "english": "Layout name",
+      "current_vietnamese": "Layout name",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.create.subtitle",
+      "english": "Create an empty layout from the factory template",
+      "current_vietnamese": "Create an empty layout from the factory template",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete",
+      "english": "Delete Layout",
+      "current_vietnamese": "Delete Layout",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.confirm",
+      "english": "Delete layout “%@”? This cannot be undone.",
+      "current_vietnamese": "Delete layout “%@”? This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.confirm.default",
+      "english": "\\n\\nNote: this is the current default layout; the factory custom.json will fall back after deletion.",
+      "current_vietnamese": "\\n\\nNote: this is the current default layout; the factory custom.json will fall back after deletion.",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.error.empty",
+      "english": "No deletable layouts",
+      "current_vietnamese": "No deletable layouts",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.error.failed",
+      "english": "Delete failed (file missing or in use)",
+      "current_vietnamese": "Delete failed (file missing or in use)",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.pick",
+      "english": "Pick a layout to delete",
+      "current_vietnamese": "Pick a layout to delete",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.delete.subtitle",
+      "english": "Pick from list + confirm before deletion",
+      "current_vietnamese": "Pick from list + confirm before deletion",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.empty",
+      "english": "No layout cards yet",
+      "current_vietnamese": "No layout cards yet",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.empty.subtitle",
+      "english": "Use New Layout / Import Layout File below, or the Control Repo",
+      "current_vietnamese": "Use New Layout / Import Layout File below, or the Control Repo",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import",
+      "english": "Import Layout File",
+      "current_vietnamese": "Import Layout File",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import.default.name",
+      "english": "Imported Layout",
+      "current_vietnamese": "Imported Layout",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import.done",
+      "english": "Imported: %@",
+      "current_vietnamese": "Imported: %@",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import.error.copy",
+      "english": "Cannot write to the controlmap directory",
+      "current_vietnamese": "Cannot write to the controlmap directory",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import.error.parse",
+      "english": "Not a parseable layout JSON (or version above supported)",
+      "current_vietnamese": "Not a parseable layout JSON (or version above supported)",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.import.subtitle",
+      "english": "Import a .json (validated as parseable before entering controlmap)",
+      "current_vietnamese": "Import a .json (validated as parseable before entering controlmap)",
+      "translate": true
+    },
+    {
+      "key": "ame432.searchid.gallery",
+      "english": "Screenshots",
+      "current_vietnamese": "Screenshots",
+      "translate": true
+    },
+    {
+      "key": "ame432.searchid.go_download",
+      "english": "Go to Download",
+      "current_vietnamese": "Go to Download",
+      "translate": true
+    },
+    {
+      "key": "ame432.searchid.mcmod",
+      "english": "Search mcmod.cn (Chinese docs)",
+      "current_vietnamese": "Search mcmod.cn (Chinese docs)",
+      "translate": true
+    },
+    {
+      "key": "ame432.settab.ai_tail",
+      "english": "AI Settings",
+      "current_vietnamese": "AI Settings",
+      "translate": true
+    },
+    {
+      "key": "ame432.settab.debug_tail",
+      "english": "Debug",
+      "current_vietnamese": "Debug",
+      "translate": true
+    },
+    {
+      "key": "ame432.theme.mode.subtitle",
+      "english": "Follow System / Light / Dark",
+      "current_vietnamese": "Follow System / Light / Dark",
+      "translate": true
+    },
+    {
+      "key": "ame432.theme.mode.title",
+      "english": "Light & Dark Mode",
+      "current_vietnamese": "Light & Dark Mode",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.delete_confirm",
+      "english": "Delete data pack “%@”? This cannot be undone.",
+      "current_vietnamese": "Delete data pack “%@”? This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.dir_tag",
+      "english": "Folder",
+      "current_vietnamese": "Folder",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.empty",
+      "english": "No data packs yet. Tap top-right to import a zip or folder.",
+      "current_vietnamese": "No data packs yet. Tap top-right to import a zip or folder.",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.entry",
+      "english": "Data Packs",
+      "current_vietnamese": "Data Packs",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.entry_hint",
+      "english": "Managed per world directory",
+      "current_vietnamese": "Managed per world directory",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.import",
+      "english": "Import data pack",
+      "current_vietnamese": "Import data pack",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.no_world",
+      "english": "No saves yet (data packs live in each world's directory)",
+      "current_vietnamese": "No saves yet (data packs live in each world's directory)",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.pick_world",
+      "english": "Choose a world to manage data packs",
+      "current_vietnamese": "Choose a world to manage data packs",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.datapacks.world_fmt",
+      "english": "World: %@",
+      "current_vietnamese": "World: %@",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify",
+      "english": "Change Loader",
+      "current_vietnamese": "Change Loader",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.confirm_body",
+      "english": "Install %@ %@ (MC %@) for instance “%@”? After success the instance points to the new version entity; the old one is kept.",
+      "current_vietnamese": "Install %@ %@ (MC %@) for instance “%@”? After success the instance points to the new version entity; the old one is kept.",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.confirm_install",
+      "english": "Install",
+      "current_vietnamese": "Install",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.confirm_title",
+      "english": "Confirm Install",
+      "current_vietnamese": "Confirm Install",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.current_fmt",
+      "english": "Current %@",
+      "current_vietnamese": "Current %@",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.current_loader",
+      "english": "Current Loader",
+      "current_vietnamese": "Current Loader",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.family.vanilla",
+      "english": "Vanilla",
+      "current_vietnamese": "Vanilla",
+      "translate": true
+    }
+  ]
+}

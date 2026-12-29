@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "announcement.preview_version",
+      "english": "Welcome to Neko Launcher Preview Version!",
+      "current_vietnamese": "Welcome to Neko Launcher Preview Version!",
+      "translate": true
+    },
+    {
+      "key": "auto_update.toast.new_version",
+      "english": "New version %@ available",
+      "current_vietnamese": "New version %@ available",
+      "translate": true
+    },
+    {
+      "key": "auto_update.toast.view",
+      "english": "View",
+      "current_vietnamese": "View",
+      "translate": true
+    },
+    {
+      "key": "background.effect.footer",
+      "english": "Opacity controls how translucent the UI material is (lower = more wallpaper shows through). Blur Level controls the strength of the background Gaussian blur (lower = sharper background). Both only take effect when UI Effect is set to Blur or Translucent.",
+      "current_vietnamese": "Opacity controls how translucent the UI material is (lower = more wallpaper shows through). Blur Level controls the strength of the background Gaussian blur (lower = sharper background). Both only take effect when UI Effect is set to Blur or Translucent.",
+      "translate": true
+    },
+    {
+      "key": "bg.md3solid.title",
+      "english": "MD3 Dynamic Tint (Solid)",
+      "current_vietnamese": "MD3 Dynamic Tint (Solid)",
+      "translate": true
+    },
+    {
+      "key": "bing.apply.failed",
+      "english": "Failed to apply, please try again",
+      "current_vietnamese": "Failed to apply, please try again",
+      "translate": true
+    },
+    {
+      "key": "bing.apply.success",
+      "english": "Wallpaper applied",
+      "current_vietnamese": "Wallpaper applied",
+      "translate": true
+    },
+    {
+      "key": "bing.download.hint",
+      "english": "Downloading wallpaper…",
+      "current_vietnamese": "Downloading wallpaper…",
+      "translate": true
+    },
+    {
+      "key": "bing.footer.hint",
+      "english": "Off by default. When enabled and no custom wallpaper is set, the Bing daily wallpaper is applied automatically and refreshed every day. Setting a custom wallpaper pauses it; clearing the background brings it back.",
+      "current_vietnamese": "Off by default. When enabled and no custom wallpaper is set, the Bing daily wallpaper is applied automatically and refreshed every day. Setting a custom wallpaper pauses it; clearing the background brings it back.",
+      "translate": true
+    },
+    {
+      "key": "bing.gallery.nav.title",
+      "english": "Bing Gallery",
+      "current_vietnamese": "Bing Gallery",
+      "translate": true
+    },
+    {
+      "key": "bing.gallery.title",
+      "english": "Browse Gallery",
+      "current_vietnamese": "Browse Gallery",
+      "translate": true
+    },
+    {
+      "key": "bing.refresh.done",
+      "english": "Sync complete",
+      "current_vietnamese": "Sync complete",
+      "translate": true
+    },
+    {
+      "key": "bing.refresh.failed",
+      "english": "Sync failed, check your network",
+      "current_vietnamese": "Sync failed, check your network",
+      "translate": true
+    },
+    {
+      "key": "bing.refresh.title",
+      "english": "Refresh Now",
+      "current_vietnamese": "Refresh Now",
+      "translate": true
+    },
+    {
+      "key": "bing.save.failed",
+      "english": "Failed to save",
+      "current_vietnamese": "Failed to save",
+      "translate": true
+    },
+    {
+      "key": "bing.save.success",
+      "english": "Saved to Photos",
+      "current_vietnamese": "Saved to Photos",
+      "translate": true
+    },
+    {
+      "key": "bing.save.title",
+      "english": "Save to Photos",
+      "current_vietnamese": "Save to Photos",
+      "translate": true
+    },
+    {
+      "key": "bing.section.header",
+      "english": "Bing Wallpaper",
+      "current_vietnamese": "Bing Wallpaper",
+      "translate": true
+    },
+    {
+      "key": "bing.setwallpaper.title",
+      "english": "Set as Wallpaper",
+      "current_vietnamese": "Set as Wallpaper",
+      "translate": true
+    },
+    {
+      "key": "bing.status.today",
+      "english": "Today: %@",
+      "current_vietnamese": "Today: %@",
+      "translate": true
+    },
+    {
+      "key": "bing.status.unsynced",
+      "english": "Not synced yet",
+      "current_vietnamese": "Not synced yet",
+      "translate": true
+    },
+    {
+      "key": "bing.toggle.title",
+      "english": "Bing Daily Wallpaper",
+      "current_vietnamese": "Bing Daily Wallpaper",
+      "translate": true
+    },
+    {
+      "key": "check_update",
+      "english": "Check for Updates",
+      "current_vietnamese": "Check for Updates",
+      "translate": true
+    },
+    {
+      "key": "check_update.checking",
+      "english": "Checking for updates…",
+      "current_vietnamese": "Checking for updates…",
+      "translate": true
+    },
+    {
+      "key": "check_update.current_version",
+      "english": "Current version %@ is the latest stable release.",
+      "current_vietnamese": "Current version %@ is the latest stable release.",
+      "translate": true
+    },
+    {
+      "key": "check_update.download",
+      "english": "Download",
+      "current_vietnamese": "Download",
+      "translate": true
+    },
+    {
+      "key": "check_update.failed",
+      "english": "Update check failed",
+      "current_vietnamese": "Update check failed",
+      "translate": true
+    },
+    {
+      "key": "check_update.new_version_message",
+      "english": "Tap \\\"Download\\\" to open the GitHub Releases page and get the latest version.",
+      "current_vietnamese": "Tap \\\"Download\\\" to open the GitHub Releases page and get the latest version.",
+      "translate": true
+    },
+    {
+      "key": "check_update.new_version_title",
+      "english": "New version v%@ available",
+      "current_vietnamese": "New version v%@ available",
+      "translate": true
+    },
+    {
+      "key": "check_update.up_to_date",
+      "english": "Up to date",
+      "current_vietnamese": "Up to date",
+      "translate": true
+    },
+    {
+      "key": "cleanup.close",
+      "english": "Close",
+      "current_vietnamese": "Close",
+      "translate": true
+    },
+    {
+      "key": "cleanup.launcher_logs",
+      "english": "Launcher logs",
+      "current_vietnamese": "Launcher logs",
+      "translate": true
+    },
+    {
+      "key": "cleanup.launcher_logs.confirm",
+      "english": "Delete all historical logs? The active latestlog.txt is untouched.",
+      "current_vietnamese": "Delete all historical logs? The active latestlog.txt is untouched.",
+      "translate": true
+    },
+    {
+      "key": "cleanup.mc_logs",
+      "english": "MC logs & crash reports",
+      "current_vietnamese": "MC logs & crash reports",
+      "translate": true
+    },
+    {
+      "key": "cleanup.mc_logs.confirm",
+      "english": "Delete all MC logs and crash reports? (log files only; saves and resources are untouched)",
+      "current_vietnamese": "Delete all MC logs and crash reports? (log files only; saves and resources are untouched)",
+      "translate": true
+    },
+    {
+      "key": "cleanup.orphan_confirm",
+      "english": "Delete unreferenced version \\\"%@\\\" and its isolated data folder? (the Task242-isolated game folder goes with it; saves are not kept)",
+      "current_vietnamese": "Delete unreferenced version \\\"%@\\\" and its isolated data folder? (the Task242-isolated game folder goes with it; saves are not kept)",
+      "translate": true
+    },
+    {
+      "key": "cleanup.orphan_row",
+      "english": "Unreferenced version: %@",
+      "current_vietnamese": "Unreferenced version: %@",
+      "translate": true
+    },
+    {
+      "key": "cleanup.row_detail",
+      "english": "%lu file(s) · %@",
+      "current_vietnamese": "%lu file(s) · %@",
+      "translate": true
+    },
+    {
+      "key": "cleanup.title",
+      "english": "Clean up junk",
+      "current_vietnamese": "Clean up junk",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.content.body",
+      "english": "Your versions, modpacks and settings live here.",
+      "current_vietnamese": "Your versions, modpacks and settings live here.",
+      "translate": true
+    }
+  ]
+}

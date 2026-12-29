@@ -1,0 +1,1774 @@
+{
+  "part": 4,
+  "total_parts": 15,
+  "range": [
+    879,
+    1173
+  ],
+  "rows": [
+    {
+      "key": "ame317.perm.mods.read.desc",
+      "english": "View instance mods & shaders list (file names / enabled / size)",
+      "current_vietnamese": "View instance mods & shaders list (file names / enabled / size)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.mods.read.name",
+      "english": "Read mod list",
+      "current_vietnamese": "Read mod list",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.mods.write.desc",
+      "english": "Toggle / delete mods & shaders (dangerous)",
+      "current_vietnamese": "Toggle / delete mods & shaders (dangerous)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.mods.write.name",
+      "english": "Modify mods & shaders",
+      "current_vietnamese": "Modify mods & shaders",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.net.desc",
+      "english": "Send network requests to arbitrary URLs — high risk",
+      "current_vietnamese": "Send network requests to arbitrary URLs — high risk",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.net.name",
+      "english": "Network access",
+      "current_vietnamese": "Network access",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.notify.desc",
+      "english": "Local notifications / haptics / write clipboard / share / open URLs",
+      "current_vietnamese": "Local notifications / haptics / write clipboard / share / open URLs",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.notify.name",
+      "english": "Notifications & haptics",
+      "current_vietnamese": "Notifications & haptics",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.profile.read.desc",
+      "english": "Read the list of game profiles/instances",
+      "current_vietnamese": "Read the list of game profiles/instances",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.profile.read.name",
+      "english": "Read profiles",
+      "current_vietnamese": "Read profiles",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.profile.write.desc",
+      "english": "Create or delete launcher instance profiles (dangerous: affects your instance registry)",
+      "current_vietnamese": "Create or delete launcher instance profiles (dangerous: affects your instance registry)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.profile.write.name",
+      "english": "Manage instances",
+      "current_vietnamese": "Manage instances",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.renderer.read.desc",
+      "english": "Read the current renderer and backend selection",
+      "current_vietnamese": "Read the current renderer and backend selection",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.renderer.read.name",
+      "english": "Read renderer config",
+      "current_vietnamese": "Read renderer config",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.renderer.write.desc",
+      "english": "Change the graphics renderer/backend — wrong values cause a black screen — high risk",
+      "current_vietnamese": "Change the graphics renderer/backend — wrong values cause a black screen — high risk",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.renderer.write.name",
+      "english": "Switch renderer",
+      "current_vietnamese": "Switch renderer",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.settings.read.desc",
+      "english": "Read launcher preferences (read-only)",
+      "current_vietnamese": "Read launcher preferences (read-only)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.settings.read.name",
+      "english": "Read settings",
+      "current_vietnamese": "Read settings",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.settings.write.desc",
+      "english": "Change launcher preferences — high risk",
+      "current_vietnamese": "Change launcher preferences — high risk",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.settings.write.name",
+      "english": "Modify settings",
+      "current_vietnamese": "Modify settings",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.storage.desc",
+      "english": "Private key-value storage scoped to this plugin",
+      "current_vietnamese": "Private key-value storage scoped to this plugin",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.storage.name",
+      "english": "Private storage",
+      "current_vietnamese": "Private storage",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.dialog.desc",
+      "english": "Display dialogs and toasts on behalf of the plugin",
+      "current_vietnamese": "Display dialogs and toasts on behalf of the plugin",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.dialog.name",
+      "english": "Show dialogs",
+      "current_vietnamese": "Show dialogs",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.nav.desc",
+      "english": "Switch between launcher pages (home/download/versions/accounts/settings/multiplayer/AI)",
+      "current_vietnamese": "Switch between launcher pages (home/download/versions/accounts/settings/multiplayer/AI)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.nav.name",
+      "english": "Launcher navigation",
+      "current_vietnamese": "Launcher navigation",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.rows.desc",
+      "english": "Contribute tappable rows to the launcher home page",
+      "current_vietnamese": "Contribute tappable rows to the launcher home page",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.rows.name",
+      "english": "Add launcher rows",
+      "current_vietnamese": "Add launcher rows",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.theme.desc",
+      "english": "Override launcher color tokens (may change appearance) — high risk",
+      "current_vietnamese": "Override launcher color tokens (may change appearance) — high risk",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.theme.name",
+      "english": "Override theme",
+      "current_vietnamese": "Override theme",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.views.desc",
+      "english": "Find and manipulate launcher UI elements: move, resize, hide, retitle, attach gestures (dangerous: can change interface layout)",
+      "current_vietnamese": "Find and manipulate launcher UI elements: move, resize, hide, retitle, attach gestures (dangerous: can change interface layout)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ui.views.name",
+      "english": "UI element control",
+      "current_vietnamese": "UI element control",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.worlds.read.desc",
+      "english": "View instance saves (worlds) list & sizes",
+      "current_vietnamese": "View instance saves (worlds) list & sizes",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.worlds.read.name",
+      "english": "Read world list",
+      "current_vietnamese": "Read world list",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.worlds.write.desc",
+      "english": "Rename / delete saves (dangerous, irreversible)",
+      "current_vietnamese": "Rename / delete saves (dangerous, irreversible)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.worlds.write.name",
+      "english": "Modify worlds",
+      "current_vietnamese": "Modify worlds",
+      "translate": true
+    },
+    {
+      "key": "ame317.settings.entry_subtitle",
+      "english": "Install plugin packages, manage permissions and runtime state",
+      "current_vietnamese": "Install plugin packages, manage permissions and runtime state",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.fluent-ui.desc",
+      "english": "Full launcher retheming with Fluent 2 / Apple material tokens: light (brand blue + neutral layers), dark (dark panels) and blend (Fluent skeleton x Apple system colors). Cycles on tap, one tap to reset.",
+      "current_vietnamese": "Full launcher retheming with Fluent 2 / Apple material tokens: light (brand blue + neutral layers), dark (dark panels) and blend (Fluent skeleton x Apple system colors). Cycles on tap, one tap to reset.",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.fluent-ui.name",
+      "english": "Fluent UI Theme",
+      "current_vietnamese": "Fluent UI Theme",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.launch-counter.desc",
+      "english": "Count game launches and the last exit code (stored privately).",
+      "current_vietnamese": "Count game launches and the last exit code (stored privately).",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.launch-counter.name",
+      "english": "Launch Stats",
+      "current_vietnamese": "Launch Stats",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.modrinth-hot.desc",
+      "english": "Fetch Modrinth's top five mods by downloads (requires network).",
+      "current_vietnamese": "Fetch Modrinth's top five mods by downloads (requires network).",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.modrinth-hot.name",
+      "english": "Modrinth Trending",
+      "current_vietnamese": "Modrinth Trending",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.plugin-survey.desc",
+      "english": "Full survey of the plugin runtime: ame facade and ameRaw bridge method surface, permission enforcement and exceptions. Report goes to the launcher log (grep Task332-survey).",
+      "current_vietnamese": "Full survey of the plugin runtime: ame facade and ameRaw bridge method surface, permission enforcement and exceptions. Report goes to the launcher log (grep Task332-survey).",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.plugin-survey.name",
+      "english": "Plugin Survey",
+      "current_vietnamese": "Plugin Survey",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.renderer-quickswitch.desc",
+      "english": "Cycle installed renderers and inspect the current backend.",
+      "current_vietnamese": "Cycle installed renderers and inspect the current backend.",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.renderer-quickswitch.name",
+      "english": "Renderer Quick Switch",
+      "current_vietnamese": "Renderer Quick Switch",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.theme-sunset.desc",
+      "english": "Four curated palettes with one-tap apply, cycling and reset. Theme override is high-risk: grant it on the plugin detail page.",
+      "current_vietnamese": "Four curated palettes with one-tap apply, cycling and reset. Theme override is high-risk: grant it on the plugin detail page.",
+      "translate": true
+    },
+    {
+      "key": "ame318.builtin.theme-sunset.name",
+      "english": "Sunset Themes",
+      "current_vietnamese": "Sunset Themes",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.empty",
+      "english": "No bundled plugins found.",
+      "current_vietnamese": "No bundled plugins found.",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.entry_subtitle",
+      "english": "Browse and one-tap install bundled plugins",
+      "current_vietnamese": "Browse and one-tap install bundled plugins",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.install",
+      "english": "Install",
+      "current_vietnamese": "Install",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.installing",
+      "english": "Installing…",
+      "current_vietnamese": "Installing…",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.nav",
+      "english": "Store",
+      "current_vietnamese": "Store",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.reinstall_body",
+      "english": "This plugin is already installed — reinstalling overwrites it and clears the plugin's private storage.",
+      "current_vietnamese": "This plugin is already installed — reinstalling overwrites it and clears the plugin's private storage.",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.section_title",
+      "english": "Bundled plugins",
+      "current_vietnamese": "Bundled plugins",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.title",
+      "english": "Plugin Store",
+      "current_vietnamese": "Plugin Store",
+      "translate": true
+    },
+    {
+      "key": "ame318.repo.zip_failed",
+      "english": "Failed to package the bundled plugin (zip error).",
+      "current_vietnamese": "Failed to package the bundled plugin (zip error).",
+      "translate": true
+    },
+    {
+      "key": "ame321.migrate.done",
+      "english": "Smart merge done: %ld new · %ld updated · %ld unchanged · %ld kept-newer. Restart the launcher to apply.",
+      "current_vietnamese": "Smart merge done: %ld new · %ld updated · %ld unchanged · %ld kept-newer. Restart the launcher to apply.",
+      "translate": true
+    },
+    {
+      "key": "ame321.migrate.done.overwrite",
+      "english": "Migrated %ld files (full overwrite). Restart the launcher to apply.",
+      "current_vietnamese": "Migrated %ld files (full overwrite). Restart the launcher to apply.",
+      "translate": true
+    },
+    {
+      "key": "ame327.plugin.guide.body",
+      "english": "1. Effects - tap the rows in this page's \\\"Plugin rows\\\" section or Settings - \\\"Plugin rows\\\" group to trigger them; they are the features plugins provide.\\n2. Permissions - dangerous permissions (network / theme / renderer write / instance manage / game folder) are denied by default; open the plugin detail page and enable them.\\n3. AI-written plugins - ask the AI assistant \\\"write me a plugin\\\" with your idea; it generates, installs and loads one instantly.",
+      "current_vietnamese": "1. Effects - tap the rows in this page's \\\"Plugin rows\\\" section or Settings - \\\"Plugin rows\\\" group to trigger them; they are the features plugins provide.\\n2. Permissions - dangerous permissions (network / theme / renderer write / instance manage / game folder) are denied by default; open the plugin detail page and enable them.\\n3. AI-written plugins - ask the AI assistant \\\"write me a plugin\\\" with your idea; it generates, installs and loads one instantly.",
+      "translate": true
+    },
+    {
+      "key": "ame327.plugin.guide.title",
+      "english": "How to use plugins",
+      "current_vietnamese": "How to use plugins",
+      "translate": true
+    },
+    {
+      "key": "ame327.plugin.rows.title",
+      "english": "Plugin rows",
+      "current_vietnamese": "Plugin rows",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.download_failed",
+      "english": "Plugin download failed. Check your network and try again.",
+      "current_vietnamese": "Plugin download failed. Check your network and try again.",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.fetch_empty",
+      "english": "Repo index is empty",
+      "current_vietnamese": "Repo index is empty",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.fetch_fail",
+      "english": "Repo unreachable — check network and retry",
+      "current_vietnamese": "Repo unreachable — check network and retry",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.fetching",
+      "english": "Fetching plugin repo index…",
+      "current_vietnamese": "Fetching plugin repo index…",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.install",
+      "english": "Install",
+      "current_vietnamese": "Install",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.section_builtin",
+      "english": "Bundled plugins",
+      "current_vietnamese": "Bundled plugins",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.section_remote",
+      "english": "Official plugin repo",
+      "current_vietnamese": "Official plugin repo",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.sha_mismatch",
+      "english": "Download integrity check failed (sha256 mismatch), install aborted",
+      "current_vietnamese": "Download integrity check failed (sha256 mismatch), install aborted",
+      "translate": true
+    },
+    {
+      "key": "ame333.repo.update",
+      "english": "Update",
+      "current_vietnamese": "Update",
+      "translate": true
+    },
+    {
+      "key": "ame342.crash.retire_mirror",
+      "english": "Enable JIT self-rescue (retire mirrored code cache)",
+      "current_vietnamese": "Bật khôi phục JIT bằng cách ngừng dùng bộ nhớ đệm mã phản chiếu",
+      "translate": false
+    },
+    {
+      "key": "ame345.import.instance_saves",
+      "english": "Saves by instance: %@",
+      "current_vietnamese": "Saves by instance: %@",
+      "translate": true
+    },
+    {
+      "key": "ame345.import.prefs_missing",
+      "english": "Backup carries no launcher preferences file; current settings kept",
+      "current_vietnamese": "Backup carries no launcher preferences file; current settings kept",
+      "translate": true
+    },
+    {
+      "key": "ame345.list.action.import",
+      "english": "Import plugin",
+      "current_vietnamese": "Import plugin",
+      "translate": true
+    },
+    {
+      "key": "ame345.list.hero.count",
+      "english": "%lu installed · %lu running",
+      "current_vietnamese": "%lu installed · %lu running",
+      "translate": true
+    },
+    {
+      "key": "ame345.repo.hero.count",
+      "english": "%lu remote · %lu built-in",
+      "current_vietnamese": "%lu remote · %lu built-in",
+      "translate": true
+    },
+    {
+      "key": "ame347.import.spine_kept",
+      "english": "Launcher preferences in backup are empty/corrupt -- current settings kept",
+      "current_vietnamese": "Launcher preferences in backup are empty/corrupt -- current settings kept",
+      "translate": true
+    },
+    {
+      "key": "ame347.import.spine_v1",
+      "english": "Launcher settings restored from legacy backup preferences (launcher_preferences.plist)",
+      "current_vietnamese": "Launcher settings restored from legacy backup preferences (launcher_preferences.plist)",
+      "translate": true
+    },
+    {
+      "key": "ame348.import.spine_absent",
+      "english": "No launcher settings data in this backup (the older version that exported it did not include settings -- not an import failure) -- current settings kept, files and instances restored",
+      "current_vietnamese": "No launcher settings data in this backup (the older version that exported it did not include settings -- not an import failure) -- current settings kept, files and instances restored",
+      "translate": true
+    },
+    {
+      "key": "ame351.import.saves_rescued",
+      "english": "Rescued %lu world(s) from the backup's legacy layout into the current instance",
+      "current_vietnamese": "Rescued %lu world(s) from the backup's legacy layout into the current instance",
+      "translate": true
+    },
+    {
+      "key": "ame351.instance.no_version",
+      "english": "No version selected",
+      "current_vietnamese": "No version selected",
+      "translate": true
+    },
+    {
+      "key": "ame369.acct.add_account_a11y",
+      "english": "Add Account",
+      "current_vietnamese": "Thêm tài khoản",
+      "translate": false
+    },
+    {
+      "key": "ame369.acct.current_fmt",
+      "english": "Current account: %@",
+      "current_vietnamese": "Tài khoản hiện tại: %@",
+      "translate": false
+    },
+    {
+      "key": "ame369.acct.empty",
+      "english": "No available accounts found",
+      "current_vietnamese": "Không tìm thấy tài khoản nào",
+      "translate": false
+    },
+    {
+      "key": "ame369.acct.not_signed_in",
+      "english": "Not signed in",
+      "current_vietnamese": "Chưa đăng nhập",
+      "translate": false
+    },
+    {
+      "key": "ame369.acct.refresh_a11y",
+      "english": "Refresh accounts",
+      "current_vietnamese": "Làm mới danh sách tài khoản",
+      "translate": false
+    },
+    {
+      "key": "ame369.addon.also_install_api_fmt",
+      "english": "\\nWill also install %@ API",
+      "current_vietnamese": "\\nWill also install %@ API",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.clear_selection_fmt",
+      "english": "Clear %@ selection",
+      "current_vietnamese": "Clear %@ selection",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.confirm_body_fmt",
+      "english": "Game version %@\\nLoader %@ %@%@",
+      "current_vietnamese": "Game version %@\\nLoader %@ %@%@",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.confirm_body_offline_fmt",
+      "english": "Game version %@\\nLoader %@ %@\\n(direct install via offline installer)",
+      "current_vietnamese": "Game version %@\\nLoader %@ %@\\n(direct install via offline installer)",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.confirm_install",
+      "english": "Confirm Install",
+      "current_vietnamese": "Confirm Install",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.err_all_sources_down",
+      "english": "Installer download failed: neither official nor mirror source is reachable. Switch the download source and retry.",
+      "current_vietnamese": "Installer download failed: neither official nor mirror source is reachable. Switch the download source and retry.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.err_installer_retry",
+      "english": "Installer download or parsing failed. You can retry.",
+      "current_vietnamese": "Installer download or parsing failed. You can retry.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.err_interrupted_retry",
+      "english": "Download interrupted or network error. You can retry the install.",
+      "current_vietnamese": "Download interrupted or network error. You can retry the install.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.err_network_retry",
+      "english": "Network error. You can retry.",
+      "current_vietnamese": "Network error. You can retry.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.install_done",
+      "english": "Install Complete",
+      "current_vietnamese": "Install Complete",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.install_failed",
+      "english": "Install Failed",
+      "current_vietnamese": "Install Failed",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.install_page_fmt",
+      "english": "Install - %@",
+      "current_vietnamese": "Install - %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.install_vanilla",
+      "english": "Install (Vanilla)",
+      "current_vietnamese": "Install (Vanilla)",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.installing",
+      "english": "Installing",
+      "current_vietnamese": "Installing",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.installing_ellipsis",
+      "english": "Installing…",
+      "current_vietnamese": "Installing…",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.list_empty_hint",
+      "english": "No versions available for this game version",
+      "current_vietnamese": "No versions available for this game version",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.list_failed_hint",
+      "english": "List load failed — tap refresh to retry",
+      "current_vietnamese": "List load failed — tap refresh to retry",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.name_a11y",
+      "english": "Custom version name",
+      "current_vietnamese": "Custom version name",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.name_placeholder_fmt",
+      "english": "Version name (default %@)",
+      "current_vietnamese": "Version name (default %@)",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.no_loader_note",
+      "english": "No mod loader available for this version; vanilla can be installed directly.",
+      "current_vietnamese": "No mod loader available for this version; vanilla can be installed directly.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.none_selected",
+      "english": "None selected",
+      "current_vietnamese": "None selected",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.optifine_dl_failed_body",
+      "english": "OptiFine download failed. Check your network and try again.",
+      "current_vietnamese": "OptiFine download failed. Check your network and try again.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.optifine_payload_err",
+      "english": "OptiFine payload error",
+      "current_vietnamese": "OptiFine payload error",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.optifine_refresh_body",
+      "english": "Refresh the OptiFine list and try again.",
+      "current_vietnamese": "Refresh the OptiFine list and try again.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.parent_missing_fmt",
+      "english": "Parent version %@ does not exist. Install vanilla first.",
+      "current_vietnamese": "Parent version %@ does not exist. Install vanilla first.",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.refresh_list_fmt",
+      "english": "Refresh %@ list",
+      "current_vietnamese": "Refresh %@ list",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.task_running",
+      "english": "Task in Progress",
+      "current_vietnamese": "Task in Progress",
+      "translate": true
+    },
+    {
+      "key": "ame369.addon.task_running_body",
+      "english": "An install task is running. Please wait.",
+      "current_vietnamese": "An install task is running. Please wait.",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.author_fmt",
+      "english": "| By: %@",
+      "current_vietnamese": "| By: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.adventure",
+      "english": "Adventure",
+      "current_vietnamese": "Adventure",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.animated",
+      "english": "Animated",
+      "current_vietnamese": "Animated",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.cartoon",
+      "english": "Cartoon",
+      "current_vietnamese": "Cartoon",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.colored",
+      "english": "Colorful",
+      "current_vietnamese": "Colorful",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.combat",
+      "english": "Combat",
+      "current_vietnamese": "Combat",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.creation",
+      "english": "Creation",
+      "current_vietnamese": "Creation",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.decoration",
+      "english": "Decoration",
+      "current_vietnamese": "Decoration",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.economy",
+      "english": "Economy",
+      "current_vietnamese": "Economy",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.education",
+      "english": "Education",
+      "current_vietnamese": "Education",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.equipment",
+      "english": "Equipment",
+      "current_vietnamese": "Equipment",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.exploration",
+      "english": "Exploration",
+      "current_vietnamese": "Exploration",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.extra_large",
+      "english": "Extra Large",
+      "current_vietnamese": "Extra Large",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.fantasy",
+      "english": "Fantasy",
+      "current_vietnamese": "Fantasy",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.food",
+      "english": "Food",
+      "current_vietnamese": "Food",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.game_map",
+      "english": "Game Map",
+      "current_vietnamese": "Game Map",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.game_mechanics",
+      "english": "Game Mechanics",
+      "current_vietnamese": "Game Mechanics",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.hardcore",
+      "english": "Hardcore",
+      "current_vietnamese": "Hardcore",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.horror",
+      "english": "Horror",
+      "current_vietnamese": "Horror",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.library",
+      "english": "Library",
+      "current_vietnamese": "Library",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.lightweight",
+      "english": "Lightweight",
+      "current_vietnamese": "Lightweight",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.magic",
+      "english": "Magic",
+      "current_vietnamese": "Magic",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.map_based",
+      "english": "Map-based",
+      "current_vietnamese": "Map-based",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.mobs",
+      "english": "Mobs",
+      "current_vietnamese": "Mobs",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.multiplayer",
+      "english": "Multiplayer",
+      "current_vietnamese": "Multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.optimization",
+      "english": "Performance",
+      "current_vietnamese": "Performance",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.parchment",
+      "english": "Parchment",
+      "current_vietnamese": "Parchment",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.parkour",
+      "english": "Parkour",
+      "current_vietnamese": "Parkour",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.performance",
+      "english": "Performance",
+      "current_vietnamese": "Performance",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.potent",
+      "english": "Potent",
+      "current_vietnamese": "Potent",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.puzzle",
+      "english": "Puzzle",
+      "current_vietnamese": "Puzzle",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.quests",
+      "english": "Quests",
+      "current_vietnamese": "Quests",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.realistic",
+      "english": "Realistic",
+      "current_vietnamese": "Realistic",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.screenshot",
+      "english": "Screenshot",
+      "current_vietnamese": "Screenshot",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.semi_realistic",
+      "english": "Semi-realistic",
+      "current_vietnamese": "Semi-realistic",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.simplistic",
+      "english": "Simplistic",
+      "current_vietnamese": "Simplistic",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.social",
+      "english": "Social",
+      "current_vietnamese": "Social",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.storage",
+      "english": "Storage",
+      "current_vietnamese": "Storage",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.survival",
+      "english": "Survival",
+      "current_vietnamese": "Survival",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.technology",
+      "english": "Technology",
+      "current_vietnamese": "Technology",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.transportation",
+      "english": "Transportation",
+      "current_vietnamese": "Transportation",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.utility",
+      "english": "Utility",
+      "current_vietnamese": "Utility",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.vanilla_like",
+      "english": "Vanilla Style",
+      "current_vietnamese": "Vanilla Style",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.vanilla_plus",
+      "english": "Vanilla+",
+      "current_vietnamese": "Vanilla+",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.cat.worldgen",
+      "english": "World Gen",
+      "current_vietnamese": "World Gen",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.dl_wan_fmt",
+      "english": "%.1f×10K",
+      "current_vietnamese": "%.1f×10K",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.dl_yi_fmt",
+      "english": "%.1f×100M",
+      "current_vietnamese": "%.1f×100M",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.page1",
+      "english": "Page 1",
+      "current_vietnamese": "Page 1",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.results_a11y",
+      "english": "Search Results",
+      "current_vietnamese": "Search Results",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.sort.relevance",
+      "english": "Relevance",
+      "current_vietnamese": "Relevance",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.datapack",
+      "english": "Search Data Packs",
+      "current_vietnamese": "Search Data Packs",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.mod",
+      "english": "Search Mods",
+      "current_vietnamese": "Search Mods",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.modpack",
+      "english": "Search Modpacks",
+      "current_vietnamese": "Search Modpacks",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.resourcepack",
+      "english": "Search Resource Packs",
+      "current_vietnamese": "Search Resource Packs",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.shader",
+      "english": "Search Shaders",
+      "current_vietnamese": "Search Shaders",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.type.world",
+      "english": "Search Worlds",
+      "current_vietnamese": "Search Worlds",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.unfavorite",
+      "english": "Remove from Favorites",
+      "current_vietnamese": "Remove from Favorites",
+      "translate": true
+    },
+    {
+      "key": "ame369.asearch.version_list_a11y",
+      "english": "Version List",
+      "current_vietnamese": "Version List",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.ai_request_failed",
+      "english": "AI request failed",
+      "current_vietnamese": "AI request failed",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.ask_prompt_len",
+      "english": "ai.ask prompt must be 1-4000 chars",
+      "current_vietnamese": "ai.ask prompt must be 1-4000 chars",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.bad_download_target",
+      "english": "Invalid URL or target path (must be a relative path inside the launcher sandbox)",
+      "current_vietnamese": "Invalid URL or target path (must be a relative path inside the launcher sandbox)",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.default_rename_denied",
+      "english": "(Default) rename rejected",
+      "current_vietnamese": "(Default) rename rejected",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.file_missing_fmt",
+      "english": "%@ not found: %@",
+      "current_vietnamese": "%@ not found: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.game_running",
+      "english": "The game is already running; exit it before starting again.",
+      "current_vietnamese": "The game is already running; exit it before starting again.",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.home_not_ready",
+      "english": "Home page not ready; cannot start the game.",
+      "current_vietnamese": "Home page not ready; cannot start the game.",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.invalid_regex_fmt",
+      "english": "Invalid regex: %@",
+      "current_vietnamese": "Invalid regex: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.jit.auto",
+      "english": "Auto (recommended)",
+      "current_vietnamese": "Tự động (khuyên dùng)",
+      "translate": false
+    },
+    {
+      "key": "ame369.bridge.jit.builtin",
+      "english": "Built-in track (iOS 17.4+ paired files)",
+      "current_vietnamese": "Tiện ích tích hợp dùng tệp ghép đôi từ iOS 17.4 trở lên",
+      "translate": false
+    },
+    {
+      "key": "ame369.bridge.launch_flow_entered",
+      "english": "Launch flow entered (version check → JIT gate → start). Start/exit will be broadcast via the game.starting / game.exited events.",
+      "current_vietnamese": "Launch flow entered (version check → JIT gate → start). Start/exit will be broadcast via the game.starting / game.exited events.",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.layout_missing_fmt",
+      "english": "Layout not found: %@",
+      "current_vietnamese": "Layout not found: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.no_ai_provider",
+      "english": "No AI provider configured: go to AI page → Provider Settings, then retry",
+      "current_vietnamese": "No AI provider configured: go to AI page → Provider Settings, then retry",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.profile_missing_fmt",
+      "english": "Instance profile not found: %@",
+      "current_vietnamese": "Instance profile not found: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.ram_note",
+      "english": "0 = follow default; otherwise heap cap in MB (128-8192)",
+      "current_vietnamese": "0 = follow default; otherwise heap cap in MB (128-8192)",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.ram_out_of_range_fmt",
+      "english": "ram %g out of range (0 or 128-8192)",
+      "current_vietnamese": "ram %g out of range (0 or 128-8192)",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.sheet_items_count",
+      "english": "sheet.items must be 1-12 strings",
+      "current_vietnamese": "sheet.items must be 1-12 strings",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.sheet_items_type",
+      "english": "sheet.items elements must be strings",
+      "current_vietnamese": "sheet.items elements must be strings",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.toggle_failed",
+      "english": "toggle failed",
+      "current_vietnamese": "toggle failed",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.ui_not_ready",
+      "english": "Launcher UI not ready (welcome/onboarding in progress). Try again later.",
+      "current_vietnamese": "Launcher UI not ready (welcome/onboarding in progress). Try again later.",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.unknown_jit_scheme_fmt",
+      "english": "Unknown JIT scheme: %@",
+      "current_vietnamese": "Unknown JIT scheme: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.world_exists_fmt",
+      "english": "A world with the same name already exists: %@",
+      "current_vietnamese": "A world with the same name already exists: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.bridge.world_missing_fmt",
+      "english": "World not found: %@",
+      "current_vietnamese": "World not found: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.cfapi.rejected_403",
+      "english": "CurseForge rejected the request: API key missing or invalid (403). Check Settings → CurseForge API Key; leave it empty to use the keyless mirror automatically — no registration needed.",
+      "current_vietnamese": "CurseForge rejected the request: API key missing or invalid (403). Check Settings → CurseForge API Key; leave it empty to use the keyless mirror automatically — no registration needed.",
+      "translate": true
+    },
+    {
+      "key": "ame369.cfkey.bad_key_save",
+      "english": "✗ Placeholder/invalid keys are not saved (leave empty to use the keyless mirror)",
+      "current_vietnamese": "✗ Placeholder/invalid keys are not saved (leave empty to use the keyless mirror)",
+      "translate": true
+    },
+    {
+      "key": "ame369.cfkey.bad_key_test",
+      "english": "✗ Placeholder/invalid keys are not tested (leave empty to use the keyless mirror)",
+      "current_vietnamese": "✗ Placeholder/invalid keys are not tested (leave empty to use the keyless mirror)",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.back",
+      "english": "Back",
+      "current_vietnamese": "Back",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.builtin",
+      "english": "Built-in",
+      "current_vietnamese": "Built-in",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.builtin_fmt",
+      "english": "%@ (built-in)",
+      "current_vietnamese": "%@ (built-in)",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Hủy",
+      "translate": false
+    },
+    {
+      "key": "ame369.common.control_repo",
+      "english": "Control Repo",
+      "current_vietnamese": "Control Repo",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.control_repo.subtitle",
+      "english": "Browse and download community control layouts",
+      "current_vietnamese": "Browse and download community control layouts",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.count_fmt",
+      "english": "%ld in total",
+      "current_vietnamese": "%ld in total",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.download_failed",
+      "english": "Download failed",
+      "current_vietnamese": "Download failed",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.edit",
+      "english": "Edit",
+      "current_vietnamese": "Edit",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.external",
+      "english": "External",
+      "current_vietnamese": "External",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.favorites",
+      "english": "Favorites",
+      "current_vietnamese": "Favorites",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.gamepad_repo",
+      "english": "Gamepad Repo",
+      "current_vietnamese": "Gamepad Repo",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.gamepad_repo.subtitle",
+      "english": "Official picks / community gamepad mappings (ready to use after install)",
+      "current_vietnamese": "Official picks / community gamepad mappings (ready to use after install)",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.got_it",
+      "english": "Got it",
+      "current_vietnamese": "Got it",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.home",
+      "english": "Home",
+      "current_vietnamese": "Home",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.install",
+      "english": "Install",
+      "current_vietnamese": "Install",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.instance_a11y_fmt",
+      "english": "Instance %@, %@",
+      "current_vietnamese": "Hồ sơ %@, %@",
+      "translate": false
+    },
+    {
+      "key": "ame369.common.invalid_version",
+      "english": "Invalid version",
+      "current_vietnamese": "Phiên bản không hợp lệ",
+      "translate": false
+    },
+    {
+      "key": "ame369.common.loader",
+      "english": "Loader",
+      "current_vietnamese": "Loader",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.memory",
+      "english": "Memory Allocation",
+      "current_vietnamese": "Memory Allocation",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.mods",
+      "english": "Mods",
+      "current_vietnamese": "Mods",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.more_actions",
+      "english": "More Actions",
+      "current_vietnamese": "Thao tác khác",
+      "translate": false
+    },
+    {
+      "key": "ame369.common.more_settings",
+      "english": "More Settings",
+      "current_vietnamese": "More Settings",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.multiplayer",
+      "english": "Multiplayer",
+      "current_vietnamese": "Multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.name",
+      "english": "Name",
+      "current_vietnamese": "Name",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.next_page",
+      "english": "Next Page",
+      "current_vietnamese": "Next Page",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.no_versions",
+      "english": "No versions installed",
+      "current_vietnamese": "Chưa cài phiên bản nào",
+      "translate": false
+    },
+    {
+      "key": "ame369.common.prev_page",
+      "english": "Previous Page",
+      "current_vietnamese": "Previous Page",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.refresh",
+      "english": "Refresh",
+      "current_vietnamese": "Refresh",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.rename",
+      "english": "Rename",
+      "current_vietnamese": "Rename",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.resource_packs",
+      "english": "Resource Packs",
+      "current_vietnamese": "Resource Packs",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.retry",
+      "english": "Retry",
+      "current_vietnamese": "Retry",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.search",
+      "english": "Search",
+      "current_vietnamese": "Search",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.servers",
+      "english": "Servers",
+      "current_vietnamese": "Servers",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.shaders",
+      "english": "Shaders",
+      "current_vietnamese": "Shaders",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.valid",
+      "english": "Valid",
+      "current_vietnamese": "Hợp lệ",
+      "translate": false
+    },
+    {
+      "key": "ame369.common.worlds",
+      "english": "Worlds",
+      "current_vietnamese": "Worlds",
+      "translate": true
+    },
+    {
+      "key": "ame369.crashv.analyzer_renderer_fmt",
+      "english": "CrashAnalyzer attribution: %@ (renderer-layer library)",
+      "current_vietnamese": "CrashAnalyzer attribution: %@ (renderer-layer library)",
+      "translate": true
+    },
+    {
+      "key": "ame369.crashv.latestlog_empty",
+      "english": "(latestlog.txt is empty or unreadable)\\n",
+      "current_vietnamese": "(latestlog.txt is empty or unreadable)\\n",
+      "translate": true
+    },
+    {
+      "key": "ame369.crashv.native_frames_fmt",
+      "english": "native frames: %@",
+      "current_vietnamese": "native frames: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.crashv.reason_analyzer_fmt",
+      "english": "%@ (CrashAnalyzer attribution: %@)",
+      "current_vietnamese": "%@ (CrashAnalyzer attribution: %@)",
+      "translate": true
+    },
+    {
+      "key": "ame369.dl.tab.datapacks",
+      "english": "Data Packs",
+      "current_vietnamese": "Data Packs",
+      "translate": true
+    },
+    {
+      "key": "ame369.dl.tab.games",
+      "english": "Games",
+      "current_vietnamese": "Games",
+      "translate": true
+    },
+    {
+      "key": "ame369.dl.tab.modpacks",
+      "english": "Modpacks",
+      "current_vietnamese": "Modpacks",
+      "translate": true
+    },
+    {
+      "key": "ame369.dl.tab.plugin_repo",
+      "english": "Plugin Repo",
+      "current_vietnamese": "Plugin Repo",
+      "translate": true
+    },
+    {
+      "key": "ame369.dl.tab.search_by_id",
+      "english": "Search by ID",
+      "current_vietnamese": "Search by ID",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.alpha",
+      "english": "Alpha",
+      "current_vietnamese": "Alpha",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.april",
+      "english": "April Fools",
+      "current_vietnamese": "April Fools",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.beta",
+      "english": "Beta",
+      "current_vietnamese": "Beta",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.old",
+      "english": "Old Versions",
+      "current_vietnamese": "Old Versions",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.snapshot",
+      "english": "Snapshots",
+      "current_vietnamese": "Snapshots",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.cat.version",
+      "english": "Version",
+      "current_vietnamese": "Version",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.date_fmt",
+      "english": "MMM d, yyyy HH:mm:ss",
+      "current_vietnamese": "MMM d, yyyy HH:mm:ss",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.list_failed",
+      "english": "Failed to load the version list. Check your network and retry.",
+      "current_vietnamese": "Failed to load the version list. Check your network and retry.",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.list_timeout",
+      "english": "Version list load timed out. Please retry.",
+      "current_vietnamese": "Version list load timed out. Please retry.",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.no_versions_filtered",
+      "english": "No versions match the filter",
+      "current_vietnamese": "No versions match the filter",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.search_versions_a11y",
+      "english": "Search versions",
+      "current_vietnamese": "Search versions",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.15w14a",
+      "english": "Love and Hugs update — filling the world with peace and rainbows.",
+      "current_vietnamese": "Love and Hugs update — filling the world with peace and rainbows.",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.1rv_pre1",
+      "english": "The future is here! We added modern tech to Minecraft!",
+      "current_vietnamese": "The future is here! We added modern tech to Minecraft!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.20w14infinite",
+      "english": "We added 2 billion (exactly 2,147,483,647) new dimensions!",
+      "current_vietnamese": "We added 2 billion (exactly 2,147,483,647) new dimensions!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.22w13oneblockatatime",
+      "english": "We distilled the game to its purest form: one block at a time.",
+      "current_vietnamese": "We distilled the game to its purest form: one block at a time.",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.23w13a_or_b",
+      "english": "Research shows players love choices, so now you vote on everything!",
+      "current_vietnamese": "Research shows players love choices, so now you vote on everything!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.24w14potato",
+      "english": "The poisonous potato has been ignored and underrated for years, so we gave it an epic buff!",
+      "current_vietnamese": "The poisonous potato has been ignored and underrated for years, so we gave it an epic buff!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.25w14craftmine",
+      "english": "You can now craft anything — even the entire world!",
+      "current_vietnamese": "You can now craft anything — even the entire world!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.26w14a",
+      "english": "Stop tidying your inventory — your items and blocks want to roam with you!",
+      "current_vietnamese": "Stop tidying your inventory — your items and blocks want to roam with you!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.2point0",
+      "english": "We won't update them! If you find bugs, that's on you! XD",
+      "current_vietnamese": "We won't update them! If you find bugs, that's on you! XD",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.tagline.3d_shareware",
+      "english": "We dug this “1994 DOS edition” Minecraft out from deep in the basement!",
+      "current_vietnamese": "We dug this “1994 DOS edition” Minecraft out from deep in the basement!",
+      "translate": true
+    },
+    {
+      "key": "ame369.gdl.view_wiki",
+      "english": "View Wiki",
+      "current_vietnamese": "View Wiki",
+      "translate": true
+    },
+    {
+      "key": "ame369.home.account_a11y_fmt",
+      "english": "Account: %@",
+      "current_vietnamese": "Tài khoản: %@",
+      "translate": false
+    },
+    {
+      "key": "ame369.home.current_instance",
+      "english": "Current instance",
+      "current_vietnamese": "Hồ sơ hiện tại",
+      "translate": false
+    },
+    {
+      "key": "ame369.home.go_download",
+      "english": "Download",
+      "current_vietnamese": "Tải xuống",
+      "translate": false
+    },
+    {
+      "key": "ame369.home.launch_fmt",
+      "english": "Launch %@",
+      "current_vietnamese": "Chạy %@",
+      "translate": false
+    },
+    {
+      "key": "ame369.home.menu_dock_hint",
+      "english": "Long-press the menu to switch dock edge",
+      "current_vietnamese": "Nhấn giữ menu để đổi cạnh neo",
+      "translate": false
+    },
+    {
+      "key": "ame369.home.open_version_details",
+      "english": "Open Version Details",
+      "current_vietnamese": "Mở chi tiết phiên bản",
+      "translate": false
+    },
+    {
+      "key": "ame369.home.play",
+      "english": "Play",
+      "current_vietnamese": "Chơi",
+      "translate": false
+    },
+    {
+      "key": "ame369.home.refresh_instances_a11y",
+      "english": "Refresh instance list",
+      "current_vietnamese": "Làm mới danh sách hồ sơ",
+      "translate": false
+    },
+    {
+      "key": "ame369.home.select_version",
+      "english": "Select Version",
+      "current_vietnamese": "Chọn phiên bản",
+      "translate": false
+    },
+    {
+      "key": "ame369.home.set_current_instance",
+      "english": "Set as Current Instance",
+      "current_vietnamese": "Đặt làm hồ sơ hiện tại",
+      "translate": false
+    },
+    {
+      "key": "ame369.home.tap_to_select",
+      "english": "Tap to select",
+      "current_vietnamese": "Chạm để chọn",
+      "translate": false
+    },
+    {
+      "key": "ame369.home.version_manager_a11y",
+      "english": "Version Manager",
+      "current_vietnamese": "Quản lý phiên bản",
+      "translate": false
+    },
+    {
+      "key": "ame369.jvm.vulkan_moltenvk_only",
+      "english": "Vulkan API requires the MoltenVK renderer (dual Vulkan-on-Metal ownership = error -1); fell back to the default graphics API.",
+      "current_vietnamese": "Vulkan API requires the MoltenVK renderer (dual Vulkan-on-Metal ownership = error -1); fell back to the default graphics API.",
+      "translate": true
+    },
+    {
+      "key": "ame369.m3.close_a11y",
+      "english": "Close",
+      "current_vietnamese": "Đóng",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.ai_markdown.subtitle",
+      "english": "Render AI replies in Markdown",
+      "current_vietnamese": "Hiển thị câu trả lời của AI bằng Markdown.",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.ai_prompt.subtitle",
+      "english": "Customize the system-level prompt injected into conversations",
+      "current_vietnamese": "Tùy chỉnh chỉ dẫn hệ thống của cuộc trò chuyện.",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.ai_provider.subtitle",
+      "english": "Configure API endpoint and key (OpenAI-compatible)",
+      "current_vietnamese": "Thiết lập địa chỉ API và khóa của dịch vụ tương thích OpenAI.",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.ai_sessions.subtitle",
+      "english": "View and continue past AI conversations",
+      "current_vietnamese": "Xem và tiếp tục các cuộc trò chuyện trước.",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.background",
+      "english": "Background Settings",
+      "current_vietnamese": "Cài đặt hình nền",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.bg_blur",
+      "english": "Background Blur Intensity",
+      "current_vietnamese": "Độ mờ của nền",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.bg_opacity",
+      "english": "Background Opacity",
+      "current_vietnamese": "Độ đục của nền",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.build_no",
+      "english": "Build Number",
+      "current_vietnamese": "Số bản dựng",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.canvas_editor.subtitle",
+      "english": "Fullscreen canvas editor (add/drag/scale controls)",
+      "current_vietnamese": "Thêm, di chuyển và đổi kích thước nút trên màn hình.",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.current_gamepad_map",
+      "english": "Current Gamepad Mapping",
+      "current_vietnamese": "Gán nút tay cầm hiện tại",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.current_gamepad_map.subtitle",
+      "english": "Gamepad keycode mapping (controlmap/gamepads directory)",
+      "current_vietnamese": "Tệp gán mã phím nằm trong controlmap/gamepads.",
+      "translate": false
+    },
+    {
+      "key": "ame369.setpg.current_layout",
+      "english": "Current Layout",
+      "current_vietnamese": "Bố cục hiện tại",
+      "translate": false
+    }
+  ]
+}

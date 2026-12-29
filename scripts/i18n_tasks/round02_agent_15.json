@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ame414.skin.wardrobe",
+      "english": "Wardrobe",
+      "current_vietnamese": "Wardrobe",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.wardrobe.add",
+      "english": "Add to wardrobe",
+      "current_vietnamese": "Add to wardrobe",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.wardrobe.added",
+      "english": "Added to wardrobe",
+      "current_vietnamese": "Added to wardrobe",
+      "translate": true
+    },
+    {
+      "key": "ame414.skin.wardrobe.removed",
+      "english": "Removed from wardrobe",
+      "current_vietnamese": "Removed from wardrobe",
+      "translate": true
+    },
+    {
+      "key": "ame424.skin.hint.custom",
+      "english": "Drag joints to pose · long-press to reset",
+      "current_vietnamese": "Drag joints to pose · long-press to reset",
+      "translate": true
+    },
+    {
+      "key": "ame424.skin.light.brightness",
+      "english": "Brightness",
+      "current_vietnamese": "Brightness",
+      "translate": true
+    },
+    {
+      "key": "ame424.skin.light.dial",
+      "english": "Light direction dial",
+      "current_vietnamese": "Light direction dial",
+      "translate": true
+    },
+    {
+      "key": "ame424.skin.pose.custom",
+      "english": "Custom",
+      "current_vietnamese": "Custom",
+      "translate": true
+    },
+    {
+      "key": "ame424.skin.pose.reset",
+      "english": "Pose reset",
+      "current_vietnamese": "Pose reset",
+      "translate": true
+    },
+    {
+      "key": "ame424.skin.pose.run",
+      "english": "Run",
+      "current_vietnamese": "Run",
+      "translate": true
+    },
+    {
+      "key": "ame424.skin.pose.sneak",
+      "english": "Sneak",
+      "current_vietnamese": "Sneak",
+      "translate": true
+    },
+    {
+      "key": "ame424.skin.pose.stand",
+      "english": "Stand",
+      "current_vietnamese": "Stand",
+      "translate": true
+    },
+    {
+      "key": "ame425.bg.end",
+      "english": "The End",
+      "current_vietnamese": "The End",
+      "translate": true
+    },
+    {
+      "key": "ame425.bg.nether",
+      "english": "Nether",
+      "current_vietnamese": "Nether",
+      "translate": true
+    },
+    {
+      "key": "ame425.bg.plains",
+      "english": "Plains",
+      "current_vietnamese": "Plains",
+      "translate": true
+    },
+    {
+      "key": "ame425.bg.snow",
+      "english": "Snow",
+      "current_vietnamese": "Snow",
+      "translate": true
+    },
+    {
+      "key": "ame425.panel.contrast",
+      "english": "Lighting intensity",
+      "current_vietnamese": "Lighting intensity",
+      "translate": true
+    },
+    {
+      "key": "ame425.panel.done",
+      "english": "Done",
+      "current_vietnamese": "Done",
+      "translate": true
+    },
+    {
+      "key": "ame425.panel.scale",
+      "english": "Model size",
+      "current_vietnamese": "Model size",
+      "translate": true
+    },
+    {
+      "key": "ame425.panel.title",
+      "english": "Display & lighting",
+      "current_vietnamese": "Display & lighting",
+      "translate": true
+    },
+    {
+      "key": "ame425.skin.gear",
+      "english": "Adjust",
+      "current_vietnamese": "Adjust",
+      "translate": true
+    },
+    {
+      "key": "ame426.dial.caption",
+      "english": "Sun & Moon Orbit",
+      "current_vietnamese": "Sun & Moon Orbit",
+      "translate": true
+    },
+    {
+      "key": "ame426.time.dusk",
+      "english": "Dusk",
+      "current_vietnamese": "Dusk",
+      "translate": true
+    },
+    {
+      "key": "ame426.time.morning",
+      "english": "Dawn",
+      "current_vietnamese": "Dawn",
+      "translate": true
+    },
+    {
+      "key": "ame426.time.night",
+      "english": "Midnight",
+      "current_vietnamese": "Midnight",
+      "translate": true
+    },
+    {
+      "key": "ame426.time.noon",
+      "english": "Noon",
+      "current_vietnamese": "Noon",
+      "translate": true
+    },
+    {
+      "key": "ame426.weather.clear",
+      "english": "Clear",
+      "current_vietnamese": "Clear",
+      "translate": true
+    },
+    {
+      "key": "ame426.weather.rain",
+      "english": "Rain",
+      "current_vietnamese": "Rain",
+      "translate": true
+    },
+    {
+      "key": "ame426.weather.snow",
+      "english": "Snow",
+      "current_vietnamese": "Snow",
+      "translate": true
+    },
+    {
+      "key": "ame426.weather.title",
+      "english": "Weather",
+      "current_vietnamese": "Weather",
+      "translate": true
+    },
+    {
+      "key": "ame427.dim.static",
+      "english": "Static light · no day/night cycle",
+      "current_vietnamese": "Static light · no day/night cycle",
+      "translate": true
+    },
+    {
+      "key": "ame427.fs.enter",
+      "english": "Fullscreen",
+      "current_vietnamese": "Fullscreen",
+      "translate": true
+    },
+    {
+      "key": "ame427.fs.exit",
+      "english": "Exit Fullscreen",
+      "current_vietnamese": "Exit Fullscreen",
+      "translate": true
+    },
+    {
+      "key": "ame427.fs.placeholder",
+      "english": "Preview in fullscreen — tap to return",
+      "current_vietnamese": "Preview in fullscreen — tap to return",
+      "translate": true
+    },
+    {
+      "key": "ame427.pose.control",
+      "english": "Pose",
+      "current_vietnamese": "Pose",
+      "translate": true
+    },
+    {
+      "key": "ame428.about.buildtag",
+      "english": "Build Tag",
+      "current_vietnamese": "Build Tag",
+      "translate": true
+    },
+    {
+      "key": "ame428.about.section_credits",
+      "english": "Credits",
+      "current_vietnamese": "Credits",
+      "translate": true
+    },
+    {
+      "key": "ame428.about.section_deps",
+      "english": "Dependencies",
+      "current_vietnamese": "Dependencies",
+      "translate": true
+    },
+    {
+      "key": "ame428.about.section_launcher",
+      "english": "About the Launcher",
+      "current_vietnamese": "About the Launcher",
+      "translate": true
+    },
+    {
+      "key": "ame428.about.section_plugins",
+      "english": "Loaded Plugins",
+      "current_vietnamese": "Loaded Plugins",
+      "translate": true
+    }
+  ]
+}

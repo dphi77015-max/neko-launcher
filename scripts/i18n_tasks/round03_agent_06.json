@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame429.g.comp.row.viewonly",
+      "english": "View only",
+      "current_vietnamese": "View only",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.type.clean",
+      "english": "Vanilla (clean install)",
+      "current_vietnamese": "Vanilla (clean install)",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.comp.type.fabric",
+      "english": "Fabric (incl. Quilt)",
+      "current_vietnamese": "Fabric (incl. Quilt)",
+      "translate": true
+    },
+    {
+      "key": "ame429.g.row.title",
+      "english": "Components / Update loader",
+      "current_vietnamese": "Components / Update loader",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.close.body",
+      "english": "This layout has unsaved changes. Confirming will save it under the same file name and exit.",
+      "current_vietnamese": "This layout has unsaved changes. Confirming will save it under the same file name and exit.",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.close.save_exit",
+      "english": "Save and exit",
+      "current_vietnamese": "Save and exit",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.close.title",
+      "english": "Exit editor",
+      "current_vietnamese": "Exit editor",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.entry.drag_edit",
+      "english": "Drag-edit layout",
+      "current_vietnamese": "Drag-edit layout",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.kind.button",
+      "english": "Button",
+      "current_vietnamese": "Button",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.kind.drawer",
+      "english": "Drawer",
+      "current_vietnamese": "Drawer",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.kind.joystick",
+      "english": "Joystick",
+      "current_vietnamese": "Joystick",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.kind.subbutton",
+      "english": "Sub-button",
+      "current_vietnamese": "Sub-button",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.backward",
+      "english": "Move backward",
+      "current_vietnamese": "Move backward",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.foot",
+      "english": "Layer order is also written back to the layout JSON's array order, so it matches in-game.",
+      "current_vietnamese": "Layer order is also written back to the layout JSON's array order, so it matches in-game.",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.forward",
+      "english": "Move forward",
+      "current_vietnamese": "Move forward",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.none",
+      "english": "Tap a control node first",
+      "current_vietnamese": "Tap a control node first",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.title",
+      "english": "Layer order",
+      "current_vietnamese": "Layer order",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.to_back",
+      "english": "Send to back",
+      "current_vietnamese": "Send to back",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.layer.to_front",
+      "english": "Bring to front",
+      "current_vietnamese": "Bring to front",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.load.error",
+      "english": "Failed to read the layout file; check the JSON files inside controlmap",
+      "current_vietnamese": "Failed to read the layout file; check the JSON files inside controlmap",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.more.discard",
+      "english": "Discard changes and exit",
+      "current_vietnamese": "Discard changes and exit",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.more.hint",
+      "english": "Drag nodes to move; they land per the snap settings on release (toggle and modes in \\\"More\\\"). Drag a corner handle to scale uniformly. Use \\\"Layers\\\" to reorder, rename, or focus; \\\"Styles\\\" to reskin the whole layout or save custom presets; \\\"Preview\\\" to try the controls.",
+      "current_vietnamese": "Drag nodes to move; they land per the snap settings on release (toggle and modes in \\\"More\\\"). Drag a corner handle to scale uniformly. Use \\\"Layers\\\" to reorder, rename, or focus; \\\"Styles\\\" to reskin the whole layout or save custom presets; \\\"Preview\\\" to try the controls.",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.more.title",
+      "english": "More",
+      "current_vietnamese": "More",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.save.error.json",
+      "english": "Layout data could not be serialized to JSON; nothing was written.",
+      "current_vietnamese": "Layout data could not be serialized to JSON; nothing was written.",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.save.error.json_title",
+      "english": "Save failed",
+      "current_vietnamese": "Save failed",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.save.error.name",
+      "english": "Invalid file name (empty or contains path separators)",
+      "current_vietnamese": "Invalid file name (empty or contains path separators)",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.save.error.write_title",
+      "english": "Write failed",
+      "current_vietnamese": "Write failed",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.default",
+      "english": "Default",
+      "current_vietnamese": "Default",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.default.sub",
+      "english": "Opaque buttons · 30% dark fill · 1pt stroke",
+      "current_vietnamese": "Opaque buttons · 30% dark fill · 1pt stroke",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.foot",
+      "english": "Applied to the whole layout: writes opacity, background alpha and stroke width for every control; colors stay unchanged.",
+      "current_vietnamese": "Applied to the whole layout: writes opacity, background alpha and stroke width for every control; colors stay unchanged.",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.minimal",
+      "english": "Minimal",
+      "current_vietnamese": "Minimal",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.minimal.sub",
+      "english": "85% buttons · 7% light fill · no stroke",
+      "current_vietnamese": "85% buttons · 7% light fill · no stroke",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.title",
+      "english": "Style presets",
+      "current_vietnamese": "Style presets",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.translucent",
+      "english": "Translucent",
+      "current_vietnamese": "Translucent",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.style.translucent.sub",
+      "english": "55% buttons · 12% light fill · 0.5pt stroke",
+      "current_vietnamese": "55% buttons · 12% light fill · 0.5pt stroke",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.title.dirty",
+      "english": "Unsaved",
+      "current_vietnamese": "Unsaved",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.toast.copy_ok",
+      "english": "Copy saved: %@.json",
+      "current_vietnamese": "Copy saved: %@.json",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.toast.save_ok",
+      "english": "Saved: %@.json",
+      "current_vietnamese": "Saved: %@.json",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.toast.style_applied",
+      "english": "Style applied to the whole layout",
+      "current_vietnamese": "Style applied to the whole layout",
+      "translate": true
+    },
+    {
+      "key": "ame429.j.toolbar.save",
+      "english": "Save",
+      "current_vietnamese": "Save",
+      "translate": true
+    }
+  ]
+}

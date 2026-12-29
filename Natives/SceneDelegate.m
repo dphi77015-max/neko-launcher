@@ -250,7 +250,7 @@ extern BOOL Amethyst_EnforceSDL3Presentation(void);
     // 有缓存今日图直接登记背景，否则联网拉取后换图；用户自定义壁纸优先）。
     [[BingWallpaperManager sharedManager] autoRefreshAndApplyIfEnabled];
 
-    [self showTranslationNoticeIfNeeded];
+    // The launcher now exposes only the maintained English and Vietnamese tables.
 
     // ★ [MP-RESTORE] Task222 联机恢复 —— lazy init：启动路径上**不**创建
     //   TerracottaManager / 不触发 terracotta_ios_start / 不起 ZeroTier 节点

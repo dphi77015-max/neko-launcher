@@ -1,0 +1,246 @@
+{
+  "part": 7,
+  "batch": 1,
+  "rows": [
+    {
+      "key": "ame432.vdet.modify.family_title",
+      "english": "Target loader (tap to pick a version)",
+      "current_vietnamese": "Target loader (tap to pick a version)",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.install_failed",
+      "english": "Install failed",
+      "current_vietnamese": "Install failed",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.install_ok",
+      "english": "Installed %@ (version entity %@)",
+      "current_vietnamese": "Installed %@ (version entity %@)",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.installing",
+      "english": "Installing %@ %@…",
+      "current_vietnamese": "Installing %@ %@…",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.instance",
+      "english": "Instance",
+      "current_vietnamese": "Instance",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.loader_none",
+      "english": "Vanilla (no loader installed)",
+      "current_vietnamese": "Vanilla (no loader installed)",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.mc_version",
+      "english": "MC Version",
+      "current_vietnamese": "MC Version",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.no_base",
+      "english": "No MC version installed for this instance",
+      "current_vietnamese": "No MC version installed for this instance",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.no_versions",
+      "english": "No available versions (network error or unsupported MC version)",
+      "current_vietnamese": "No available versions (network error or unsupported MC version)",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.pick_version_title",
+      "english": "Choose %@ version",
+      "current_vietnamese": "Choose %@ version",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.tap_hint",
+      "english": "Tap to pick a version",
+      "current_vietnamese": "Tap to pick a version",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.unsupported",
+      "english": "Not supported yet",
+      "current_vietnamese": "Not supported yet",
+      "translate": true
+    },
+    {
+      "key": "ame432.vdet.modify.versions_loading",
+      "english": "Fetching available %@ versions…",
+      "current_vietnamese": "Fetching available %@ versions…",
+      "translate": true
+    },
+    {
+      "key": "ame436.control.gyro.tuner",
+      "english": "Gyro Live Tuner",
+      "current_vietnamese": "Gyro Live Tuner",
+      "translate": true
+    },
+    {
+      "key": "ame436.control.gyro.tuner.subtitle",
+      "english": "Floating panel, seven parameters apply instantly (works in game and here)",
+      "current_vietnamese": "Floating panel, seven parameters apply instantly (works in game and here)",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.add.button",
+      "english": "Button",
+      "current_vietnamese": "Button",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.add.button.sub",
+      "english": "Action button (unbound by default; select it to set a key)",
+      "current_vietnamese": "Action button (unbound by default; select it to set a key)",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.add.foot",
+      "english": "New controls appear at the canvas center; drag them into place, then save.",
+      "current_vietnamese": "New controls appear at the canvas center; drag them into place, then save.",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.add.joystick",
+      "english": "Joystick",
+      "current_vietnamese": "Joystick",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.add.joystick.sub",
+      "english": "Virtual joystick (WASD movement)",
+      "current_vietnamese": "Virtual joystick (WASD movement)",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.add.textbox",
+      "english": "Text Box",
+      "current_vietnamese": "Text Box",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.add.textbox.sub",
+      "english": "Virtual keyboard toggle (in-game text input entry)",
+      "current_vietnamese": "Virtual keyboard toggle (in-game text input entry)",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.add.title",
+      "english": "New Control",
+      "current_vietnamese": "New Control",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.add.toast_fmt",
+      "english": "Created: %@",
+      "current_vietnamese": "Created: %@",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.clone.suffix",
+      "english": "Copy",
+      "current_vietnamese": "Copy",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.delete.confirm.body_fmt",
+      "english": "\\\"%@\\\" will be removed. It is written to the layout file on save; use \\\"Discard Changes & Exit\\\" to undo before saving.",
+      "current_vietnamese": "\\\"%@\\\" will be removed. It is written to the layout file on save; use \\\"Discard Changes & Exit\\\" to undo before saving.",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.bgalpha",
+      "english": "Background Opacity",
+      "current_vietnamese": "Background Opacity",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.clone",
+      "english": "Duplicate Control (offset 8pt)",
+      "current_vietnamese": "Duplicate Control (offset 8pt)",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.delete",
+      "english": "Delete Control",
+      "current_vietnamese": "Delete Control",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.event",
+      "english": "Tap Event",
+      "current_vietnamese": "Tap Event",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.event.normal",
+      "english": "Normal",
+      "current_vietnamese": "Normal",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.event.passthru",
+      "english": "Pass-through",
+      "current_vietnamese": "Pass-through",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.event.toggle",
+      "english": "Toggle",
+      "current_vietnamese": "Toggle",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.forwardlock",
+      "english": "Forward Lock",
+      "current_vietnamese": "Forward Lock",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.keycode",
+      "english": "Key Mapping",
+      "current_vietnamese": "Key Mapping",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.keycode.hint",
+      "english": "Keycode: 0=unbound; positive=GLFW keycode (87=W, 256=Esc); negative=special key",
+      "current_vietnamese": "Keycode: 0=unbound; positive=GLFW keycode (87=W, 256=Esc); negative=special key",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.name",
+      "english": "Name",
+      "current_vietnamese": "Name",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.none",
+      "english": "Tap a control node first",
+      "current_vietnamese": "Tap a control node first",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.opacity",
+      "english": "Opacity",
+      "current_vietnamese": "Opacity",
+      "translate": true
+    },
+    {
+      "key": "ame436.editor.props.special",
+      "english": "Launcher Actions",
+      "current_vietnamese": "Launcher Actions",
+      "translate": true
+    }
+  ]
+}

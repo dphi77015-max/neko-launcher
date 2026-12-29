@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame449.setpg.group.plugins",
+      "english": "Plugins",
+      "current_vietnamese": "Plugins",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.renderer",
+      "english": "Renderer",
+      "current_vietnamese": "Renderer",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.repo",
+      "english": "Repositories",
+      "current_vietnamese": "Repositories",
+      "translate": true
+    },
+    {
+      "key": "ame449.setpg.group.tools",
+      "english": "Tools",
+      "current_vietnamese": "Tools",
+      "translate": true
+    },
+    {
+      "key": "ame473.setpg.global_isolation",
+      "english": "Version Isolation",
+      "current_vietnamese": "Version Isolation",
+      "translate": true
+    },
+    {
+      "key": "ame473.setpg.global_isolation.detail",
+      "english": "Global default: when enabled, each version uses its own game folder (mods/saves live inside the version folder)",
+      "current_vietnamese": "Global default: when enabled, each version uses its own game folder (mods/saves live inside the version folder)",
+      "translate": true
+    },
+    {
+      "key": "ame473.setpg.group.isolation",
+      "english": "Version Isolation",
+      "current_vietnamese": "Version Isolation",
+      "translate": true
+    },
+    {
+      "key": "ame475.list.renderer_online.subtitle",
+      "english": "Download renderer plugin packages from the online catalog (raw/jsdelivr/ghfast triple mirrors)",
+      "current_vietnamese": "Download renderer plugin packages from the online catalog (raw/jsdelivr/ghfast triple mirrors)",
+      "translate": true
+    },
+    {
+      "key": "ame475.list.renderer_online.title",
+      "english": "Online renderer library…",
+      "current_vietnamese": "Online renderer library…",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.disabled",
+      "english": "Disabled (toggle on the Plugins page)",
+      "current_vietnamese": "Disabled (toggle on the Plugins page)",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.download_failed",
+      "english": "Download failed (network unreachable). Check your connection or retry later.",
+      "current_vietnamese": "Download failed (network unreachable). Check your connection or retry later.",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.empty",
+      "english": "The online catalog is empty",
+      "current_vietnamese": "The online catalog is empty",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.enabled",
+      "english": "Enabled",
+      "current_vietnamese": "Enabled",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.fetch_failed",
+      "english": "Failed to fetch the online catalog (all three mirrors unreachable)",
+      "current_vietnamese": "Failed to fetch the online catalog (all three mirrors unreachable)",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.fetching",
+      "english": "Fetching online catalog…",
+      "current_vietnamese": "Fetching online catalog…",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.install",
+      "english": "Install",
+      "current_vietnamese": "Install",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.install_failed",
+      "english": "Install failed",
+      "current_vietnamese": "Install failed",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.install_ok",
+      "english": "Renderer plugin installed and enabled; pick it in Settings → Renderer, then launch the game.",
+      "current_vietnamese": "Renderer plugin installed and enabled; pick it in Settings → Renderer, then launch the game.",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.installed",
+      "english": "Installed",
+      "current_vietnamese": "Installed",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.installing",
+      "english": "Downloading…",
+      "current_vietnamese": "Downloading…",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.official",
+      "english": "Official",
+      "current_vietnamese": "Official",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.section_local",
+      "english": "Installed",
+      "current_vietnamese": "Installed",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.section_remote",
+      "english": "Online catalog",
+      "current_vietnamese": "Online catalog",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.sha_mismatch",
+      "english": "Downloaded content failed verification (sha256 mismatch). Retry or switch mirrors.",
+      "current_vietnamese": "Downloaded content failed verification (sha256 mismatch). Retry or switch mirrors.",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.title",
+      "english": "Renderer repository",
+      "current_vietnamese": "Renderer repository",
+      "translate": true
+    },
+    {
+      "key": "ame475.repo.update",
+      "english": "Update",
+      "current_vietnamese": "Update",
+      "translate": true
+    },
+    {
+      "key": "ame475.setpg.home_sidebar.flow",
+      "english": "Wheel cover flow",
+      "current_vietnamese": "Wheel cover flow",
+      "translate": true
+    },
+    {
+      "key": "ame475.setpg.home_sidebar.rail",
+      "english": "Compact sidebar",
+      "current_vietnamese": "Compact sidebar",
+      "translate": true
+    },
+    {
+      "key": "ame475.setpg.home_sidebar.subtitle",
+      "english": "Compact sidebar is the default; the classic wheel flow can be switched back here",
+      "current_vietnamese": "Compact sidebar is the default; the classic wheel flow can be switched back here",
+      "translate": true
+    },
+    {
+      "key": "ame475.setpg.home_sidebar.title",
+      "english": "Home sidebar",
+      "current_vietnamese": "Home sidebar",
+      "translate": true
+    },
+    {
+      "key": "ame477.repo.uninstall",
+      "english": "Uninstall",
+      "current_vietnamese": "Uninstall",
+      "translate": true
+    },
+    {
+      "key": "ame477.setpg.home_sidebar.beta",
+      "english": "Beta classic (v1.0 single card)",
+      "current_vietnamese": "Beta classic (v1.0 single card)",
+      "translate": true
+    },
+    {
+      "key": "ame477.setpg.home_sidebar.subtitle2",
+      "english": "Beta classic (v1.0 single card) is the default; switch back to carousel cover flow here",
+      "current_vietnamese": "Beta classic (v1.0 single card) is the default; switch back to carousel cover flow here",
+      "translate": true
+    },
+    {
+      "key": "ame477.setpg.renderer.badge_builtin",
+      "english": "Built-in",
+      "current_vietnamese": "Built-in",
+      "translate": true
+    },
+    {
+      "key": "ame477.setpg.renderer.badge_plugin",
+      "english": "Plugin",
+      "current_vietnamese": "Plugin",
+      "translate": true
+    },
+    {
+      "key": "ame493.osmesa.fallback.body",
+      "english": "The Zink plugin failed to load; this launch automatically fell back to the built-in MobileGL renderer.",
+      "current_vietnamese": "The Zink plugin failed to load; this launch automatically fell back to the built-in MobileGL renderer.",
+      "translate": true
+    },
+    {
+      "key": "ame493.osmesa.fallback.title",
+      "english": "Renderer fell back automatically",
+      "current_vietnamese": "Renderer fell back automatically",
+      "translate": true
+    },
+    {
+      "key": "announcement.download_button",
+      "english": "Download Now",
+      "current_vietnamese": "Download Now",
+      "translate": true
+    },
+    {
+      "key": "announcement.latest_version",
+      "english": "Welcome to Neko Launcher! This is the latest stable version.",
+      "current_vietnamese": "Welcome to Neko Launcher! This is the latest stable version.",
+      "translate": true
+    },
+    {
+      "key": "announcement.new_version_available",
+      "english": "New version available: %@",
+      "current_vietnamese": "New version available: %@",
+      "translate": true
+    }
+  ]
+}

@@ -1,0 +1,1774 @@
+{
+  "part": 8,
+  "total_parts": 15,
+  "range": [
+    2052,
+    2346
+  ],
+  "rows": [
+    {
+      "key": "component.sodium.searching",
+      "english": "Searching for Sodium / Iris / Podium for %@...",
+      "current_vietnamese": "Searching for Sodium / Iris / Podium for %@...",
+      "translate": true
+    },
+    {
+      "key": "component.touch.confirm_message",
+      "english": "This will install the TouchController mod (touch controls for Minecraft %1$@) and auto-configure it: UDP transport + hide the launcher's own on-screen controls (the mod's virtual buttons stay).\\n\\nInstall the TouchController mod for Minecraft %2$@ and auto-configure: UDP transport + hide the launcher's own on-screen controls.",
+      "current_vietnamese": "This will install the TouchController mod (touch controls for Minecraft %1$@) and auto-configure it: UDP transport + hide the launcher's own on-screen controls (the mod's virtual buttons stay).\\n\\nInstall the TouchController mod for Minecraft %2$@ and auto-configure: UDP transport + hide the launcher's own on-screen controls.",
+      "translate": true
+    },
+    {
+      "key": "component.touch.done",
+      "english": "TouchController installed and auto-configured (UDP mode + launcher controls hidden):\\n%1$@\\n\\nTouchController 已安装并自动配置（UDP 模式 + 屏蔽启动器控件）：\\n%2$@",
+      "current_vietnamese": "TouchController installed and auto-configured (UDP mode + launcher controls hidden):\\n%1$@\\n\\nTouchController 已安装并自动配置（UDP 模式 + 屏蔽启动器控件）：\\n%2$@",
+      "translate": true
+    },
+    {
+      "key": "component.touch.download_failed",
+      "english": "Failed to download TouchController: %@",
+      "current_vietnamese": "Failed to download TouchController: %@",
+      "translate": true
+    },
+    {
+      "key": "component.touch.fabric_only",
+      "english": "TouchController only works with the Fabric loader.\\n\\nThe current instance does not use the Fabric loader, so it cannot be installed.",
+      "current_vietnamese": "TouchController only works with the Fabric loader.\\n\\nThe current instance does not use the Fabric loader, so it cannot be installed.",
+      "translate": true
+    },
+    {
+      "key": "component.touch.not_found",
+      "english": "No matching TouchController project or version found (%@). The mod covers 1.12.2 and newer.",
+      "current_vietnamese": "No matching TouchController project or version found (%@). The mod covers 1.12.2 and newer.",
+      "translate": true
+    },
+    {
+      "key": "component.touch.reinstall",
+      "english": "Reinstall",
+      "current_vietnamese": "Reinstall",
+      "translate": true
+    },
+    {
+      "key": "component.touch.searching",
+      "english": "Searching for a TouchController build for %@...",
+      "current_vietnamese": "Searching for a TouchController build for %@...",
+      "translate": true
+    },
+    {
+      "key": "component.touch.uninstall_disable",
+      "english": "Uninstall & disable",
+      "current_vietnamese": "Uninstall & disable",
+      "translate": true
+    },
+    {
+      "key": "component.touch.unsupported",
+      "english": "TouchController supports Minecraft 1.12.2 and newer. Minecraft %@ is out of its supported range, so it cannot be installed.",
+      "current_vietnamese": "TouchController supports Minecraft 1.12.2 and newer. Minecraft %@ is out of its supported range, so it cannot be installed.",
+      "translate": true
+    },
+    {
+      "key": "component.touch.unsupported_title",
+      "english": "Version not supported",
+      "current_vietnamese": "Version not supported",
+      "translate": true
+    },
+    {
+      "key": "controller.profile.unsupported",
+      "english": "Controller \\\"%@\\\" has no full gamepad profile — pair both Joy-Con halves and retry",
+      "current_vietnamese": "Controller \\\"%@\\\" has no full gamepad profile — pair both Joy-Con halves and retry",
+      "translate": true
+    },
+    {
+      "key": "controller.toast.connected",
+      "english": "Controller connected: %@\\nVirtual mouse enabled",
+      "current_vietnamese": "Controller connected: %@\\nVirtual mouse enabled",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.playstation.title.bumper_left",
+      "english": "L1",
+      "current_vietnamese": "L1",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.playstation.title.bumper_right",
+      "english": "R1",
+      "current_vietnamese": "R1",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.playstation.title.dpad_down",
+      "english": "Down",
+      "current_vietnamese": "Xuống",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.playstation.title.dpad_left",
+      "english": "Left",
+      "current_vietnamese": "Bên trái",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.playstation.title.dpad_right",
+      "english": "Right",
+      "current_vietnamese": "Phải",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.playstation.title.dpad_up",
+      "english": "Up",
+      "current_vietnamese": "Lên",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.playstation.title.named_a",
+      "english": "Cross",
+      "current_vietnamese": "Đi qua",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.playstation.title.named_b",
+      "english": "Circle",
+      "current_vietnamese": "Vòng tròn",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.playstation.title.named_back",
+      "english": "Select",
+      "current_vietnamese": "Chọn",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.playstation.title.named_start",
+      "english": "Start",
+      "current_vietnamese": "Bắt đầu",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.playstation.title.named_x",
+      "english": "Square",
+      "current_vietnamese": "Quảng trường",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.playstation.title.named_y",
+      "english": "Triangle",
+      "current_vietnamese": "Tam giác",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.playstation.title.thumb_left",
+      "english": "L3",
+      "current_vietnamese": "L3",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.playstation.title.thumb_right",
+      "english": "R3",
+      "current_vietnamese": "R3",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.playstation.title.trigger_left",
+      "english": "L2",
+      "current_vietnamese": "L2",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.playstation.title.trigger_right",
+      "english": "R2",
+      "current_vietnamese": "R2",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.section.config_files",
+      "english": "Current configuration file",
+      "current_vietnamese": "Tập tin cấu hình hiện tại",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.section.controller_style",
+      "english": "Controller type",
+      "current_vietnamese": "Loại Bộ điều khiển",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.section.footer.config_files",
+      "english": "Config files: control layout XMLs (default.json / custom.json). Edits here take effect on next keyboard-open.",
+      "current_vietnamese": "Config files: control layout XMLs (default.json / custom.json). Edits here take effect on next keyboard-open.",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.section.footer.controller_style",
+      "english": "Show different controller button names in this configurator.",
+      "current_vietnamese": "Hiển thị các tên nút điều khiển khác nhau trong bộ cấu hình này.",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.section.footer.game_mappings",
+      "english": "Bindings when the mouse is locked in game.",
+      "current_vietnamese": "Ràng buộc khi chuột bị khóa trong trò chơi.",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.section.footer.menu_mappings",
+      "english": "Bindings when the mouse is not locked, such as on the title screen or in the pause menu.",
+      "current_vietnamese": "Các ràng buộc khi chuột không bị khóa, chẳng hạn như trên màn hình tiêu đề hoặc trong menu tạm dừng.",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.section.game_mappings",
+      "english": "Game mappings",
+      "current_vietnamese": "Ánh Xạ Trò chơi",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.section.menu_mappings",
+      "english": "Menu mappings",
+      "current_vietnamese": "Ánh Xạ Menu",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.title.current",
+      "english": "Gamepad configuration file",
+      "current_vietnamese": "Tập tin cấu hình Gamepad",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.title.type.nintendo",
+      "english": "Switch",
+      "current_vietnamese": "Switch",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.title.type.playstation",
+      "english": "PlayStation",
+      "current_vietnamese": "PlayStation",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.title.type.xbox",
+      "english": "Xbox",
+      "current_vietnamese": "Xbox",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.xbox.title.bumper_left",
+      "english": "Left bumper",
+      "current_vietnamese": "Cản trái",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.xbox.title.bumper_right",
+      "english": "Right bumper",
+      "current_vietnamese": "Cản phải",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.xbox.title.dpad_down",
+      "english": "Down",
+      "current_vietnamese": "Xuống",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.xbox.title.dpad_left",
+      "english": "Left",
+      "current_vietnamese": "Bên trái",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.xbox.title.dpad_right",
+      "english": "Right",
+      "current_vietnamese": "Phải",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.xbox.title.dpad_up",
+      "english": "Up",
+      "current_vietnamese": "Lên",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.xbox.title.named_a",
+      "english": "A",
+      "current_vietnamese": "A",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.xbox.title.named_b",
+      "english": "B",
+      "current_vietnamese": "B",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.xbox.title.named_back",
+      "english": "Guide",
+      "current_vietnamese": "Hướng dẫn",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.xbox.title.named_start",
+      "english": "Menu",
+      "current_vietnamese": "Thực đơn",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.xbox.title.named_x",
+      "english": "X",
+      "current_vietnamese": "X",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.xbox.title.named_y",
+      "english": "Y",
+      "current_vietnamese": "Y",
+      "translate": true
+    },
+    {
+      "key": "controller_configurator.xbox.title.thumb_left",
+      "english": "Left thumbstick click",
+      "current_vietnamese": "Nhấp chuột trái",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.xbox.title.thumb_right",
+      "english": "Right thumbstick click",
+      "current_vietnamese": "Nhấp chuột phải",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.xbox.title.trigger_left",
+      "english": "Left trigger",
+      "current_vietnamese": "Bấm nút trái",
+      "translate": false
+    },
+    {
+      "key": "controller_configurator.xbox.title.trigger_right",
+      "english": "Right trigger",
+      "current_vietnamese": "Đúng ngòi nổ",
+      "translate": false
+    },
+    {
+      "key": "crash.ai_solve",
+      "english": "Use AI to Solve",
+      "current_vietnamese": "Use AI to Solve",
+      "translate": true
+    },
+    {
+      "key": "crash.ai_solve_experimental",
+      "english": "Use AI to Solve",
+      "current_vietnamese": "Use AI to Solve",
+      "translate": true
+    },
+    {
+      "key": "crash.collapse_log",
+      "english": "Collapse Log Details",
+      "current_vietnamese": "Collapse Log Details",
+      "translate": true
+    },
+    {
+      "key": "crash.debug_reference",
+      "english": "Refer to debug documentation",
+      "current_vietnamese": "Refer to debug documentation",
+      "translate": true
+    },
+    {
+      "key": "crash.error_code",
+      "english": "Error Code: ",
+      "current_vietnamese": "Error Code: ",
+      "translate": true
+    },
+    {
+      "key": "crash.error_title",
+      "english": "Game crashed due to a fatal error",
+      "current_vietnamese": "Game crashed due to a fatal error",
+      "translate": true
+    },
+    {
+      "key": "crash.exit_code",
+      "english": "Exit Code",
+      "current_vietnamese": "Exit Code",
+      "translate": true
+    },
+    {
+      "key": "crash.experimental",
+      "english": "Experimental",
+      "current_vietnamese": "Experimental",
+      "translate": true
+    },
+    {
+      "key": "crash.full_log",
+      "english": "View Full Log",
+      "current_vietnamese": "View Full Log",
+      "translate": true
+    },
+    {
+      "key": "crash.github_issue",
+      "english": "Go to GitHub Issues",
+      "current_vietnamese": "Go to GitHub Issues",
+      "translate": true
+    },
+    {
+      "key": "crash.interface_title",
+      "english": "Crash Interface",
+      "current_vietnamese": "Crash Interface",
+      "translate": true
+    },
+    {
+      "key": "crash.log_info",
+      "english": "Log Info",
+      "current_vietnamese": "Log Info",
+      "translate": true
+    },
+    {
+      "key": "crash.log_unavailable",
+      "english": "Unable to read log file",
+      "current_vietnamese": "Unable to read log file",
+      "translate": true
+    },
+    {
+      "key": "crash.possible_reason",
+      "english": "Possible Reason: ",
+      "current_vietnamese": "Possible Reason: ",
+      "translate": true
+    },
+    {
+      "key": "crash.quick_fix",
+      "english": "Quick Fix Suggestions",
+      "current_vietnamese": "Quick Fix Suggestions",
+      "translate": true
+    },
+    {
+      "key": "crash.reason",
+      "english": "Possible Reason",
+      "current_vietnamese": "Possible Reason",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.abort",
+      "english": "Program aborted (abort)",
+      "current_vietnamese": "Program aborted (abort)",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.java_exception",
+      "english": "Java VM encountered an uncaught exception",
+      "current_vietnamese": "Java VM encountered an uncaught exception",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.java_version",
+      "english": "Java version mismatch (UnsupportedClassVersionError)",
+      "current_vietnamese": "Java version mismatch (UnsupportedClassVersionError)",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.memory",
+      "english": "Out of memory, process terminated by system (OOM)",
+      "current_vietnamese": "Out of memory, process terminated by system (OOM)",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.missing_library",
+      "english": "Missing library (UnsatisfiedLinkError/NoClassDefFoundError)",
+      "current_vietnamese": "Missing library (UnsatisfiedLinkError/NoClassDefFoundError)",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.missing_mods",
+      "english": "Modpack is missing mod files (class loading fails at the entrypoint stage, typical of an incomplete import)",
+      "current_vietnamese": "Modpack is missing mod files (class loading fails at the entrypoint stage, typical of an incomplete import)",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.mod_conflict",
+      "english": "Mod conflict (NoSuchMethodError/ClassCastException)",
+      "current_vietnamese": "Mod conflict (NoSuchMethodError/ClassCastException)",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.mod_incompatible",
+      "english": "Mod version incompatibility (mods demand conflicting versions of the same dependency, or a mod does not match the MC/loader version)",
+      "current_vietnamese": "Mod version incompatibility (mods demand conflicting versions of the same dependency, or a mod does not match the MC/loader version)",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.mod_loading",
+      "english": "Mod loading failure (Forge/Fabric/OptiFine)",
+      "current_vietnamese": "Mod loading failure (Forge/Fabric/OptiFine)",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.normal",
+      "english": "Game exited normally",
+      "current_vietnamese": "Game exited normally",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.renderer",
+      "english": "Renderer error (OpenGL/Metal/EGL initialization failed)",
+      "current_vietnamese": "Renderer error (OpenGL/Metal/EGL initialization failed)",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.segmentation",
+      "english": "Segmentation fault, possible JNI or native library issue",
+      "current_vietnamese": "Segmentation fault, possible JNI or native library issue",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.terminated",
+      "english": "Process terminated by external signal",
+      "current_vietnamese": "Process terminated by external signal",
+      "translate": true
+    },
+    {
+      "key": "crash.reason.unknown",
+      "english": "Unknown error (code: %d)",
+      "current_vietnamese": "Unknown error (code: %d)",
+      "translate": true
+    },
+    {
+      "key": "crash.restart_launcher",
+      "english": "Restart Launcher",
+      "current_vietnamese": "Restart Launcher",
+      "translate": true
+    },
+    {
+      "key": "crash.return_launcher",
+      "english": "Exit Launcher",
+      "current_vietnamese": "Exit Launcher",
+      "translate": true
+    },
+    {
+      "key": "crash.share_log",
+      "english": "Share Log",
+      "current_vietnamese": "Share Log",
+      "translate": true
+    },
+    {
+      "key": "crash.subtitle",
+      "english": "An error was detected and the game process has terminated",
+      "current_vietnamese": "An error was detected and the game process has terminated",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion",
+      "english": "Suggested Action",
+      "current_vietnamese": "Suggested Action",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.abort_mods",
+      "english": "Check mod compatibility (remove recently added mods)",
+      "current_vietnamese": "Check mod compatibility (remove recently added mods)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.abort_renderer",
+      "english": "Try switching renderer",
+      "current_vietnamese": "Try switching renderer",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.abort_restart",
+      "english": "Restart launcher and retry",
+      "current_vietnamese": "Restart launcher and retry",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.incompat_align",
+      "english": "In the mod manager, update/downgrade the mods named in the report to matching versions, or remove the extra one",
+      "current_vietnamese": "In the mod manager, update/downgrade the mods named in the report to matching versions, or remove the extra one",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.incompat_fabric_plan",
+      "english": "Follow Fabric's suggested fix: %@",
+      "current_vietnamese": "Follow Fabric's suggested fix: %@",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.incompat_pack_update",
+      "english": "Common after a modpack update mixes old and new mods: follow the version pairs listed in the report",
+      "current_vietnamese": "Common after a modpack update mixes old and new mods: follow the version pairs listed in the report",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.java_log",
+      "english": "View full log for exception stack trace",
+      "current_vietnamese": "View full log for exception stack trace",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.java_mods",
+      "english": "Check mod compatibility (remove recently added mods)",
+      "current_vietnamese": "Check mod compatibility (remove recently added mods)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.java_restart",
+      "english": "Restart launcher and retry",
+      "current_vietnamese": "Restart launcher and retry",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.javaver_change",
+      "english": "Switch Java version in settings (8/17/21)",
+      "current_vietnamese": "Switch Java version in settings (8/17/21)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.javaver_check",
+      "english": "Check required Java version for game version",
+      "current_vietnamese": "Check required Java version for game version",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.missinglib_check",
+      "english": "Check if libraries folder is complete",
+      "current_vietnamese": "Check if libraries folder is complete",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.missinglib_network",
+      "english": "Check network connection and download source",
+      "current_vietnamese": "Check network connection and download source",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.missinglib_reinstall",
+      "english": "Reinstall the current game version",
+      "current_vietnamese": "Reinstall the current game version",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.missingmods_manual",
+      "english": "Or manually add the missing mods in the Mod manager (versions must match the modpack's requirements)",
+      "current_vietnamese": "Or manually add the missing mods in the Mod manager (versions must match the modpack's requirements)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.missingmods_override",
+      "english": "The log shows dependency checks were overridden (Dependencies overridden) — missing mods slip past the error until a runtime crash; after fixing, remove the dependencyOverrides entries in config/fabric-loader.json",
+      "current_vietnamese": "The log shows dependency checks were overridden (Dependencies overridden) — missing mods slip past the error until a runtime crash; after fixing, remove the dependencyOverrides entries in config/fabric-loader.json",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.missingmods_share",
+      "english": "Share latestlog.txt for feedback — the missing-class list in the crash report pinpoints the cause",
+      "current_vietnamese": "Share latestlog.txt for feedback — the missing-class list in the crash report pinpoints the cause",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.modconflict_check",
+      "english": "Check mod version compatibility (Forge/Fabric/API)",
+      "current_vietnamese": "Check mod version compatibility (Forge/Fabric/API)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.modconflict_log",
+      "english": "View full log to identify conflicting mod",
+      "current_vietnamese": "View full log to identify conflicting mod",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.modconflict_remove",
+      "english": "Remove recently added mods",
+      "current_vietnamese": "Remove recently added mods",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.modload_remove",
+      "english": "Remove problematic mod (check log for errors)",
+      "current_vietnamese": "Remove problematic mod (check log for errors)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.modload_update",
+      "english": "Update mod loader (Forge/Fabric/OptiFine)",
+      "current_vietnamese": "Update mod loader (Forge/Fabric/OptiFine)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.modload_version",
+      "english": "Check if mod supports current MC version",
+      "current_vietnamese": "Check if mod supports current MC version",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.oom",
+      "english": "Crash caused by iOS memory limit. Use GetMoreRam (LiveContainer) to lift the memory limit and retry",
+      "current_vietnamese": "Crash caused by iOS memory limit. Use GetMoreRam (LiveContainer) to lift the memory limit and retry",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.oom_getmoream",
+      "english": "Use GetMoreRam (LiveContainer) to bypass iOS memory limit",
+      "current_vietnamese": "Use GetMoreRam (LiveContainer) to bypass iOS memory limit",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.oom_mods",
+      "english": "Remove heavy mods (shaders, high-res textures)",
+      "current_vietnamese": "Remove heavy mods (shaders, high-res textures)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.oom_ram",
+      "english": "Reduce memory allocation (recommended 1024-2048MB)",
+      "current_vietnamese": "Reduce memory allocation (recommended 1024-2048MB)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.oom_restart",
+      "english": "Restart launcher and retry (release memory fragmentation)",
+      "current_vietnamese": "Restart launcher and retry (release memory fragmentation)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.renderer_resolution",
+      "english": "Lower game resolution scale",
+      "current_vietnamese": "Lower game resolution scale",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.renderer_shader",
+      "english": "Disable shaders and retry",
+      "current_vietnamese": "Disable shaders and retry",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.renderer_switch",
+      "english": "Try switching renderer: gl4es / MetalGlues / virgil",
+      "current_vietnamese": "Try switching renderer: gl4es / MetalGlues / virgil",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.segfault_jit",
+      "english": "Ensure JIT is enabled (TrollStore/SideStore + JIT)",
+      "current_vietnamese": "Ensure JIT is enabled (TrollStore/SideStore + JIT)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.segfault_renderer",
+      "english": "Try switching renderer (gl4es / MetalGlues / virgil)",
+      "current_vietnamese": "Try switching renderer (gl4es / MetalGlues / virgil)",
+      "translate": true
+    },
+    {
+      "key": "crash.suggestion.segfault_restart",
+      "english": "Restart launcher and retry",
+      "current_vietnamese": "Restart launcher and retry",
+      "translate": true
+    },
+    {
+      "key": "crash.title",
+      "english": "Game Exited Unexpectedly",
+      "current_vietnamese": "Game Exited Unexpectedly",
+      "translate": true
+    },
+    {
+      "key": "crash.view_log",
+      "english": "View Log Details",
+      "current_vietnamese": "View Log Details",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.button_edit.bg_color",
+      "english": "Background color",
+      "current_vietnamese": "Màu nền",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.corner_radius",
+      "english": "Corner radius (%)",
+      "current_vietnamese": "Bán kính góc",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.forward_lock",
+      "english": "Forward lock",
+      "current_vietnamese": "Khóa hướng tiến",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.mapping",
+      "english": "Mapping",
+      "current_vietnamese": "Sơ đồ phím",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.mouse_pass",
+      "english": "Mouse pass",
+      "current_vietnamese": "Di chuột qua phím",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.name",
+      "english": "Name",
+      "current_vietnamese": "Tên",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.opacity",
+      "english": "Opacity (%):",
+      "current_vietnamese": "Độ trong suốt (%)",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.orientation",
+      "english": "Orientation",
+      "current_vietnamese": "Hướng",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.section.appearance",
+      "english": "Appearance",
+      "current_vietnamese": "Appearance",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.button_edit.section.basic",
+      "english": "Basic",
+      "current_vietnamese": "Basic",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.button_edit.section.behavior",
+      "english": "Behavior",
+      "current_vietnamese": "Behavior",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.button_edit.section.input",
+      "english": "Input",
+      "current_vietnamese": "Input",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.button_edit.size",
+      "english": "Size",
+      "current_vietnamese": "Kích thước",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.stroke_color",
+      "english": "Stroke color",
+      "current_vietnamese": "Màu viền phím",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.stroke_width",
+      "english": "Stroke width (dp)",
+      "current_vietnamese": "Độ rộng viền phím (%)",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.swipeable",
+      "english": "Swipeable",
+      "current_vietnamese": "Có thể vuốt",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.toggleable",
+      "english": "Toggleable",
+      "current_vietnamese": "Chuyển đổi",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_edit.visibility",
+      "english": "Visibility",
+      "current_vietnamese": "Hiển thị",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.button_menu.add_subbutton",
+      "english": "Add sub-button",
+      "current_vietnamese": "Thêm phím phụ",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.add_button",
+      "english": "Add button",
+      "current_vietnamese": "Thêm nút",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.add_drawer",
+      "english": "Add drawer",
+      "current_vietnamese": "Thêm ngăn kéo phím",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.add_joystick",
+      "english": "Add joystick",
+      "current_vietnamese": "Thêm cần điều khiển",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.discard_changes",
+      "english": "Discard changes",
+      "current_vietnamese": "Hủy bỏ thay đổi",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.exit",
+      "english": "Exit",
+      "current_vietnamese": "Thoát",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.exit.warn",
+      "english": "You are about to exit without saving changes.",
+      "current_vietnamese": "Bạn sẽ thoát mà không lưu thay đổi.",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.load",
+      "english": "Load",
+      "current_vietnamese": "Tải",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.make_default",
+      "english": "Make default",
+      "current_vietnamese": "Đặt làm mặc định",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.repo",
+      "english": "Control repo",
+      "current_vietnamese": "Control repo",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.control_menu.restore_default",
+      "english": "Restore Default",
+      "current_vietnamese": "Restore Default",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.control_menu.safe_area",
+      "english": "Safe area",
+      "current_vietnamese": "Vùng an toàn",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.save",
+      "english": "Save",
+      "current_vietnamese": "Lưu",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.save.error.default",
+      "english": "The control name cannot be \\\"default\\\" because it cannot be changed.",
+      "current_vietnamese": "Tên điều khiển không thể là \\\"default\\\" vì nó sẽ bị ghi đè.",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.save.error.json",
+      "english": "JSON error",
+      "current_vietnamese": "Lỗi JSON",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.control_menu.save.error.write",
+      "english": "Error saving file",
+      "current_vietnamese": "Lỗi lưu tệp",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.error.incompatible",
+      "english": "This control version (code %d) is not implemented in this launcher build.",
+      "current_vietnamese": "Phiên bản điều khiển (code %d) không tương thích với bản launcher này.",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.hint",
+      "english": "Long-press anywhere on screen for more options",
+      "current_vietnamese": "Nhấn giữ trên màn hình để hiện thêm tùy chọn",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.repo.author",
+      "english": "By %@",
+      "current_vietnamese": "By %@",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.repo.auto_update_found",
+      "english": "%lu control layout(s) have updates (%@). Open the Control Repo page to download",
+      "current_vietnamese": "Found %lu control layout update(s) (%@). Download them from the control repository page.",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.repo.download.done",
+      "english": "Downloaded \\\"%@\\\" — pick it in the Load menu",
+      "current_vietnamese": "Downloaded \\\"%@\\\" — pick it in the Load menu",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.repo.download.failed",
+      "english": "Layout download failed",
+      "current_vietnamese": "Layout download failed",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.repo.download.gamepad.done",
+      "english": "Gamepad mapping %@ installed — select it in Controller Config",
+      "current_vietnamese": "Đã cài đặt ánh xạ gamepad %@ — chọn nó trong Cấu hình bộ điều khiển",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.repo.download.gamepad.invalid",
+      "english": "Not a valid gamepad mapping file",
+      "current_vietnamese": "Không phải tệp ánh xạ gamepad hợp lệ",
+      "translate": false
+    },
+    {
+      "key": "custom_controls.repo.download.invalid",
+      "english": "Invalid layout file (not a control layout)",
+      "current_vietnamese": "Invalid layout file (not a control layout)",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.repo.empty",
+      "english": "No layouts in the repository yet",
+      "current_vietnamese": "No layouts in the repository yet",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.repo.fetch.failed",
+      "english": "Failed to load the repository",
+      "current_vietnamese": "Failed to load the repository",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.repo.installed",
+      "english": "Installed v%@",
+      "current_vietnamese": "Installed v%@",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.repo.installed_badge",
+      "english": "Installed",
+      "current_vietnamese": "Installed",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.repo.retry_hint",
+      "english": "Pull down or tap to retry (network required)",
+      "current_vietnamese": "Pull down or tap to retry (network required)",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.repo.title",
+      "english": "Control Repository",
+      "current_vietnamese": "Control Repository",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.repo.update_available",
+      "english": "Update to v%@",
+      "current_vietnamese": "Update to v%@",
+      "translate": true
+    },
+    {
+      "key": "custom_controls.restore_default.error.template",
+      "english": "Built-in control template not found",
+      "current_vietnamese": "Built-in control template not found",
+      "translate": true
+    },
+    {
+      "key": "dataexport.done.title",
+      "english": "Export complete",
+      "current_vietnamese": "Export complete",
+      "translate": true
+    },
+    {
+      "key": "dataexport.empty",
+      "english": "Nothing to export",
+      "current_vietnamese": "Nothing to export",
+      "translate": true
+    },
+    {
+      "key": "dataexport.error.toolarge",
+      "english": "File too large for zip: %@",
+      "current_vietnamese": "File too large for zip: %@",
+      "translate": true
+    },
+    {
+      "key": "dataexport.failed",
+      "english": "Export failed: %@",
+      "current_vietnamese": "Export failed: %@",
+      "translate": true
+    },
+    {
+      "key": "dataexport.level.best",
+      "english": "Best",
+      "current_vietnamese": "Best",
+      "translate": true
+    },
+    {
+      "key": "dataexport.level.best.hint",
+      "english": "Smallest files, longest runtime.",
+      "current_vietnamese": "Smallest files, longest runtime.",
+      "translate": true
+    },
+    {
+      "key": "dataexport.level.fast",
+      "english": "Fast",
+      "current_vietnamese": "Fast",
+      "translate": true
+    },
+    {
+      "key": "dataexport.level.fast.hint",
+      "english": "Balanced: smaller files at decent speed.",
+      "current_vietnamese": "Balanced: smaller files at decent speed.",
+      "translate": true
+    },
+    {
+      "key": "dataexport.level.none",
+      "english": "None",
+      "current_vietnamese": "None",
+      "translate": true
+    },
+    {
+      "key": "dataexport.level.none.hint",
+      "english": "Fastest; ideal for local backups and quick migrations.",
+      "current_vietnamese": "Fastest; ideal for local backups and quick migrations.",
+      "translate": true
+    },
+    {
+      "key": "dataexport.level.title",
+      "english": "Compression level",
+      "current_vietnamese": "Compression level",
+      "translate": true
+    },
+    {
+      "key": "dataexport.save_to_files",
+      "english": "Save to Files",
+      "current_vietnamese": "Save to Files",
+      "translate": true
+    },
+    {
+      "key": "dataexport.section.counts_fmt",
+      "english": "%1$ld files · %2$@",
+      "current_vietnamese": "%1$ld files · %2$@",
+      "translate": true
+    },
+    {
+      "key": "dataexport.section.gamefiles",
+      "english": "Game Files (versions, libraries, assets — re-downloadable)",
+      "current_vietnamese": "Game Files (versions, libraries, assets — re-downloadable)",
+      "translate": true
+    },
+    {
+      "key": "dataexport.section.instance",
+      "english": "All Instances (entire instances/)",
+      "current_vietnamese": "All Instances (entire instances/)",
+      "translate": true
+    },
+    {
+      "key": "dataexport.section.instance_note",
+      "english": "Checking this covers the five instance sections above",
+      "current_vietnamese": "Checking this covers the five instance sections above",
+      "translate": true
+    },
+    {
+      "key": "dataexport.section.launcher",
+      "english": "Launcher Data (accounts, preferences, layouts)",
+      "current_vietnamese": "Launcher Data (accounts, preferences, layouts)",
+      "translate": true
+    },
+    {
+      "key": "dataexport.section.mods",
+      "english": "Mods & Configs",
+      "current_vietnamese": "Mods & Configs",
+      "translate": true
+    },
+    {
+      "key": "dataexport.section.resourcepacks",
+      "english": "Resource & Shader Packs",
+      "current_vietnamese": "Resource & Shader Packs",
+      "translate": true
+    },
+    {
+      "key": "dataexport.section.screenshots",
+      "english": "Screenshots",
+      "current_vietnamese": "Screenshots",
+      "translate": true
+    },
+    {
+      "key": "dataexport.section.servers",
+      "english": "Server List",
+      "current_vietnamese": "Server List",
+      "translate": true
+    },
+    {
+      "key": "dataexport.section.worlds",
+      "english": "Worlds (saves)",
+      "current_vietnamese": "Worlds (saves)",
+      "translate": true
+    },
+    {
+      "key": "dataexport.sections.title",
+      "english": "Export Content",
+      "current_vietnamese": "Export Content",
+      "translate": true
+    },
+    {
+      "key": "dataexport.selected_summary_fmt",
+      "english": "Selected: %1$ld files · %2$@",
+      "current_vietnamese": "Selected: %1$ld files · %2$@",
+      "translate": true
+    },
+    {
+      "key": "dataexport.stage.collect",
+      "english": "Scanning files",
+      "current_vietnamese": "Scanning files",
+      "translate": true
+    },
+    {
+      "key": "dataexport.stage.compress",
+      "english": "Packing archive",
+      "current_vietnamese": "Packing archive",
+      "translate": true
+    },
+    {
+      "key": "dataexport.stage.finalize",
+      "english": "Finalizing archive",
+      "current_vietnamese": "Finalizing archive",
+      "translate": true
+    },
+    {
+      "key": "dataexport.start",
+      "english": "Start Export",
+      "current_vietnamese": "Start Export",
+      "translate": true
+    },
+    {
+      "key": "dataexport.summary.body",
+      "english": "%lu files · %@ total",
+      "current_vietnamese": "%lu files · %@ total",
+      "translate": true
+    },
+    {
+      "key": "dataexport.summary.title",
+      "english": "Backup contents",
+      "current_vietnamese": "Backup contents",
+      "translate": true
+    },
+    {
+      "key": "dataexport.task.name",
+      "english": "Data backup export",
+      "current_vietnamese": "Data backup export",
+      "translate": true
+    },
+    {
+      "key": "dataexport.title",
+      "english": "Export Data",
+      "current_vietnamese": "Export Data",
+      "translate": true
+    },
+    {
+      "key": "dl.asset.category.any",
+      "english": "All categories",
+      "current_vietnamese": "All categories",
+      "translate": true
+    },
+    {
+      "key": "dl.asset.favorites.empty",
+      "english": "No favorites yet",
+      "current_vietnamese": "No favorites yet",
+      "translate": true
+    },
+    {
+      "key": "dl.asset.filter.category",
+      "english": "Category",
+      "current_vietnamese": "Category",
+      "translate": true
+    },
+    {
+      "key": "dl.asset.filter.name",
+      "english": "Search name",
+      "current_vietnamese": "Search name",
+      "translate": true
+    },
+    {
+      "key": "dl.asset.filter.platform",
+      "english": "Platform",
+      "current_vietnamese": "Platform",
+      "translate": true
+    },
+    {
+      "key": "dl.asset.filter.version",
+      "english": "Game version",
+      "current_vietnamese": "Game version",
+      "translate": true
+    },
+    {
+      "key": "dl.asset.import",
+      "english": "Import modpack",
+      "current_vietnamese": "Import modpack",
+      "translate": true
+    },
+    {
+      "key": "dl.asset.page",
+      "english": "Page %ld",
+      "current_vietnamese": "Page %ld",
+      "translate": true
+    },
+    {
+      "key": "dl.asset.version.any",
+      "english": "Any version",
+      "current_vietnamese": "Any version",
+      "translate": true
+    },
+    {
+      "key": "dl.controls.cat.community",
+      "english": "Community",
+      "current_vietnamese": "Cộng đồng",
+      "translate": false
+    },
+    {
+      "key": "dl.controls.cat.gamepad",
+      "english": "Gamepad",
+      "current_vietnamese": "Tay cầm",
+      "translate": false
+    },
+    {
+      "key": "dl.controls.cat.local",
+      "english": "On this device",
+      "current_vietnamese": "Trên máy này",
+      "translate": false
+    },
+    {
+      "key": "dl.controls.cat.official",
+      "english": "Featured",
+      "current_vietnamese": "Tuyển chọn",
+      "translate": false
+    },
+    {
+      "key": "dl.controls.community.empty",
+      "english": "No community layouts yet — publish yours!",
+      "current_vietnamese": "No community layouts yet — publish yours!",
+      "translate": true
+    },
+    {
+      "key": "dl.controls.community.empty.tap",
+      "english": "Tap to publish your layout",
+      "current_vietnamese": "Tap to publish your layout",
+      "translate": true
+    },
+    {
+      "key": "dl.controls.local.delete",
+      "english": "Delete",
+      "current_vietnamese": "Delete",
+      "translate": true
+    },
+    {
+      "key": "dl.controls.local.delete.active",
+      "english": "This is the active default layout — switch to another layout in the editor first",
+      "current_vietnamese": "This is the active default layout — switch to another layout in the editor first",
+      "translate": true
+    },
+    {
+      "key": "dl.controls.local.delete.confirm",
+      "english": "Remove %@ from controlmap/? This cannot be undone.",
+      "current_vietnamese": "Remove %@ from controlmap/? This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "dl.controls.local.deleted",
+      "english": "Deleted",
+      "current_vietnamese": "Deleted",
+      "translate": true
+    },
+    {
+      "key": "dl.controls.local.empty",
+      "english": "No layouts on this device yet — download from Featured or create one in the editor",
+      "current_vietnamese": "No layouts on this device yet — download from Featured or create one in the editor",
+      "translate": true
+    },
+    {
+      "key": "dl.controls.local.file.sub",
+      "english": "version %@ · %.1f KB",
+      "current_vietnamese": "version %@ · %.1f KB",
+      "translate": true
+    },
+    {
+      "key": "dl.controls.local.upload",
+      "english": "Upload to Community",
+      "current_vietnamese": "Upload to Community",
+      "translate": true
+    },
+    {
+      "key": "dl.controls.repo.download",
+      "english": "Download",
+      "current_vietnamese": "Download",
+      "translate": true
+    },
+    {
+      "key": "dl.controls.repo.update",
+      "english": "Update",
+      "current_vietnamese": "Update",
+      "translate": true
+    },
+    {
+      "key": "download.empty_data",
+      "english": "Download returned empty data",
+      "current_vietnamese": "Download returned empty data",
+      "translate": true
+    },
+    {
+      "key": "download.history.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "download.history.clear",
+      "english": "Clear",
+      "current_vietnamese": "Clear",
+      "translate": true
+    },
+    {
+      "key": "download.history.clear_confirm",
+      "english": "Clear all download history? This cannot be undone.",
+      "current_vietnamese": "Clear all download history? This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "download.history.empty",
+      "english": "No download history yet",
+      "current_vietnamese": "No download history yet",
+      "translate": true
+    },
+    {
+      "key": "download.history.entry",
+      "english": "History",
+      "current_vietnamese": "History",
+      "translate": true
+    },
+    {
+      "key": "download.history.result.failed",
+      "english": "Failed",
+      "current_vietnamese": "Failed",
+      "translate": true
+    },
+    {
+      "key": "download.history.result.success",
+      "english": "Success",
+      "current_vietnamese": "Success",
+      "translate": true
+    },
+    {
+      "key": "download.history.title",
+      "english": "Download History",
+      "current_vietnamese": "Download History",
+      "translate": true
+    },
+    {
+      "key": "download.modpack.retry_failed",
+      "english": "Modpack download failed (retried %ld times): %@",
+      "current_vietnamese": "Modpack download failed (retried %ld times): %@",
+      "translate": true
+    },
+    {
+      "key": "download.progress.file_count",
+      "english": "%1$ld/%2$ld files · %3$@/%4$@",
+      "current_vietnamese": "%1$ld/%2$ld files · %3$@/%4$@",
+      "translate": true
+    },
+    {
+      "key": "download.progress.file_count_short",
+      "english": "%1$ld/%2$ld · %3$@",
+      "current_vietnamese": "%1$ld/%2$ld · %3$@",
+      "translate": true
+    },
+    {
+      "key": "download.speed.format",
+      "english": "%@/s",
+      "current_vietnamese": "%@/s",
+      "translate": true
+    },
+    {
+      "key": "download.tab.controls",
+      "english": "Controls",
+      "current_vietnamese": "Controls",
+      "translate": true
+    },
+    {
+      "key": "folderbrowser.empty.retrying",
+      "english": "Waiting for files…",
+      "current_vietnamese": "Waiting for files…",
+      "translate": true
+    },
+    {
+      "key": "folderbrowser.empty.title",
+      "english": "This folder is empty",
+      "current_vietnamese": "This folder is empty",
+      "translate": true
+    },
+    {
+      "key": "folderbrowser.import.done",
+      "english": "Imported %lu file(s) into this folder.",
+      "current_vietnamese": "Imported %lu file(s) into this folder.",
+      "translate": true
+    },
+    {
+      "key": "folderbrowser.import.failed",
+      "english": "Import finished: %lu succeeded, %lu failed.",
+      "current_vietnamese": "Import finished: %lu succeeded, %lu failed.",
+      "translate": true
+    },
+    {
+      "key": "folderbrowser.item_count",
+      "english": "%lu items",
+      "current_vietnamese": "%lu items",
+      "translate": true
+    },
+    {
+      "key": "game.menu.confirm.force_close",
+      "english": "Are you sure you want to force close?",
+      "current_vietnamese": "Bạn có chắc muốn bắt buộc thoát?",
+      "translate": false
+    },
+    {
+      "key": "game.menu.custom_controls",
+      "english": "Custom controls",
+      "current_vietnamese": "Tùy chỉnh điều khiển",
+      "translate": false
+    },
+    {
+      "key": "game.menu.force_close",
+      "english": "Force Close",
+      "current_vietnamese": "Đóng chương trình",
+      "translate": false
+    },
+    {
+      "key": "game.menu.log_output",
+      "english": "Log output",
+      "current_vietnamese": "Nhật ký ra ",
+      "translate": false
+    },
+    {
+      "key": "game.menu.multiplayer",
+      "english": "Multiplayer",
+      "current_vietnamese": "Nhiều người chơi",
+      "translate": false
+    },
+    {
+      "key": "game.menu.resolution",
+      "english": "Resolution",
+      "current_vietnamese": "Độ phân giải",
+      "translate": false
+    },
+    {
+      "key": "game.menu.resolution.applied",
+      "english": "Resolution saved and applied instantly",
+      "current_vietnamese": "Đã lưu và áp dụng độ phân giải ngay lập tức",
+      "translate": false
+    },
+    {
+      "key": "game.menu.resolution.current",
+      "english": "Currently active: %ld%%",
+      "current_vietnamese": "Đang dùng: %ld%%",
+      "translate": false
+    },
+    {
+      "key": "game.menu.resolution.message",
+      "english": "Select game resolution scale",
+      "current_vietnamese": "Chọn tỷ lệ độ phân giải của trò chơi",
+      "translate": false
+    },
+    {
+      "key": "game.menu.resolution.next_launch",
+      "english": "Saved. Restart the game to apply.",
+      "current_vietnamese": "Đã lưu. Khởi động lại trò chơi để áp dụng.",
+      "translate": false
+    },
+    {
+      "key": "game.menu.restore_default_controls",
+      "english": "Restore Default Controls",
+      "current_vietnamese": "Khôi phục điều khiển mặc định",
+      "translate": false
+    },
+    {
+      "key": "game.menu.restore_default_controls.confirm",
+      "english": "This will delete and regenerate the default layouts (default.json / custom.json) and reset the active layout to the factory default. Other custom layouts you saved are not affected. Continue?",
+      "current_vietnamese": "Thao tác này sẽ xóa và tạo lại bố cục mặc định (default.json / custom.json), đồng thời đặt bố cục xuất xưởng làm bố cục hiện tại. Các bố cục tùy chỉnh khác sẽ không bị ảnh hưởng. Tiếp tục?",
+      "translate": false
+    },
+    {
+      "key": "game.menu.settings",
+      "english": "Settings",
+      "current_vietnamese": "Cài đặt",
+      "translate": false
+    },
+    {
+      "key": "game.menu.toggle_controls",
+      "english": "Toggle Controls",
+      "current_vietnamese": "Bật/tắt điều khiển",
+      "translate": false
+    },
+    {
+      "key": "game.menu.toggle_keyboard",
+      "english": "Toggle Keyboard",
+      "current_vietnamese": "Bật/tắt bàn phím",
+      "translate": false
+    },
+    {
+      "key": "game.menu.toggle_stats",
+      "english": "Toggle FPS/Memory",
+      "current_vietnamese": "Bật/tắt FPS và bộ nhớ",
+      "translate": false
+    },
+    {
+      "key": "game.menu.toggle_virtual_mouse",
+      "english": "Toggle Virtual Mouse",
+      "current_vietnamese": "Bật/tắt chuột ảo",
+      "translate": false
+    },
+    {
+      "key": "game.note.airplay",
+      "english": "Minecraft is being displayed in AirPlay mirrored display",
+      "current_vietnamese": "Minecraft đang được hiển thị trên màn hình AirPlay",
+      "translate": false
+    },
+    {
+      "key": "game.title.exit_code",
+      "english": "Game exited with code %d",
+      "current_vietnamese": "Trò chơi thoát với mã %d",
+      "translate": false
+    },
+    {
+      "key": "global.share",
+      "english": "Share",
+      "current_vietnamese": "Share",
+      "translate": true
+    },
+    {
+      "key": "home.tile.cleanup",
+      "english": "Clean up junk",
+      "current_vietnamese": "Clean up junk",
+      "translate": true
+    },
+    {
+      "key": "home.tile.download_center",
+      "english": "Download center",
+      "current_vietnamese": "Download center",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_10",
+      "english": "Microsoft Account",
+      "current_vietnamese": "Microsoft Account",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_100",
+      "english": "✗ Invalid key: the server returned no data",
+      "current_vietnamese": "✗ Invalid key: the server returned no data",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1000",
+      "english": "Joining room...",
+      "current_vietnamese": "Joining room...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1001",
+      "english": "Could not join (invalid invite code or there is already an active session)",
+      "current_vietnamese": "Could not join (invalid invite code or there is already an active session)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1002",
+      "english": "Scanning MC LAN ports...",
+      "current_vietnamese": "Scanning MC LAN ports...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1003",
+      "english": "Starting the EasyTier network...",
+      "current_vietnamese": "Starting the EasyTier network...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1004",
+      "english": "Room created, waiting for players to join",
+      "current_vietnamese": "Room created, waiting for players to join",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1005",
+      "english": "Connecting to the host...",
+      "current_vietnamese": "Connecting to the host...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1006",
+      "english": "Joined the room",
+      "current_vietnamese": "Joined the room",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1007",
+      "english": "ZeroTier online play",
+      "current_vietnamese": "ZeroTier online play",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1008",
+      "english": "Create room",
+      "current_vietnamese": "Create room",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1009",
+      "english": "Join room",
+      "current_vietnamese": "Join room",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_101",
+      "english": "Testing...",
+      "current_vietnamese": "Testing...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1010",
+      "english": "First, tap \\\"Open to LAN\\\" in Minecraft, note the displayed port number, enter it below, then tap Create.",
+      "current_vietnamese": "First, tap \\\"Open to LAN\\\" in Minecraft, note the displayed port number, enter it below, then tap Create.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1011",
+      "english": "MC LAN port (e.g., 25565)",
+      "current_vietnamese": "MC LAN port (e.g., 25565)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1012",
+      "english": "Enter the invite code shared by the host; after joining, connect directly to 127.0.0.1:25565 in the Minecraft multiplayer screen.",
+      "current_vietnamese": "Enter the invite code shared by the host; after joining, connect directly to 127.0.0.1:25565 in the Minecraft multiplayer screen.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1013",
+      "english": "Invite code",
+      "current_vietnamese": "Invite code",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1014",
+      "english": "Player list",
+      "current_vietnamese": "Player list",
+      "translate": true
+    }
+  ]
+}

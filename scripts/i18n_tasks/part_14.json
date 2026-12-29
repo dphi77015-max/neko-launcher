@@ -1,0 +1,1768 @@
+{
+  "part": 14,
+  "total_parts": 15,
+  "range": [
+    3812,
+    4105
+  ],
+  "rows": [
+    {
+      "key": "preference.detail.text_scale",
+      "english": "Scales all interface fonts (85–130%) without changing panel sizes.",
+      "current_vietnamese": "Scales all interface fonts (85–130%) without changing panel sizes.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.two_finger_keyboard",
+      "english": "Pick up the keyboard in the game by pressing both fingers.",
+      "current_vietnamese": "Pick up the keyboard in the game by pressing both fingers.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.ui_scale",
+      "english": "Scales panels and cards (85–125%). Text size is controlled separately by text scale.",
+      "current_vietnamese": "Scales panels and cards (85–125%). Text size is controlled separately by text scale.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.ui_theme",
+      "english": "Choose light/dark/system appearance.",
+      "current_vietnamese": "Choose light/dark/system appearance.",
+      "translate": true
+    },
+    {
+      "key": "preference.detail.virtmouse_enable",
+      "english": "Enable this option to start with virtual mouse on",
+      "current_vietnamese": "Bật tùy chọn này để khởi động trò chơi với chuột ảo được bật sẵn",
+      "translate": false
+    },
+    {
+      "key": "preference.manage_runtime.default.1165",
+      "english": "1.16.5 and older",
+      "current_vietnamese": "Minecraft 1.16.5 trở xuống",
+      "translate": false
+    },
+    {
+      "key": "preference.manage_runtime.default.117",
+      "english": "1.17 and newer",
+      "current_vietnamese": "Minecraft 1.17 trở lên",
+      "translate": false
+    },
+    {
+      "key": "preference.manage_runtime.default.126",
+      "english": "26.0 and newer",
+      "current_vietnamese": "26.0 and newer",
+      "translate": true
+    },
+    {
+      "key": "preference.manage_runtime.footer.default",
+      "english": "Minecraft 1.16.5 and older may run with a newer Java version, however compatibility with mods is not guaranteed. External runtimes can be placed in the “java_runtimes” folder. Changing Java version for “Execute .jar” only takes effect if the installer does not expect a newer Java version.",
+      "current_vietnamese": "Minecraft 1.16.5 trở xuống có thể chạy với Java mới hơn, nhưng mod có thể không tương thích. Có thể đặt môi trường Java bên ngoài vào thư mục “java_runtimes”. Java cho mục “Chạy tệp .jar” chỉ áp dụng nếu trình cài đặt không yêu cầu phiên bản mới hơn.",
+      "translate": false
+    },
+    {
+      "key": "preference.manage_runtime.footer.java17",
+      "english": "This is the default version for Minecraft 1.17 and newer.",
+      "current_vietnamese": "Đây là phiên bản Java mặc định cho Minecraft 1.17 trở lên.",
+      "translate": false
+    },
+    {
+      "key": "preference.manage_runtime.footer.java25",
+      "english": "This is the default version for Minecraft 26.0 and newer.",
+      "current_vietnamese": "This is the default version for Minecraft 26.0 and newer.",
+      "translate": true
+    },
+    {
+      "key": "preference.manage_runtime.footer.java8",
+      "english": "This is the default version for Minecraft 1.16.5 and older.",
+      "current_vietnamese": "Đây là phiên bản Java mặc định cho Minecraft 1.16.5 trở xuống.",
+      "translate": false
+    },
+    {
+      "key": "preference.manage_runtime.header.default",
+      "english": "Preferred Java version",
+      "current_vietnamese": "Phiên bản Java ưu tiên",
+      "translate": false
+    },
+    {
+      "key": "preference.manage_runtime.header.invalid",
+      "english": "Invalid runtimes",
+      "current_vietnamese": "Môi trường Java không hợp lệ",
+      "translate": false
+    },
+    {
+      "key": "preference.multidir.add_directory",
+      "english": "Add game directory",
+      "current_vietnamese": "Thêm thư mục trò chơi",
+      "translate": false
+    },
+    {
+      "key": "preference.placeholder.env_variables",
+      "english": "Specify variables...",
+      "current_vietnamese": "Nhập biến môi trường...",
+      "translate": false
+    },
+    {
+      "key": "preference.placeholder.java_args",
+      "english": "Specify arguments...",
+      "current_vietnamese": "Nhập các chỉ số...",
+      "translate": false
+    },
+    {
+      "key": "preference.popup.touch_info.message",
+      "english": "This feature is an iOS compatible scheme for TouchController Mod.\\n\\nProject address：https://github.com/TouchController/TouchController\\n\\nTechnical Note：\\nSince iOS is not supported by the mode, this feature provides a local UDP protocol (Localhost) to connect between launchers and game processes. This connection is used only for internal transfer of control data from the device and never connects the internet, please be careful.\\nThis feature is made by WeiErLiTeo.",
+      "current_vietnamese": "This feature is an iOS compatible scheme for TouchController Mod.\\n\\nProject address：https://github.com/TouchController/TouchController\\n\\nTechnical Note：\\nSince iOS is not supported by the mode, this feature provides a local UDP protocol (Localhost) to connect between launchers and game processes. This connection is used only for internal transfer of control data from the device and never connects the internet, please be careful.\\nThis feature is made by WeiErLiTeo.",
+      "translate": true
+    },
+    {
+      "key": "preference.popup.touch_info.title",
+      "english": "TouchController Fit Description",
+      "current_vietnamese": "TouchController Fit Description",
+      "translate": true
+    },
+    {
+      "key": "preference.profile.jvm_follow_global",
+      "english": "Follow global setting",
+      "current_vietnamese": "Follow global setting",
+      "translate": true
+    },
+    {
+      "key": "preference.profile.title.default_gamepad_control",
+      "english": "Gamepad controls",
+      "current_vietnamese": "Điều khiển bằng tay cầm",
+      "translate": false
+    },
+    {
+      "key": "preference.profile.title.default_touch_control",
+      "english": "Touch controls",
+      "current_vietnamese": "Điều khiển cảm ứng",
+      "translate": false
+    },
+    {
+      "key": "preference.profile.title.loader_type",
+      "english": "Loader type",
+      "current_vietnamese": "Loại trình tải",
+      "translate": false
+    },
+    {
+      "key": "preference.profile.title.loader_vendor",
+      "english": "Loader vendor",
+      "current_vietnamese": "Nhà phát triển trình tải",
+      "translate": false
+    },
+    {
+      "key": "preference.profile.title.loader_version",
+      "english": "Loader version",
+      "current_vietnamese": "Phiên bản trình tải",
+      "translate": false
+    },
+    {
+      "key": "preference.profile.title.lwjgl_version",
+      "english": "LWJGL version",
+      "current_vietnamese": "Phiên bản LWJGL",
+      "translate": false
+    },
+    {
+      "key": "preference.profile.title.name",
+      "english": "Name",
+      "current_vietnamese": "Tên",
+      "translate": false
+    },
+    {
+      "key": "preference.profile.title.resolution_scale",
+      "english": "Resolution scale",
+      "current_vietnamese": "Resolution scale",
+      "translate": true
+    },
+    {
+      "key": "preference.profile.title.version",
+      "english": "Version",
+      "current_vietnamese": "Phiên bản",
+      "translate": false
+    },
+    {
+      "key": "preference.profile.title.version_type",
+      "english": "Version type",
+      "current_vietnamese": "Loại phiên bản",
+      "translate": false
+    },
+    {
+      "key": "preference.section.ai",
+      "english": "AI Agent",
+      "current_vietnamese": "AI Agent",
+      "translate": true
+    },
+    {
+      "key": "preference.section.control",
+      "english": "Control customization",
+      "current_vietnamese": "Tuỳ chỉnh bộ điều khiển",
+      "translate": false
+    },
+    {
+      "key": "preference.section.debug",
+      "english": "Debug & JIT",
+      "current_vietnamese": "Cài đặt gỡ lỗi UI",
+      "translate": false
+    },
+    {
+      "key": "preference.section.download",
+      "english": "Download Mirror Policy",
+      "current_vietnamese": "Download Mirror Policy",
+      "translate": true
+    },
+    {
+      "key": "preference.section.footer.ai",
+      "english": "Model provider and behavior for the Neko Launcher AI assistant.",
+      "current_vietnamese": "Model provider and behavior for the Neko Launcher AI assistant.",
+      "translate": true
+    },
+    {
+      "key": "preference.section.footer.control",
+      "english": "Touch, gamepad and virtual control behavior.",
+      "current_vietnamese": "Touch, gamepad and virtual control behavior.",
+      "translate": true
+    },
+    {
+      "key": "preference.section.footer.debug",
+      "english": "In addition to debugging these settings may be useful for custom controls. You may need to restart the launcher to make the changes effective.",
+      "current_vietnamese": "Ngoài gỡ lỗi, những cài đặt này có thể giúp ích cho tùy biến điều khiển. Bạn có thể phải khởi động lại launcher.",
+      "translate": false
+    },
+    {
+      "key": "preference.section.footer.download",
+      "english": "Download sources and mirror policy for game assets.",
+      "current_vietnamese": "Download sources and mirror policy for game assets.",
+      "translate": true
+    },
+    {
+      "key": "preference.section.footer.general",
+      "english": "General launcher behavior and appearance options.",
+      "current_vietnamese": "General launcher behavior and appearance options.",
+      "translate": true
+    },
+    {
+      "key": "preference.section.footer.java",
+      "english": "Java runtimes and advanced JVM options.",
+      "current_vietnamese": "Java runtimes and advanced JVM options.",
+      "translate": true
+    },
+    {
+      "key": "preference.section.footer.mobileglues",
+      "english": "These settings take effect when the renderer is set to MobileGL or Vulkan. The Vulkan renderer's OpenGL fallback uses MobileGL, so config.json is read. The Auto renderer resolves to ANGLE and does not load MobileGL, so settings do not apply. The config is written to <POJAV_HOME>/MG/config.json at game launch.",
+      "current_vietnamese": "Các tùy chọn này chỉ áp dụng khi chọn trình kết xuất MobileGlues. Thay đổi có hiệu lực sau khi khởi động lại trò chơi.",
+      "translate": false
+    },
+    {
+      "key": "preference.section.footer.video",
+      "english": "Auto renderer allows Neko Launcher to choose the best option based on Minecraft version. Decreasing resolution reduces GPU workload for better performance.",
+      "current_vietnamese": "Trình kết xuất tự động cho phép Neko Launcher chọn tùy chọn tốt nhất dựa trên phiên bản Minecraft. Giảm độ phân giải làm giảm khối lượng công việc GPU để có hiệu suất tốt hơn.",
+      "translate": false
+    },
+    {
+      "key": "preference.section.general",
+      "english": "General Settings",
+      "current_vietnamese": "Cài đặt chung",
+      "translate": false
+    },
+    {
+      "key": "preference.section.java",
+      "english": "Memory & Java",
+      "current_vietnamese": "Điều chỉnh Java",
+      "translate": false
+    },
+    {
+      "key": "preference.section.mobileglues",
+      "english": "MobileGL Renderer",
+      "current_vietnamese": "Cài đặt MobileGlues",
+      "translate": false
+    },
+    {
+      "key": "preference.section.video",
+      "english": "Video and Audio Settings",
+      "current_vietnamese": "Cài đặt hình ảnh",
+      "translate": false
+    },
+    {
+      "key": "preference.title.about",
+      "english": "About",
+      "current_vietnamese": "About",
+      "translate": true
+    },
+    {
+      "key": "preference.title.ai_crash_fix",
+      "english": "AI Crash Fix",
+      "current_vietnamese": "AI Crash Fix",
+      "translate": true
+    },
+    {
+      "key": "preference.title.allocated_memory",
+      "english": "Memory allocation (MB)",
+      "current_vietnamese": "Phân bổ bộ nhớ (MB)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.allow_microphone",
+      "english": "Allow microphone input",
+      "current_vietnamese": "Cho phép dùng micrô",
+      "translate": false
+    },
+    {
+      "key": "preference.title.angle_depth_clear_fix_mode",
+      "english": "ANGLE Depth Clear Fix",
+      "current_vietnamese": "Khắc phục xóa độ sâu ANGLE",
+      "translate": false
+    },
+    {
+      "key": "preference.title.announcement_preview_level",
+      "english": "Announcement Detail Level",
+      "current_vietnamese": "Announcement Detail Level",
+      "translate": true
+    },
+    {
+      "key": "preference.title.app_language",
+      "english": "App Language",
+      "current_vietnamese": "App Language",
+      "translate": true
+    },
+    {
+      "key": "preference.title.appicon",
+      "english": "Set app icon",
+      "current_vietnamese": "Thay đổi icon",
+      "translate": false
+    },
+    {
+      "key": "preference.title.appicon-custom",
+      "english": "Custom",
+      "current_vietnamese": "Custom",
+      "translate": true
+    },
+    {
+      "key": "preference.title.appicon-dark",
+      "english": "Familiar Neko Launcher dark",
+      "current_vietnamese": "Neko Launcher, chủ đề tối",
+      "translate": false
+    },
+    {
+      "key": "preference.title.appicon-default",
+      "english": "Familiar Neko Launcher light",
+      "current_vietnamese": "Neko Launcher, chủ đề sáng",
+      "translate": false
+    },
+    {
+      "key": "preference.title.appicon-development",
+      "english": "Penciled Development",
+      "current_vietnamese": "Phát triển bút chì",
+      "translate": false
+    },
+    {
+      "key": "preference.title.assetDownloadSource",
+      "english": "Resource Download Source",
+      "current_vietnamese": "Resource Download Source",
+      "translate": true
+    },
+    {
+      "key": "preference.title.assetSearchSource",
+      "english": "Resource Search Source",
+      "current_vietnamese": "Resource Search Source",
+      "translate": true
+    },
+    {
+      "key": "preference.title.auto_control_update_check",
+      "english": "Auto-check control updates",
+      "current_vietnamese": "Auto-check control updates",
+      "translate": true
+    },
+    {
+      "key": "preference.title.auto_keyboard_sdl",
+      "english": "Auto-Open Keyboard (SDL)",
+      "current_vietnamese": "Auto-Open Keyboard (SDL)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.auto_ram",
+      "english": "Auto RAM",
+      "current_vietnamese": "RAM tự động",
+      "translate": false
+    },
+    {
+      "key": "preference.title.auto_update_check",
+      "english": "Auto Check for Updates",
+      "current_vietnamese": "Auto Check for Updates",
+      "translate": true
+    },
+    {
+      "key": "preference.title.button_scale",
+      "english": "On-screen button scale (%)",
+      "current_vietnamese": "Độ rộng nút trên màn hình (%)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.check_sha",
+      "english": "Check files after downloading",
+      "current_vietnamese": "Kiểm tra các tệp sau khi tải",
+      "translate": false
+    },
+    {
+      "key": "preference.title.check_update",
+      "english": "Check for Updates",
+      "current_vietnamese": "Check for Updates",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm",
+      "english": "Are you sure?",
+      "current_vietnamese": "Bạn có chắc không?",
+      "translate": false
+    },
+    {
+      "key": "preference.title.confirm.about",
+      "english": "Open the about page?",
+      "current_vietnamese": "Open the about page?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.curseforge_api_key",
+      "english": "Save the CurseForge API key?",
+      "current_vietnamese": "Save the CurseForge API key?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.custom_appicon",
+      "english": "Apply the selected app icon?",
+      "current_vietnamese": "Apply the selected app icon?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.custom_mouse_pointer",
+      "english": "Apply the custom pointer?",
+      "current_vietnamese": "Apply the custom pointer?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.data_export",
+      "english": "Export launcher data?",
+      "current_vietnamese": "Export launcher data?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.data_import",
+      "english": "Import launcher data? This may overwrite existing data.",
+      "current_vietnamese": "Import launcher data? This may overwrite existing data.",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.delete_game_directory",
+      "english": "The instance %@ will be deleted forever and cannot be restored.",
+      "current_vietnamese": "Thư mục %@ sẽ bị xoá vĩnh viễn và không thể phục hồi.",
+      "translate": false
+    },
+    {
+      "key": "preference.title.confirm.delete_runtime",
+      "english": "%@ will be deleted",
+      "current_vietnamese": "Xóa %@",
+      "translate": false
+    },
+    {
+      "key": "preference.title.confirm.erase_demo_data",
+      "english": "This will erase all Demo game versions and data used for Demo accounts.",
+      "current_vietnamese": "Điều này sẽ xóa tất cả các phiên bản trò chơi Demo và dữ liệu được sử dụng cho tài khoản Demo.",
+      "translate": false
+    },
+    {
+      "key": "preference.title.confirm.keybind_sync",
+      "english": "Sync keybinds to all instances?",
+      "current_vietnamese": "Sync keybinds to all instances?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.launcher_background",
+      "english": "Apply the selected background?",
+      "current_vietnamese": "Apply the selected background?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.mc_toggle_sprint",
+      "english": "Apply sprint toggle to all instances?",
+      "current_vietnamese": "Apply sprint toggle to all instances?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.memory_limit_help",
+      "english": "Apply the memory limit?",
+      "current_vietnamese": "Apply the memory limit?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.reset_mouse_pointer",
+      "english": "Reset the pointer to default?",
+      "current_vietnamese": "Reset the pointer to default?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.reset_settings",
+      "english": "This will remove all of your custom preferences, including resolution, button size, and Java arguments.",
+      "current_vietnamese": "Điều này sẽ đặt lại tất cả các tùy chọn của bạn, báo gồm độ phân giải, kích thước nút, và các chỉ số chạy Java.",
+      "translate": false
+    },
+    {
+      "key": "preference.title.confirm.reset_warnings",
+      "english": "Reset all warnings?",
+      "current_vietnamese": "Reset all warnings?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.confirm.two_finger_keyboard",
+      "english": "Toggle the two-finger keyboard gesture?",
+      "current_vietnamese": "Toggle the two-finger keyboard gesture?",
+      "translate": true
+    },
+    {
+      "key": "preference.title.cosmetica",
+      "english": "Cosmetica Capes",
+      "current_vietnamese": "Áo choàng Cosmetica",
+      "translate": false
+    },
+    {
+      "key": "preference.title.curseforge_api_key",
+      "english": "CurseForge API Key",
+      "current_vietnamese": "CurseForge API Key",
+      "translate": true
+    },
+    {
+      "key": "preference.title.custom_accent_color",
+      "english": "Custom Accent Color",
+      "current_vietnamese": "Custom Accent Color",
+      "translate": true
+    },
+    {
+      "key": "preference.title.custom_appicon",
+      "english": "Custom App Icon",
+      "current_vietnamese": "Custom App Icon",
+      "translate": true
+    },
+    {
+      "key": "preference.title.custom_card_color",
+      "english": "Custom Card Color",
+      "current_vietnamese": "Custom Card Color",
+      "translate": true
+    },
+    {
+      "key": "preference.title.custom_controls",
+      "english": "Key tweaks",
+      "current_vietnamese": "Key tweaks",
+      "translate": true
+    },
+    {
+      "key": "preference.title.custom_env",
+      "english": "Environment variables",
+      "current_vietnamese": "Các chỉ số môi trường",
+      "translate": false
+    },
+    {
+      "key": "preference.title.custom_gl_version",
+      "english": "Custom OpenGL Version",
+      "current_vietnamese": "Phiên bản OpenGL tùy chỉnh",
+      "translate": false
+    },
+    {
+      "key": "preference.title.custom_mouse_pointer",
+      "english": "Custom Mouse Pointer",
+      "current_vietnamese": "Custom Mouse Pointer",
+      "translate": true
+    },
+    {
+      "key": "preference.title.custom_text_color",
+      "english": "Custom Text Color",
+      "current_vietnamese": "Custom Text Color",
+      "translate": true
+    },
+    {
+      "key": "preference.title.data_export",
+      "english": "Export data backup",
+      "current_vietnamese": "Export data backup",
+      "translate": true
+    },
+    {
+      "key": "preference.title.data_import",
+      "english": "Import from backup",
+      "current_vietnamese": "Import from backup",
+      "translate": true
+    },
+    {
+      "key": "preference.title.data_sibling_import",
+      "english": "Import old launcher data (air build)",
+      "current_vietnamese": "Import old launcher data (air build)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.debug_always_attached_jit",
+      "english": "Keep Debugger Attached (JIT26)",
+      "current_vietnamese": "Giữ kết nối với StikDebug",
+      "translate": false
+    },
+    {
+      "key": "preference.title.debug_auto_correction",
+      "english": "Auto correction",
+      "current_vietnamese": "Tự động sửa",
+      "translate": false
+    },
+    {
+      "key": "preference.title.debug_hide_home_indicator",
+      "english": "Hide home indicator",
+      "current_vietnamese": "Ẩn thanh home",
+      "translate": false
+    },
+    {
+      "key": "preference.title.debug_ipad_ui",
+      "english": "Unlock iPadOS UI",
+      "current_vietnamese": "Mở khóa giao diện iPadOS",
+      "translate": false
+    },
+    {
+      "key": "preference.title.debug_logging",
+      "english": "Debug logging",
+      "current_vietnamese": "Ghi lại thông tin gỡ lỗi",
+      "translate": false
+    },
+    {
+      "key": "preference.title.debug_show_layout_bounds",
+      "english": "Show Border Layout",
+      "current_vietnamese": "Hiển thị đường viền bố cục",
+      "translate": false
+    },
+    {
+      "key": "preference.title.debug_show_layout_overlap",
+      "english": "Layout Overlay Display",
+      "current_vietnamese": "Hiện sắp xếp chồng lên nhau",
+      "translate": false
+    },
+    {
+      "key": "preference.title.debug_skip_wait_jit",
+      "english": "Skip \\\"Waiting for JIT\\\" dialog",
+      "current_vietnamese": "Bỏ qua thông bảo \\\"Đang đợi JIT\\\"",
+      "translate": false
+    },
+    {
+      "key": "preference.title.debug_universal_script_jit",
+      "english": "Universal JIT Script",
+      "current_vietnamese": "Universal JIT Script",
+      "translate": true
+    },
+    {
+      "key": "preference.title.default_gamepad_ctrl",
+      "english": "Controller configuration",
+      "current_vietnamese": "Cấu hình bộ điều khiển",
+      "translate": false
+    },
+    {
+      "key": "preference.title.disable_game_vsync",
+      "english": "Unlock framerate (disable VSync)",
+      "current_vietnamese": "Unlock framerate (disable VSync)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.disable_haptics",
+      "english": "Disable on-screen haptics",
+      "current_vietnamese": "Tắt phản hồi xúc giác trên màn hình",
+      "translate": false
+    },
+    {
+      "key": "preference.title.done.about",
+      "english": "About opened",
+      "current_vietnamese": "About opened",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.ame291_builtin_jit",
+      "english": "Built-in JIT Manager",
+      "current_vietnamese": "Quản lý JIT tích hợp",
+      "translate": false
+    },
+    {
+      "key": "preference.title.done.curseforge_api_key",
+      "english": "API key saved",
+      "current_vietnamese": "API key saved",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.custom_accent_color",
+      "english": "Accent color updated",
+      "current_vietnamese": "Accent color updated",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.custom_appicon",
+      "english": "App icon changed",
+      "current_vietnamese": "App icon changed",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.custom_card_color",
+      "english": "Card color updated",
+      "current_vietnamese": "Card color updated",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.custom_mouse_pointer",
+      "english": "Pointer updated",
+      "current_vietnamese": "Pointer updated",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.custom_text_color",
+      "english": "Text color updated",
+      "current_vietnamese": "Text color updated",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.data_export",
+      "english": "Export finished",
+      "current_vietnamese": "Export finished",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.data_import",
+      "english": "Import finished",
+      "current_vietnamese": "Import finished",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.data_sibling_import",
+      "english": "Import entry opened",
+      "current_vietnamese": "Import entry opened",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.erase_demo_data",
+      "english": "All of the Demo game data has been erased.",
+      "current_vietnamese": "Tất cả dữ liệu trò chơi Demo đã bị xóa.",
+      "translate": false
+    },
+    {
+      "key": "preference.title.done.keybind_sync",
+      "english": "Keybinds synced",
+      "current_vietnamese": "Keybinds synced",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.launcher_background",
+      "english": "Background changed",
+      "current_vietnamese": "Background changed",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.mc_toggle_sprint",
+      "english": "Sprint toggle applied",
+      "current_vietnamese": "Sprint toggle applied",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.memory_limit_help",
+      "english": "Memory limit updated",
+      "current_vietnamese": "Memory limit updated",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.provider_config",
+      "english": "Provider config opened",
+      "current_vietnamese": "Provider config opened",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.reset_appearance_colors",
+      "english": "Appearance colors reset",
+      "current_vietnamese": "Appearance colors reset",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.reset_mouse_pointer",
+      "english": "Pointer reset",
+      "current_vietnamese": "Pointer reset",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.reset_settings",
+      "english": "All of the default settings have been restored.",
+      "current_vietnamese": "Tất cả các thiết lập đã được đặt lại.",
+      "translate": false
+    },
+    {
+      "key": "preference.title.done.reset_warnings",
+      "english": "All warnings have been reset.",
+      "current_vietnamese": "Tất cả các cảnh báo đã được đặt lại.",
+      "translate": false
+    },
+    {
+      "key": "preference.title.done.session_list",
+      "english": "Session list opened",
+      "current_vietnamese": "Session list opened",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.system_prompt",
+      "english": "System prompt editor opened",
+      "current_vietnamese": "System prompt editor opened",
+      "translate": true
+    },
+    {
+      "key": "preference.title.done.two_finger_keyboard",
+      "english": "Gesture updated",
+      "current_vietnamese": "Gesture updated",
+      "translate": true
+    },
+    {
+      "key": "preference.title.download_source",
+      "english": "Download Source",
+      "current_vietnamese": "Download Source",
+      "translate": true
+    },
+    {
+      "key": "preference.title.download_source-bmclapi",
+      "english": "BMCLAPI Mirror",
+      "current_vietnamese": "BMCLAPI Mirror",
+      "translate": true
+    },
+    {
+      "key": "preference.title.download_source-official",
+      "english": "Official Source",
+      "current_vietnamese": "Official Source",
+      "translate": true
+    },
+    {
+      "key": "preference.title.enable_altkit",
+      "english": "Enable JIT using AltKit",
+      "current_vietnamese": "Bật tích hợp AltKit",
+      "translate": false
+    },
+    {
+      "key": "preference.title.enable_ext_compute_shader",
+      "english": "EXT Compute Shader",
+      "current_vietnamese": "Phần mở rộng Compute Shader",
+      "translate": false
+    },
+    {
+      "key": "preference.title.enable_ext_direct_state_access",
+      "english": "EXT Direct State Access",
+      "current_vietnamese": "Direct State Access",
+      "translate": false
+    },
+    {
+      "key": "preference.title.enable_ext_timer_query",
+      "english": "EXT Timer Query",
+      "current_vietnamese": "Phần mở rộng Timer Query",
+      "translate": false
+    },
+    {
+      "key": "preference.title.enable_no_error",
+      "english": "GL No Error",
+      "current_vietnamese": "Bỏ qua lỗi shader",
+      "translate": false
+    },
+    {
+      "key": "preference.title.env_variables",
+      "english": "Environment variables",
+      "current_vietnamese": "Biến môi trường",
+      "translate": false
+    },
+    {
+      "key": "preference.title.erase_demo_data",
+      "english": "Erase Demo game data",
+      "current_vietnamese": "Xóa dữ liệu trò chơi Demo",
+      "translate": false
+    },
+    {
+      "key": "preference.title.fileSource",
+      "english": "Game File Source",
+      "current_vietnamese": "Game File Source",
+      "translate": true
+    },
+    {
+      "key": "preference.title.fluid_button_slide",
+      "english": "Fluid eight-direction movement pad",
+      "current_vietnamese": "Fluid eight-direction movement pad",
+      "translate": true
+    },
+    {
+      "key": "preference.title.fsr1_setting",
+      "english": "FSR 1.0 Upscaling",
+      "current_vietnamese": "Nâng cấp hình ảnh FSR 1.0",
+      "translate": false
+    },
+    {
+      "key": "preference.title.fsr_rcas_sharpness",
+      "english": "FSR sharpening",
+      "current_vietnamese": "FSR sharpening",
+      "translate": true
+    },
+    {
+      "key": "preference.title.fullscreen_airplay",
+      "english": "Fullscreen AirPlay",
+      "current_vietnamese": "AirPlay toàn màn hình",
+      "translate": false
+    },
+    {
+      "key": "preference.title.game_directory",
+      "english": "Game directory",
+      "current_vietnamese": "Đường dẫn thư mục của trò chơi",
+      "translate": false
+    },
+    {
+      "key": "preference.title.gesture_hotbar",
+      "english": "Hotbar gestures",
+      "current_vietnamese": "Cử Chỉ Hotbar",
+      "translate": false
+    },
+    {
+      "key": "preference.title.gesture_mouse",
+      "english": "Mouse gestures",
+      "current_vietnamese": "Cử chỉ chuột",
+      "translate": false
+    },
+    {
+      "key": "preference.title.gyroscope_enable",
+      "english": "Enable gyroscope controls",
+      "current_vietnamese": "Bật con quay hồi chuyển",
+      "translate": false
+    },
+    {
+      "key": "preference.title.gyroscope_invert_x_axis",
+      "english": "Invert gyroscope left and right",
+      "current_vietnamese": "Đảo ngược con quay hồi chuyển trái và phải",
+      "translate": false
+    },
+    {
+      "key": "preference.title.gyroscope_sensitivity",
+      "english": "Gyroscope controls sensitivity",
+      "current_vietnamese": "Độ nhạy con quay hồi chuyển",
+      "translate": false
+    },
+    {
+      "key": "preference.title.hardware_hide",
+      "english": "Hide controls when hardware is connected",
+      "current_vietnamese": "Ẩn điều khiển khi phần cứng được kết nối",
+      "translate": false
+    },
+    {
+      "key": "preference.title.hidden_sidebar",
+      "english": "Hide main menu sidebar by default",
+      "current_vietnamese": "Mặc định ẩn thanh bên",
+      "translate": false
+    },
+    {
+      "key": "preference.title.interface_style",
+      "english": "Interface Style",
+      "current_vietnamese": "Interface Style",
+      "translate": true
+    },
+    {
+      "key": "preference.title.java_args",
+      "english": "JVM Launch arguments",
+      "current_vietnamese": "Các chỉ số chạy JVM",
+      "translate": false
+    },
+    {
+      "key": "preference.title.jit26_script_disable",
+      "english": "Disable iOS 26 JS-Script JIT",
+      "current_vietnamese": "Disable iOS 26 JS-Script JIT",
+      "translate": true
+    },
+    {
+      "key": "preference.title.jit_enabler",
+      "english": "JIT Enabler",
+      "current_vietnamese": "JIT Enabler",
+      "translate": true
+    },
+    {
+      "key": "preference.title.jitstreamer_server",
+      "english": "The server address of JitStreamer",
+      "current_vietnamese": "IP server JITStreamer",
+      "translate": false
+    },
+    {
+      "key": "preference.title.jvm_preset",
+      "english": "JVM preset",
+      "current_vietnamese": "JVM preset",
+      "translate": true
+    },
+    {
+      "key": "preference.title.jvm_preset_custom_args",
+      "english": "Custom JVM arguments",
+      "current_vietnamese": "Custom JVM arguments",
+      "translate": true
+    },
+    {
+      "key": "preference.title.keybind_sync",
+      "english": "Sync Key Bindings Across Instances",
+      "current_vietnamese": "Sync Key Bindings Across Instances",
+      "translate": true
+    },
+    {
+      "key": "preference.title.launcher_background",
+      "english": "Launcher Background",
+      "current_vietnamese": "Launcher Background",
+      "translate": true
+    },
+    {
+      "key": "preference.title.legacy_compatibility",
+      "english": "Legacy Version Compatibility",
+      "current_vietnamese": "Legacy Version Compatibility",
+      "translate": true
+    },
+    {
+      "key": "preference.title.manage_runtime",
+      "english": "Manage runtimes",
+      "current_vietnamese": "Quản lý môi trường Java",
+      "translate": false
+    },
+    {
+      "key": "preference.title.markdown_enabled",
+      "english": "Markdown Rendering",
+      "current_vietnamese": "Markdown Rendering",
+      "translate": true
+    },
+    {
+      "key": "preference.title.max_glsl_cache_size",
+      "english": "GLSL Cache Size",
+      "current_vietnamese": "Dung lượng bộ nhớ đệm GLSL (MB)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mc_toggle_sprint",
+      "english": "Toggle Sprint (Keep Running)",
+      "current_vietnamese": "Toggle Sprint (Keep Running)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.memory_limit_help",
+      "english": "Memory Limit Info",
+      "current_vietnamese": "Memory Limit Info",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_custom_gl_version-0",
+      "english": "Default",
+      "current_vietnamese": "Mặc định",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mg_custom_gl_version-4.0",
+      "english": "OpenGL 4.0",
+      "current_vietnamese": "OpenGL 4.0",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_custom_gl_version-4.1",
+      "english": "OpenGL 4.1",
+      "current_vietnamese": "OpenGL 4.1",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_custom_gl_version-4.2",
+      "english": "OpenGL 4.2",
+      "current_vietnamese": "OpenGL 4.2",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_custom_gl_version-4.3",
+      "english": "OpenGL 4.3",
+      "current_vietnamese": "OpenGL 4.3",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_custom_gl_version-4.4",
+      "english": "OpenGL 4.4",
+      "current_vietnamese": "OpenGL 4.4",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_custom_gl_version-4.5",
+      "english": "OpenGL 4.5",
+      "current_vietnamese": "OpenGL 4.5",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_custom_gl_version-4.6",
+      "english": "OpenGL 4.6",
+      "current_vietnamese": "OpenGL 4.6",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_enable_no_error-0",
+      "english": "Default",
+      "current_vietnamese": "Tắt (báo lỗi)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mg_enable_no_error-1",
+      "english": "Always no error",
+      "current_vietnamese": "Bật (bỏ qua lỗi)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mg_enable_no_error-2",
+      "english": "Never",
+      "current_vietnamese": "Bật + ghi nhật ký (bỏ qua và ghi lỗi)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mg_fsr1_setting-0",
+      "english": "Off",
+      "current_vietnamese": "Tắt",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mg_fsr1_setting-1",
+      "english": "Ultra Quality",
+      "current_vietnamese": "Siêu chất lượng",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mg_fsr1_setting-2",
+      "english": "Quality",
+      "current_vietnamese": "Chất lượng",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mg_fsr1_setting-3",
+      "english": "Balanced",
+      "current_vietnamese": "Hiệu năng",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mg_fsr1_setting-4",
+      "english": "Performance",
+      "current_vietnamese": "Performance",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_fsr_rcas-0",
+      "english": "Off (upscale only)",
+      "current_vietnamese": "Off (upscale only)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_fsr_rcas-1",
+      "english": "0.1 Faintest",
+      "current_vietnamese": "0.1 Faintest",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_fsr_rcas-2",
+      "english": "0.2 Default",
+      "current_vietnamese": "0.2 Default",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_fsr_rcas-3",
+      "english": "0.3 Light+",
+      "current_vietnamese": "0.3 Light+",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_fsr_rcas-4",
+      "english": "0.5 Medium",
+      "current_vietnamese": "0.5 Medium",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_fsr_rcas-5",
+      "english": "0.7 Strong",
+      "current_vietnamese": "0.7 Strong",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_fsr_rcas-6",
+      "english": "1.0 Maximum",
+      "current_vietnamese": "1.0 Maximum",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mg_multidraw_mode-0",
+      "english": "Auto",
+      "current_vietnamese": "Tự động",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mg_multidraw_mode-1",
+      "english": "Indirect",
+      "current_vietnamese": "Gián tiếp",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mg_multidraw_mode-2",
+      "english": "Emulated",
+      "current_vietnamese": "Mô phỏng",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mirror_codecache_disable",
+      "english": "Retire mirrored code cache (JIT self-rescue)",
+      "current_vietnamese": "Retire mirrored code cache (JIT self-rescue)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mirror_policy-mirror_first",
+      "english": "Mirror First",
+      "current_vietnamese": "Mirror First",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mirror_policy-official_first",
+      "english": "Official First",
+      "current_vietnamese": "Official First",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mirror_policy-speed_first",
+      "english": "Fastest First",
+      "current_vietnamese": "Fastest First",
+      "translate": true
+    },
+    {
+      "key": "preference.title.modLoaderSource",
+      "english": "Mod Loader Source",
+      "current_vietnamese": "Mod Loader Source",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mod_mirror",
+      "english": "Mod Mirror Source",
+      "current_vietnamese": "Mod Mirror Source",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mod_mirror-mcim",
+      "english": "MCIM Mirror",
+      "current_vietnamese": "MCIM Mirror",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mod_mirror-official",
+      "english": "Official Source",
+      "current_vietnamese": "Official Source",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mod_touch_enable",
+      "english": "Enable TouchController Mod Support",
+      "current_vietnamese": "Enable TouchController Mod Support",
+      "translate": true
+    },
+    {
+      "key": "preference.title.mouse_scale",
+      "english": "Mouse scaling (%)",
+      "current_vietnamese": "Độ lớn của chuột (%)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.mouse_speed",
+      "english": "Mouse speed (%)",
+      "current_vietnamese": "Tốc độ chuột (%)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.multi_threaded",
+      "english": "Multi-threaded Download",
+      "current_vietnamese": "Multi-threaded Download",
+      "translate": true
+    },
+    {
+      "key": "preference.title.multidraw_mode",
+      "english": "Multidraw Mode",
+      "current_vietnamese": "Chế độ vẽ nhiều lệnh",
+      "translate": false
+    },
+    {
+      "key": "preference.title.news_url",
+      "english": "News URL",
+      "current_vietnamese": "News URL",
+      "translate": true
+    },
+    {
+      "key": "preference.title.performance_hud",
+      "english": "Show Performance HUD",
+      "current_vietnamese": "Hiển thị HUD hiệu năng",
+      "translate": false
+    },
+    {
+      "key": "preference.title.press_duration",
+      "english": "Long-press duration (ms)",
+      "current_vietnamese": "Độ dài nhấn giữ (ms)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.provider_config",
+      "english": "AI Provider Setup",
+      "current_vietnamese": "AI Provider Setup",
+      "translate": true
+    },
+    {
+      "key": "preference.title.pseudo_glass_transparency",
+      "english": "Glass transparency",
+      "current_vietnamese": "Glass transparency",
+      "translate": true
+    },
+    {
+      "key": "preference.title.recording_hide",
+      "english": "Hide controls from screen recording",
+      "current_vietnamese": "Ẩn nút điều khiển khi ghi màn hình",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer",
+      "english": "Renderer",
+      "current_vietnamese": "Trình kết xuất",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer.debug.angle",
+      "english": "ANGLE (1.17+) - exports OpenGL 3.2 (Core Profile, limited)",
+      "current_vietnamese": "tinygl4angle (1.17+) - xuất ra OpenGL 3.2 (Core Profile, bị giới hạn)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer.debug.auto",
+      "english": "Auto",
+      "current_vietnamese": "Tự động",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer.debug.gl4eszl2",
+      "english": "gl4es(≤26.2)",
+      "current_vietnamese": "gl4es(≤26.2)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer.debug.ltw",
+      "english": "LTW - OpenGL Core→ES wrapper (1.17+)",
+      "current_vietnamese": "LTW (1.17+) – OpenGL 3.3 qua OpenGL ES/Metal, THỬ NGHIỆM",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer.debug.metal",
+      "english": "Metal (metallum)",
+      "current_vietnamese": "Metal (metallum)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer.debug.mg",
+      "english": "MobileGL (1.17+) - exports OpenGL 4.0, EXPERIMENTAL",
+      "current_vietnamese": "MobileGlues (1.17+) – xuất OpenGL 4.0, THỬ NGHIỆM",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer.debug.mgfamily",
+      "english": "MobileGL (1.17+)",
+      "current_vietnamese": "MobileGL (1.17+)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer.debug.mithril",
+      "english": "Mithril (1.17+) - OpenGL 3.3 Core via Vulkan/Metal, EXPERIMENTAL",
+      "current_vietnamese": "Mithril (1.17+) - OpenGL 3.3 Core via Vulkan/Metal, EXPERIMENTAL",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer.debug.mobilegl",
+      "english": "MobileGL (Vulkan, default) - GL to Vulkan to Metal, direct present",
+      "current_vietnamese": "MobileGL (Vulkan, default) - GL to Vulkan to Metal, direct present",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer.debug.mobilegl_gles",
+      "english": "MobileGL (GLES backend) - GL to OpenGL ES, experimental",
+      "current_vietnamese": "MobileGL (GLES backend) - GL to OpenGL ES, experimental",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer.debug.nggl4es",
+      "english": "Krypton Wrapper (≤26.2)",
+      "current_vietnamese": "Krypton Wrapper (≤26.2)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer.debug.vgpu",
+      "english": "VGPU (≤1.17)",
+      "current_vietnamese": "VGPU (≤1.17)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer.debug.virgl",
+      "english": "VirGLRenderer(≤26.2)",
+      "current_vietnamese": "VirGLRenderer(≤26.2)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer.debug.vulkan",
+      "english": "MoltenVK (26.2+) - exports vulkan 1.4",
+      "current_vietnamese": "MoltenVK – Vulkan gốc qua Metal (chỉ snapshot 1.21.6+)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer.debug.zink",
+      "english": "Zink (Mesa 25.0.7) - exports OpenGL 4.1",
+      "current_vietnamese": "Zink (Mesa 25.0.7) - xuất ra OpenGL 4.1",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer.release.angle",
+      "english": "ANGLE",
+      "current_vietnamese": "GÓC",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer.release.auto",
+      "english": "Auto",
+      "current_vietnamese": "Tự động",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer.release.gl4es",
+      "english": "holy gl4es",
+      "current_vietnamese": "gl4es Thần Thánh",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer.release.zink",
+      "english": "Zink",
+      "current_vietnamese": "Kẽm",
+      "translate": false
+    },
+    {
+      "key": "preference.title.renderer_backend",
+      "english": "MobileGL backend",
+      "current_vietnamese": "MobileGL backend",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer_backend-mithril",
+      "english": "MobileGL (OpenGL 4.0)",
+      "current_vietnamese": "MobileGL (OpenGL 4.0)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer_backend-mobilegl",
+      "english": "MobileGL (Vulkan direct)",
+      "current_vietnamese": "MobileGL (Vulkan direct)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.renderer_backend-mobilegl_gles",
+      "english": "MobileGL (GLES backend)",
+      "current_vietnamese": "MobileGL (GLES backend)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.reset_appearance_colors",
+      "english": "Reset Appearance Colors",
+      "current_vietnamese": "Reset Appearance Colors",
+      "translate": true
+    },
+    {
+      "key": "preference.title.reset_mouse_pointer",
+      "english": "Reset Mouse Pointer",
+      "current_vietnamese": "Reset Mouse Pointer",
+      "translate": true
+    },
+    {
+      "key": "preference.title.reset_news_url",
+      "english": "Reset news URL to default",
+      "current_vietnamese": "Reset news URL to default",
+      "translate": true
+    },
+    {
+      "key": "preference.title.reset_settings",
+      "english": "Reset all settings",
+      "current_vietnamese": "Đặt lại tất cả cài đặt",
+      "translate": false
+    },
+    {
+      "key": "preference.title.reset_warnings",
+      "english": "Reset all warnings",
+      "current_vietnamese": "Đặt lại tất cả cảnh báo",
+      "translate": false
+    },
+    {
+      "key": "preference.title.resolution",
+      "english": "Resolution (%)",
+      "current_vietnamese": "Độ phân giải (%)",
+      "translate": false
+    },
+    {
+      "key": "preference.title.safety_mode",
+      "english": "Default Safety Mode",
+      "current_vietnamese": "Default Safety Mode",
+      "translate": true
+    },
+    {
+      "key": "preference.title.scroll_speed",
+      "english": "Simulated wheel speed (%)",
+      "current_vietnamese": "Simulated wheel speed (%)",
+      "translate": true
+    },
+    {
+      "key": "preference.title.session_list",
+      "english": "Session List",
+      "current_vietnamese": "Session List",
+      "translate": true
+    },
+    {
+      "key": "preference.title.silence_other_audio",
+      "english": "Pause audio when game opens",
+      "current_vietnamese": "Tạm dừng âm thanh khi trò chơi mở ra",
+      "translate": false
+    },
+    {
+      "key": "preference.title.silence_with_switch",
+      "english": "Disable audio with silent switch",
+      "current_vietnamese": "Tắt âm thanh bằng công tắc im lặng",
+      "translate": false
+    },
+    {
+      "key": "preference.title.slideable_hotbar",
+      "english": "Slideable hotbar",
+      "current_vietnamese": "Thanh vật phẩm có thể trượt",
+      "translate": false
+    },
+    {
+      "key": "preference.title.system_prompt",
+      "english": "System Prompt",
+      "current_vietnamese": "System Prompt",
+      "translate": true
+    },
+    {
+      "key": "preference.title.text_auto_contrast",
+      "english": "Dynamic text contrast",
+      "current_vietnamese": "Dynamic text contrast",
+      "translate": true
+    },
+    {
+      "key": "preference.title.text_scale",
+      "english": "Text scale",
+      "current_vietnamese": "Text scale",
+      "translate": true
+    },
+    {
+      "key": "preference.title.two_finger_keyboard",
+      "english": "Two-finger call keyboard",
+      "current_vietnamese": "Two-finger call keyboard",
+      "translate": true
+    },
+    {
+      "key": "preference.title.ui_scale",
+      "english": "Interface scale",
+      "current_vietnamese": "Interface scale",
+      "translate": true
+    },
+    {
+      "key": "preference.title.ui_theme",
+      "english": "Appearance Theme",
+      "current_vietnamese": "Appearance Theme",
+      "translate": true
+    },
+    {
+      "key": "preference.title.ui_zoom",
+      "english": "Interface Zoom",
+      "current_vietnamese": "Interface Zoom",
+      "translate": true
+    },
+    {
+      "key": "preference.title.virtmouse_enable",
+      "english": "Virtual mouse",
+      "current_vietnamese": "Chuột ảo",
+      "translate": false
+    },
+    {
+      "key": "preference.touchcontroller.about",
+      "english": "About TouchController",
+      "current_vietnamese": "About TouchController",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.about.message",
+      "english": "TouchController is a Minecraft mod that adds touch controls to Java Edition. This launcher supports two communication modes:\\n\\n• UDP Protocol: Network-based communication\\n• Static Library: High-performance local communication\\n\\nVisit GitHub for more information.",
+      "current_vietnamese": "TouchController is a Minecraft mod that adds touch controls to Java Edition. This launcher supports two communication modes:\\n\\n• UDP Protocol: Network-based communication\\n• Static Library: High-performance local communication\\n\\nVisit GitHub for more information.",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.about.title",
+      "english": "About TouchController",
+      "current_vietnamese": "About TouchController",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.hide_controls",
+      "english": "Hide Launcher Controls (keep mod buttons)",
+      "current_vietnamese": "Hide Launcher Controls (keep mod buttons)",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.mode.disabled",
+      "english": "Disabled",
+      "current_vietnamese": "Disabled",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.mode.staticlib",
+      "english": "Static Library",
+      "current_vietnamese": "Static Library",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.mode.title",
+      "english": "Communication Mode",
+      "current_vietnamese": "Communication Mode",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.mode.udp",
+      "english": "UDP Protocol",
+      "current_vietnamese": "UDP Protocol",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.moveview.enable",
+      "english": "Enable Move View",
+      "current_vietnamese": "Enable Move View",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.ok",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.section.info",
+      "english": "Information",
+      "current_vietnamese": "Information",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.section.mode",
+      "english": "Communication Mode",
+      "current_vietnamese": "Communication Mode",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.select_mode.title",
+      "english": "Select Communication Mode",
+      "current_vietnamese": "Select Communication Mode",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.staticlib.message",
+      "english": "TouchController will use native static library via Unix Domain Socket. Note: TouchController 0.3.1-alpha14's static-library branch is unfinished upstream, so this mode automatically enables the UDP channel (port 12450) as a fallback -- touch controls work either way. Future mod versions will use the static path automatically.",
+      "current_vietnamese": "TouchController will use native static library via Unix Domain Socket. Note: TouchController 0.3.1-alpha14's static-library branch is unfinished upstream, so this mode automatically enables the UDP channel (port 12450) as a fallback -- touch controls work either way. Future mod versions will use the static path automatically.",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.staticlib.title",
+      "english": "Static Library Mode",
+      "current_vietnamese": "Static Library Mode",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.title",
+      "english": "TouchController",
+      "current_vietnamese": "TouchController",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.udp.message",
+      "english": "TouchController will communicate via UDP port 12450. This mode is compatible with most servers and provides stable network communication.",
+      "current_vietnamese": "TouchController will communicate via UDP port 12450. This mode is compatible with most servers and provides stable network communication.",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.udp.title",
+      "english": "UDP Protocol Mode",
+      "current_vietnamese": "UDP Protocol Mode",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.vibrate.enable",
+      "english": "Enable Vibration",
+      "current_vietnamese": "Enable Vibration",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.vibrate.intensity",
+      "english": "Vibration Intensity",
+      "current_vietnamese": "Vibration Intensity",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.vibrate.intensity.heavy",
+      "english": "Heavy",
+      "current_vietnamese": "Heavy",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.vibrate.intensity.light",
+      "english": "Light",
+      "current_vietnamese": "Light",
+      "translate": true
+    },
+    {
+      "key": "preference.touchcontroller.vibrate.intensity.medium",
+      "english": "Medium",
+      "current_vietnamese": "Medium",
+      "translate": true
+    },
+    {
+      "key": "preference.warn.allocated_memory",
+      "english": "Due to limitations in the operating system itself, this option may cause instability at this and higher values. Proceed with caution.",
+      "current_vietnamese": "Do những giới hạn của hệ điều hành, tùy chọn này có thể gây ra sự cố với mức phân bổ này hoặc cao hơn. Chú ý khi tiếp tục.",
+      "translate": false
+    },
+    {
+      "key": "preference.warn.auto_ram",
+      "english": "Disabling this option on an unjailbroken device can create instability if altered. Proceed with caution.",
+      "current_vietnamese": "Tắt tùy chọn này trên thiết bị chưa được jailbreak có thể gây ra sự thiếu ổn định. Chú ý khi tiếp tục.",
+      "translate": false
+    },
+    {
+      "key": "preference.warning.mg_backend_missing_dylib",
+      "english": "The rendering library for mg backend (%@) is missing; fell back to the default backend (Vulkan direct).",
+      "current_vietnamese": "The rendering library for mg backend (%@) is missing; fell back to the default backend (Vulkan direct).",
+      "translate": true
+    },
+    {
+      "key": "preference.warning.renderer_missing_dylib",
+      "english": "%@ is not bundled in this build. The game will fall back to Auto (ANGLE). To enable it, place the dylib in the app Frameworks folder.",
+      "current_vietnamese": "%@ is not bundled in this build. The game will fall back to Auto (ANGLE). To enable it, place the dylib in the app Frameworks folder.",
+      "translate": true
+    },
+    {
+      "key": "preference.warning.renderer_retired_plugin",
+      "english": "The renderer plugin “%@” has been retired: MobileGL is now built into the app. This launch falls back to the built-in MobileGL.",
+      "current_vietnamese": "The renderer plugin “%@” has been retired: MobileGL is now built into the app. This launch falls back to the built-in MobileGL.",
+      "translate": true
+    },
+    {
+      "key": "prefs.data_sibling.none",
+      "english": "No old launcher data found next to this app",
+      "current_vietnamese": "No old launcher data found next to this app",
+      "translate": true
+    },
+    {
+      "key": "prisma.interface_style.auto",
+      "english": "Auto",
+      "current_vietnamese": "Auto",
+      "translate": true
+    },
+    {
+      "key": "prisma.interface_style.liquid_glass",
+      "english": "Liquid Glass",
+      "current_vietnamese": "Liquid Glass",
+      "translate": true
+    }
+  ]
+}

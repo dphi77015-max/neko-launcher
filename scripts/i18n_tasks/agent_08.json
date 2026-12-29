@@ -1,0 +1,247 @@
+{
+  "agent": 8,
+  "source_part": 2,
+  "offset": 40,
+  "rows": [
+    {
+      "key": "ai.todo.done_tag",
+      "english": "[Done]",
+      "current_vietnamese": "[Done]",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.empty",
+      "english": "The todo list is empty.",
+      "current_vietnamese": "The todo list is empty.",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.invalid_item",
+      "english": "(invalid item)",
+      "current_vietnamese": "(invalid item)",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.list_full",
+      "english": "The todo list is full (200 items); please clean it up first",
+      "current_vietnamese": "The todo list is full (200 items); please clean it up first",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.not_found_fmt",
+      "english": "Todo #%ld does not exist",
+      "current_vietnamese": "Todo #%ld does not exist",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.param_title_required",
+      "english": "Parameter title is required",
+      "current_vietnamese": "Parameter title is required",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.save_failed",
+      "english": "Failed to write todos.json",
+      "current_vietnamese": "Failed to write todos.json",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.summary_fmt",
+      "english": "%lu items in total, %ld of them completed.",
+      "current_vietnamese": "%lu items in total, %ld of them completed.",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.undone_tag",
+      "english": "[Not done]",
+      "current_vietnamese": "[Not done]",
+      "translate": true
+    },
+    {
+      "key": "ai.todo.updated_fmt",
+      "english": "Updated: %@",
+      "current_vietnamese": "Updated: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.tools.path_out_of_bounds",
+      "english": "Path is outside the allowed directory or invalid",
+      "current_vietnamese": "Path is outside the allowed directory or invalid",
+      "translate": true
+    },
+    {
+      "key": "ai.tools.source_line_fmt",
+      "english": "%@\\n(Source: %@)",
+      "current_vietnamese": "%@\\n(Source: %@)",
+      "translate": true
+    },
+    {
+      "key": "ai.tools.unknown_tool_fmt",
+      "english": "Unknown tool: %@",
+      "current_vietnamese": "Unknown tool: %@",
+      "translate": true
+    },
+    {
+      "key": "ame189.ai.safety_ask",
+      "english": "Confirm each write (Ask)",
+      "current_vietnamese": "Confirm each write (Ask)",
+      "translate": true
+    },
+    {
+      "key": "ame189.ai.safety_mode_title",
+      "english": "Default Safety Mode",
+      "current_vietnamese": "Default Safety Mode",
+      "translate": true
+    },
+    {
+      "key": "ame189.ai.safety_safe",
+      "english": "Read-only auto-run (Safe)",
+      "current_vietnamese": "Read-only auto-run (Safe)",
+      "translate": true
+    },
+    {
+      "key": "ame189.ai.safety_yolo",
+      "english": "Auto-approve (YOLO)",
+      "current_vietnamese": "Auto-approve (YOLO)",
+      "translate": true
+    },
+    {
+      "key": "ame189.common.off",
+      "english": "Off",
+      "current_vietnamese": "Off",
+      "translate": true
+    },
+    {
+      "key": "ame189.common.on",
+      "english": "On",
+      "current_vietnamese": "On",
+      "translate": true
+    },
+    {
+      "key": "ame189.common.unknown",
+      "english": "Unknown",
+      "current_vietnamese": "Unknown",
+      "translate": true
+    },
+    {
+      "key": "ame189.common.unknown_device",
+      "english": "Unknown device",
+      "current_vietnamese": "Unknown device",
+      "translate": true
+    },
+    {
+      "key": "ame189.jit.retry",
+      "english": "Retry",
+      "current_vietnamese": "Retry",
+      "translate": true
+    },
+    {
+      "key": "ame189.jit.timeout_msg",
+      "english": "Timed out waiting for JIT (120s). Make sure your JIT enabler app (StikDebug etc.) is installed and can be launched, then retry — or choose a different JIT enabler in Settings.",
+      "current_vietnamese": "Timed out waiting for JIT (120s). Make sure your JIT enabler app (StikDebug etc.) is installed and can be launched, then retry — or choose a different JIT enabler in Settings.",
+      "translate": true
+    },
+    {
+      "key": "ame189.jl.missing_footer",
+      "english": "Tip: delete this instance and re-import it (optionally with a different download source), or complete the missing files in the mod manager.\\nThe game will launch anyway; this reminder shows only once.",
+      "current_vietnamese": "Tip: delete this instance and re-import it (optionally with a different download source), or complete the missing files in the mod manager.\\nThe game will launch anyway; this reminder shows only once.",
+      "translate": true
+    },
+    {
+      "key": "ame189.jl.missing_header",
+      "english": "This modpack import is missing %lu files (%lu failed / %lu skipped). The game may crash or misbehave.\\n\\n",
+      "current_vietnamese": "This modpack import is missing %lu files (%lu failed / %lu skipped). The game may crash or misbehave.\\n\\n",
+      "translate": true
+    },
+    {
+      "key": "ame189.jl.missing_more",
+      "english": "  ...%lu in total\\n",
+      "current_vietnamese": "  ...%lu in total\\n",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.device",
+      "english": "Device",
+      "current_vietnamese": "Device",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.ext_vm",
+      "english": "Extended Virtual Memory",
+      "current_vietnamese": "Extended Virtual Memory",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.game_version",
+      "english": "Game Version",
+      "current_vietnamese": "Game Version",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.jit_attached",
+      "english": "Enabled (attached at launch)",
+      "current_vietnamese": "Enabled (attached at launch)",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.launcher_version",
+      "english": "Launcher Version",
+      "current_vietnamese": "Launcher Version",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.mem_limit",
+      "english": "Increased Memory Limit",
+      "current_vietnamese": "Increased Memory Limit",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.not_selected",
+      "english": "Not Selected",
+      "current_vietnamese": "Not Selected",
+      "translate": true
+    },
+    {
+      "key": "ame189.rp.system",
+      "english": "System",
+      "current_vietnamese": "System",
+      "translate": true
+    },
+    {
+      "key": "ame189.svc.ltw_unsupported",
+      "english": "The LTW renderer does not support MC %@:\\n\\n26.x's cloud rendering pipeline needs texture buffers (samplerBuffer), which LTW's ES 3.0 backend on iOS cannot provide — it always crashes at the title screen.\\n\\nSwitch to Zink or MobileGL in Settings → Video → Renderer and retry. LTW still works for 1.21.x and earlier.",
+      "current_vietnamese": "The LTW renderer does not support MC %@:\\n\\n26.x's cloud rendering pipeline needs texture buffers (samplerBuffer), which LTW's ES 3.0 backend on iOS cannot provide — it always crashes at the title screen.\\n\\nSwitch to Zink or MobileGL in Settings → Video → Renderer and retry. LTW still works for 1.21.x and earlier.",
+      "translate": true
+    },
+    {
+      "key": "ame189.uikit.account_repair_msg",
+      "english": "Account tokens are missing from the keychain (common after changing install methods or restoring a backup).\\n\\nTap \\\"Remove account and sign in again\\\" to remove \\\"%@\\\" and open the sign-in page. Signing in restores skins and multiplayer.",
+      "current_vietnamese": "Account tokens are missing from the keychain (common after changing install methods or restoring a backup).\\n\\nTap \\\"Remove account and sign in again\\\" to remove \\\"%@\\\" and open the sign-in page. Signing in restores skins and multiplayer.",
+      "translate": true
+    },
+    {
+      "key": "ame189.uikit.restart_button",
+      "english": "Restart & Launch",
+      "current_vietnamese": "Restart & Launch",
+      "translate": true
+    },
+    {
+      "key": "ame189.uikit.restart_msg",
+      "english": "The mod installer used this session's Java runtime (only one JVM per process).\\n\\nTap \\\"Restart & Launch\\\" to quit. When you reopen the launcher, \\\"%@\\\" will auto-launch with JIT authorization.",
+      "current_vietnamese": "The mod installer used this session's Java runtime (only one JVM per process).\\n\\nTap \\\"Restart & Launch\\\" to quit. When you reopen the launcher, \\\"%@\\\" will auto-launch with JIT authorization.",
+      "translate": true
+    },
+    {
+      "key": "ame189.uikit.restart_title",
+      "english": "Launcher Restart Required",
+      "current_vietnamese": "Launcher Restart Required",
+      "translate": true
+    },
+    {
+      "key": "ame189.utils.mem_clamped",
+      "english": "Memory %dMB exceeds the device limit; clamped to %dMB",
+      "current_vietnamese": "Memory %dMB exceeds the device limit; clamped to %dMB",
+      "translate": true
+    }
+  ]
+}

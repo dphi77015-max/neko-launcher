@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ame369.cfapi.rejected_403",
+      "english": "CurseForge rejected the request: API key missing or invalid (403). Check Settings → CurseForge API Key; leave it empty to use the keyless mirror automatically — no registration needed.",
+      "current_vietnamese": "CurseForge rejected the request: API key missing or invalid (403). Check Settings → CurseForge API Key; leave it empty to use the keyless mirror automatically — no registration needed.",
+      "translate": true
+    },
+    {
+      "key": "ame369.cfkey.bad_key_save",
+      "english": "✗ Placeholder/invalid keys are not saved (leave empty to use the keyless mirror)",
+      "current_vietnamese": "✗ Placeholder/invalid keys are not saved (leave empty to use the keyless mirror)",
+      "translate": true
+    },
+    {
+      "key": "ame369.cfkey.bad_key_test",
+      "english": "✗ Placeholder/invalid keys are not tested (leave empty to use the keyless mirror)",
+      "current_vietnamese": "✗ Placeholder/invalid keys are not tested (leave empty to use the keyless mirror)",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.back",
+      "english": "Back",
+      "current_vietnamese": "Back",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.builtin",
+      "english": "Built-in",
+      "current_vietnamese": "Built-in",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.builtin_fmt",
+      "english": "%@ (built-in)",
+      "current_vietnamese": "%@ (built-in)",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.control_repo",
+      "english": "Control Repo",
+      "current_vietnamese": "Control Repo",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.control_repo.subtitle",
+      "english": "Browse and download community control layouts",
+      "current_vietnamese": "Browse and download community control layouts",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.count_fmt",
+      "english": "%ld in total",
+      "current_vietnamese": "%ld in total",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.download_failed",
+      "english": "Download failed",
+      "current_vietnamese": "Download failed",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.edit",
+      "english": "Edit",
+      "current_vietnamese": "Edit",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.external",
+      "english": "External",
+      "current_vietnamese": "External",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.favorites",
+      "english": "Favorites",
+      "current_vietnamese": "Favorites",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.gamepad_repo",
+      "english": "Gamepad Repo",
+      "current_vietnamese": "Gamepad Repo",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.gamepad_repo.subtitle",
+      "english": "Official picks / community gamepad mappings (ready to use after install)",
+      "current_vietnamese": "Official picks / community gamepad mappings (ready to use after install)",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.got_it",
+      "english": "Got it",
+      "current_vietnamese": "Got it",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.home",
+      "english": "Home",
+      "current_vietnamese": "Home",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.install",
+      "english": "Install",
+      "current_vietnamese": "Install",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.loader",
+      "english": "Loader",
+      "current_vietnamese": "Loader",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.memory",
+      "english": "Memory Allocation",
+      "current_vietnamese": "Memory Allocation",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.mods",
+      "english": "Mods",
+      "current_vietnamese": "Mods",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.more_settings",
+      "english": "More Settings",
+      "current_vietnamese": "More Settings",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.multiplayer",
+      "english": "Multiplayer",
+      "current_vietnamese": "Multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.name",
+      "english": "Name",
+      "current_vietnamese": "Name",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.next_page",
+      "english": "Next Page",
+      "current_vietnamese": "Next Page",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.prev_page",
+      "english": "Previous Page",
+      "current_vietnamese": "Previous Page",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.refresh",
+      "english": "Refresh",
+      "current_vietnamese": "Refresh",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.rename",
+      "english": "Rename",
+      "current_vietnamese": "Rename",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.resource_packs",
+      "english": "Resource Packs",
+      "current_vietnamese": "Resource Packs",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.retry",
+      "english": "Retry",
+      "current_vietnamese": "Retry",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.search",
+      "english": "Search",
+      "current_vietnamese": "Search",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.servers",
+      "english": "Servers",
+      "current_vietnamese": "Servers",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.shaders",
+      "english": "Shaders",
+      "current_vietnamese": "Shaders",
+      "translate": true
+    },
+    {
+      "key": "ame369.common.worlds",
+      "english": "Worlds",
+      "current_vietnamese": "Worlds",
+      "translate": true
+    },
+    {
+      "key": "ame369.crashv.analyzer_renderer_fmt",
+      "english": "CrashAnalyzer attribution: %@ (renderer-layer library)",
+      "current_vietnamese": "CrashAnalyzer attribution: %@ (renderer-layer library)",
+      "translate": true
+    },
+    {
+      "key": "ame369.crashv.latestlog_empty",
+      "english": "(latestlog.txt is empty or unreadable)\\n",
+      "current_vietnamese": "(latestlog.txt is empty or unreadable)\\n",
+      "translate": true
+    },
+    {
+      "key": "ame369.crashv.native_frames_fmt",
+      "english": "native frames: %@",
+      "current_vietnamese": "native frames: %@",
+      "translate": true
+    },
+    {
+      "key": "ame369.crashv.reason_analyzer_fmt",
+      "english": "%@ (CrashAnalyzer attribution: %@)",
+      "current_vietnamese": "%@ (CrashAnalyzer attribution: %@)",
+      "translate": true
+    },
+    {
+      "key": "ame369.dl.tab.datapacks",
+      "english": "Data Packs",
+      "current_vietnamese": "Data Packs",
+      "translate": true
+    },
+    {
+      "key": "ame369.dl.tab.games",
+      "english": "Games",
+      "current_vietnamese": "Games",
+      "translate": true
+    }
+  ]
+}

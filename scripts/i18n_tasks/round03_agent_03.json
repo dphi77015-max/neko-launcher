@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame428.gp.btn.l3",
+      "english": "Left stick click",
+      "current_vietnamese": "Left stick click",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.lb",
+      "english": "LB bumper",
+      "current_vietnamese": "LB bumper",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.lt",
+      "english": "LT trigger",
+      "current_vietnamese": "LT trigger",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.r3",
+      "english": "Right stick click",
+      "current_vietnamese": "Right stick click",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.rb",
+      "english": "RB bumper",
+      "current_vietnamese": "RB bumper",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.rt",
+      "english": "RT trigger",
+      "current_vietnamese": "RT trigger",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.start",
+      "english": "START",
+      "current_vietnamese": "START",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.x",
+      "english": "Button X",
+      "current_vietnamese": "Button X",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.btn.y",
+      "english": "Button Y",
+      "current_vietnamese": "Button Y",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.capture.hold",
+      "english": "Hold for about 0.7s to confirm",
+      "current_vietnamese": "Hold for about 0.7s to confirm",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.capture.prompt",
+      "english": "Press the gamepad button to bind to 〈%@〉",
+      "current_vietnamese": "Press the gamepad button to bind to 〈%@〉",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.capture.stick",
+      "english": "Sticks: press the stick click, or tilt the stick fully",
+      "current_vietnamese": "Sticks: press the stick click, or tilt the stick fully",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.capture.success",
+      "english": "Bound: %@",
+      "current_vietnamese": "Bound: %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.capture.title",
+      "english": "Button capture",
+      "current_vietnamese": "Button capture",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.capture.waiting",
+      "english": "Waiting for gamepad input…",
+      "current_vietnamese": "Waiting for gamepad input…",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.chip.action",
+      "english": "Action",
+      "current_vietnamese": "Action",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.chip.all",
+      "english": "All",
+      "current_vietnamese": "All",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.chip.dpad",
+      "english": "D-pad",
+      "current_vietnamese": "D-pad",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.chip.stick",
+      "english": "Sticks",
+      "current_vietnamese": "Sticks",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.clear",
+      "english": "Clear mapping",
+      "current_vietnamese": "Clear mapping",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.close",
+      "english": "Close",
+      "current_vietnamese": "Close",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.file.dirty",
+      "english": "Unsaved changes",
+      "current_vietnamese": "Unsaved changes",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.file.hint",
+      "english": "Pick a mapping file from controlmap/gamepads",
+      "current_vietnamese": "Pick a mapping file from controlmap/gamepads",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.file.section",
+      "english": "Mapping file & controller type",
+      "current_vietnamese": "Mapping file & controller type",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.file.title",
+      "english": "Mapping file",
+      "current_vietnamese": "Mapping file",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.filter.empty",
+      "english": "No controls in this group",
+      "current_vietnamese": "No controls in this group",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.key.current",
+      "english": "Current: %@",
+      "current_vietnamese": "Current: %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.key.group.common",
+      "english": "Common",
+      "current_vietnamese": "Common",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.key.group.digits",
+      "english": "Digits",
+      "current_vietnamese": "Digits",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.key.group.fn",
+      "english": "Function keys",
+      "current_vietnamese": "Function keys",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.key.group.letters",
+      "english": "Letters",
+      "current_vietnamese": "Letters",
+      "translate": true
+    },
+    {
+      "key": "ame428.gp.key.group.special",
+      "english": "Special actions",
+      "current_vietnamese": "Special actions",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.result.failed_fmt",
+      "english": "Migration did not complete; data has been restored: %@",
+      "current_vietnamese": "Migration did not complete; data has been restored: %@",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.custom_note",
+      "english": "Custom path · not governed by version isolation",
+      "current_vietnamese": "Custom path · not governed by version isolation",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.disable",
+      "english": "Disable for this version",
+      "current_vietnamese": "Disable for this version",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.enable",
+      "english": "Enable for this version",
+      "current_vietnamese": "Enable for this version",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.follow_global",
+      "english": "Follow global",
+      "current_vietnamese": "Follow global",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.sheet_msg",
+      "english": "Where version %@ keeps its game data (versions/%@/ = isolated; instance root = shared).",
+      "current_vietnamese": "Where version %@ keeps its game data (versions/%@/ = isolated; instance root = shared).",
+      "translate": true
+    },
+    {
+      "key": "ame428.iso.row.title",
+      "english": "Version Isolation",
+      "current_vietnamese": "Version Isolation",
+      "translate": true
+    },
+    {
+      "key": "ame428.platform.aggregate",
+      "english": "Aggregate",
+      "current_vietnamese": "Aggregate",
+      "translate": true
+    }
+  ]
+}

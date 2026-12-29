@@ -1,0 +1,1768 @@
+{
+  "part": 9,
+  "total_parts": 15,
+  "range": [
+    2346,
+    2639
+  ],
+  "rows": [
+    {
+      "key": "i18n_str_1015",
+      "english": "Please enter a valid port",
+      "current_vietnamese": "Please enter a valid port",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1016",
+      "english": "Please enter the invite code",
+      "current_vietnamese": "Please enter the invite code",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1017",
+      "english": "Invalid invite code",
+      "current_vietnamese": "Invalid invite code",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1018",
+      "english": "Invite code copied",
+      "current_vietnamese": "Invite code copied",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1019",
+      "english": "Address copied",
+      "current_vietnamese": "Address copied",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_102",
+      "english": "This device does not support replacing the app icon",
+      "current_vietnamese": "This device does not support replacing the app icon",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1020",
+      "english": "Switch to ZeroTier online play",
+      "current_vietnamese": "Switch to ZeroTier online play",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1021",
+      "english": "Terracotta online play is currently in progress. Switching will disconnect the current session. Continue?",
+      "current_vietnamese": "Terracotta online play is currently in progress. Switching will disconnect the current session. Continue?",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1022",
+      "english": "Switch",
+      "current_vietnamese": "Switch",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1023",
+      "english": "Invite code: %@",
+      "current_vietnamese": "Invite code: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1024",
+      "english": "MC direct connect: %@",
+      "current_vietnamese": "MC direct connect: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1026",
+      "english": "No player information",
+      "current_vietnamese": "No player information",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1027",
+      "english": "Host",
+      "current_vietnamese": "Host",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1028",
+      "english": "Guest",
+      "current_vietnamese": "Guest",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1029",
+      "english": "Not online",
+      "current_vietnamese": "Not online",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_103",
+      "english": "Custom icon file does not exist",
+      "current_vietnamese": "Custom icon file does not exist",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1031",
+      "english": "Joining room...",
+      "current_vietnamese": "Joining room...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1033",
+      "english": "Online play error",
+      "current_vietnamese": "Online play error",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1035",
+      "english": "Third-party login",
+      "current_vietnamese": "Third-party login",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1036",
+      "english": "A commonly used authlib-injector skin site in China. Register an account at littleskin.cn first.",
+      "current_vietnamese": "A commonly used authlib-injector skin site in China. Register an account at littleskin.cn first.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1037",
+      "english": "Custom third-party login",
+      "current_vietnamese": "Custom third-party login",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1038",
+      "english": "Supports any Yggdrasil-compatible authlib-injector server (such as LittleSkin, Blessing Skin, etc.). Enter the API root address.",
+      "current_vietnamese": "Supports any Yggdrasil-compatible authlib-injector server (such as LittleSkin, Blessing Skin, etc.). Enter the API root address.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1039",
+      "english": "Username / Email",
+      "current_vietnamese": "Username / Email",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_104",
+      "english": "Unable to read custom icon file",
+      "current_vietnamese": "Unable to read custom icon file",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1040",
+      "english": "Password",
+      "current_vietnamese": "Password",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1041",
+      "english": "API address (e.g., https://littleskin.cn/api/yggdrasil)",
+      "current_vietnamese": "API address (e.g., https://littleskin.cn/api/yggdrasil)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1042",
+      "english": "Log in",
+      "current_vietnamese": "Log in",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1043",
+      "english": "Username and password cannot be empty",
+      "current_vietnamese": "Username and password cannot be empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1044",
+      "english": "Please enter the server address",
+      "current_vietnamese": "Please enter the server address",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1045",
+      "english": "Invalid server address format",
+      "current_vietnamese": "Invalid server address format",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1046",
+      "english": "Resolving the server address...",
+      "current_vietnamese": "Resolving the server address...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1047",
+      "english": "Login failed. Please try again.",
+      "current_vietnamese": "Login failed. Please try again.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1048",
+      "english": "Invalid URL",
+      "current_vietnamese": "Invalid URL",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1049",
+      "english": "GitHub API returned %ld",
+      "current_vietnamese": "GitHub API returned %ld",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_105",
+      "english": "Unable to determine the game directory",
+      "current_vietnamese": "Unable to determine the game directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1050",
+      "english": "Could not parse the release information",
+      "current_vietnamese": "Could not parse the release information",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1052",
+      "english": "Unknown version",
+      "current_vietnamese": "Unknown version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1053",
+      "english": "New directory",
+      "current_vietnamese": "New directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1054",
+      "english": "Create a new version-isolated directory",
+      "current_vietnamese": "Create a new version-isolated directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1056",
+      "english": "No versions installed yet",
+      "current_vietnamese": "No versions installed yet",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1057",
+      "english": "Tap the + button in the top-right corner to download your first Minecraft version",
+      "current_vietnamese": "Tap the + button in the top-right corner to download your first Minecraft version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1059",
+      "english": "Automatically select the best renderer",
+      "current_vietnamese": "Automatically select the best renderer",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_106",
+      "english": "Game directory not found.",
+      "current_vietnamese": "Game directory not found.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1060",
+      "english": "OpenGL ES 1.14 translation (best compatibility)",
+      "current_vietnamese": "OpenGL ES 1.14 translation (best compatibility)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1061",
+      "english": "MetalANGLE, Metal to GLES",
+      "current_vietnamese": "MetalANGLE, Metal to GLES",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1062",
+      "english": "Vulkan-translated OpenGL",
+      "current_vietnamese": "Vulkan-translated OpenGL",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1063",
+      "english": "OpenGL to Vulkan",
+      "current_vietnamese": "OpenGL to Vulkan",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1064",
+      "english": "OpenGL Core->ES translation (perfect compatibility with Sodium + shaders)",
+      "current_vietnamese": "OpenGL Core->ES translation (perfect compatibility with Sodium + shaders)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1065",
+      "english": "Native Vulkan",
+      "current_vietnamese": "Native Vulkan",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1066",
+      "english": "Decided by Mojang (recommended)",
+      "current_vietnamese": "Decided by Mojang (recommended)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1067",
+      "english": "Prefer Vulkan, fall back to OpenGL on failure",
+      "current_vietnamese": "Prefer Vulkan, fall back to OpenGL on failure",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1068",
+      "english": "Prefer OpenGL, fall back to Vulkan on failure",
+      "current_vietnamese": "Prefer OpenGL, fall back to Vulkan on failure",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1069",
+      "english": "Last played: %@",
+      "current_vietnamese": "Last played: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_107",
+      "english": "(Unknown)",
+      "current_vietnamese": "(Unknown)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1070",
+      "english": "Game directory (version isolation)",
+      "current_vietnamese": "Game directory (version isolation)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1071",
+      "english": "Tap a card to switch; tap the X to delete",
+      "current_vietnamese": "Tap a card to switch; tap the X to delete",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1072",
+      "english": "Installed versions",
+      "current_vietnamese": "Installed versions",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1073",
+      "english": "Tap a card to switch; tap the ellipsis to edit; long-press to delete",
+      "current_vietnamese": "Tap a card to switch; tap the ellipsis to edit; long-press to delete",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1074",
+      "english": "Failed to switch the game directory:\\n\\n%@",
+      "current_vietnamese": "Failed to switch the game directory:\\n\\n%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1075",
+      "english": "New game directory",
+      "current_vietnamese": "New game directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1076",
+      "english": "Enter a new directory name (for version isolation)",
+      "current_vietnamese": "Enter a new directory name (for version isolation)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1077",
+      "english": "Directory name",
+      "current_vietnamese": "Directory name",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1078",
+      "english": "Create",
+      "current_vietnamese": "Create",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1079",
+      "english": "Failed to create the directory:\\n\\n%@",
+      "current_vietnamese": "Failed to create the directory:\\n\\n%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_108",
+      "english": "Failed",
+      "current_vietnamese": "Failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1081",
+      "english": "Switch to this directory",
+      "current_vietnamese": "Switch to this directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1083",
+      "english": "Delete this directory",
+      "current_vietnamese": "Delete this directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1084",
+      "english": "Please switch to another directory first, then delete this directory",
+      "current_vietnamese": "Please switch to another directory first, then delete this directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1085",
+      "english": "Delete directory?",
+      "current_vietnamese": "Delete directory?",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1086",
+      "english": "Deleting directory \\\"%@\\\" will permanently remove all of its contents (including saves, mods, configs, etc.). This cannot be undone.",
+      "current_vietnamese": "Deleting directory \\\"%@\\\" will permanently remove all of its contents (including saves, mods, configs, etc.). This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1087",
+      "english": "The default directory cannot be deleted",
+      "current_vietnamese": "The default directory cannot be deleted",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1088",
+      "english": "Failed to delete the directory:\\n\\n%@",
+      "current_vietnamese": "Failed to delete the directory:\\n\\n%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1089",
+      "english": "Directory \\\"%@\\\" has been deleted",
+      "current_vietnamese": "Directory \\\"%@\\\" has been deleted",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1090",
+      "english": "Select this version",
+      "current_vietnamese": "Select this version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1091",
+      "english": "Edit profile",
+      "current_vietnamese": "Edit profile",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1092",
+      "english": "At least one version profile must be kept",
+      "current_vietnamese": "At least one version profile must be kept",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1093",
+      "english": "Are you sure you want to delete \\\"%@\\\"?",
+      "current_vietnamese": "Are you sure you want to delete \\\"%@\\\"?",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1094",
+      "english": "World directory path is empty",
+      "current_vietnamese": "World directory path is empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1095",
+      "english": "The import file does not exist.",
+      "current_vietnamese": "The import file does not exist.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1096",
+      "english": "Failed to copy the import file.",
+      "current_vietnamese": "Failed to copy the import file.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1097",
+      "english": "Failed to extract the world.",
+      "current_vietnamese": "Failed to extract the world.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1098",
+      "english": "Missing saves directory information, cannot extract.",
+      "current_vietnamese": "Missing saves directory information, cannot extract.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1099",
+      "english": "Invalid home directory path",
+      "current_vietnamese": "Invalid home directory path",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_11",
+      "english": "Sign in with a Microsoft account (premium)",
+      "current_vietnamese": "Sign in with a Microsoft account (premium)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1100",
+      "english": "The ZeroTier framework is unavailable (stub mode)",
+      "current_vietnamese": "The ZeroTier framework is unavailable (stub mode)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1101",
+      "english": "Failed to initialize the storage directory (code=%d)",
+      "current_vietnamese": "Failed to initialize the storage directory (code=%d)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1102",
+      "english": "Failed to set the event callback (code=%d)",
+      "current_vietnamese": "Failed to set the event callback (code=%d)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1103",
+      "english": "Failed to start the node (code=%d)",
+      "current_vietnamese": "Failed to start the node (code=%d)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1104",
+      "english": "The ZeroTier node is not running",
+      "current_vietnamese": "The ZeroTier node is not running",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1105",
+      "english": "Failed to join the network (code=%d)",
+      "current_vietnamese": "Failed to join the network (code=%d)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1106",
+      "english": "Role binding failed: the server response is missing selectedProfile",
+      "current_vietnamese": "Role binding failed: the server response is missing selectedProfile",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1107",
+      "english": "Role binding failed: the role returned by the server does not match the request",
+      "current_vietnamese": "Role binding failed: the role returned by the server does not match the request",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1108",
+      "english": "Exception parsing the refresh response: %@",
+      "current_vietnamese": "Exception parsing the refresh response: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1109",
+      "english": "Failed to bind role",
+      "current_vietnamese": "Failed to bind role",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1110",
+      "english": "This account has not created a game role yet. Please create a role on the skin site before logging in.",
+      "current_vietnamese": "This account has not created a game role yet. Please create a role on the skin site before logging in.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1117",
+      "english": "Installation error: %@",
+      "current_vietnamese": "Installation error: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1118",
+      "english": "Unknown reason",
+      "current_vietnamese": "Unknown reason",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1119",
+      "english": "Request timed out (60s): %@",
+      "current_vietnamese": "Request timed out (60s): %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1125",
+      "english": "version.json is missing the inheritsFrom field, so the vanilla version cannot be determined",
+      "current_vietnamese": "version.json is missing the inheritsFrom field, so the vanilla version cannot be determined",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1127",
+      "english": "Downloading dependency libraries (%lu/%lu): %@",
+      "current_vietnamese": "Downloading dependency libraries (%lu/%lu): %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1128",
+      "english": "Could not delete the conflicting file %@: %@",
+      "current_vietnamese": "Could not delete the conflicting file %@: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1129",
+      "english": "Download timed out (70s): %@",
+      "current_vietnamese": "Download timed out (70s): %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_113",
+      "english": "Minecraft",
+      "current_vietnamese": "Minecraft",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1130",
+      "english": "Select installation method",
+      "current_vietnamese": "Select installation method",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1131",
+      "english": "Direct install (recommended)",
+      "current_vietnamese": "Direct install (recommended)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1132",
+      "english": "Install by parsing directly, no need to launch the installer",
+      "current_vietnamese": "Install by parsing directly, no need to launch the installer",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1133",
+      "english": "Vanilla method (advanced)",
+      "current_vietnamese": "Vanilla method (advanced)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1134",
+      "english": "Run the Forge installer (AWT GUI); requires JIT",
+      "current_vietnamese": "Run the Forge installer (AWT GUI); requires JIT",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1135",
+      "english": "The installation process was cancelled by the user",
+      "current_vietnamese": "The installation process was cancelled by the user",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1138",
+      "english": "The installation method selection was cancelled by the user",
+      "current_vietnamese": "The installation method selection was cancelled by the user",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1139",
+      "english": "The vanilla method may be unavailable",
+      "current_vietnamese": "The vanilla method may be unavailable",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_114",
+      "english": "Loader",
+      "current_vietnamese": "Loader",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1140",
+      "english": "The iOS sandbox forbids fork/exec, so the processors inside installer.jar cannot run.\\nForge 1.13+ and all NeoForge versions must use the direct install method.\\nOnly Forge 1.12- can try the vanilla method (which still requires manually operating the AWT GUI).",
+      "current_vietnamese": "The iOS sandbox forbids fork/exec, so the processors inside installer.jar cannot run.\\nForge 1.13+ and all NeoForge versions must use the direct install method.\\nOnly Forge 1.12- can try the vanilla method (which still requires manually operating the AWT GUI).",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1141",
+      "english": "Switch to direct install",
+      "current_vietnamese": "Switch to direct install",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1142",
+      "english": "I understand the risks, continue",
+      "current_vietnamese": "I understand the risks, continue",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1143",
+      "english": "The Java runtime has already been used by this app, so the installation task cannot run again.\\nPlease restart the launcher and try again.",
+      "current_vietnamese": "The Java runtime has already been used by this app, so the installation task cannot run again.\\nPlease restart the launcher and try again.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1144",
+      "english": "Could not create the temporary directory %@: %@",
+      "current_vietnamese": "Could not create the temporary directory %@: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_115",
+      "english": "Shader Packs",
+      "current_vietnamese": "Shader Packs",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1150",
+      "english": "Could not write the command file %@",
+      "current_vietnamese": "Could not write the command file %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1151",
+      "english": "Running the installation task (%ld/%ld)%@",
+      "current_vietnamese": "Running the installation task (%ld/%ld)%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1152",
+      "english": "JIT not enabled",
+      "current_vietnamese": "JIT not enabled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1153",
+      "english": "JLI_Launch symbol missing",
+      "current_vietnamese": "JLI_Launch symbol missing",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1154",
+      "english": "No Java runtime meeting the version requirement",
+      "current_vietnamese": "No Java runtime meeting the version requirement",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1155",
+      "english": "Failed to load libjli",
+      "current_vietnamese": "Failed to load libjli",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1156",
+      "english": "A JVM has already been created in this process (restart the app)",
+      "current_vietnamese": "A JVM has already been created in this process (restart the app)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1157",
+      "english": "mainClass is empty",
+      "current_vietnamese": "mainClass is empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1158",
+      "english": "JLI_Launch returned %d",
+      "current_vietnamese": "JLI_Launch returned %d",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1159",
+      "english": "Failed to start the installation task execution environment: %@. %@",
+      "current_vietnamese": "Failed to start the installation task execution environment: %@. %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_116",
+      "english": "Resource Packs",
+      "current_vietnamese": "Resource Packs",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1161",
+      "english": "Please check the JIT / Java runtime settings and try again.",
+      "current_vietnamese": "Please check the JIT / Java runtime settings and try again.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1162",
+      "english": "The installation task has ended, but the status file %@ could not be read",
+      "current_vietnamese": "The installation task has ended, but the status file %@ could not be read",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1163",
+      "english": "Installation task failed %@:\\n%@",
+      "current_vietnamese": "Installation task failed %@:\\n%@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1165",
+      "english": "Could not open the installer %@: %@",
+      "current_vietnamese": "Could not open the installer %@: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1166",
+      "english": "Failed to parse the processor parameters in install_profile.json",
+      "current_vietnamese": "Failed to parse the processor parameters in install_profile.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1167",
+      "english": "Could not parse the processor outputs entry %@ = %@",
+      "current_vietnamese": "Could not parse the processor outputs entry %@ = %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1168",
+      "english": "The processor is missing the jar field",
+      "current_vietnamese": "The processor is missing the jar field",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1169",
+      "english": "Installer tool missing: %@ (%@).\\nPlease make sure the dependency libraries have been fully downloaded.",
+      "current_vietnamese": "Installer tool missing: %@ (%@).\\nPlease make sure the dependency libraries have been fully downloaded.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_117",
+      "english": "Data Packs",
+      "current_vietnamese": "Data Packs",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1170",
+      "english": "The installer tool is missing Main-Class: %@",
+      "current_vietnamese": "The installer tool is missing Main-Class: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1171",
+      "english": "Missing installer tool dependencies: %@ (%@).\\nPlease make sure the dependency libraries have been fully downloaded.",
+      "current_vietnamese": "Missing installer tool dependencies: %@ (%@).\\nPlease make sure the dependency libraries have been fully downloaded.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1172",
+      "english": "Could not parse the processor parameters: %@",
+      "current_vietnamese": "Could not parse the processor parameters: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1174",
+      "english": "version %@'s JSON is missing client_mappings (mapping file)",
+      "current_vietnamese": "version %@'s JSON is missing client_mappings (mapping file)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1175",
+      "english": "Mapping file",
+      "current_vietnamese": "Mapping file",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1176",
+      "english": "Could not determine the vanilla Minecraft version number",
+      "current_vietnamese": "Could not determine the vanilla Minecraft version number",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1178",
+      "english": "version %@'s JSON is missing the vanilla client download information",
+      "current_vietnamese": "version %@'s JSON is missing the vanilla client download information",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1179",
+      "english": "Vanilla client",
+      "current_vietnamese": "Vanilla client",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_118",
+      "english": "Modpacks",
+      "current_vietnamese": "Modpacks",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1180",
+      "english": "Failed to download the Minecraft version manifest. Please check the network connection.",
+      "current_vietnamese": "Failed to download the Minecraft version manifest. Please check the network connection.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1181",
+      "english": "The Minecraft version manifest is malformed",
+      "current_vietnamese": "The Minecraft version manifest is malformed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1182",
+      "english": "Version %@ not found in the version manifest",
+      "current_vietnamese": "Version %@ not found in the version manifest",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1183",
+      "english": "Failed to download version %@'s JSON. Please check the network connection.",
+      "current_vietnamese": "Failed to download version %@'s JSON. Please check the network connection.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1184",
+      "english": "Could not create the version directory %@: %@",
+      "current_vietnamese": "Could not create the version directory %@: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1185",
+      "english": "Missing download URL for %@",
+      "current_vietnamese": "Missing download URL for %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1186",
+      "english": "%@ ready",
+      "current_vietnamese": "%@ ready",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1187",
+      "english": "Downloading %@",
+      "current_vietnamese": "Downloading %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1188",
+      "english": "%@ checksum failed (expected %@, got %@); the corrupted file has been deleted",
+      "current_vietnamese": "%@ checksum failed (expected %@, got %@); the corrupted file has been deleted",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1189",
+      "english": "Read failed",
+      "current_vietnamese": "Read failed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_119",
+      "english": "Worlds",
+      "current_vietnamese": "Worlds",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1190",
+      "english": "%@ download complete",
+      "current_vietnamese": "%@ download complete",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1191",
+      "english": "Failed to download %@: %@",
+      "current_vietnamese": "Failed to download %@: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1192",
+      "english": "Unknown error (both the official source and the mirror source failed)",
+      "current_vietnamese": "Unknown error (both the official source and the mirror source failed)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1193",
+      "english": "Invalid Maven coordinates: %@",
+      "current_vietnamese": "Invalid Maven coordinates: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1194",
+      "english": "Invalid Maven coordinates (multiple @): %@",
+      "current_vietnamese": "Invalid Maven coordinates (multiple @): %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1195",
+      "english": "Could not parse the parameter value: %@",
+      "current_vietnamese": "Could not parse the parameter value: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1196",
+      "english": "Invalid pattern (dangling escape character): %@",
+      "current_vietnamese": "Invalid pattern (dangling escape character): %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1197",
+      "english": "Invalid pattern (unclosed %C): %@",
+      "current_vietnamese": "Invalid pattern (unclosed %C): %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1198",
+      "english": "Invalid pattern: %@ (missing variable %@)",
+      "current_vietnamese": "Invalid pattern: %@ (missing variable %@)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1199",
+      "english": "Incompatible",
+      "current_vietnamese": "Incompatible",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_12",
+      "english": "Sign in with a LittleSkin skin-site account (registration required)",
+      "current_vietnamese": "Sign in with a LittleSkin skin-site account (registration required)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_120",
+      "english": "Java Runtime",
+      "current_vietnamese": "Java Runtime",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1200",
+      "english": "Tap to select a version",
+      "current_vietnamese": "Tap to select a version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1201",
+      "english": "Not installed",
+      "current_vietnamese": "Not installed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1202",
+      "english": "Selected",
+      "current_vietnamese": "Selected",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1203",
+      "english": "Fabric version",
+      "current_vietnamese": "Fabric version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1204",
+      "english": "Forge version",
+      "current_vietnamese": "Forge version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1205",
+      "english": "NeoForge version",
+      "current_vietnamese": "NeoForge version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1206",
+      "english": "Quilt version",
+      "current_vietnamese": "Quilt version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1207",
+      "english": "OptiFine version",
+      "current_vietnamese": "OptiFine version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1208",
+      "english": "No versions available",
+      "current_vietnamese": "No versions available",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1209",
+      "english": "Load failed. Please check the network.",
+      "current_vietnamese": "Load failed. Please check the network.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_121",
+      "english": "Unknown",
+      "current_vietnamese": "Unknown",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1210",
+      "english": "Load failed: %@",
+      "current_vietnamese": "Load failed: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1211",
+      "english": "Select installation method",
+      "current_vietnamese": "Select installation method",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1212",
+      "english": "Original (Vanilla)",
+      "current_vietnamese": "Original (Vanilla)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1213",
+      "english": "Pure Minecraft, without any mod loader",
+      "current_vietnamese": "Pure Minecraft, without any mod loader",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1214",
+      "english": "Lightweight mod loader, suitable for small mods",
+      "current_vietnamese": "Lightweight mod loader, suitable for small mods",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1215",
+      "english": "Classic mod loader with a rich mod ecosystem",
+      "current_vietnamese": "Classic mod loader with a rich mod ecosystem",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1216",
+      "english": "A fork of Forge, supporting 1.20.1+",
+      "current_vietnamese": "A fork of Forge, supporting 1.20.1+",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1217",
+      "english": "A next-generation loader based on Fabric",
+      "current_vietnamese": "A next-generation loader based on Fabric",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1218",
+      "english": "Shader and graphics optimization (installed as a version patch)",
+      "current_vietnamese": "Shader and graphics optimization (installed as a version patch)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1219",
+      "english": "Version name",
+      "current_vietnamese": "Version name",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_122",
+      "english": "Invalid argument",
+      "current_vietnamese": "Invalid argument",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1220",
+      "english": "Enter a version name",
+      "current_vietnamese": "Enter a version name",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1221",
+      "english": "Conflicts with Fabric",
+      "current_vietnamese": "Conflicts with Fabric",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1222",
+      "english": "Conflicts with Forge",
+      "current_vietnamese": "Conflicts with Forge",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1223",
+      "english": "Conflicts with NeoForge",
+      "current_vietnamese": "Conflicts with NeoForge",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1224",
+      "english": "Conflicts with Quilt",
+      "current_vietnamese": "Conflicts with Quilt",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1225",
+      "english": "Conflicts with OptiFine",
+      "current_vietnamese": "Conflicts with OptiFine",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1226",
+      "english": "Please select an installation method",
+      "current_vietnamese": "Please select an installation method",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1227",
+      "english": "Please select a version",
+      "current_vietnamese": "Please select a version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1228",
+      "english": "Please select a loader version number first",
+      "current_vietnamese": "Please select a loader version number first",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1229",
+      "english": "Please select an OptiFine version",
+      "current_vietnamese": "Please select an OptiFine version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_123",
+      "english": "Task does not exist",
+      "current_vietnamese": "Task does not exist",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1231",
+      "english": "Not supported by the current version",
+      "current_vietnamese": "Not supported by the current version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1232",
+      "english": "Also install Fabric API",
+      "current_vietnamese": "Also install Fabric API",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1233",
+      "english": "The core dependency library for Fabric mods; it is recommended to keep it enabled",
+      "current_vietnamese": "The core dependency library for Fabric mods; it is recommended to keep it enabled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1234",
+      "english": "Also install OptiFine",
+      "current_vietnamese": "Also install OptiFine",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1235",
+      "english": "Installed as a mod into the mods directory, coexisting with Forge",
+      "current_vietnamese": "Installed as a mod into the mods directory, coexisting with Forge",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1236",
+      "english": "Loading the version list",
+      "current_vietnamese": "Loading the version list",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1238",
+      "english": "Missing mod ID",
+      "current_vietnamese": "Missing mod ID",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1239",
+      "english": "No data returned",
+      "current_vietnamese": "No data returned",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_124",
+      "english": "Waiting",
+      "current_vietnamese": "Waiting",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1240",
+      "english": "Fetch version manifest",
+      "current_vietnamese": "Fetch version manifest",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1241",
+      "english": "Download version JSON",
+      "current_vietnamese": "Download version JSON",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1242",
+      "english": "Download client",
+      "current_vietnamese": "Download client",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1243",
+      "english": "Download libraries",
+      "current_vietnamese": "Download libraries",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1244",
+      "english": "Download assets",
+      "current_vietnamese": "Download assets",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1245",
+      "english": "Verify integrity",
+      "current_vietnamese": "Verify integrity",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1246",
+      "english": "Fetch loader profile",
+      "current_vietnamese": "Fetch loader profile",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1247",
+      "english": "Download loader libraries",
+      "current_vietnamese": "Download loader libraries",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1248",
+      "english": "Write version JSON",
+      "current_vietnamese": "Write version JSON",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1249",
+      "english": "Download installer",
+      "current_vietnamese": "Download installer",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_125",
+      "english": "Paused",
+      "current_vietnamese": "Paused",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1250",
+      "english": "Resolve dependencies",
+      "current_vietnamese": "Resolve dependencies",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1251",
+      "english": "Install loader",
+      "current_vietnamese": "Install loader",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1252",
+      "english": "Parse modpack",
+      "current_vietnamese": "Parse modpack",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1253",
+      "english": "Extract files",
+      "current_vietnamese": "Extract files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1254",
+      "english": "Download dependency files",
+      "current_vietnamese": "Download dependency files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1255",
+      "english": "Download game files",
+      "current_vietnamese": "Download game files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1256",
+      "english": "Finalize configuration",
+      "current_vietnamese": "Finalize configuration",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1257",
+      "english": "Download files",
+      "current_vietnamese": "Download files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1258",
+      "english": "Creating ZIP archive",
+      "current_vietnamese": "Creating ZIP archive",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1259",
+      "english": "Finalizing export",
+      "current_vietnamese": "Finalizing export",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_126",
+      "english": "Completed",
+      "current_vietnamese": "Completed",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1260",
+      "english": "Export complete",
+      "current_vietnamese": "Export complete",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1261",
+      "english": "Extracting embedded Maven dependencies",
+      "current_vietnamese": "Extracting embedded Maven dependencies",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1262",
+      "english": "Downloading missing dependency libraries",
+      "current_vietnamese": "Downloading missing dependency libraries",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1263",
+      "english": "Writing version JSON",
+      "current_vietnamese": "Writing version JSON",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1264",
+      "english": "No overrides to package",
+      "current_vietnamese": "No overrides to package",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1265",
+      "english": "In Progress",
+      "current_vietnamese": "In Progress",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1266",
+      "english": "Start Installation",
+      "current_vietnamese": "Start Installation",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1267",
+      "english": "Reading install_profile.json",
+      "current_vietnamese": "Reading install_profile.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1268",
+      "english": "Preparing version directory",
+      "current_vietnamese": "Preparing version directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1269",
+      "english": "Registering version",
+      "current_vietnamese": "Registering version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_127",
+      "english": "Cancelled",
+      "current_vietnamese": "Cancelled",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1270",
+      "english": "Installation complete",
+      "current_vietnamese": "Installation complete",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1271",
+      "english": "Downloading installer toolchain dependencies",
+      "current_vietnamese": "Downloading installer toolchain dependencies",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1272",
+      "english": "Running installer processor",
+      "current_vietnamese": "Running installer processor",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1273",
+      "english": "Extracting libraries (1/1)",
+      "current_vietnamese": "Extracting libraries (1/1)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1274",
+      "english": "Start exporting modpack",
+      "current_vietnamese": "Start exporting modpack",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1275",
+      "english": "Scanning Mod files",
+      "current_vietnamese": "Scanning Mod files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1276",
+      "english": "Generating modrinth.index.json",
+      "current_vietnamese": "Generating modrinth.index.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1277",
+      "english": "Writing modrinth.index.json",
+      "current_vietnamese": "Writing modrinth.index.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1278",
+      "english": "Generating manifest.json",
+      "current_vietnamese": "Generating manifest.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1279",
+      "english": "Writing manifest.json",
+      "current_vietnamese": "Writing manifest.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_128",
+      "english": "Pause",
+      "current_vietnamese": "Pause",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1280",
+      "english": "Generating mmc-pack.json",
+      "current_vietnamese": "Generating mmc-pack.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1281",
+      "english": "Writing mmc-pack.json",
+      "current_vietnamese": "Writing mmc-pack.json",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1282",
+      "english": "Writing instance.cfg",
+      "current_vietnamese": "Writing instance.cfg",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1283",
+      "english": "Mods",
+      "current_vietnamese": "Mods",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1284",
+      "english": "Shader Packs",
+      "current_vietnamese": "Shader Packs",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1285",
+      "english": "Resource Packs",
+      "current_vietnamese": "Resource Packs",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1286",
+      "english": "Data Packs",
+      "current_vietnamese": "Data Packs",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1287",
+      "english": "Modpacks",
+      "current_vietnamese": "Modpacks",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1288",
+      "english": "Snapshot",
+      "current_vietnamese": "Snapshot",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1289",
+      "english": "A version profile with this name already exists. Please use a different name.",
+      "current_vietnamese": "A version profile with this name already exists. Please use a different name.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_129",
+      "english": "Resume",
+      "current_vietnamese": "Resume",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1290",
+      "english": "Preparing modpack directory",
+      "current_vietnamese": "Preparing modpack directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1291",
+      "english": "Extracting overrides",
+      "current_vietnamese": "Extracting overrides",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1292",
+      "english": "Installing mod loader",
+      "current_vietnamese": "Installing mod loader",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1293",
+      "english": "Downloading game files (libraries + assets)",
+      "current_vietnamese": "Downloading game files (libraries + assets)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1294",
+      "english": "Writing configuration file",
+      "current_vietnamese": "Writing configuration file",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1295",
+      "english": "Import complete",
+      "current_vietnamese": "Import complete",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1296",
+      "english": "Opacity",
+      "current_vietnamese": "Opacity",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1297",
+      "english": "Blur Level",
+      "current_vietnamese": "Blur Level",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1298",
+      "english": "Export",
+      "current_vietnamese": "Export",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1299",
+      "english": "%ld sec",
+      "current_vietnamese": "%ld sec",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_13",
+      "english": "Custom Third-party",
+      "current_vietnamese": "Custom Third-party",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_130",
+      "english": "Cannot Resume",
+      "current_vietnamese": "Cannot Resume",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1300",
+      "english": "%1$ld min %2$ld sec",
+      "current_vietnamese": "%1$ld min %2$ld sec",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1301",
+      "english": "%ld min",
+      "current_vietnamese": "%ld min",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1302",
+      "english": "%1$ld h %2$ld min",
+      "current_vietnamese": "%1$ld h %2$ld min",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1303",
+      "english": "%ld h",
+      "current_vietnamese": "%ld h",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1304",
+      "english": "%1$ld/%2$ld files · %3$@/%4$@",
+      "current_vietnamese": "%1$ld/%2$ld files · %3$@/%4$@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1305",
+      "english": "%1$ld/%2$ld files",
+      "current_vietnamese": "%1$ld/%2$ld files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1306",
+      "english": "About %1$@ remaining",
+      "current_vietnamese": "About %1$@ remaining",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1307",
+      "english": "Error Details",
+      "current_vietnamese": "Error Details",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1308",
+      "english": "Total Progress",
+      "current_vietnamese": "Total Progress",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1309",
+      "english": "Minimize",
+      "current_vietnamese": "Minimize",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_131",
+      "english": "Retry (%ld/%ld)",
+      "current_vietnamese": "Retry (%ld/%ld)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1310",
+      "english": "Error domain: %1$@ (code %2$ld)",
+      "current_vietnamese": "Error domain: %1$@ (code %2$ld)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1311",
+      "english": "Underlying error: %1$@",
+      "current_vietnamese": "Underlying error: %1$@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1312",
+      "english": "Retried: %1$ld/%2$ld",
+      "current_vietnamese": "Retried: %1$ld/%2$ld",
+      "translate": true
+    }
+  ]
+}

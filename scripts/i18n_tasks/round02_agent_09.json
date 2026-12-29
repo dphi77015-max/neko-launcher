@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ame193.mp.155",
+      "english": "Players",
+      "current_vietnamese": "Players",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.156",
+      "english": "Game port",
+      "current_vietnamese": "Game port",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.16",
+      "english": "Invalid format",
+      "current_vietnamese": "Invalid format",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.17",
+      "english": "The Network ID should be a 16-character hexadecimal string",
+      "current_vietnamese": "The Network ID should be a 16-character hexadecimal string",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.18",
+      "english": "Standard Mode",
+      "current_vietnamese": "Standard Mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.19",
+      "english": "Stable",
+      "current_vietnamese": "Stable",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.2",
+      "english": "Multiplayer core unavailable",
+      "current_vietnamese": "Multiplayer core unavailable",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.20",
+      "english": "Register an account at central.zerotier.com and create an organization to get a fixed Network ID. Stable IPs, member authorization, and a separate network per person.",
+      "current_vietnamese": "Register an account at central.zerotier.com and create an organization to get a fixed Network ID. Stable IPs, member authorization, and a separate network per person.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.21",
+      "english": "Quick Mode",
+      "current_vietnamese": "Quick Mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.22",
+      "english": "Unstable",
+      "current_vietnamese": "Unstable",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.23",
+      "english": "Uses an ad-hoc network to generate a Network ID automatically, no account needed. However, it only provides an IPv6 address, the public network is less secure, and the IP may change.",
+      "current_vietnamese": "Uses an ad-hoc network to generate a Network ID automatically, no account needed. However, it only provides an IPv6 address, the public network is less secure, and the IP may change.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.24",
+      "english": "Register a ZeroTier account",
+      "current_vietnamese": "Register a ZeroTier account",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.25",
+      "english": "Visit central.zerotier.com (the new Central), register and sign in (free; Google/GitHub/Microsoft sign-in supported)",
+      "current_vietnamese": "Visit central.zerotier.com (the new Central), register and sign in (free; Google/GitHub/Microsoft sign-in supported)",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.26",
+      "english": "Create organization",
+      "current_vietnamese": "Create organization",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.27",
+      "english": "After signing in, enter an organization name and click “Create Organization”. The free plan includes one Network Group and one Network",
+      "current_vietnamese": "After signing in, enter an organization name and click “Create Organization”. The free plan includes one Network Group and one Network",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.28",
+      "english": "Get Network ID",
+      "current_vietnamese": "Get Network ID",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.29",
+      "english": "Expand “Networks” in the left sidebar, click the default network (e.g. my-first-network), and copy the 16-character Network ID at the top",
+      "current_vietnamese": "Expand “Networks” in the left sidebar, click the default network (e.g. my-first-network), and copy the 16-character Network ID at the top",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.3",
+      "english": "The ZeroTier core is not loaded, so multiplayer cannot be enabled. Please use a build that contains the real zt.framework.",
+      "current_vietnamese": "The ZeroTier core is not loaded, so multiplayer cannot be enabled. Please use a build that contains the real zt.framework.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.30",
+      "english": "Set network access control",
+      "current_vietnamese": "Set network access control",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.31",
+      "english": "Private (recommended): members must be authorized manually, which is safer; Public: anyone can join directly",
+      "current_vietnamese": "Private (recommended): members must be authorized manually, which is safer; Public: anyone can join directly",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.32",
+      "english": "Fill it in the launcher",
+      "current_vietnamese": "Fill it in the launcher",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.33",
+      "english": "Come back to this page, tap the “Preset Network ID” row, then paste and save",
+      "current_vietnamese": "Come back to this page, tap the “Preset Network ID” row, then paste and save",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.34",
+      "english": "Authorize guest devices",
+      "current_vietnamese": "Authorize guest devices",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.35",
+      "english": "After a guest joins, open the “Member Devices” tab, tap the three-dot menu and choose “Authorize” (required in Private mode; skip in Public mode)",
+      "current_vietnamese": "After a guest joins, open the “Member Devices” tab, tap the three-dot menu and choose “Authorize” (required in Private mode; skip in Public mode)",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.36",
+      "english": "Start multiplayer",
+      "current_vietnamese": "Start multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.37",
+      "english": "After starting the game, open the multiplayer screen from the floating ball and choose “Be the Host” to open a room",
+      "current_vietnamese": "After starting the game, open the multiplayer screen from the floating ball and choose “Be the Host” to open a room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.38",
+      "english": "Tap “Preset Network ID”",
+      "current_vietnamese": "Tap “Preset Network ID”",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.39",
+      "english": "On this page, tap the “Preset Network ID” row",
+      "current_vietnamese": "On this page, tap the “Preset Network ID” row",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.4",
+      "english": "Online service failed to start",
+      "current_vietnamese": "Online service failed to start",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.40",
+      "english": "Choose Quick Mode",
+      "current_vietnamese": "Choose Quick Mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.41",
+      "english": "Tap “Use Quick Mode (no account needed)” and a Network ID will be generated automatically",
+      "current_vietnamese": "Tap “Use Quick Mode (no account needed)” and a Network ID will be generated automatically",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.42",
+      "english": "ZeroTier offers two multiplayer modes. Choose according to your needs:",
+      "current_vietnamese": "ZeroTier offers two multiplayer modes. Choose according to your needs:",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.43",
+      "english": "Note: host and guests must use the same Network ID. In Standard Mode, authorize members in the dashboard (Private) or set the network to Public. In Quick Mode everyone shares the same public network.",
+      "current_vietnamese": "Note: host and guests must use the same Network ID. In Standard Mode, authorize members in the dashboard (Private) or set the network to Public. In Quick Mode everyone shares the same public network.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.44",
+      "english": "ZeroTier multiplayer tutorial",
+      "current_vietnamese": "ZeroTier multiplayer tutorial",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.45",
+      "english": "Open central.zerotier.com (Standard Mode)",
+      "current_vietnamese": "Open central.zerotier.com (Standard Mode)",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.46",
+      "english": "Use Quick Mode",
+      "current_vietnamese": "Use Quick Mode",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.47",
+      "english": "Got it",
+      "current_vietnamese": "Got it",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.48",
+      "english": "Connection failed",
+      "current_vietnamese": "Connection failed",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.49",
+      "english": "Could not connect to the room. Check that the Network ID is correct and the network is reachable.",
+      "current_vietnamese": "Could not connect to the room. Check that the Network ID is correct and the network is reachable.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.5",
+      "english": "Failed to start the ZeroTier node. Please try again.",
+      "current_vietnamese": "Failed to start the ZeroTier node. Please try again.",
+      "translate": true
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "agent": 12,
+  "source_part": 12,
+  "offset": 0,
+  "rows": [
+    {
+      "key": "i18n_str_631",
+      "english": "Step 5/6: Starting SOCKS5 proxy...",
+      "current_vietnamese": "Step 5/6: Starting SOCKS5 proxy...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_632",
+      "english": "Failed to start the SOCKS5 proxy",
+      "current_vietnamese": "Failed to start the SOCKS5 proxy",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_633",
+      "english": "Step 6/6: Setting up the proxy and port forwarding...",
+      "current_vietnamese": "Step 6/6: Setting up the proxy and port forwarding...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_634",
+      "english": "The network does not exist. Please check that the Network ID is correct.",
+      "current_vietnamese": "The network does not exist. Please check that the Network ID is correct.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_635",
+      "english": "(Displayed automatically after the host connects to the room)",
+      "current_vietnamese": "(Displayed automatically after the host connects to the room)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_636",
+      "english": "Joining steps:\\n",
+      "current_vietnamese": "Joining steps:\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_637",
+      "english": "1. Enter the ZeroTier Network ID above on the launcher's online play page\\n",
+      "current_vietnamese": "1. Enter the ZeroTier Network ID above on the launcher's online play page\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_638",
+      "english": "2. Tap \\\"Join Room\\\"; the launcher will automatically start the online core and connect\\n",
+      "current_vietnamese": "2. Tap \\\"Join Room\\\"; the launcher will automatically start the online core and connect\\n",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_639",
+      "english": "3. After connecting, launch the game and add the server in MC: %@",
+      "current_vietnamese": "3. After connecting, launch the game and add the server in MC: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_640",
+      "english": "Tip: The host must first connect to the room in the launcher and launch the game (or open a LAN world) before others can join.",
+      "current_vietnamese": "Tip: The host must first connect to the room in the launcher and launch the game (or open a LAN world) before others can join.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_641",
+      "english": "Room name [：:]?\\\\s*(.+)",
+      "current_vietnamese": "Room name [：:]?\\\\s*(.+)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_642",
+      "english": "(?:ZeroTier Network ID|Network\\\\s*ID) [：:]?\\\\s*([0-9a-fA-F]{16})",
+      "current_vietnamese": "(?:ZeroTier Network ID|Network\\\\s*ID) [：:]?\\\\s*([0-9a-fA-F]{16})",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_643",
+      "english": "Server address [：:]?\\\\s*((?:[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}|\\\\[[0-9a-fA-F:]+\\\\])(?::([0-9]{1,5}))?",
+      "current_vietnamese": "Server address [：:]?\\\\s*((?:[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}\\\\.[0-9]{1,3}|\\\\[[0-9a-fA-F:]+\\\\])(?::([0-9]{1,5}))?",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_644",
+      "english": "Imported rooms",
+      "current_vietnamese": "Imported rooms",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_645",
+      "english": "Import from shared text",
+      "current_vietnamese": "Import from shared text",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_65",
+      "english": "Semi-transparent",
+      "current_vietnamese": "Semi-transparent",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_66",
+      "english": "Choose UI Effect",
+      "current_vietnamese": "Choose UI Effect",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_67",
+      "english": "Frosted Glass Effect",
+      "current_vietnamese": "Frosted Glass Effect",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_68",
+      "english": "Semi-transparent Effect",
+      "current_vietnamese": "Semi-transparent Effect",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_694",
+      "english": "Disconnect",
+      "current_vietnamese": "Disconnect",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_70",
+      "english": "Choose Image Source",
+      "current_vietnamese": "Choose Image Source",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_71",
+      "english": "Photo Library",
+      "current_vietnamese": "Photo Library",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_72",
+      "english": "Files",
+      "current_vietnamese": "Files",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_73",
+      "english": "Choose Video Source",
+      "current_vietnamese": "Choose Video Source",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_730",
+      "english": "Server address",
+      "current_vietnamese": "Server address",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_74",
+      "english": "Are you sure you want to restore the default background settings? This will clear the custom background and reset UI effect settings.",
+      "current_vietnamese": "Are you sure you want to restore the default background settings? This will clear the custom background and reset UI effect settings.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_75",
+      "english": "Restore",
+      "current_vietnamese": "Restore",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_76",
+      "english": "Are you sure you want to clear the launcher background?",
+      "current_vietnamese": "Are you sure you want to clear the launcher background?",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_77",
+      "english": "Clear",
+      "current_vietnamese": "Clear",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_78",
+      "english": "Processing",
+      "current_vietnamese": "Processing",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_79",
+      "english": "Setting background...",
+      "current_vietnamese": "Setting background...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_791",
+      "english": "File path is empty",
+      "current_vietnamese": "File path is empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_792",
+      "english": "File does not exist or is a directory: %@",
+      "current_vietnamese": "File does not exist or is a directory: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_793",
+      "english": "Could not create the input stream",
+      "current_vietnamese": "Could not create the input stream",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_80",
+      "english": "Success",
+      "current_vietnamese": "Success",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_81",
+      "english": "Image background set",
+      "current_vietnamese": "Image background set",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_82",
+      "english": "Failed to set background",
+      "current_vietnamese": "Failed to set background",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_83",
+      "english": "Setting video background...",
+      "current_vietnamese": "Setting video background...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_832",
+      "english": "SHA1 checksum failed: expected %@, got %@ (%@)",
+      "current_vietnamese": "SHA1 checksum failed: expected %@, got %@ (%@)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_833",
+      "english": "(unreadable)",
+      "current_vietnamese": "(unreadable)",
+      "translate": true
+    }
+  ]
+}

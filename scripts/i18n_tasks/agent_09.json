@@ -1,0 +1,247 @@
+{
+  "agent": 9,
+  "source_part": 9,
+  "offset": 0,
+  "rows": [
+    {
+      "key": "i18n_str_1015",
+      "english": "Please enter a valid port",
+      "current_vietnamese": "Please enter a valid port",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1016",
+      "english": "Please enter the invite code",
+      "current_vietnamese": "Please enter the invite code",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1017",
+      "english": "Invalid invite code",
+      "current_vietnamese": "Invalid invite code",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1018",
+      "english": "Invite code copied",
+      "current_vietnamese": "Invite code copied",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1019",
+      "english": "Address copied",
+      "current_vietnamese": "Address copied",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_102",
+      "english": "This device does not support replacing the app icon",
+      "current_vietnamese": "This device does not support replacing the app icon",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1020",
+      "english": "Switch to ZeroTier online play",
+      "current_vietnamese": "Switch to ZeroTier online play",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1021",
+      "english": "Terracotta online play is currently in progress. Switching will disconnect the current session. Continue?",
+      "current_vietnamese": "Terracotta online play is currently in progress. Switching will disconnect the current session. Continue?",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1022",
+      "english": "Switch",
+      "current_vietnamese": "Switch",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1023",
+      "english": "Invite code: %@",
+      "current_vietnamese": "Invite code: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1024",
+      "english": "MC direct connect: %@",
+      "current_vietnamese": "MC direct connect: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1026",
+      "english": "No player information",
+      "current_vietnamese": "No player information",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1027",
+      "english": "Host",
+      "current_vietnamese": "Host",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1028",
+      "english": "Guest",
+      "current_vietnamese": "Guest",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1029",
+      "english": "Not online",
+      "current_vietnamese": "Not online",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_103",
+      "english": "Custom icon file does not exist",
+      "current_vietnamese": "Custom icon file does not exist",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1031",
+      "english": "Joining room...",
+      "current_vietnamese": "Joining room...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1033",
+      "english": "Online play error",
+      "current_vietnamese": "Online play error",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1035",
+      "english": "Third-party login",
+      "current_vietnamese": "Third-party login",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1036",
+      "english": "A commonly used authlib-injector skin site in China. Register an account at littleskin.cn first.",
+      "current_vietnamese": "A commonly used authlib-injector skin site in China. Register an account at littleskin.cn first.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1037",
+      "english": "Custom third-party login",
+      "current_vietnamese": "Custom third-party login",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1038",
+      "english": "Supports any Yggdrasil-compatible authlib-injector server (such as LittleSkin, Blessing Skin, etc.). Enter the API root address.",
+      "current_vietnamese": "Supports any Yggdrasil-compatible authlib-injector server (such as LittleSkin, Blessing Skin, etc.). Enter the API root address.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1039",
+      "english": "Username / Email",
+      "current_vietnamese": "Username / Email",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_104",
+      "english": "Unable to read custom icon file",
+      "current_vietnamese": "Unable to read custom icon file",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1040",
+      "english": "Password",
+      "current_vietnamese": "Password",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1041",
+      "english": "API address (e.g., https://littleskin.cn/api/yggdrasil)",
+      "current_vietnamese": "API address (e.g., https://littleskin.cn/api/yggdrasil)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1042",
+      "english": "Log in",
+      "current_vietnamese": "Log in",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1043",
+      "english": "Username and password cannot be empty",
+      "current_vietnamese": "Username and password cannot be empty",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1044",
+      "english": "Please enter the server address",
+      "current_vietnamese": "Please enter the server address",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1045",
+      "english": "Invalid server address format",
+      "current_vietnamese": "Invalid server address format",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1046",
+      "english": "Resolving the server address...",
+      "current_vietnamese": "Resolving the server address...",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1047",
+      "english": "Login failed. Please try again.",
+      "current_vietnamese": "Login failed. Please try again.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1048",
+      "english": "Invalid URL",
+      "current_vietnamese": "Invalid URL",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1049",
+      "english": "GitHub API returned %ld",
+      "current_vietnamese": "GitHub API returned %ld",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_105",
+      "english": "Unable to determine the game directory",
+      "current_vietnamese": "Unable to determine the game directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1050",
+      "english": "Could not parse the release information",
+      "current_vietnamese": "Could not parse the release information",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1052",
+      "english": "Unknown version",
+      "current_vietnamese": "Unknown version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1053",
+      "english": "New directory",
+      "current_vietnamese": "New directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1054",
+      "english": "Create a new version-isolated directory",
+      "current_vietnamese": "Create a new version-isolated directory",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1056",
+      "english": "No versions installed yet",
+      "current_vietnamese": "No versions installed yet",
+      "translate": true
+    }
+  ]
+}

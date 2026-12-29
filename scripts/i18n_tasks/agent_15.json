@@ -1,0 +1,247 @@
+{
+  "agent": 15,
+  "source_part": 15,
+  "offset": 0,
+  "rows": [
+    {
+      "key": "prisma.interface_style.native",
+      "english": "Native",
+      "current_vietnamese": "Native",
+      "translate": true
+    },
+    {
+      "key": "prisma.interface_style.pseudo_glass",
+      "english": "Pseudo Liquid Glass",
+      "current_vietnamese": "Pseudo Liquid Glass",
+      "translate": true
+    },
+    {
+      "key": "prisma.ui_zoom.reset",
+      "english": "Reset",
+      "current_vietnamese": "Reset",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.applying",
+      "english": "Applying isolation…",
+      "current_vietnamese": "Applying isolation…",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.choice_keep",
+      "english": "Enable only (data stays shared)",
+      "current_vietnamese": "Enable only (data stays shared)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.choice_migrate",
+      "english": "Migrate & enable (recommended)",
+      "current_vietnamese": "Migrate & enable (recommended)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.choice_prompt",
+      "english": "Choose how to enable isolation for this version. Your data is never lost either way.",
+      "current_vietnamese": "Choose how to enable isolation for this version. Your data is never lost either way.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.custom",
+      "english": "Custom path… (advanced)",
+      "current_vietnamese": "Custom path… (advanced)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.disabled_note",
+      "english": "Isolation turned off. Your data was NOT moved back (multiple isolated versions cannot be merged safely) — it stays in the version's folder and remains reachable via a custom path or the Files app.",
+      "current_vietnamese": "Isolation turned off. Your data was NOT moved back (multiple isolated versions cannot be merged safely) — it stays in the version's folder and remains reachable via a custom path or the Files app.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.enabled_nomove",
+      "english": "Isolation enabled at %@ without migrating data. Your saves and mods stay in the shared folder; you can migrate anytime from version settings.",
+      "current_vietnamese": "Isolation enabled at %@ without migrating data. Your saves and mods stay in the shared folder; you can migrate anytime from version settings.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.isolate",
+      "english": "Isolate this version (versions/%@, auto-migrate data)",
+      "current_vietnamese": "Isolate this version (versions/%@, auto-migrate data)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.keep_isolated",
+      "english": "Keep in Isolated Folder",
+      "current_vietnamese": "Keep in Isolated Folder",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.legacy_upgraded",
+      "english": "\\nLegacy layout upgraded: %ld item(s) moved into versions/<id>/game.",
+      "current_vietnamese": "\\nLegacy layout upgraded: %ld item(s) moved into versions/<id>/game.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.migrate_failed",
+      "english": "Failed to enable isolation: %@",
+      "current_vietnamese": "Failed to enable isolation: %@",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.migrated",
+      "english": "Isolation enabled. Migrated %ld item(s), skipped %ld (already present: %@).",
+      "current_vietnamese": "Isolation enabled. Migrated %ld item(s), skipped %ld (already present: %@).",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.migrated_clean",
+      "english": "Isolation enabled at %@. No legacy data needed migration.",
+      "current_vietnamese": "Isolation enabled at %@. No legacy data needed migration.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.migrating",
+      "english": "Migrating data…",
+      "current_vietnamese": "Migrating data…",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.moveback",
+      "english": "Move Back to Shared",
+      "current_vietnamese": "Move Back to Shared",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.moveback_prompt",
+      "english": "Move the isolated data (saves, mods, configs) back to the shared directory? Existing items are skipped, never overwritten.",
+      "current_vietnamese": "Move the isolated data (saves, mods, configs) back to the shared directory? Existing items are skipped, never overwritten.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.moved_back",
+      "english": "Moved back %ld item(s), skipped %ld.",
+      "current_vietnamese": "Moved back %ld item(s), skipped %ld.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.none",
+      "english": "No isolation (shared instance directory)",
+      "current_vietnamese": "No isolation (shared instance directory)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.not_selected",
+      "english": "Not selected — launch uses the selected instance",
+      "current_vietnamese": "Not selected — launch uses the selected instance",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.select_now",
+      "english": "Select This Instance",
+      "current_vietnamese": "Select This Instance",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.select_prompt",
+      "english": "Set '%@' as the selected instance? Launching currently uses '%@'.",
+      "current_vietnamese": "Set '%@' as the selected instance? Launching currently uses '%@'.",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.state_isolated",
+      "english": "Isolated → versions/%@",
+      "current_vietnamese": "Isolated → versions/%@",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.state_none",
+      "english": "Not isolated (shared)",
+      "current_vietnamese": "Not isolated (shared)",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.subtitle",
+      "english": "Choose how this version (%@) stores its game data",
+      "current_vietnamese": "Choose how this version (%@) stores its game data",
+      "translate": true
+    },
+    {
+      "key": "profile.isolation.title",
+      "english": "Version Isolation",
+      "current_vietnamese": "Version Isolation",
+      "translate": true
+    },
+    {
+      "key": "profile.touchcontroller.global_off",
+      "english": "Enabled (off in Settings)",
+      "current_vietnamese": "Enabled (off in Settings)",
+      "translate": true
+    },
+    {
+      "key": "resman.common.batch_delete",
+      "english": "Batch Delete",
+      "current_vietnamese": "Batch Delete",
+      "translate": true
+    },
+    {
+      "key": "resman.common.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "resman.common.cannot_import",
+      "english": "Unable to Import",
+      "current_vietnamese": "Unable to Import",
+      "translate": true
+    },
+    {
+      "key": "resman.common.close",
+      "english": "Close",
+      "current_vietnamese": "Close",
+      "translate": true
+    },
+    {
+      "key": "resman.common.confirm_delete",
+      "english": "Confirm Deletion",
+      "current_vietnamese": "Confirm Deletion",
+      "translate": true
+    },
+    {
+      "key": "resman.common.delete",
+      "english": "Delete",
+      "current_vietnamese": "Delete",
+      "translate": true
+    },
+    {
+      "key": "resman.common.delete_complete_failures",
+      "english": "Delete finished, %ld failed",
+      "current_vietnamese": "Delete finished, %ld failed",
+      "translate": true
+    },
+    {
+      "key": "resman.common.delete_failed",
+      "english": "Delete Failed",
+      "current_vietnamese": "Delete Failed",
+      "translate": true
+    },
+    {
+      "key": "resman.common.delete_message",
+      "english": "Are you sure you want to delete %@?",
+      "current_vietnamese": "Are you sure you want to delete %@?",
+      "translate": true
+    },
+    {
+      "key": "resman.common.delete_message_irreversible",
+      "english": "Are you sure you want to delete %@?\\nThis action cannot be undone.",
+      "current_vietnamese": "Are you sure you want to delete %@?\\nThis action cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "resman.common.deselect_all",
+      "english": "Deselect All",
+      "current_vietnamese": "Deselect All",
+      "translate": true
+    }
+  ]
+}

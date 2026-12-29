@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "coachmarks.content.title",
+      "english": "Main content",
+      "current_vietnamese": "Main content",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.done",
+      "english": "Get Started",
+      "current_vietnamese": "Get Started",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.downloads.body",
+      "english": "Search mods, shaders and resource packs here. Required mod dependencies are offered for download automatically after install.",
+      "current_vietnamese": "Search mods, shaders and resource packs here. Required mod dependencies are offered for download automatically after install.",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.downloads.title",
+      "english": "Downloads & Mods",
+      "current_vietnamese": "Downloads & Mods",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.hint",
+      "english": "Tap anywhere to continue (%lu/%lu)",
+      "current_vietnamese": "Tap anywhere to continue (%lu/%lu)",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.launch.body",
+      "english": "Right panel: launch the game, check JIT and memory.",
+      "current_vietnamese": "Right panel: launch the game, check JIT and memory.",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.launch.title",
+      "english": "Launch",
+      "current_vietnamese": "Launch",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.nav.body",
+      "english": "Switch between Home, Downloads and Version Manager on the left.",
+      "current_vietnamese": "Switch between Home, Downloads and Version Manager on the left.",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.nav.title",
+      "english": "Sidebar navigation",
+      "current_vietnamese": "Sidebar navigation",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.next",
+      "english": "Next",
+      "current_vietnamese": "Next",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.skip",
+      "english": "Skip",
+      "current_vietnamese": "Skip",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.versions.body",
+      "english": "Manage game versions. Per-version isolation keeps saves and mods separate; appearance and scaling live in Launcher Settings.",
+      "current_vietnamese": "Manage game versions. Per-version isolation keeps saves and mods separate; appearance and scaling live in Launcher Settings.",
+      "translate": true
+    },
+    {
+      "key": "coachmarks.versions.title",
+      "english": "Versions & Isolation",
+      "current_vietnamese": "Versions & Isolation",
+      "translate": true
+    },
+    {
+      "key": "common.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "common.ok",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "common.save",
+      "english": "Save",
+      "current_vietnamese": "Save",
+      "translate": true
+    },
+    {
+      "key": "common.unknown_error",
+      "english": "Unknown error",
+      "current_vietnamese": "Unknown error",
+      "translate": true
+    },
+    {
+      "key": "component.fabricapi.no_match",
+      "english": "No Fabric API version matches Minecraft %@ yet. Please retry later or download manually from Modrinth.",
+      "current_vietnamese": "No Fabric API version matches Minecraft %@ yet. Please retry later or download manually from Modrinth.",
+      "translate": true
+    },
+    {
+      "key": "component.sodium.confirm_message",
+      "english": "Sodium is a high-performance rendering mod, Iris is the shader loader (they work together), and Podium disables the Sodium third-party launcher check.\\n\\nThe latest builds for Minecraft %@ will be downloaded into the mods directory (Fabric).",
+      "current_vietnamese": "Sodium is a high-performance rendering mod, Iris is the shader loader (they work together), and Podium disables the Sodium third-party launcher check.\\n\\nThe latest builds for Minecraft %@ will be downloaded into the mods directory (Fabric).",
+      "translate": true
+    },
+    {
+      "key": "component.sodium.confirm_title",
+      "english": "Install Sodium + Iris Shaders",
+      "current_vietnamese": "Install Sodium + Iris Shaders",
+      "translate": true
+    },
+    {
+      "key": "component.sodium.done",
+      "english": "Sodium, Iris and Podium installed to the mods directory:\\n%@",
+      "current_vietnamese": "Sodium, Iris and Podium installed to the mods directory:\\n%@",
+      "translate": true
+    },
+    {
+      "key": "component.sodium.download_failed",
+      "english": "Failed to download Sodium / Iris / Podium: %@",
+      "current_vietnamese": "Failed to download Sodium / Iris / Podium: %@",
+      "translate": true
+    },
+    {
+      "key": "component.sodium.fabric_only",
+      "english": "Sodium + Iris Shaders only works with the Fabric loader.\\n\\nThe current version is not a Fabric loader, so it cannot be installed.\\n\\nTo use Fabric, install the Fabric loader from the download page.",
+      "current_vietnamese": "Sodium + Iris Shaders only works with the Fabric loader.\\n\\nThe current version is not a Fabric loader, so it cannot be installed.\\n\\nTo use Fabric, install the Fabric loader from the download page.",
+      "translate": true
+    },
+    {
+      "key": "component.sodium.not_found",
+      "english": "No matching Sodium / Iris / Podium project or version found (%@)",
+      "current_vietnamese": "No matching Sodium / Iris / Podium project or version found (%@)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1057",
+      "english": "Tap the + button in the top-right corner to download your first Minecraft version",
+      "current_vietnamese": "Tap the + button in the top-right corner to download your first Minecraft version",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1059",
+      "english": "Automatically select the best renderer",
+      "current_vietnamese": "Automatically select the best renderer",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_106",
+      "english": "Game directory not found.",
+      "current_vietnamese": "Game directory not found.",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1060",
+      "english": "OpenGL ES 1.14 translation (best compatibility)",
+      "current_vietnamese": "OpenGL ES 1.14 translation (best compatibility)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1061",
+      "english": "MetalANGLE, Metal to GLES",
+      "current_vietnamese": "MetalANGLE, Metal to GLES",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1062",
+      "english": "Vulkan-translated OpenGL",
+      "current_vietnamese": "Vulkan-translated OpenGL",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1063",
+      "english": "OpenGL to Vulkan",
+      "current_vietnamese": "OpenGL to Vulkan",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1064",
+      "english": "OpenGL Core->ES translation (perfect compatibility with Sodium + shaders)",
+      "current_vietnamese": "OpenGL Core->ES translation (perfect compatibility with Sodium + shaders)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1065",
+      "english": "Native Vulkan",
+      "current_vietnamese": "Native Vulkan",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1066",
+      "english": "Decided by Mojang (recommended)",
+      "current_vietnamese": "Decided by Mojang (recommended)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1067",
+      "english": "Prefer Vulkan, fall back to OpenGL on failure",
+      "current_vietnamese": "Prefer Vulkan, fall back to OpenGL on failure",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1068",
+      "english": "Prefer OpenGL, fall back to Vulkan on failure",
+      "current_vietnamese": "Prefer OpenGL, fall back to Vulkan on failure",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1069",
+      "english": "Last played: %@",
+      "current_vietnamese": "Last played: %@",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_107",
+      "english": "(Unknown)",
+      "current_vietnamese": "(Unknown)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1070",
+      "english": "Game directory (version isolation)",
+      "current_vietnamese": "Game directory (version isolation)",
+      "translate": true
+    },
+    {
+      "key": "i18n_str_1071",
+      "english": "Tap a card to switch; tap the X to delete",
+      "current_vietnamese": "Tap a card to switch; tap the X to delete",
+      "translate": true
+    }
+  ]
+}

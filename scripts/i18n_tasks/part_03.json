@@ -1,0 +1,1768 @@
+{
+  "part": 3,
+  "total_parts": 15,
+  "range": [
+    586,
+    879
+  ],
+  "rows": [
+    {
+      "key": "ame193.mp.60",
+      "english": "Invalid IP address format. Please check the input",
+      "current_vietnamese": "Invalid IP address format. Please check the input",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.61",
+      "english": "Current profile not found. Please select a game profile first",
+      "current_vietnamese": "Current profile not found. Please select a game profile first",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.62",
+      "english": "Server added",
+      "current_vietnamese": "Server added",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.63",
+      "english": "The ZeroTier core is not loaded, so you cannot host a room. Please use a build that contains the real zt.framework.",
+      "current_vietnamese": "The ZeroTier core is not loaded, so you cannot host a room. Please use a build that contains the real zt.framework.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.64",
+      "english": "Network ID not set",
+      "current_vietnamese": "Network ID not set",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.65",
+      "english": "The host must set a preset ZeroTier Network ID first. Please set one in the launcher's multiplayer screen and come back.",
+      "current_vietnamese": "The host must set a preset ZeroTier Network ID first. Please set one in the launcher's multiplayer screen and come back.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.66",
+      "english": "Invalid Network ID format",
+      "current_vietnamese": "Invalid Network ID format",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.67",
+      "english": "Please set a valid 16-character hexadecimal Network ID in the launcher's multiplayer screen",
+      "current_vietnamese": "Please set a valid 16-character hexadecimal Network ID in the launcher's multiplayer screen",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.68",
+      "english": "My multiplayer room",
+      "current_vietnamese": "My multiplayer room",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.69",
+      "english": "Enabling multiplayer",
+      "current_vietnamese": "Enabling multiplayer",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.7",
+      "english": "Set Network ID",
+      "current_vietnamese": "Set Network ID",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.70",
+      "english": "Connecting to the ZeroTier network, please wait…",
+      "current_vietnamese": "Connecting to the ZeroTier network, please wait…",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.71",
+      "english": "Could not connect to the ZeroTier network. Check that the Network ID is correct and the network is reachable.",
+      "current_vietnamese": "Could not connect to the ZeroTier network. Check that the Network ID is correct and the network is reachable.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.72",
+      "english": "Connected to the multiplayer network. Open the game to LAN and enter the port number",
+      "current_vietnamese": "Connected to the multiplayer network. Open the game to LAN and enter the port number",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.73",
+      "english": "Create a world in Minecraft and click “Open to LAN”",
+      "current_vietnamese": "Create a world in Minecraft and click “Open to LAN”",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.74",
+      "english": "After opening to LAN, Minecraft shows the port number in chat; enter it below",
+      "current_vietnamese": "After opening to LAN, Minecraft shows the port number in chat; enter it below",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.75",
+      "english": "This device's IP",
+      "current_vietnamese": "This device's IP",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.76",
+      "english": "Multiplayer enabled",
+      "current_vietnamese": "Multiplayer enabled",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.77",
+      "english": "Port number (e.g. 54321)",
+      "current_vietnamese": "Port number (e.g. 54321)",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.78",
+      "english": "Generate share code",
+      "current_vietnamese": "Generate share code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.79",
+      "english": "Port is empty",
+      "current_vietnamese": "Port is empty",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.8",
+      "english": "Create a network at central.zerotier.com, then fill in the 16-character Network ID here; it will be used automatically when you host",
+      "current_vietnamese": "Create a network at central.zerotier.com, then fill in the 16-character Network ID here; it will be used automatically when you host",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.80",
+      "english": "Enter the LAN port number",
+      "current_vietnamese": "Enter the LAN port number",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.81",
+      "english": "Invalid port",
+      "current_vietnamese": "Invalid port",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.82",
+      "english": "The port number must be between 1 and 65535",
+      "current_vietnamese": "The port number must be between 1 and 65535",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.83",
+      "english": "Failed to generate the share code",
+      "current_vietnamese": "Failed to generate the share code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.84",
+      "english": "Could not get the local ZeroTier IP. Check the network connection and try again",
+      "current_vietnamese": "Could not get the local ZeroTier IP. Check the network connection and try again",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.85",
+      "english": "Host IP changed",
+      "current_vietnamese": "Host IP changed",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.86",
+      "english": "Your ZeroTier IP has changed, so the previously shared code is no longer valid. Please send the new share code to your guests.",
+      "current_vietnamese": "Your ZeroTier IP has changed, so the previously shared code is no longer valid. Please send the new share code to your guests.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.87",
+      "english": "Share code generated! Send the following code to your guests:",
+      "current_vietnamese": "Share code generated! Send the following code to your guests:",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.88",
+      "english": "Guests can join your network by entering this code",
+      "current_vietnamese": "Guests can join your network by entering this code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.89",
+      "english": "Server address",
+      "current_vietnamese": "Server address",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.9",
+      "english": "16-character hexadecimal Network ID",
+      "current_vietnamese": "16-character hexadecimal Network ID",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.90",
+      "english": "Use the buttons below to copy or share the code",
+      "current_vietnamese": "Use the buttons below to copy or share the code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.91",
+      "english": "Share code generated",
+      "current_vietnamese": "Share code generated",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.92",
+      "english": "Copy code",
+      "current_vietnamese": "Copy code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.93",
+      "english": "Share…",
+      "current_vietnamese": "Share…",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.94",
+      "english": "The ZeroTier core is not loaded, so you cannot join as a guest. Please use a build that contains the real zt.framework.",
+      "current_vietnamese": "The ZeroTier core is not loaded, so you cannot join as a guest. Please use a build that contains the real zt.framework.",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.95",
+      "english": "Enter share code",
+      "current_vietnamese": "Enter share code",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.96",
+      "english": "Enter the share code provided by the host",
+      "current_vietnamese": "Enter the share code provided by the host",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.97",
+      "english": "Paste the share code here",
+      "current_vietnamese": "Paste the share code here",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.98",
+      "english": "Join",
+      "current_vietnamese": "Join",
+      "translate": true
+    },
+    {
+      "key": "ame193.mp.99",
+      "english": "Input is empty",
+      "current_vietnamese": "Input is empty",
+      "translate": true
+    },
+    {
+      "key": "ame202.ai.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "ame202.ai.confirm",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "ame202.ai.custom_option",
+      "english": "Custom…",
+      "current_vietnamese": "Custom…",
+      "translate": true
+    },
+    {
+      "key": "ame202.ai.custom_prompt",
+      "english": "Enter a custom answer",
+      "current_vietnamese": "Enter a custom answer",
+      "translate": true
+    },
+    {
+      "key": "ame202.ai.input_here",
+      "english": "Type here…",
+      "current_vietnamese": "Type here…",
+      "translate": true
+    },
+    {
+      "key": "ame202.ai.new_session",
+      "english": "New chat",
+      "current_vietnamese": "New chat",
+      "translate": true
+    },
+    {
+      "key": "ame202.common.copy",
+      "english": "Copy",
+      "current_vietnamese": "Copy",
+      "translate": true
+    },
+    {
+      "key": "ame202.lang.partial",
+      "english": "partial translation",
+      "current_vietnamese": "partial translation",
+      "translate": true
+    },
+    {
+      "key": "ame202.surface.login_required",
+      "english": "Please sign in first.",
+      "current_vietnamese": "Please sign in first.",
+      "translate": true
+    },
+    {
+      "key": "ame202.surface.version_load_failed",
+      "english": "Failed to load the game version. Please reselect a version.",
+      "current_vietnamese": "Failed to load the game version. Please reselect a version.",
+      "translate": true
+    },
+    {
+      "key": "ame217.export.done",
+      "english": "Backup saved: %@",
+      "current_vietnamese": "Backup saved: %@",
+      "translate": true
+    },
+    {
+      "key": "ame217.export.failed",
+      "english": "Export failed: %@",
+      "current_vietnamese": "Export failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame217.export.progress",
+      "english": "Exporting data backup…",
+      "current_vietnamese": "Exporting data backup…",
+      "translate": true
+    },
+    {
+      "key": "ame217.import.done",
+      "english": "Data restored. Please restart the launcher for it to take effect.",
+      "current_vietnamese": "Data restored. Please restart the launcher for it to take effect.",
+      "translate": true
+    },
+    {
+      "key": "ame217.import.failed",
+      "english": "Import failed: %@",
+      "current_vietnamese": "Import failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame217.import.progress",
+      "english": "Importing data backup…",
+      "current_vietnamese": "Importing data backup…",
+      "translate": true
+    },
+    {
+      "key": "ame218.crash.blacklisted",
+      "english": "\\n\\n%@ crashed twice in a row -- the auto renderer has blacklisted it and moved to the next candidate.",
+      "current_vietnamese": "\\n\\n%@ crashed twice in a row -- the auto renderer has blacklisted it and moved to the next candidate.",
+      "translate": true
+    },
+    {
+      "key": "ame218.crash.ok",
+      "english": "Got It",
+      "current_vietnamese": "Got It",
+      "translate": true
+    },
+    {
+      "key": "ame218.crash.oom.body",
+      "english": "Crash type: out of memory (signal %@). The JVM ran out of memory. Try lowering the memory allocation in Settings, Java, or trim your mods.",
+      "current_vietnamese": "Crash type: out of memory (signal %@). The JVM ran out of memory. Try lowering the memory allocation in Settings, Java, or trim your mods.",
+      "translate": true
+    },
+    {
+      "key": "ame218.crash.renderer.body",
+      "english": "Crash type: signal %@. The crash happened inside %@ native code (%@). The auto renderer has logged this failure; two in a row will switch renderers automatically. You can also pick one manually in the instance settings.",
+      "current_vietnamese": "Crash type: signal %@. The crash happened inside %@ native code (%@). The auto renderer has logged this failure; two in a row will switch renderers automatically. You can also pick one manually in the instance settings.",
+      "translate": true
+    },
+    {
+      "key": "ame218.crash.title",
+      "english": "The game exited unexpectedly",
+      "current_vietnamese": "The game exited unexpectedly",
+      "translate": true
+    },
+    {
+      "key": "ame218.crash.unknown.body",
+      "english": "Crash type: signal %@ (%@). Could not be attributed to the renderer or memory. If this keeps happening, export your logs via Settings, Data Export and report it.",
+      "current_vietnamese": "Crash type: signal %@ (%@). Could not be attributed to the renderer or memory. If this keeps happening, export your logs via Settings, Data Export and report it.",
+      "translate": true
+    },
+    {
+      "key": "ame218.crash.view",
+      "english": "View Crash Report",
+      "current_vietnamese": "View Crash Report",
+      "translate": true
+    },
+    {
+      "key": "ame219.export.empty",
+      "english": "No data to export",
+      "current_vietnamese": "No data to export",
+      "translate": true
+    },
+    {
+      "key": "ame219.export.level_best",
+      "english": "Maximum compression (smallest, slowest)",
+      "current_vietnamese": "Maximum compression (smallest, slowest)",
+      "translate": true
+    },
+    {
+      "key": "ame219.export.level_default",
+      "english": "Standard compression",
+      "current_vietnamese": "Standard compression",
+      "translate": true
+    },
+    {
+      "key": "ame219.export.level_none",
+      "english": "No compression (fastest)",
+      "current_vietnamese": "No compression (fastest)",
+      "translate": true
+    },
+    {
+      "key": "ame219.export.pick_level",
+      "english": "Choose compression level",
+      "current_vietnamese": "Choose compression level",
+      "translate": true
+    },
+    {
+      "key": "ame219.export.progress_file",
+      "english": "Compressing %1$lu/%2$lu: %3$@\\n%4$@ written",
+      "current_vietnamese": "Compressing %1$lu/%2$lu: %3$@\\n%4$@ written",
+      "translate": true
+    },
+    {
+      "key": "ame219.export.summary",
+      "english": "%1$lu files, about %2$@ in total. Pick a compression level for the backup:",
+      "current_vietnamese": "%1$lu files, about %2$@ in total. Pick a compression level for the backup:",
+      "translate": true
+    },
+    {
+      "key": "ame219.mods.isolated_chip",
+      "english": "Isolated",
+      "current_vietnamese": "Isolated",
+      "translate": true
+    },
+    {
+      "key": "ame219.mods.shared_chip",
+      "english": "Shared",
+      "current_vietnamese": "Shared",
+      "translate": true
+    },
+    {
+      "key": "ame219.virgl.fallback.body",
+      "english": "The VirGL vtest server could not start this session, so the renderer fell back to Zink to avoid a crash. You can pick another renderer in instance settings.",
+      "current_vietnamese": "The VirGL vtest server could not start this session, so the renderer fell back to Zink to avoid a crash. You can pick another renderer in instance settings.",
+      "translate": true
+    },
+    {
+      "key": "ame219.virgl.fallback.title",
+      "english": "VirGL unavailable",
+      "current_vietnamese": "VirGL unavailable",
+      "translate": true
+    },
+    {
+      "key": "ame225.mods.isolated_note",
+      "english": "Mods are installed and scanned only in this version's isolated folder (versions/<id>/game). Install and scan never touch the shared folder.",
+      "current_vietnamese": "Mods are installed and scanned only in this version's isolated folder (versions/<id>/game). Install and scan never touch the shared folder.",
+      "translate": true
+    },
+    {
+      "key": "ame225.mods.open_settings",
+      "english": "Open version settings",
+      "current_vietnamese": "Open version settings",
+      "translate": true
+    },
+    {
+      "key": "ame225.mods.shared_note",
+      "english": "Mods are installed to the shared instance folder. Enable version isolation in version settings to give this version its own mods and saves.",
+      "current_vietnamese": "Mods are installed to the shared instance folder. Enable version isolation in version settings to give this version its own mods and saves.",
+      "translate": true
+    },
+    {
+      "key": "ame225.mods.sniffed_chip",
+      "english": "Auto-isolated",
+      "current_vietnamese": "Auto-isolated",
+      "translate": true
+    },
+    {
+      "key": "ame225.mods.sniffed_note",
+      "english": "This version's folder already contains saves or mods, so mod installation automatically targets the isolated folder. Open version settings to make it explicit.",
+      "current_vietnamese": "This version's folder already contains saves or mods, so mod installation automatically targets the isolated folder. Open version settings to make it explicit.",
+      "translate": true
+    },
+    {
+      "key": "ame226.deps.done",
+      "english": "All dependencies installed.",
+      "current_vietnamese": "All dependencies installed.",
+      "translate": true
+    },
+    {
+      "key": "ame226.deps.download_all",
+      "english": "Download All",
+      "current_vietnamese": "Download All",
+      "translate": true
+    },
+    {
+      "key": "ame226.deps.downloading",
+      "english": "Downloading Dependencies",
+      "current_vietnamese": "Downloading Dependencies",
+      "translate": true
+    },
+    {
+      "key": "ame226.deps.message",
+      "english": "This mod needs the following required dependencies. Download them all now?\\n\\n%@",
+      "current_vietnamese": "This mod needs the following required dependencies. Download them all now?\\n\\n%@",
+      "translate": true
+    },
+    {
+      "key": "ame226.deps.progress",
+      "english": "Dependency %ld of %ld\\u2026",
+      "current_vietnamese": "Dependency %ld of %ld\\u2026",
+      "translate": true
+    },
+    {
+      "key": "ame226.deps.title",
+      "english": "Required Dependencies",
+      "current_vietnamese": "Required Dependencies",
+      "translate": true
+    },
+    {
+      "key": "ame227.deps.footer",
+      "english": "This mod has %lu required dependenc(y/ies): %@\\nYou will be asked whether to install them together when downloading.",
+      "current_vietnamese": "This mod has %lu required dependenc(y/ies): %@\\nYou will be asked whether to install them together when downloading.",
+      "translate": true
+    },
+    {
+      "key": "ame227.deps.install_all",
+      "english": "Install all (recommended)",
+      "current_vietnamese": "Install all (recommended)",
+      "translate": true
+    },
+    {
+      "key": "ame227.deps.message",
+      "english": "\\\"%@\\\" depends on the following required mods:\\n\\n%@Download them together automatically?",
+      "current_vietnamese": "\\\"%@\\\" depends on the following required mods:\\n\\n%@Download them together automatically?",
+      "translate": true
+    },
+    {
+      "key": "ame227.deps.only_mod",
+      "english": "Only install this mod",
+      "current_vietnamese": "Only install this mod",
+      "translate": true
+    },
+    {
+      "key": "ame227.deps.optional_note",
+      "english": "\\n(Plus some optional dependencies — not auto-installed.)",
+      "current_vietnamese": "\\n(Plus some optional dependencies — not auto-installed.)",
+      "translate": true
+    },
+    {
+      "key": "ame227.deps.title",
+      "english": "Required Dependencies",
+      "current_vietnamese": "Required Dependencies",
+      "translate": true
+    },
+    {
+      "key": "ame227.import.done",
+      "english": "Imported %ld files. Restart the launcher for everything to take effect.",
+      "current_vietnamese": "Imported %ld files. Restart the launcher for everything to take effect.",
+      "translate": true
+    },
+    {
+      "key": "ame229.keybind.sync.done",
+      "english": "Key bindings synced: %ld file(s) updated, %ld binding(s) added.",
+      "current_vietnamese": "Key bindings synced: %ld file(s) updated, %ld binding(s) added.",
+      "translate": true
+    },
+    {
+      "key": "ame229.keybind.sync.no_bindings",
+      "english": "No custom key bindings found in any instance.",
+      "current_vietnamese": "No custom key bindings found in any instance.",
+      "translate": true
+    },
+    {
+      "key": "ame229.keybind.sync.one_instance",
+      "english": "Only one instance found -- nothing to sync.",
+      "current_vietnamese": "Only one instance found -- nothing to sync.",
+      "translate": true
+    },
+    {
+      "key": "ame229.sprint.off.desc",
+      "english": "Toggle Sprint is currently OFF: you must hold the sprint key to keep running. Turn it on and one press will run continuously (written to every instance).",
+      "current_vietnamese": "Toggle Sprint is currently OFF: you must hold the sprint key to keep running. Turn it on and one press will run continuously (written to every instance).",
+      "translate": true
+    },
+    {
+      "key": "ame229.sprint.on.desc",
+      "english": "Toggle Sprint is currently ON: press the sprint key once to run continuously. You can turn it off for all instances.",
+      "current_vietnamese": "Toggle Sprint is currently ON: press the sprint key once to run continuously. You can turn it off for all instances.",
+      "translate": true
+    },
+    {
+      "key": "ame229.sprint.result",
+      "english": "Toggle Sprint updated on %ld instance(s)",
+      "current_vietnamese": "Toggle Sprint updated on %ld instance(s)",
+      "translate": true
+    },
+    {
+      "key": "ame229.sprint.title",
+      "english": "Toggle Sprint",
+      "current_vietnamese": "Toggle Sprint",
+      "translate": true
+    },
+    {
+      "key": "ame229.sprint.turn_off",
+      "english": "Turn Off",
+      "current_vietnamese": "Turn Off",
+      "translate": true
+    },
+    {
+      "key": "ame229.sprint.turn_on",
+      "english": "Turn On",
+      "current_vietnamese": "Turn On",
+      "translate": true
+    },
+    {
+      "key": "ame230.deps.optional",
+      "english": "optional",
+      "current_vietnamese": "optional",
+      "translate": true
+    },
+    {
+      "key": "ame230.deps.required",
+      "english": "required",
+      "current_vietnamese": "required",
+      "translate": true
+    },
+    {
+      "key": "ame230.gamemenu.caption",
+      "english": "Menu",
+      "current_vietnamese": "Menu",
+      "translate": true
+    },
+    {
+      "key": "ame230.import.summary",
+      "english": "Restored %lu instance(s) · current: %@ · %lu world save(s)",
+      "current_vietnamese": "Restored %lu instance(s) · current: %@ · %lu world save(s)",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload",
+      "english": "Upload",
+      "current_vietnamese": "Upload",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload.author",
+      "english": "Author",
+      "current_vietnamese": "Author",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload.desc",
+      "english": "Description (gameplay / versions)",
+      "current_vietnamese": "Description (gameplay / versions)",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload.form.message",
+      "english": "Source: %@ (submitted after safety check)",
+      "current_vietnamese": "Source: %@ (submitted after safety check)",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload.form.title",
+      "english": "Upload Layout",
+      "current_vietnamese": "Upload Layout",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload.github",
+      "english": "Submit via GitHub",
+      "current_vietnamese": "Submit via GitHub",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload.github_hint",
+      "english": "Opening the GitHub new-file page (sign-in required). Append %1$@.json after the folder path in the file-name box; the layout JSON is on your clipboard - paste it into the editor and commit",
+      "current_vietnamese": "Opening the GitHub new-file page (sign-in required). Append %1$@.json after the folder path in the file-name box; the layout JSON is on your clipboard - paste it into the editor and commit",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload.invalid",
+      "english": "Layout could not be serialized -- upload cancelled",
+      "current_vietnamese": "Layout could not be serialized -- upload cancelled",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload.name",
+      "english": "Layout name",
+      "current_vietnamese": "Layout name",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload.no_layouts",
+      "english": "No layouts to upload (save one in the editor first)",
+      "current_vietnamese": "No layouts to upload (save one in the editor first)",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload.pick",
+      "english": "Choose a layout to upload",
+      "current_vietnamese": "Choose a layout to upload",
+      "translate": true
+    },
+    {
+      "key": "ame230.repo.upload_editor",
+      "english": "Upload to Control Repo",
+      "current_vietnamese": "Upload to Control Repo",
+      "translate": true
+    },
+    {
+      "key": "ame232.deps.browser",
+      "english": "Open in Browser",
+      "current_vietnamese": "Open in Browser",
+      "translate": true
+    },
+    {
+      "key": "ame232.deps.cf_desc",
+      "english": "CurseForge project: %@",
+      "current_vietnamese": "CurseForge project: %@",
+      "translate": true
+    },
+    {
+      "key": "ame232.deps.loading",
+      "english": "Loading project info…",
+      "current_vietnamese": "Loading project info…",
+      "translate": true
+    },
+    {
+      "key": "ame232.deps.no_desc",
+      "english": "(no description)",
+      "current_vietnamese": "(no description)",
+      "translate": true
+    },
+    {
+      "key": "ame232.deps.stats",
+      "english": "%lld downloads · %lld followers",
+      "current_vietnamese": "%lld downloads · %lld followers",
+      "translate": true
+    },
+    {
+      "key": "ame232.import.pick_instance",
+      "english": "Saves are in instance(s): %@ -- switch in 'Game Directory'",
+      "current_vietnamese": "Saves are in instance(s): %@ -- switch in 'Game Directory'",
+      "translate": true
+    },
+    {
+      "key": "ame232.import.switched",
+      "english": "Automatically switched to instance '%@' (your saves are there)",
+      "current_vietnamese": "Automatically switched to instance '%@' (your saves are there)",
+      "translate": true
+    },
+    {
+      "key": "ame232.mp.auto_msg",
+      "english": "Open 'Open to LAN' in the game's pause menu; the share code will be generated automatically once the port is detected. Falls back to manual entry after 18 seconds.",
+      "current_vietnamese": "Open 'Open to LAN' in the game's pause menu; the share code will be generated automatically once the port is detected. Falls back to manual entry after 18 seconds.",
+      "translate": true
+    },
+    {
+      "key": "ame232.mp.auto_title",
+      "english": "Detecting port automatically",
+      "current_vietnamese": "Detecting port automatically",
+      "translate": true
+    },
+    {
+      "key": "ame232.repo.check.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "ame232.repo.check.continue",
+      "english": "Download Anyway",
+      "current_vietnamese": "Download Anyway",
+      "translate": true
+    },
+    {
+      "key": "ame232.repo.check.title",
+      "english": "The pre-download safety scan found the following issues:",
+      "current_vietnamese": "The pre-download safety scan found the following issues:",
+      "translate": true
+    },
+    {
+      "key": "ame232.repo.issue.buttons",
+      "english": "%lu buttons (limit %d)",
+      "current_vietnamese": "%lu buttons (limit %d)",
+      "translate": true
+    },
+    {
+      "key": "ame232.repo.issue.depth",
+      "english": "Nesting too deep (>8 levels)",
+      "current_vietnamese": "Nesting too deep (>8 levels)",
+      "translate": true
+    },
+    {
+      "key": "ame232.repo.issue.keycode",
+      "english": "Keycode out of range (%d)",
+      "current_vietnamese": "Keycode out of range (%d)",
+      "translate": true
+    },
+    {
+      "key": "ame232.repo.issue.shape",
+      "english": "Not a valid control layout file",
+      "current_vietnamese": "Not a valid control layout file",
+      "translate": true
+    },
+    {
+      "key": "ame232.repo.issue.size",
+      "english": "File size %.1f MB (limit %.0f MB)",
+      "current_vietnamese": "File size %.1f MB (limit %.0f MB)",
+      "translate": true
+    },
+    {
+      "key": "ame232.repo.issue.strlen",
+      "english": "Overly long strings (>256 chars)",
+      "current_vietnamese": "Overly long strings (>256 chars)",
+      "translate": true
+    },
+    {
+      "key": "ame232.repo.issue.url",
+      "english": "Embedded web links",
+      "current_vietnamese": "Embedded web links",
+      "translate": true
+    },
+    {
+      "key": "ame233.repo.open_fail",
+      "english": "Could not open the webpage. The layout JSON is still on your clipboard - open github.com in Safari and paste it manually",
+      "current_vietnamese": "Could not open the webpage. The layout JSON is still on your clipboard - open github.com in Safari and paste it manually",
+      "translate": true
+    },
+    {
+      "key": "ame233.stall.toast",
+      "english": "Rendering stalled for 25s. This is a known occasional issue - exiting and re-entering the world usually fixes it",
+      "current_vietnamese": "Rendering stalled for 25s. This is a known occasional issue - exiting and re-entering the world usually fixes it",
+      "translate": true
+    },
+    {
+      "key": "ame235.deps.godl",
+      "english": "Go to Download Page",
+      "current_vietnamese": "Go to Download Page",
+      "translate": true
+    },
+    {
+      "key": "ame236.deps.hint",
+      "english": "Tap a row to jump straight to that mod's download page; tap the info button for details.",
+      "current_vietnamese": "Tap a row to jump straight to that mod's download page; tap the info button for details.",
+      "translate": true
+    },
+    {
+      "key": "ame247.keyboard.dismiss",
+      "english": "Dismiss Keyboard",
+      "current_vietnamese": "Dismiss Keyboard",
+      "translate": true
+    },
+    {
+      "key": "ame260.migrate.done",
+      "english": "Migrated %ld files. Restart the launcher to apply.",
+      "current_vietnamese": "Migrated %ld files. Restart the launcher to apply.",
+      "translate": true
+    },
+    {
+      "key": "ame260.migrate.progress",
+      "english": "Migrating data from previous install…",
+      "current_vietnamese": "Migrating data from previous install…",
+      "translate": true
+    },
+    {
+      "key": "ame267.download.target_mismatch",
+      "english": "Note: downloads still target instance \\\"%@\\\" (locked when the page was opened). Re-enter the download page to switch instances.",
+      "current_vietnamese": "Note: downloads still target instance \\\"%@\\\" (locked when the page was opened). Re-enter the download page to switch instances.",
+      "translate": true
+    },
+    {
+      "key": "ame267.download.target_title",
+      "english": "Download · Instance: %@",
+      "current_vietnamese": "Download · Instance: %@",
+      "translate": true
+    },
+    {
+      "key": "ame267.jit.legacy_lc",
+      "english": "Neko Launcher was launched with a legacy JIT script. It has been updated to the Universal script automatically, please restart LiveContainer to continue.",
+      "current_vietnamese": "Neko Launcher was launched with a legacy JIT script. It has been updated to the Universal script automatically, please restart LiveContainer to continue.",
+      "translate": true
+    },
+    {
+      "key": "ame267.jit.legacy_stik",
+      "english": "Support for legacy JIT scripts has been removed, please switch to the Universal JIT script. Current StikDebug builds auto-assign the script by app name (older sideloaded builds bundled the same script as Amethyst-MeloNX.js), so updating StikDebug is the easiest fix. To assign manually: long-press on the launcher app when enabling JIT in StikDebug, tap \\\"Assign Script\\\", then pick UniversalJIT26.js from the launcher's Documents directory (exported automatically at every startup).",
+      "current_vietnamese": "Support for legacy JIT scripts has been removed, please switch to the Universal JIT script. Current StikDebug builds auto-assign the script by app name (older sideloaded builds bundled the same script as Amethyst-MeloNX.js), so updating StikDebug is the easiest fix. To assign manually: long-press on the launcher app when enabling JIT in StikDebug, tap \\\"Assign Script\\\", then pick UniversalJIT26.js from the launcher's Documents directory (exported automatically at every startup).",
+      "translate": true
+    },
+    {
+      "key": "ame267.launch.overlay_timeout",
+      "english": "Loading is taking longer than expected; the game screen has been revealed automatically. If it is still black, use the close button in the game menu to return.",
+      "current_vietnamese": "Loading is taking longer than expected; the game screen has been revealed automatically. If it is still black, use the close button in the game menu to return.",
+      "translate": true
+    },
+    {
+      "key": "ame267.toast.vulkan_fallback",
+      "english": "Game fell back to Vulkan rendering (GL backend unavailable). If you hit crashes or poor performance, switch the renderer in the instance settings.",
+      "current_vietnamese": "Game fell back to Vulkan rendering (GL backend unavailable). If you hit crashes or poor performance, switch the renderer in the instance settings.",
+      "translate": true
+    },
+    {
+      "key": "ame273.crash.copy_reason",
+      "english": "Copy reason",
+      "current_vietnamese": "Copy reason",
+      "translate": true
+    },
+    {
+      "key": "ame273.crash.title",
+      "english": "Previous game exited unexpectedly",
+      "current_vietnamese": "Previous game exited unexpectedly",
+      "translate": true
+    },
+    {
+      "key": "ame273.crash.view_full_log",
+      "english": "View full log",
+      "current_vietnamese": "View full log",
+      "translate": true
+    },
+    {
+      "key": "ame291.dl.aggregate_failed",
+      "english": "Aggregate search failed: both sources are unavailable. Check your network or switch the download source.",
+      "current_vietnamese": "Aggregate search failed: both sources are unavailable. Check your network or switch the download source.",
+      "translate": true
+    },
+    {
+      "key": "ame291.dl.aggregate_partial",
+      "english": "Aggregate search: %@ is temporarily unavailable; showing %@ results only",
+      "current_vietnamese": "Aggregate search: %@ is temporarily unavailable; showing %@ results only",
+      "translate": true
+    },
+    {
+      "key": "ame291.dl.aggregate_partial_title",
+      "english": "Aggregate Search",
+      "current_vietnamese": "Aggregate Search",
+      "translate": true
+    },
+    {
+      "key": "ame291.dl.source_aggregate",
+      "english": "All",
+      "current_vietnamese": "All",
+      "translate": true
+    },
+    {
+      "key": "ame291.dl.source_curseforge",
+      "english": "CurseForge",
+      "current_vietnamese": "CurseForge",
+      "translate": true
+    },
+    {
+      "key": "ame291.dl.source_modrinth",
+      "english": "Modrinth",
+      "current_vietnamese": "Modrinth",
+      "translate": true
+    },
+    {
+      "key": "ame291.jit.action_enable",
+      "english": "Enable JIT",
+      "current_vietnamese": "Bật JIT",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.action_enabled",
+      "english": "JIT Enabled",
+      "current_vietnamese": "Đã bật JIT",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.action_enabling",
+      "english": "Enabling JIT…",
+      "current_vietnamese": "Đang bật JIT…",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.action_fail_title",
+      "english": "Cannot enable JIT",
+      "current_vietnamese": "Không bật được JIT",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.action_unavailable",
+      "english": "Unavailable",
+      "current_vietnamese": "Không khả dụng",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.action_waiting",
+      "english": "Waiting for setup",
+      "current_vietnamese": "Đang chờ thiết lập",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Huỷ",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.delete",
+      "english": "Delete Pairing File",
+      "current_vietnamese": "Xoá tệp ghép đôi",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.delete_confirm_msg",
+      "english": "You will need to import it again.",
+      "current_vietnamese": "Bạn sẽ cần nhập lại tệp để dùng JIT tích hợp.",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.delete_confirm_title",
+      "english": "Delete pairing file?",
+      "current_vietnamese": "Xoá tệp ghép đôi?",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.delete_failed",
+      "english": "Delete failed",
+      "current_vietnamese": "Không xoá được tệp",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.delete_hint",
+      "english": "Remove this device's pairing credentials from the launcher",
+      "current_vietnamese": "Xoá thông tin ghép đôi của thiết bị khỏi launcher",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.delete_ok",
+      "english": "Delete",
+      "current_vietnamese": "Xoá",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.export",
+      "english": "Export Pairing File",
+      "current_vietnamese": "Xuất tệp ghép đôi",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.export_failed",
+      "english": "Export failed",
+      "current_vietnamese": "Không xuất được tệp",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.export_hint",
+      "english": "Export the current pairing file for other apps",
+      "current_vietnamese": "Chia sẻ bản sao tạm thời cho ứng dụng khác",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.export_missing",
+      "english": "Import a pairing file first",
+      "current_vietnamese": "Hãy nhập tệp ghép đôi trước",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.handed_fail",
+      "english": "No standalone StikDebug found. An iOS process cannot safely attach to itself — that would deadlock permanently.",
+      "current_vietnamese": "Không tìm thấy ứng dụng StikDebug.",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.handed_ok",
+      "english": "Handed to StikDebug. Confirm JIT in the opened screen, then return to the launcher.",
+      "current_vietnamese": "Xác nhận JIT trong StikDebug rồi quay lại Neko Launcher.",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.handing",
+      "english": "Handing over to StikDebug…",
+      "current_vietnamese": "Đang chuyển sang StikDebug…",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.import_failed",
+      "english": "Import failed",
+      "current_vietnamese": "Không nhập được tệp",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.import_ok",
+      "english": "Pairing file imported.",
+      "current_vietnamese": "Đã nhập tệp ghép đôi.",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.import_pairing",
+      "english": "1. Import Pairing File",
+      "current_vietnamese": "Nhập tệp ghép đôi",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.imported",
+      "english": "Imported",
+      "current_vietnamese": "Đã nhập",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.nav_title",
+      "english": "JIT Manager",
+      "current_vietnamese": "JIT Manager",
+      "translate": true
+    },
+    {
+      "key": "ame291.jit.not_imported",
+      "english": "Not imported",
+      "current_vietnamese": "Chưa nhập",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.off",
+      "english": "Not enabled",
+      "current_vietnamese": "Chưa bật",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.ok",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "ame291.jit.on",
+      "english": "Enabled",
+      "current_vietnamese": "Đã bật",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.pairing_empty",
+      "english": "The pairing file is empty.",
+      "current_vietnamese": "Tệp ghép đôi trống.",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.pairing_footer",
+      "english": "You can also drop pairingFile.plist into the launcher's Documents folder via the Files app (synced automatically when entering this page), or export it for other apps / remove it from this device.",
+      "current_vietnamese": "Tệp đã nhập được lưu riêng trong launcher. Bạn cũng có thể đặt pairingFile.plist trong thư mục Tài liệu của launcher để đồng bộ khi mở trang này.",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.pairing_header",
+      "english": "Pairing File",
+      "current_vietnamese": "Tệp ghép đôi",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.pairing_invalid",
+      "english": "The selected file is not a valid pairing plist.",
+      "current_vietnamese": "Tệp đã chọn không phải plist ghép đôi hợp lệ.",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.pref_row",
+      "english": "Built-in JIT Manager",
+      "current_vietnamese": "Built-in JIT Manager",
+      "translate": true
+    },
+    {
+      "key": "ame291.jit.prep_footer",
+      "english": "After importing the pairing file and connecting LocalDevVPN, tap the button below to enable JIT with the launcher's built-in tool (no app switching needed).",
+      "current_vietnamese": "Nhập tệp ghép đôi và kết nối LocalDevVPN, sau đó nhấn Bật JIT.",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.prep_header",
+      "english": "Connection Prep",
+      "current_vietnamese": "Chuẩn bị kết nối",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.run_state",
+      "english": "JIT Runtime",
+      "current_vietnamese": "JIT",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.status_header",
+      "english": "JIT Status",
+      "current_vietnamese": "Trạng thái JIT",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.support_bad",
+      "english": "Requires iOS 17.4 or later",
+      "current_vietnamese": "Yêu cầu iOS 17.4 trở lên",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.support_ok",
+      "english": "System supports the built-in JIT tunnel (LocalDevVPN)",
+      "current_vietnamese": "Hỗ trợ kết nối JIT tích hợp qua LocalDevVPN",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.support_state",
+      "english": "System Support",
+      "current_vietnamese": "Hỗ trợ hệ thống",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.unknown_error",
+      "english": "Unknown error",
+      "current_vietnamese": "Lỗi không xác định",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.vpn",
+      "english": "2. Open LocalDevVPN",
+      "current_vietnamese": "Mở LocalDevVPN",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.vpn_bad",
+      "english": "Not connected",
+      "current_vietnamese": "Chưa kết nối",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.vpn_checking",
+      "english": "Checking…",
+      "current_vietnamese": "Đang kiểm tra…",
+      "translate": false
+    },
+    {
+      "key": "ame291.jit.vpn_ok",
+      "english": "Connected",
+      "current_vietnamese": "Đã kết nối",
+      "translate": false
+    },
+    {
+      "key": "ame293.jit.builtin_enabling",
+      "english": "Enabling JIT via the built-in helper…",
+      "current_vietnamese": "Đang bật JIT bằng tiện ích tích hợp…",
+      "translate": false
+    },
+    {
+      "key": "ame293.jit.builtin_fail_title",
+      "english": "Built-in JIT failed",
+      "current_vietnamese": "Bật JIT tích hợp thất bại",
+      "translate": false
+    },
+    {
+      "key": "ame293.jit.builtin_missing",
+      "english": "Built-in JIT helper is not ready. Built-in JIT requires iOS 26 or later with the helper installed in this app.",
+      "current_vietnamese": "Tiện ích JIT chưa sẵn sàng. Cần iOS 26 trở lên và bản cài có tiện ích JIT.",
+      "translate": false
+    },
+    {
+      "key": "ame293.jit.builtin_ok",
+      "english": "Built-in JIT enabled",
+      "current_vietnamese": "Đã bật JIT tích hợp",
+      "translate": false
+    },
+    {
+      "key": "ame293.jit.fallback_hint",
+      "english": "You can retry, or hand over to the standalone StikDebug app instead.",
+      "current_vietnamese": "Bạn có thể thử lại hoặc mở StikDebug để bật JIT thủ công.",
+      "translate": false
+    },
+    {
+      "key": "ame293.jit.fallback_ok",
+      "english": "Hand over to StikDebug",
+      "current_vietnamese": "Mở StikDebug",
+      "translate": false
+    },
+    {
+      "key": "ame293.jit.gettask_fail",
+      "english": "This installation does not carry the get-task-allow entitlement, so the debugger cannot grant JIT to this app. Reinstall with a signing method that keeps get-task-allow.",
+      "current_vietnamese": "Chữ ký ứng dụng thiếu quyền gỡ lỗi get-task-allow. Hãy cài bằng cấu hình ký hỗ trợ quyền này.",
+      "translate": false
+    },
+    {
+      "key": "ame293.jit.gettask_fail_title",
+      "english": "JIT unavailable for this install",
+      "current_vietnamese": "Bản cài này không hỗ trợ bật JIT",
+      "translate": false
+    },
+    {
+      "key": "ame294.jit.localdevvpn_hint",
+      "english": "If this keeps failing, make sure LocalDevVPN is running and connected, then retry.",
+      "current_vietnamese": "Kiểm tra LocalDevVPN đang chạy và đã kết nối, sau đó thử lại.",
+      "translate": false
+    },
+    {
+      "key": "ame300.dup.confirm",
+      "english": "Download with this name",
+      "current_vietnamese": "Tải xuống với tên này",
+      "translate": false
+    },
+    {
+      "key": "ame300.dup.dir_exists",
+      "english": "An instance named “%@” already exists. Choose a different name.",
+      "current_vietnamese": "Đã tồn tại instance tên “%@”. Hãy chọn tên khác.",
+      "translate": false
+    },
+    {
+      "key": "ame300.dup.message",
+      "english": "An instance named “%@” already exists.\\nName the new instance, or cancel this download.",
+      "current_vietnamese": "Đã tồn tại instance tên “%@”.\\nHãy đặt tên cho instance mới hoặc hủy tải xuống này.",
+      "translate": false
+    },
+    {
+      "key": "ame300.dup.title",
+      "english": "Instance already exists",
+      "current_vietnamese": "Instance đã tồn tại",
+      "translate": false
+    },
+    {
+      "key": "ame301.residual.clean",
+      "english": "Clean up & re-download",
+      "current_vietnamese": "Dọn sạch và tải lại",
+      "translate": false
+    },
+    {
+      "key": "ame301.residual.message",
+      "english": "A leftover folder “%@” from an interrupted download exists (its manifest is missing), so it never shows up in the instance list. Clean it up and download again, install under a different name, or cancel.",
+      "current_vietnamese": "Thư mục còn sót “%@” từ một lượt tải bị gián đoạn vẫn còn (thiếu manifest) nên không xuất hiện trong danh sách phiên bản. Dọn sạch và tải lại, cài đặt dưới tên khác, hoặc hủy.",
+      "translate": false
+    },
+    {
+      "key": "ame301.residual.rename",
+      "english": "Install under a new name",
+      "current_vietnamese": "Cài đặt dưới tên khác",
+      "translate": false
+    },
+    {
+      "key": "ame301.residual.title",
+      "english": "Incomplete download detected",
+      "current_vietnamese": "Phát hiện tải xuống chưa hoàn tất",
+      "translate": false
+    },
+    {
+      "key": "ame302.jit.lc_guest",
+      "english": "Builtin JIT is unavailable inside LiveContainer: the system refuses to spawn the JIT helper process here (extension registration and process exec are both denied). Enable JIT via StikDebug or SideStore instead -- set the JIT enabler to Auto and the launcher will hand off automatically at launch.",
+      "current_vietnamese": "JIT tích hợp không khả dụng trong LiveContainer: hệ thống từ chối khởi chạy tiến trình trợ lý JIT (cả đăng ký tiện ích và thực thi tiến trình đều bị từ chối). Hãy bật JIT qua StikDebug hoặc SideStore — đặt công cụ JIT thành 'Tự động' để tự động chuyển tiếp khi khởi động.",
+      "translate": false
+    },
+    {
+      "key": "ame303.copy_failed",
+      "english": "Could not write the version file for renamed instance \\\"%@\\\": copying the local copy failed. Free up storage space and try again.",
+      "current_vietnamese": "Không thể ghi tệp phiên bản cho thực thể đã đổi tên \\\"%@\\\": sao chép bản sao cục bộ thất bại. Hãy giải phóng dung lượng rồi thử lại.",
+      "translate": false
+    },
+    {
+      "key": "ame303.manifest_missing",
+      "english": "Could not resolve version \\\"%@\\\": the remote version manifest is not loaded yet and no local copy exists to duplicate from. Check your network connection and try again.",
+      "current_vietnamese": "Không thể phân giải phiên bản \\\"%@\\\": danh mục phiên bản từ xa chưa được tải và không có bản sao cục bộ để nhân bản. Kiểm tra kết nối mạng rồi thử lại.",
+      "translate": false
+    },
+    {
+      "key": "ame306.jit.spawn_denied",
+      "english": "Builtin JIT is unavailable with this install: the non-jailbroken sandbox denies spawning the JIT helper process (only TrollStore/jailbroken hosts may allow it). Just press Launch -- JIT is requested automatically via StikDebug; or enable JIT for the launcher manually inside StikDebug.",
+      "current_vietnamese": "JIT tích hợp không khả dụng với cách cài đặt này: sandbox không jailbreak từ chối khởi chạy tiến trình trợ lý JIT (chỉ TrollStore/jailbreak có thể cho phép). Chỉ cần nhấn «Khởi động» — JIT sẽ được tự động yêu cầu qua StikDebug; hoặc bật thủ công trong ứng dụng StikDebug.",
+      "translate": false
+    },
+    {
+      "key": "ame307.crash.switch_gles",
+      "english": "Switch to GLES backend (bypass MoltenVK)",
+      "current_vietnamese": "Chuyển sang backend GLES (bỏ qua MoltenVK)",
+      "translate": false
+    },
+    {
+      "key": "ame317.bridge.bad_url",
+      "english": "[ame] invalid URL",
+      "current_vietnamese": "[ame] invalid URL",
+      "translate": true
+    },
+    {
+      "key": "ame317.bridge.denied",
+      "english": "[ame] permission denied: plugin %@ has no grant for %@",
+      "current_vietnamese": "[ame] permission denied: plugin %@ has no grant for %@",
+      "translate": true
+    },
+    {
+      "key": "ame317.bridge.invalid_value",
+      "english": "[ame] invalid value: %@",
+      "current_vietnamese": "[ame] invalid value: %@",
+      "translate": true
+    },
+    {
+      "key": "ame317.common.cancel",
+      "english": "Cancel",
+      "current_vietnamese": "Cancel",
+      "translate": true
+    },
+    {
+      "key": "ame317.common.ok",
+      "english": "OK",
+      "current_vietnamese": "OK",
+      "translate": true
+    },
+    {
+      "key": "ame317.detail.broken",
+      "english": "Broken manifest",
+      "current_vietnamese": "Broken manifest",
+      "translate": true
+    },
+    {
+      "key": "ame317.detail.enabled",
+      "english": "Enable plugin",
+      "current_vietnamese": "Enable plugin",
+      "translate": true
+    },
+    {
+      "key": "ame317.detail.not_declared",
+      "english": "Not declared in manifest (%@)",
+      "current_vietnamese": "Not declared in manifest (%@)",
+      "translate": true
+    },
+    {
+      "key": "ame317.detail.section_info",
+      "english": "Info",
+      "current_vietnamese": "Info",
+      "translate": true
+    },
+    {
+      "key": "ame317.detail.section_perms",
+      "english": "Permissions",
+      "current_vietnamese": "Permissions",
+      "translate": true
+    },
+    {
+      "key": "ame317.detail.section_runtime",
+      "english": "Runtime",
+      "current_vietnamese": "Runtime",
+      "translate": true
+    },
+    {
+      "key": "ame317.detail.uninstall",
+      "english": "Uninstall plugin",
+      "current_vietnamese": "Uninstall plugin",
+      "translate": true
+    },
+    {
+      "key": "ame317.detail.uninstall_confirm_body",
+      "english": "\\\"%@\\\" and its granted permissions will be removed. This cannot be undone.",
+      "current_vietnamese": "\\\"%@\\\" and its granted permissions will be removed. This cannot be undone.",
+      "translate": true
+    },
+    {
+      "key": "ame317.detail.uninstall_confirm_title",
+      "english": "Uninstall plugin?",
+      "current_vietnamese": "Uninstall plugin?",
+      "translate": true
+    },
+    {
+      "key": "ame317.install.confirm_body",
+      "english": "This plugin requests the following permissions:",
+      "current_vietnamese": "This plugin requests the following permissions:",
+      "translate": true
+    },
+    {
+      "key": "ame317.install.err_api",
+      "english": "The plugin requires a newer plugin API version than this launcher provides.",
+      "current_vietnamese": "The plugin requires a newer plugin API version than this launcher provides.",
+      "translate": true
+    },
+    {
+      "key": "ame317.install.err_entry",
+      "english": "Entry script missing or its path escapes the package.",
+      "current_vietnamese": "Entry script missing or its path escapes the package.",
+      "translate": true
+    },
+    {
+      "key": "ame317.install.err_json",
+      "english": "manifest.json is not valid JSON.",
+      "current_vietnamese": "manifest.json is not valid JSON.",
+      "translate": true
+    },
+    {
+      "key": "ame317.install.err_manifest",
+      "english": "manifest.json was not found at the package root.",
+      "current_vietnamese": "manifest.json was not found at the package root.",
+      "translate": true
+    },
+    {
+      "key": "ame317.install.err_move",
+      "english": "Failed to write the plugin into the plugins folder.",
+      "current_vietnamese": "Failed to write the plugin into the plugins folder.",
+      "translate": true
+    },
+    {
+      "key": "ame317.install.err_schema",
+      "english": "manifest.json has missing or invalid fields (or unregistered permission ids).",
+      "current_vietnamese": "manifest.json has missing or invalid fields (or unregistered permission ids).",
+      "translate": true
+    },
+    {
+      "key": "ame317.install.err_zip",
+      "english": "Cannot read the .ameplugin package (damaged or not a zip archive).",
+      "current_vietnamese": "Cannot read the .ameplugin package (damaged or not a zip archive).",
+      "translate": true
+    },
+    {
+      "key": "ame317.install.failed_title",
+      "english": "Install failed",
+      "current_vietnamese": "Install failed",
+      "translate": true
+    },
+    {
+      "key": "ame317.install.no_perms",
+      "english": "No permissions declared",
+      "current_vietnamese": "No permissions declared",
+      "translate": true
+    },
+    {
+      "key": "ame317.list.api_line",
+      "english": "Plugin API version: %ld",
+      "current_vietnamese": "Plugin API version: %ld",
+      "translate": true
+    },
+    {
+      "key": "ame317.list.by_author",
+      "english": "by %@",
+      "current_vietnamese": "by %@",
+      "translate": true
+    },
+    {
+      "key": "ame317.list.empty",
+      "english": "No plugins installed. Import a .ameplugin package to get started.",
+      "current_vietnamese": "No plugins installed. Import a .ameplugin package to get started.",
+      "translate": true
+    },
+    {
+      "key": "ame317.list.from_plugin",
+      "english": "From plugin",
+      "current_vietnamese": "From plugin",
+      "translate": true
+    },
+    {
+      "key": "ame317.list.section_about",
+      "english": "About",
+      "current_vietnamese": "About",
+      "translate": true
+    },
+    {
+      "key": "ame317.list.section_installed",
+      "english": "Installed plugins",
+      "current_vietnamese": "Installed plugins",
+      "translate": true
+    },
+    {
+      "key": "ame317.list.section_rows",
+      "english": "Launcher rows from plugins",
+      "current_vietnamese": "Launcher rows from plugins",
+      "translate": true
+    },
+    {
+      "key": "ame317.list.title",
+      "english": "Plugins",
+      "current_vietnamese": "Plugins",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.accounts.read.desc",
+      "english": "View account usernames / types / selection (never credentials)",
+      "current_vietnamese": "View account usernames / types / selection (never credentials)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.accounts.read.name",
+      "english": "Read account list",
+      "current_vietnamese": "Read account list",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ai.call.desc",
+      "english": "Plugin sends one-shot AI prompts via current provider (costs quota)",
+      "current_vietnamese": "Plugin sends one-shot AI prompts via current provider (costs quota)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ai.call.name",
+      "english": "Call AI assistant",
+      "current_vietnamese": "Call AI assistant",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ame.super.desc",
+      "english": "Highest-level grant: the plugin can use ALL launcher APIs and every permission gate passes; all other switches are greyed out while enabled",
+      "current_vietnamese": "Highest-level grant: the plugin can use ALL launcher APIs and every permission gate passes; all other switches are greyed out while enabled",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.ame.super.name",
+      "english": "Full takeover (super)",
+      "current_vietnamese": "Full takeover (super)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.clipboard.read.desc",
+      "english": "Read device clipboard text (privacy-sensitive, dangerous)",
+      "current_vietnamese": "Read device clipboard text (privacy-sensitive, dangerous)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.clipboard.read.name",
+      "english": "Read clipboard",
+      "current_vietnamese": "Read clipboard",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.controls.read.desc",
+      "english": "View control layout files (controlmap)",
+      "current_vietnamese": "View control layout files (controlmap)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.controls.read.name",
+      "english": "Read control layouts",
+      "current_vietnamese": "Read control layouts",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.controls.write.desc",
+      "english": "Create / modify / delete control layout files (dangerous)",
+      "current_vietnamese": "Create / modify / delete control layout files (dangerous)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.controls.write.name",
+      "english": "Modify control layouts",
+      "current_vietnamese": "Modify control layouts",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.downloads.read.desc",
+      "english": "View download history records",
+      "current_vietnamese": "View download history records",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.downloads.read.name",
+      "english": "Read download history",
+      "current_vietnamese": "Read download history",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.events.desc",
+      "english": "Receive launcher events such as app launch, game start/exit, and app foreground/background",
+      "current_vietnamese": "Receive launcher events such as app launch, game start/exit, and app foreground/background",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.events.name",
+      "english": "Launcher events",
+      "current_vietnamese": "Launcher events",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.files.game.desc",
+      "english": "Read/write/delete files inside the current instance game folder (sandboxed, size-capped, empty folders only)",
+      "current_vietnamese": "Read/write/delete files inside the current instance game folder (sandboxed, size-capped, empty folders only)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.files.game.name",
+      "english": "Game folder access",
+      "current_vietnamese": "Game folder access",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.fs.launcher.desc",
+      "english": "Read/write files in launcher data dir (dangerous)",
+      "current_vietnamese": "Read/write files in launcher data dir (dangerous)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.fs.launcher.name",
+      "english": "Launcher file access",
+      "current_vietnamese": "Launcher file access",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.game.launch.desc",
+      "english": "Allows the plugin to trigger the full game launch flow for the current instance (version check and JIT gate) -- dangerous",
+      "current_vietnamese": "Allows the plugin to trigger the full game launch flow for the current instance (version check and JIT gate) -- dangerous",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.game.launch.name",
+      "english": "Launch game",
+      "current_vietnamese": "Launch game",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.game.read.desc",
+      "english": "Query game running state / last exit / memory & control layout",
+      "current_vietnamese": "Query game running state / last exit / memory & control layout",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.game.read.name",
+      "english": "Query game state",
+      "current_vietnamese": "Query game state",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.java.inject.desc",
+      "english": "Allow the plugin to declare JVM launch arguments, -javaagent jars, extra classpath entries and native library paths in its manifest (applied at game start after you grant it; high risk — off by default).",
+      "current_vietnamese": "Allow the plugin to declare JVM launch arguments, -javaagent jars, extra classpath entries and native library paths in its manifest (applied at game start after you grant it; high risk — off by default).",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.java.inject.name",
+      "english": "JVM Injection (java-inject)",
+      "current_vietnamese": "JVM Injection (java-inject)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.jit.read.desc",
+      "english": "Check whether JIT (just-in-time compilation) is enabled and whether the builtin enabling track is available",
+      "current_vietnamese": "Kiểm tra JIT đã bật chưa và có thể dùng tiện ích tích hợp hay không.",
+      "translate": false
+    },
+    {
+      "key": "ame317.perm.jit.read.name",
+      "english": "Read JIT state",
+      "current_vietnamese": "Đọc trạng thái JIT",
+      "translate": false
+    },
+    {
+      "key": "ame317.perm.jit.write.desc",
+      "english": "Allows the plugin to trigger the builtin JIT enabling flow (requires pairing prerequisites) -- dangerous",
+      "current_vietnamese": "Cho phép plugin yêu cầu bật JIT qua tiện ích tích hợp. Cần có tệp ghép đôi hợp lệ.",
+      "translate": false
+    },
+    {
+      "key": "ame317.perm.jit.write.name",
+      "english": "Enable JIT",
+      "current_vietnamese": "Bật JIT",
+      "translate": false
+    },
+    {
+      "key": "ame317.perm.logs.read.desc",
+      "english": "Read the tail of launcher/game/crash logs (for crash self-diagnosis)",
+      "current_vietnamese": "Read the tail of launcher/game/crash logs (for crash self-diagnosis)",
+      "translate": true
+    },
+    {
+      "key": "ame317.perm.logs.read.name",
+      "english": "Read logs",
+      "current_vietnamese": "Read logs",
+      "translate": true
+    }
+  ]
+}

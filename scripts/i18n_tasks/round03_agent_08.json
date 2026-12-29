@@ -1,0 +1,245 @@
+{
+  "round": 3,
+  "rows": [
+    {
+      "key": "ame429.s1.proxy.host.placeholder",
+      "english": "e.g. 127.0.0.1",
+      "current_vietnamese": "e.g. 127.0.0.1",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.host.subtitle",
+      "english": "Hostname or IP; leave empty to disable the proxy",
+      "current_vietnamese": "Hostname or IP; leave empty to disable the proxy",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.host.title",
+      "english": "Proxy Host",
+      "current_vietnamese": "Proxy Host",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.http",
+      "english": "HTTP",
+      "current_vietnamese": "HTTP",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.off",
+      "english": "Off",
+      "current_vietnamese": "Off",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.port.placeholder",
+      "english": "e.g. 1080",
+      "current_vietnamese": "e.g. 1080",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.port.subtitle",
+      "english": "1-65535; invalid values are treated as unset",
+      "current_vietnamese": "1-65535; invalid values are treated as unset",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.port.title",
+      "english": "Proxy Port",
+      "current_vietnamese": "Proxy Port",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.socks",
+      "english": "SOCKS5",
+      "current_vietnamese": "SOCKS5",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.subtitle",
+      "english": "Proxy channel for launcher downloads and in-game networking (SOCKS5)",
+      "current_vietnamese": "Proxy channel for launcher downloads and in-game networking (SOCKS5)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.proxy.title",
+      "english": "Download Proxy",
+      "current_vietnamese": "Download Proxy",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.restore.confirm.msg_fmt",
+      "english": "This will extract \\\"%@\\\" into this instance's saves directory; an existing world with the same name is moved to the trash first.",
+      "current_vietnamese": "This will extract \\\"%@\\\" into this instance's saves directory; an existing world with the same name is moved to the trash first.",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.restore.confirm.title",
+      "english": "Restore Backup",
+      "current_vietnamese": "Restore Backup",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.restore.do",
+      "english": "Restore This Backup",
+      "current_vietnamese": "Restore This Backup",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.restore.fail_fmt",
+      "english": "Restore failed: %@",
+      "current_vietnamese": "Restore failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.restore.ok_fmt",
+      "english": "World restored: %@ (previous copy moved to trash)",
+      "current_vietnamese": "World restored: %@ (previous copy moved to trash)",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.row.title",
+      "english": "World Backups",
+      "current_vietnamese": "World Backups",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.sheet.message",
+      "english": "Instance: %@ · Deleted or overwritten worlds go to the trash, never hard-deleted",
+      "current_vietnamese": "Instance: %@ · Deleted or overwritten worlds go to the trash, never hard-deleted",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.sheet.title",
+      "english": "World Backups",
+      "current_vietnamese": "World Backups",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.trash.confirm.msg_fmt",
+      "english": "World \\\"%@\\\" will be moved to the trash (POJAV_HOME/trash/timestamp folder) and can be recovered manually.",
+      "current_vietnamese": "World \\\"%@\\\" will be moved to the trash (POJAV_HOME/trash/timestamp folder) and can be recovered manually.",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.trash.confirm.title",
+      "english": "Delete World",
+      "current_vietnamese": "Delete World",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.trash.fail_fmt",
+      "english": "Delete failed: %@",
+      "current_vietnamese": "Delete failed: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.trash.ok_fmt",
+      "english": "Moved to trash: %@",
+      "current_vietnamese": "Moved to trash: %@",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.world.none",
+      "english": "No worlds found for this instance",
+      "current_vietnamese": "No worlds found for this instance",
+      "translate": true
+    },
+    {
+      "key": "ame429.s1.world.title",
+      "english": "Choose a World",
+      "current_vietnamese": "Choose a World",
+      "translate": true
+    },
+    {
+      "key": "ame432.about.license.title",
+      "english": "Open-source Licenses",
+      "current_vietnamese": "Open-source Licenses",
+      "translate": true
+    },
+    {
+      "key": "ame432.about.license.view",
+      "english": "View full license text",
+      "current_vietnamese": "View full license text",
+      "translate": true
+    },
+    {
+      "key": "ame432.f.palette.jade",
+      "english": "Jade Breeze",
+      "current_vietnamese": "Jade Breeze",
+      "translate": true
+    },
+    {
+      "key": "ame432.f.palette.rosy",
+      "english": "Rosy Sunset",
+      "current_vietnamese": "Rosy Sunset",
+      "translate": true
+    },
+    {
+      "key": "ame432.f.palette.subtitle",
+      "english": "Follow wallpaper, or pick a named palette (incl. Jade Breeze / Rosy Sunset)",
+      "current_vietnamese": "Follow wallpaper, or pick a named palette (incl. Jade Breeze / Rosy Sunset)",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.button",
+      "english": "Import Folder",
+      "current_vietnamese": "Import Folder",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.failed",
+      "english": "Failed to pack folder: %@",
+      "current_vietnamese": "Failed to pack folder: %@",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.failed.plain",
+      "english": "Failed to pack folder",
+      "current_vietnamese": "Failed to pack folder",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.failed.title",
+      "english": "Cannot Import Folder",
+      "current_vietnamese": "Cannot Import Folder",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.packing",
+      "english": "Packing folder…",
+      "current_vietnamese": "Packing folder…",
+      "translate": true
+    },
+    {
+      "key": "ame432.import.folder.unrecognized",
+      "english": "Not a MultiMC/Prism instance (mmc-pack.json / instance.cfg not found)",
+      "current_vietnamese": "Not a MultiMC/Prism instance (mmc-pack.json / instance.cfg not found)",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.card.buttons",
+      "english": "%lu buttons",
+      "current_vietnamese": "%lu buttons",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.card.current",
+      "english": "Current default · %@",
+      "current_vietnamese": "Current default · %@",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.card.current.short",
+      "english": "Current default",
+      "current_vietnamese": "Current default",
+      "translate": true
+    },
+    {
+      "key": "ame432.layouts.card.unparsed",
+      "english": "Layout file unparsable",
+      "current_vietnamese": "Layout file unparsable",
+      "translate": true
+    }
+  ]
+}

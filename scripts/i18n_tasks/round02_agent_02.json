@@ -1,0 +1,245 @@
+{
+  "round": 2,
+  "rows": [
+    {
+      "key": "ai.crash.javaver.sugg2",
+      "english": "Use the launcher's recommended option that picks the Java version automatically.",
+      "current_vietnamese": "Use the launcher's recommended option that picks the Java version automatically.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jit.explanation",
+      "english": "This is caused by JIT (just-in-time compilation) not being enabled correctly: a black screen after launch or an immediate crash.",
+      "current_vietnamese": "This is caused by JIT (just-in-time compilation) not being enabled correctly: a black screen after launch or an immediate crash.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jit.sugg1",
+      "english": "Pick a JIT method in Settings > Debug (Auto / StikDebug / SideStore / StosDebug / JitStreamer-EB / TrollStore / Manual) and relaunch.",
+      "current_vietnamese": "Pick a JIT method in Settings > Debug (Auto / StikDebug / SideStore / StosDebug / JitStreamer-EB / TrollStore / Manual) and relaunch.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jit.sugg2",
+      "english": "If it still fails, report via GitHub Issues or the official QQ group (1126547426) with logs.",
+      "current_vietnamese": "If it still fails, report via GitHub Issues or the official QQ group (1126547426) with logs.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jni.explanation",
+      "english": "JNI is like your \\\"visa\\\" that lets the game (Java) pass through to the native core libraries. If the visa is expired or the paperwork is incomplete (native libraries missing or the wrong version), Java won't be let through and startup fails immediately.",
+      "current_vietnamese": "JNI is like your \\\"visa\\\" that lets the game (Java) pass through to the native core libraries. If the visa is expired or the paperwork is incomplete (native libraries missing or the wrong version), Java won't be let through and startup fails immediately.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jni.sugg1",
+      "english": "Reinstall/re-download the game so the core libraries are fully written to disk.",
+      "current_vietnamese": "Reinstall/re-download the game so the core libraries are fully written to disk.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jni.sugg2",
+      "english": "Make sure a full Java runtime is being used (not a trimmed-down one).",
+      "current_vietnamese": "Make sure a full Java runtime is being used (not a trimmed-down one).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.jni.sugg3",
+      "english": "If the native libraries are corrupted, delete that version and reinstall it.",
+      "current_vietnamese": "If the native libraries are corrupted, delete that version and reinstall it.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.launchercrash.explanation",
+      "english": "The launcher itself crashed (rather than the game); developer investigation is needed.",
+      "current_vietnamese": "The launcher itself crashed (rather than the game); developer investigation is needed.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.launchercrash.sugg1",
+      "english": "Report via GitHub Issues (dphi77015-max/neko-launcher) or the official QQ group (1126547426) with latestlog.txt.",
+      "current_vietnamese": "Report via GitHub Issues (dphi77015-max/neko-launcher) or the official QQ group (1126547426) with latestlog.txt.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.launchercrash.sugg2",
+      "english": "Include device model, OS version and repro steps so it can be diagnosed.",
+      "current_vietnamese": "Include device model, OS version and repro steps so it can be diagnosed.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.lwjgl.explanation",
+      "english": "This launcher runs the game on an LWJGL 3.4.1 compatibility layer; some older game/mod combinations may not fit it.",
+      "current_vietnamese": "This launcher runs the game on an LWJGL 3.4.1 compatibility layer; some older game/mod combinations may not fit it.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.lwjgl.sugg1",
+      "english": "Check the compatibility between the game version and the LWJGL version (for older games, use the matching older instance configuration).",
+      "current_vietnamese": "Check the compatibility between the game version and the LWJGL version (for older games, use the matching older instance configuration).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.lwjgl.sugg2",
+      "english": "Report the exact version combination via GitHub Issues or the official QQ group (1126547426).",
+      "current_vietnamese": "Report the exact version combination via GitHub Issues or the official QQ group (1126547426).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.magickeyboard.explanation",
+      "english": "This is a known compatibility issue triggered by tapping the Magic Keyboard on iOS.",
+      "current_vietnamese": "This is a known compatibility issue triggered by tapping the Magic Keyboard on iOS.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.magickeyboard.sugg1",
+      "english": "If it disrupts daily use, report your device model and repro steps via GitHub Issues or the official QQ group (1126547426).",
+      "current_vietnamese": "If it disrupts daily use, report your device model and repro steps via GitHub Issues or the official QQ group (1126547426).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.magickeyboard.sugg2",
+      "english": "Until it is fixed, avoid connecting/clicking the Magic Keyboard, or use touch and the on-screen keyboard instead.",
+      "current_vietnamese": "Until it is fixed, avoid connecting/clicking the Magic Keyboard, or use touch and the on-screen keyboard instead.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.missing_params",
+      "english": "Provide at least one of log or crashReport",
+      "current_vietnamese": "Provide at least one of log or crashReport",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.nomatch.explanation",
+      "english": "No known error type matched, so the cause cannot be pinpointed directly.",
+      "current_vietnamese": "No known error type matched, so the cause cannot be pinpointed directly.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.nomatch.sugg1",
+      "english": "Try launching once more and see whether it reproduces consistently.",
+      "current_vietnamese": "Try launching once more and see whether it reproduces consistently.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.nomatch.sugg2",
+      "english": "Send the full log or the exported crash report to the community/developers for feedback on the forum.",
+      "current_vietnamese": "Send the full log or the exported crash report to the community/developers for feedback on the forum.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.nomatch.sugg3",
+      "english": "Temporarily disable mods and shader packs and check one by one whether a particular resource is causing it.",
+      "current_vietnamese": "Temporarily disable mods and shader packs and check one by one whether a particular resource is causing it.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.oom.explanation",
+      "english": "It's like having only your monthly paycheck while paying rent, utilities and snacks at the same time, until the balance runs dry. The game ran out of memory (available space): when Java tried to allocate more, the system refused, so it crashed.",
+      "current_vietnamese": "It's like having only your monthly paycheck while paying rent, utilities and snacks at the same time, until the balance runs dry. The game ran out of memory (available space): when Java tried to allocate more, the system refused, so it crashed.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.oom.sugg1",
+      "english": "Increase the game's allocated memory in the launcher settings (the -Xmx in the Java arguments — give the \\\"paycheck\\\" a raise).",
+      "current_vietnamese": "Increase the game's allocated memory in the launcher settings (the -Xmx in the Java arguments — give the \\\"paycheck\\\" a raise).",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.oom.sugg2",
+      "english": "Disable or reduce installed mods and shader packs to ease the \\\"rent pressure\\\".",
+      "current_vietnamese": "Disable or reduce installed mods and shader packs to ease the \\\"rent pressure\\\".",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.oom.sugg3",
+      "english": "If adjusting memory doesn't help, try lowering the render distance and disabling shaders.",
+      "current_vietnamese": "If adjusting memory doesn't help, try lowering the render distance and disabling shaders.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.range.explanation",
+      "english": "It's like stuffing 5 boxes into a cabinet with only 3 drawers — the numbers don't add up. Some value (version/index/range) went outside its valid range, usually caused by corrupted config files or a version mismatch.",
+      "current_vietnamese": "It's like stuffing 5 boxes into a cabinet with only 3 drawers — the numbers don't add up. Some value (version/index/range) went outside its valid range, usually caused by corrupted config files or a version mismatch.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.range.sugg1",
+      "english": "Delete/reset the related config files of this instance and recreate them.",
+      "current_vietnamese": "Delete/reset the related config files of this instance and recreate them.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.range.sugg2",
+      "english": "Reinstall that game version to avoid mixing in corrupted old configs.",
+      "current_vietnamese": "Reinstall that game version to avoid mixing in corrupted old configs.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.sdl3.explanation",
+      "english": "Minecraft 26.3+ moved from LWJGL to SDL3; this launcher ships the SDL3 path. This error usually means the loader/API mod version or renderer is not a good fit for 26.3.",
+      "current_vietnamese": "Minecraft 26.3+ moved from LWJGL to SDL3; this launcher ships the SDL3 path. This error usually means the loader/API mod version or renderer is not a good fit for 26.3.",
+      "translate": true
+    },
+    {
+      "key": "ai.crash.sdl3.sugg1",
+      "english": "Check the 26.3 troubleshooting entries in Help & FAQ (Fabric API/Sodium versions, renderer, etc.); if it still fails, report via GitHub Issues or the official QQ group (1126547426) with logs.",
+      "current_vietnamese": "Check the 26.3 troubleshooting entries in Help & FAQ (Fabric API/Sodium versions, renderer, etc.); if it still fails, report via GitHub Issues or the official QQ group (1126547426) with logs.",
+      "translate": true
+    },
+    {
+      "key": "ai.downloadprobe.no_tasks",
+      "english": "There are no download tasks right now.",
+      "current_vietnamese": "There are no download tasks right now.",
+      "translate": true
+    },
+    {
+      "key": "ai.downloadprobe.serialize_failed",
+      "english": "Failed to serialize the download tasks",
+      "current_vietnamese": "Failed to serialize the download tasks",
+      "translate": true
+    },
+    {
+      "key": "ai.downloadprobe.serialize_failed_fmt",
+      "english": "%lu download tasks in total (serialization failed: %@)",
+      "current_vietnamese": "%lu download tasks in total (serialization failed: %@)",
+      "translate": true
+    },
+    {
+      "key": "ai.file.binary_not_readable",
+      "english": "Binary files cannot be read as text",
+      "current_vietnamese": "Binary files cannot be read as text",
+      "translate": true
+    },
+    {
+      "key": "ai.file.delete_failed_fmt",
+      "english": "Failed to delete: %@",
+      "current_vietnamese": "Failed to delete: %@",
+      "translate": true
+    },
+    {
+      "key": "ai.file.deleted",
+      "english": "Deleted",
+      "current_vietnamese": "Deleted",
+      "translate": true
+    },
+    {
+      "key": "ai.file.dir_delete_denied",
+      "english": "For safety reasons only files may be deleted; deleting directories is not allowed",
+      "current_vietnamese": "For safety reasons only files may be deleted; deleting directories is not allowed",
+      "translate": true
+    },
+    {
+      "key": "ai.file.dir_not_found",
+      "english": "Directory does not exist",
+      "current_vietnamese": "Directory does not exist",
+      "translate": true
+    },
+    {
+      "key": "ai.file.ext_delete_denied_fmt",
+      "english": "For safety reasons only text-like files can be deleted (.%@ is not supported)",
+      "current_vietnamese": "For safety reasons only text-like files can be deleted (.%@ is not supported)",
+      "translate": true
+    }
+  ]
+}
