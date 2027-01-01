@@ -74,11 +74,6 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          if [ -f Natives/JavaLauncher.m ] && ! grep -q '#import <mach/mach.h>' Natives/JavaLauncher.m; then
-            { echo '#import <mach/mach.h>'; cat Natives/JavaLauncher.m; } > Natives/JavaLauncher.m.tmp
-            mv Natives/JavaLauncher.m.tmp Natives/JavaLauncher.m
-          fi
-
           export CC="clang --target=arm64-apple-ios16.0"
           export CXX="clang++ --target=arm64-apple-ios16.0"
           export LDFLAGS="-fuse-ld=lld -Wl,-syslibroot,$SDKPATH"
