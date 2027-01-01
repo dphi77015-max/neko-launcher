@@ -18,6 +18,10 @@ on:
           - macos-15-intel
           - macos-15
 
+permissions:
+  actions: read
+  contents: read
+
 jobs:
   build:
     name: Development build
@@ -53,6 +57,29 @@ jobs:
         with:
           path: depends/
           key: neko-launcher-jres-v2-${{ runner.arch }}
+
+      - name: Seed runtimes from the last successful full IPA
+        if: github.ref == 'refs/heads/copilot/neko-ui-dashboard'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          donor_dir="$RUNNER_TEMP/neko-runtime-donor"
+          payload_dir="$RUNNER_TEMP/neko-runtime-payload"
+          mkdir -p "$donor_dir" "$payload_dir" depends
+          gh run download 51511995177 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name NekoLauncher-Full \
+            --dir "$donor_dir"
+          grep ' NekoLauncher-Full.ipa$' "$donor_dir/SHA256SUMS" |
+            (cd "$donor_dir" && shasum -a 256 -c -)
+          unzip -q "$donor_dir/NekoLauncher-Full.ipa" \
+            'Payload/AngelAuraAmethyst.app/java_runtimes/*' \
+            -d "$payload_dir"
+          for runtime in java-8-openjdk java-17-openjdk java-21-openjdk java-25-openjdk; do
+            test -f "$payload_dir/Payload/AngelAuraAmethyst.app/java_runtimes/$runtime/release"
+            rm -rf "depends/$runtime"
+            cp -R "$payload_dir/Payload/AngelAuraAmethyst.app/java_runtimes/$runtime" depends/
+          done
 
       - name: Resolve env (paths, SDK)
         run: |
