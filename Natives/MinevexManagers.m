@@ -385,7 +385,7 @@ static void MVToastOnMain(UIView *view, NSString *text) {
         return;
     }
     dispatch_async(dispatch_get_global_queue(0, 0), ^{
-        NSError *extractError = nil;
+        __block NSError *extractError = nil;
         NSString *dest = MVProfileDir();
         [NSFileManager.defaultManager createDirectoryAtPath:dest withIntermediateDirectories:YES attributes:nil error:nil];
         [self extractArchiveAtPath:url.path toPath:dest error:&extractError];
@@ -438,7 +438,7 @@ static void MVToastOnMain(UIView *view, NSString *text) {
                 completion(ok, message);
             });
         };
-        NSError *error = nil;
+        __block NSError *error = nil;
         NSString *profileDir = MVProfileDir();
         NSString *lower = url.lastPathComponent.lowercaseString;
         if ([kind isEqualToString:@"mod"]) {
@@ -676,7 +676,7 @@ static void MVToastOnMain(UIView *view, NSString *text) {
 + (NSString *)storeSkinPNG:(NSData *)data username:(NSString *)name {
     NSString *dir = [MVHomeDir() stringByAppendingPathComponent:@"skins"];
     [NSFileManager.defaultManager createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
-    NSString *safeName = [[name componentsSeparatedByCharactersInSet:[[NSCharacterSet alphanumericCharacterSet] invertedCharacterSet]] componentsJoinedByString:@"_"];
+    NSString *safeName = [[name componentsSeparatedByCharactersInSet:[[NSCharacterSet alphanumericCharacterSet] invertedSet]] componentsJoinedByString:@"_"];
     if (safeName.length == 0) safeName = @"skin";
     NSString *path = [dir stringByAppendingPathComponent:[NSString stringWithFormat:@"%@.png", safeName]];
     [data writeToFile:path atomically:YES];
