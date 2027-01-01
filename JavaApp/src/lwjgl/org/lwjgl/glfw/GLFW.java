@@ -1097,7 +1097,13 @@ public class GLFW
     public static void glfwSetWindowIcon(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWimage const *") GLFWImage.Buffer images) {}
 
     public static void glfwPollEvents() {
-        for (Long ptr : mGLFWWindowMap.keySet()) callJV(ptr, Functions.PumpEvents);
+        // Fast path for the common single-window case: avoids allocating an
+        // iterator every frame.
+        if (mainContext != 0 && mGLFWWindowMap.get(mainContext) != null) {
+            callJV(mainContext, Functions.PumpEvents);
+        } else {
+            for (Long ptr : mGLFWWindowMap.keySet()) callJV(ptr, Functions.PumpEvents);
+        }
         callV(Functions.RewindEvents);
     }
 
@@ -1113,16 +1119,17 @@ public class GLFW
     public static void glfwWaitEvents() {}
 
     public static void glfwWaitEventsTimeout(double timeout) {
-        // Boardwalk: this isn't how you do a frame limiter, but oh well
-        // System.out.println("Frame limiter");
-    /*
+        // Minecraft's frame limiter calls this while waiting for the next frame.
+        // Sleeping lets the render thread idle instead of spinning at 100% CPU,
+        // which lowers heat and reduces thermal frame drops.
+        if (timeout <= 0d) return;
+        long nanos = (long)(Math.min(timeout, 0.1d) * 1_000_000_000d);
+        if (nanos <= 0L) return;
         try {
-            Thread.sleep((long)(timeout * 1000));
-        } catch (InterruptedException ie) {
+            Thread.sleep(nanos / 1_000_000L, (int)(nanos % 1_000_000L));
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
-    */
-        // System.out.println("Out of the frame limiter");
-
     }
 
     public static void glfwPostEmptyEvent() {}

@@ -460,7 +460,11 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
     // then resume" issue. ParallelGC is more efficient for small heaps and
     // avoids stop-the-world compaction stalls on iOS.
     margv[++margc] = "-XX:+UseParallelGC";
-    margv[++margc] = "-XX:ParallelGCThreads=2";
+    // Scale GC workers with CPU cores, capped to avoid stealing render time
+    // on 6-8 core devices and keeping 2 workers on older 2-4 core devices.
+    NSUInteger cpuCount = NSProcessInfo.processInfo.activeProcessorCount;
+    int gcThreads = (int)MAX(2, MIN(4, (NSInteger)cpuCount / 2));
+    margv[++margc] = [NSString stringWithFormat:@"-XX:ParallelGCThreads=%d", gcThreads].UTF8String;
 
     // The patched runtimes interpret this flag as permission to request the
     // debugger-backed RX mapping. Only enable it after the Universal JIT

@@ -244,6 +244,34 @@ static AppleGPUGeneration _cachedGPUGeneration = AppleGPUGenerationUnknown;
     }
 }
 
++ (NSInteger)recommendedResolutionPercent {
+    // Default render resolution per GPU tier. Lower resolution cuts GPU fill
+    // cost and memory bandwidth, which reduces frame drops on weaker chips.
+    AppleGPUGeneration gen = [self deviceGPUGeneration];
+    switch (gen) {
+        case AppleGPUGenerationA9:
+        case AppleGPUGenerationA10:
+        case AppleGPUGenerationA11:
+            return 75;
+        case AppleGPUGenerationA12:
+        case AppleGPUGenerationA13:
+            return 85;
+        case AppleGPUGenerationA14:
+        case AppleGPUGenerationA15:
+        case AppleGPUGenerationA16:
+            return 90;
+        case AppleGPUGenerationA17:
+        case AppleGPUGenerationA18:
+        case AppleGPUGenerationM1:
+        case AppleGPUGenerationM2:
+        case AppleGPUGenerationM3:
+        case AppleGPUGenerationM4:
+            return 100;
+        default:
+            return 85;
+    }
+}
+
 + (BOOL)isZinkRenderSelected {
     NSString *renderer = [PLProfiles resolveKeyForCurrentProfile:@"renderer"];
     return [renderer hasPrefix:@"libOSMesa"];

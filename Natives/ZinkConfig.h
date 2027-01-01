@@ -49,6 +49,7 @@ typedef NS_ENUM(NSInteger, AppleGPUGeneration) {
 + (AppleGPUGeneration)deviceGPUGeneration;
 + (NSString *)deviceGPUGenerationName;
 + (ZinkOptimizationLevel)recommendedOptimizationLevel;
++ (NSInteger)recommendedResolutionPercent;
 + (ZinkAPIFeatures)supportedAPIFeaturesForGPUGeneration:(AppleGPUGeneration)gen;
 + (ZinkAPIFeatures)supportedAPIFeatures;
 + (BOOL)isZinkRenderSelected;

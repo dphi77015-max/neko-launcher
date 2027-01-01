@@ -20,7 +20,7 @@
         }.mutableCopy,
         @"video": @{ // Video & Audio
             @"renderer": @"auto",
-            @"resolution": @(100),
+            @"resolution": @([ZinkConfig recommendedResolutionPercent]),
             @"max_framerate": @YES,
             @"performance_hud": @NO,
             @"fullscreen_airplay": @YES,
