@@ -52,8 +52,8 @@ RUNTIMES = {
             "31c4a1491ac0208d7e4519e1312b07ab"
         ),
         patched_sha256=(
-            "84cc7bc661d27c04f9d1fd178cd258013"
-            "3198826c811e52c16c428ee71c3de50"
+            "55573bde0a68261458c7ae890a21c89ce7"
+            "f97a56138b09426f721f81c602f13c"
         ),
     ),
     21: RuntimePatch(
@@ -63,8 +63,8 @@ RUNTIMES = {
             "c71c42a95e66f88cb7f09164f76a2c35"
         ),
         patched_sha256=(
-            "6c56f8af7b967088baf06ea812add9593"
-            "d6b88fcb849a8afae0df688ba7264bd"
+            "1595b5d50c764bd89aa6ca0382158ac1"
+            "8b6a00a1838d86232b19bee7c1297225"
         ),
     ),
 }
