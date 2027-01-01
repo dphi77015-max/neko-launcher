@@ -470,7 +470,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
 - (void)importZip {
     self.modalInPresentation = NO;
     UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc]
-        initForOpeningContentTypes:@[[UTType typeWithFilenameExtension:@"zip"], [UTType typeWithFilenameExtension:@"mrpack"], [UTType ZIP]]
+        initForOpeningContentTypes:@[[UTType typeWithFilenameExtension:@"zip"], [UTType typeWithFilenameExtension:@"mrpack"], [UTType typeWithFilenameExtension:@"zip"]]
         asCopy:YES];
     picker.delegate = self;
     [self presentViewController:picker animated:YES completion:nil];
@@ -545,7 +545,6 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     self.searchBar.delegate = self;
     self.searchBar.placeholder = @"Search Modrinth";
     self.searchBar.searchBarStyle = UISearchBarStyleMinimal;
-    self.searchBar.textColor = UIColor.whiteColor;
     self.searchBar.tintColor = [MVTheme purple];
     [stack addArrangedSubview:self.searchBar];
 
@@ -733,7 +732,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
 
 - (void)importFile {
     self.pendingImportType = [self.projectType isEqualToString:@"resourcepack"] ? @"resourcepack" : ([self.projectType isEqualToString:@"shader"] ? @"shader" : ([self.projectType isEqualToString:@"modpack"] ? @"modpack" : @"mod"));
-    NSArray *types = @[[UTType typeWithFilenameExtension:@"jar"], [UTType typeWithFilenameExtension:@"zip"], [UTType typeWithFilenameExtension:@"mrpack"], [UTType ZIP]];
+    NSArray *types = @[[UTType typeWithFilenameExtension:@"jar"], [UTType typeWithFilenameExtension:@"zip"], [UTType typeWithFilenameExtension:@"mrpack"], [UTType typeWithFilenameExtension:@"zip"]];
     UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:types asCopy:YES];
     picker.delegate = self;
     [self presentViewController:picker animated:YES completion:nil];
@@ -800,7 +799,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     NSMutableArray *types = [NSMutableArray new];
     if ([parts.lastObject isEqualToString:@"zip"]) {
         [types addObject:[UTType typeWithFilenameExtension:@"zip"]];
-        [types addObject:UTTypeZIP];
+        [types addObject:[UTType typeWithFilenameExtension:@"zip"]];
     } else if ([parts.lastObject isEqualToString:@"mrpack"]) {
         [types addObject:[UTType typeWithFilenameExtension:@"mrpack"]];
         [types addObject:[UTType typeWithFilenameExtension:@"jar"]];
