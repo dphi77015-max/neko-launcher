@@ -91,7 +91,6 @@ jobs:
             2>&1 | tee "$RUNNER_TEMP/mobileglues-build.log"
           cp Natives/build/mobileglues/libmobileglues*.dylib Natives/build/
           cmake -S Natives -B Natives/build "${args[@]}" \
-            -DCMAKE_C_FLAGS=-fptrauth-intrinsics \
             -DCONFIG_BRANCH="$GITHUB_REF_NAME" -DCONFIG_COMMIT="$GITHUB_SHA" -DCONFIG_RELEASE=0
           cmake --build Natives/build -j1 2>&1 | tee "$RUNNER_TEMP/native-build.log"
           unlink Natives/build/libawt_headless.dylib
