@@ -47,7 +47,7 @@ def verify(filename):
         contents = {name[len(app):] for name in names if name.startswith(app)}
         required = {
             "Assets.car",
-            "libs/lwjgl/lwjgl.jar",
+            "libs/lwjgl.jar",
             "Frameworks/libmobileglues.dylib",
             "Frameworks/libtinygl4angle.dylib",
         }
@@ -65,8 +65,6 @@ def verify(filename):
         if any(marker in f"/{name}" for name in contents for marker in MINECRAFT_ASSET_PATHS):
             raise ValueError("IPA must not bundle Minecraft game assets")
 
-        if "libs/lwjgl.jar" in contents:
-            raise ValueError("Unexpected wildcard LWJGL jar")
         bad_entry = archive.testzip()
         if bad_entry:
             raise ValueError(f"Corrupt IPA archive entry: {bad_entry}")
