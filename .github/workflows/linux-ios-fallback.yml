@@ -34,7 +34,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang-20 lld-20 llvm-20 perl
           mkdir -p "$RUNNER_TEMP/bin"
-          ln -s "$(command -v lld-20)" "$RUNNER_TEMP/bin/lld"
+          ln -s "$(command -v ld.lld-20)" "$RUNNER_TEMP/bin/ld.lld"
+          cat > "$RUNNER_TEMP/bin/lld" <<'TOOLS'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          if (($# == 0)); then exit 0; fi
+          exec ld.lld "$@"
+          TOOLS
+          chmod +x "$RUNNER_TEMP/bin/lld"
           curl --fail --location --retry 3 \
             https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_linux_x86_64 \
             -o "$RUNNER_TEMP/bin/ldid"
