@@ -236,7 +236,6 @@
     base.startPoint = CGPointMake(0, 0);
     base.endPoint = CGPointMake(1, 1);
     base.frame = self.view.bounds;
-    base.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     base.name = @"bgBase";
     [self.view.layer addSublayer:base];
     // Soft colored glow to mimic a dark shader background.
@@ -249,7 +248,6 @@
     glow.startPoint = CGPointMake(0.15, 0.2);
     glow.endPoint = CGPointMake(0.9, 0.85);
     glow.frame = self.view.bounds;
-    glow.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     glow.name = @"bgGlow";
     [self.view.layer addSublayer:glow];
 }
@@ -383,6 +381,11 @@
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     CGRect bounds = self.view.bounds;
+    for (CALayer *layer in self.view.layer.sublayers) {
+        if ([layer.name isEqualToString:@"bgBase"] || [layer.name isEqualToString:@"bgGlow"]) {
+            layer.frame = bounds;
+        }
+    }
     UIEdgeInsets safe = self.view.safeAreaInsets;
     CGFloat margin = 10;
     CGFloat top = safe.top + 8;
@@ -488,7 +491,7 @@
 }
 
 - (void)refreshAll {
-    PLProfiles updateCurrent;
+    [PLProfiles updateCurrent];
     for (UIViewController *vc in self.screens.allValues) {
         if ([vc isViewLoaded] && [vc respondsToSelector:@selector(reloadData)]) {
             [(id)vc performSelector:@selector(reloadData)];
