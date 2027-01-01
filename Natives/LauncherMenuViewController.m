@@ -4,6 +4,7 @@
 #import "ALTServerConnection.h"
 #import "LauncherNavigationController.h"
 #import "LauncherMenuViewController.h"
+#import "LauncherHomeViewController.h"
 #import "LauncherNewsViewController.h"
 #import "LauncherPreferences.h"
 #import "LauncherPreferencesViewController.h"
@@ -60,10 +61,15 @@
     [titleView sizeToFit];
     
     self.options = @[
-        [LauncherMenuCustomItem vcClass:LauncherNewsViewController.class],
+        [LauncherMenuCustomItem vcClass:LauncherHomeViewController.class],
         [LauncherMenuCustomItem vcClass:LauncherProfilesViewController.class],
-        [LauncherMenuCustomItem vcClass:LauncherPreferencesViewController.class],
     ].mutableCopy;
+    [self.options addObject:(id)[LauncherMenuCustomItem
+        title:localize(@"Accounts", nil)
+        imageName:@"person.crop.circle" action:^{
+            [self selectAccount:self.accountButton];
+        }]];
+    [self.options addObject:[LauncherMenuCustomItem vcClass:LauncherPreferencesViewController.class]];
     if (realUIIdiom != UIUserInterfaceIdiomTV) {
         [self.options addObject:(id)[LauncherMenuCustomItem
                                      title:localize(@"launcher.menu.custom_controls", nil)
@@ -77,6 +83,7 @@
           imageName:@"MenuInstallJar" action:^{
         [contentNavigationController performSelector:@selector(enterModInstaller)];
     }]];
+    [self.options addObject:[LauncherMenuCustomItem vcClass:LauncherNewsViewController.class]];
     
     // TODO: Finish log-uploading service integration
     [self.options addObject:
@@ -114,6 +121,12 @@
     }
     
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+    self.tableView.backgroundColor = UIColor.clearColor;
+    UIVisualEffectView *sidebarMaterial = [[UIVisualEffectView alloc] initWithEffect:
+        [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThinMaterialDark]];
+    sidebarMaterial.frame = self.tableView.bounds;
+    sidebarMaterial.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    self.tableView.backgroundView = sidebarMaterial;
     
     self.navigationController.toolbarHidden = NO;
     UIActivityIndicatorViewStyle indicatorStyle = UIActivityIndicatorViewStyleMedium;
@@ -130,10 +143,10 @@
     
     [self updateAccountInfo];
     
-    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:1 inSection:0];
+    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:0 inSection:0];
     [self.tableView selectRowAtIndexPath:indexPath animated:YES scrollPosition:UITableViewScrollPositionNone];
     [self tableView:self.tableView didSelectRowAtIndexPath:indexPath];
-    self.lastSelectedIndex = 1;
+    self.lastSelectedIndex = 0;
     
     if (getEntitlementValue(@"get-task-allow")) {
         [self displayProgress:localize(@"login.jit.checking", nil)];
@@ -187,6 +200,18 @@
     [self.tableView selectRowAtIndexPath:indexPath animated:NO scrollPosition:UITableViewScrollPositionNone];
 }
 
+- (void)selectMenuItemWithImageName:(NSString *)imageName {
+    [self loadViewIfNeeded];
+    NSUInteger index = [self.options indexOfObjectPassingTest:^BOOL(LauncherMenuCustomItem *item, NSUInteger idx, BOOL *stop) {
+        return [item.imageName isEqualToString:imageName];
+    }];
+    if (index == NSNotFound) return;
+
+    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:index inSection:0];
+    [self.tableView selectRowAtIndexPath:indexPath animated:YES scrollPosition:UITableViewScrollPositionNone];
+    [self tableView:self.tableView didSelectRowAtIndexPath:indexPath];
+}
+
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     return self.options.count;
@@ -200,6 +225,16 @@
     }
 
     cell.textLabel.text = [self.options[indexPath.row] title];
+    cell.backgroundColor = UIColor.clearColor;
+    cell.contentView.backgroundColor = UIColor.clearColor;
+    cell.textLabel.textColor = UIColor.whiteColor;
+    cell.textLabel.font = [UIFont systemFontOfSize:15 weight:UIFontWeightSemibold];
+
+    UIView *selectedBackground = [[UIView alloc] init];
+    selectedBackground.backgroundColor = [UIColor colorWithRed:0.42 green:0.20 blue:0.91 alpha:0.55];
+    selectedBackground.layer.cornerRadius = 14;
+    selectedBackground.layer.masksToBounds = YES;
+    cell.selectedBackgroundView = selectedBackground;
     
     UIImage *origImage = [UIImage systemImageNamed:[self.options[indexPath.row]
         performSelector:@selector(imageName)]];

@@ -409,3 +409,15 @@
 "profile.title.create" = "Tạo hồ sơ mới";
 "profile.title.install_fabric_quilt" = "Cài đặt Fabric/Quilt";
 "profile.title.separate_preference" = "Tách cài đặt";
+
+"Home" = "Trang chủ";
+"Accounts" = "Tài khoản";
+"Minecraft Java Edition" = "Minecraft: Java Edition";
+"Selected profile" = "Hồ sơ đang chọn";
+"Change profile" = "Đổi hồ sơ";
+"No profile selected" = "Chưa chọn hồ sơ";
+"Select a profile to get started" = "Chọn một hồ sơ để bắt đầu";
+"Quick access" = "Truy cập nhanh";
+"Controls" = "Điều khiển";
+"Install JAR" = "Cài JAR";
+"Launch the selected Minecraft profile" = "Khởi chạy hồ sơ Minecraft đang chọn";

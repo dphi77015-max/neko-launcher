@@ -408,3 +408,15 @@
 "controller_configurator.section.footer.menu_mappings" = "Bindings when the mouse is not locked, such as on the title screen or in the pause menu.";
 "controller_configurator.section.controller_style" = "Controller type";
 "controller_configurator.section.footer.controller_style" = "Show different controller button names in this configurator.";
+
+"Home" = "Home";
+"Accounts" = "Accounts";
+"Minecraft Java Edition" = "Minecraft: Java Edition";
+"Selected profile" = "Selected profile";
+"Change profile" = "Change profile";
+"No profile selected" = "No profile selected";
+"Select a profile to get started" = "Select a profile to get started";
+"Quick access" = "Quick access";
+"Controls" = "Controls";
+"Install JAR" = "Install JAR";
+"Launch the selected Minecraft profile" = "Launch the selected Minecraft profile";

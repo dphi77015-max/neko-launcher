@@ -20,5 +20,6 @@
 - (void)selectAccount:(UIButton *)sender;
 - (void)updateAccountInfo;
 - (UIBarButtonItem *)drawAccountButton;
+- (void)selectMenuItemWithImageName:(NSString *)imageName;
 
 @end

@@ -240,6 +240,15 @@ static void *ProgressObserverContext = &ProgressObserverContext;
     [self presentViewController:documentPicker animated:YES completion:nil];
 }
 
+- (void)showProfilePicker {
+    self.toolbarHidden = NO;
+    [self.versionTextField becomeFirstResponder];
+}
+
+- (void)launchOrShowProgressFromSender:(id)sender {
+    [self performInstallOrShowDetails:sender];
+}
+
 - (void)enterModInstallerWithPath:(NSString *)path hitEnterAfterWindowShown:(BOOL)hitEnter {
     JavaGUIViewController *vc = [[JavaGUIViewController alloc] init];
     vc.filepath = path;
@@ -487,6 +496,7 @@ static void *ProgressObserverContext = &ProgressObserverContext;
     ((UIImageView *)self.versionTextField.leftView).image = [pickerView imageAtRow:row column:component];
     self.versionTextField.text = [self pickerView:pickerView titleForRow:row forComponent:component];
     PLProfiles.current.selectedProfileName = self.versionTextField.text;
+    [NSNotificationCenter.defaultCenter postNotificationName:@"LauncherProfileDidChange" object:nil];
 }
 
 - (NSInteger)numberOfComponentsInPickerView:(UIPickerView *)pickerView {
@@ -510,6 +520,9 @@ static void *ProgressObserverContext = &ProgressObserverContext;
 - (void)versionClosePicker {
     [self.versionTextField endEditing:YES];
     [self pickerView:self.versionPickerView didSelectRow:[self.versionPickerView selectedRowInComponent:0] inComponent:0];
+    if ([self.viewControllers.firstObject isKindOfClass:NSClassFromString(@"LauncherHomeViewController")]) {
+        self.toolbarHidden = YES;
+    }
 }
 
 #pragma mark - View controller UI mode
