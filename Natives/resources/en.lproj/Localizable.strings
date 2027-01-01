@@ -420,3 +420,5 @@
 "Controls" = "Controls";
 "Install JAR" = "Install JAR";
 "Launch the selected Minecraft profile" = "Launch the selected Minecraft profile";
+"mods.update.title" = "Mod updates";
+"mods.update.result" = "Updated %1$lu mod(s). %2$lu already match this version. %3$lu have no compatible version found on Modrinth.";

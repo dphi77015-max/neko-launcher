@@ -421,3 +421,5 @@
 "Controls" = "Điều khiển";
 "Install JAR" = "Cài JAR";
 "Launch the selected Minecraft profile" = "Khởi chạy hồ sơ Minecraft đang chọn";
+"mods.update.title" = "Cập nhật mods";
+"mods.update.result" = "Đã cập nhật %1$lu mod. %2$lu mod đã khớp phiên bản này. %3$lu mod không tìm thấy bản tương thích trên Modrinth.";

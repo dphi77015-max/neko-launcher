@@ -5,11 +5,13 @@
 #import "PickTextField.h"
 #import "PLProfiles.h"
 #import "UIKit+hook.h"
+#import "installer/ModAutoUpdater.h"
 #import "ios_uikit_bridge.h"
 #import "utils.h"
 
 @interface LauncherProfileEditorViewController()<UIPickerViewDataSource, UIPickerViewDelegate>
 @property(nonatomic) NSString* oldName;
+@property(nonatomic) NSString* initialVersionId;
 
 @property(nonatomic) NSArray<NSDictionary *> *versionList;
 @property(nonatomic) PickTextField* versionTextField;
@@ -49,6 +51,7 @@
 
     // Obtain all the lists
     self.oldName = self.getPreference(nil, @"name");
+    self.initialVersionId = [self.profile[@"lastVersionId"] copy];
     if ([self.oldName length] == 0) {
         self.setPreference(nil, @"name", @"New Profile");
     }
@@ -193,6 +196,34 @@
     // Call LauncherProfilesViewController's viewWillAppear
     UINavigationController *navVC = (id) ((UISplitViewController *)self.presentingViewController).viewControllers[1];
     [navVC.viewControllers[0] viewWillAppear:NO];
+
+    // Update the profile's mods only when its game version or loader changed
+    NSString *profileName = [self.profile[@"name"] copy];
+    NSString *versionId = [self.profile[@"lastVersionId"] copy];
+    BOOL versionChanged = (self.initialVersionId != versionId) &&
+        ![self.initialVersionId isEqualToString:versionId];
+    NSDictionary *profileSnapshot = [PLProfiles.current.profiles[profileName] copy];
+    NSString *storedKey = profileSnapshot[@"nekoModsTarget"];
+    // Profiles without a saved target (e.g. large modpacks) are skipped unless
+    // the version id changed in this edit.
+    if (versionChanged || storedKey.length > 0) dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        NSString *targetKey = [ModAutoUpdater targetKeyForVersionId:versionId];
+        if (targetKey.length == 0) return;
+        NSString *savedKey = profileSnapshot[@"nekoModsTarget"] ?: @"";
+        if ([targetKey isEqualToString:savedKey]) return;
+        [ModAutoUpdater updateModsForProfile:profileSnapshot targetKey:targetKey
+        completion:^(NSUInteger updated, NSUInteger unchanged, NSUInteger unavailable) {
+            NSMutableDictionary *currentProfile = PLProfiles.current.profiles[profileName];
+            if (currentProfile) {
+                currentProfile[@"nekoModsTarget"] = targetKey;
+                [PLProfiles.current save];
+            }
+            if (updated == 0 && unavailable == 0) return;
+            NSString *message = [NSString stringWithFormat:localize(@"mods.update.result", nil),
+                (unsigned long)updated, (unsigned long)unchanged, (unsigned long)unavailable];
+            showDialog(localize(@"mods.update.title", nil), message);
+        }];
+    });
 }
 
 - (BOOL)isPickFieldAtSection:(NSString *)section key:(NSString *)key {
