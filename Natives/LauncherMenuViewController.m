@@ -57,8 +57,8 @@
     
     UIImageView *titleView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"AppLogo"]];
     [titleView setContentMode:UIViewContentModeScaleAspectFit];
+    titleView.frame = CGRectMake(0, 0, 32, 32);
     self.navigationItem.titleView = titleView;
-    [titleView sizeToFit];
     
     self.options = @[
         [LauncherMenuCustomItem vcClass:LauncherHomeViewController.class],

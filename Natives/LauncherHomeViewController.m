@@ -53,10 +53,24 @@
     subtitleLabel.textColor = [UIColor.secondaryLabelColor colorWithAlphaComponent:0.9];
     subtitleLabel.adjustsFontForContentSizeCategory = YES;
 
+    UIImageView *logoView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"AppLogo"]];
+    logoView.contentMode = UIViewContentModeScaleAspectFit;
+    logoView.layer.cornerRadius = 11;
+    logoView.layer.masksToBounds = YES;
+    logoView.translatesAutoresizingMaskIntoConstraints = NO;
+    [NSLayoutConstraint activateConstraints:@[
+        [logoView.widthAnchor constraintEqualToConstant:40],
+        [logoView.heightAnchor constraintEqualToConstant:40]
+    ]];
+
     UIStackView *brandStack = [[UIStackView alloc] initWithArrangedSubviews:@[brandLabel, subtitleLabel]];
     brandStack.axis = UILayoutConstraintAxisVertical;
     brandStack.spacing = 4;
-    [stack addArrangedSubview:brandStack];
+    UIStackView *brandRow = [[UIStackView alloc] initWithArrangedSubviews:@[logoView, brandStack]];
+    brandRow.axis = UILayoutConstraintAxisHorizontal;
+    brandRow.alignment = UIStackViewAlignmentCenter;
+    brandRow.spacing = 12;
+    [stack addArrangedSubview:brandRow];
 
     UIVisualEffectView *profileCard = [self glassCard];
     UIStackView *profileStack = [[UIStackView alloc] init];
