@@ -101,15 +101,17 @@ static NSString *const kModrinthUserAgent = @"NekoLauncher-iOS/1.0 (https://gith
                 continue;
             }
 
+            NSArray *versionFiles = targetVersion[@"files"];
             NSDictionary *primaryFile = nil;
-            for (NSDictionary *file in targetVersion[@"files"]) {
+            for (NSDictionary *file in versionFiles) {
+                if (![file isKindOfClass:NSDictionary.class]) continue;
                 if ([file[@"primary"] boolValue]) {
                     primaryFile = file;
                     break;
                 }
             }
             if (!primaryFile) {
-                primaryFile = targetVersion[@"files"].firstObject;
+                primaryFile = versionFiles.firstObject;
             }
             NSString *url = primaryFile[@"url"];
             NSString *newName = primaryFile[@"filename"];
