@@ -15,8 +15,10 @@
 #include <dlfcn.h>
 #include <libgen.h>
 #include <mach/vm_param.h>
+#include <os/lock.h>
 #include <stdlib.h>
 #include <stdatomic.h>
+#include <string.h>
 #include <sys/mman.h>
 
 #include "jni.h"
@@ -266,6 +268,8 @@ void handleFramebufferSizeJava(void* window, int w, int h) {
     (*runtimeJNIEnvPtr)->CallStaticVoidMethod(runtimeJNIEnvPtr, vmGlfwClass, method_internalWindowSizeChanged, (long)window, w, h);
 }
 
+static os_unfair_lock gEventLock = OS_UNFAIR_LOCK_INIT;
+
 void pojavPumpEvents(void* window) {
     static BOOL setInputReady = NO;
     if(!setInputReady) {
@@ -273,7 +277,10 @@ void pojavPumpEvents(void* window) {
         CallbackBridge_nativeSetInputReady(YES);
     }
     //__android_log_print(ANDROID_LOG_INFO, "input_bridge_v3", "pojavPumpevents %d", eventCounter);
+    os_unfair_lock_lock(&gEventLock);
     size_t counter = atomic_load_explicit(&eventCounter, memory_order_acquire);
+    os_unfair_lock_unlock(&gEventLock);
+    if (counter > 8000) counter = 8000;
     if((cLastX != cursorX || cLastY != cursorY) && GLFW_invoke_CursorPos) {
         cLastX = cursorX;
         cLastY = cursorY;
@@ -315,10 +322,21 @@ void pojavPumpEvents(void* window) {
                 break;
         }
     }
-    atomic_store_explicit(&eventCounter, counter, memory_order_release);
+    // Consume the processed events and keep any new events that arrived while
+    // they were processed. This avoids both lost events (old RewindEvents
+    // cleared everything) and stale events being replayed next frame.
+    os_unfair_lock_lock(&gEventLock);
+    size_t total = atomic_load_explicit(&eventCounter, memory_order_acquire);
+    if (total < counter) total = counter;
+    size_t remaining = total - counter;
+    if (remaining > 0) {
+        memmove(events, events + counter, remaining * sizeof(GLFWInputEvent));
+    }
+    atomic_store_explicit(&eventCounter, remaining, memory_order_release);
+    os_unfair_lock_unlock(&gEventLock);
 }
 void pojavRewindEvents() {
-    atomic_store_explicit(&eventCounter, 0, memory_order_release);
+    // Events are consumed and compacted in pojavPumpEvents().
 }
 
 JNIEXPORT void JNICALL
@@ -343,7 +361,8 @@ Java_org_lwjgl_glfw_GLFW_glfwSetCursorPos(JNIEnv *env, jclass clazz, jlong windo
 }
 
 void sendData(short type, int i1, int i2, short i3, short i4) {
-    size_t counter = atomic_load_explicit(&eventCounter, memory_order_acquire);
+    os_unfair_lock_lock(&gEventLock);
+    size_t counter = atomic_load_explicit(&eventCounter, memory_order_relaxed);
     if (counter < 7999) {
         GLFWInputEvent *event = &events[counter++];
         event->type = type;
@@ -353,10 +372,12 @@ void sendData(short type, int i1, int i2, short i3, short i4) {
         event->i4 = i4;
     }
     atomic_store_explicit(&eventCounter, counter, memory_order_release);
+    os_unfair_lock_unlock(&gEventLock);
 }
 
 void sendDataFloat(short type, float i1, float i2, short i3, short i4) {
-    size_t counter = atomic_load_explicit(&eventCounter, memory_order_acquire);
+    os_unfair_lock_lock(&gEventLock);
+    size_t counter = atomic_load_explicit(&eventCounter, memory_order_relaxed);
     if (counter < 7999) {
         GLFWInputEvent *event = &events[counter++];
         event->type = type;
@@ -366,6 +387,7 @@ void sendDataFloat(short type, float i1, float i2, short i3, short i4) {
         event->i4 = i4;
     }
     atomic_store_explicit(&eventCounter, counter, memory_order_release);
+    os_unfair_lock_unlock(&gEventLock);
 }
 
 void closeGLFWWindow() {
@@ -441,7 +463,7 @@ void CallbackBridge_nativeSetInputReady(BOOL inputReady) {
             GLFW_invoke_FramebufferSize((void*) showingWindow, windowWidth, windowHeight);
         }
         if (GLFW_invoke_WindowSize) {
-            GLFW_invoke_FramebufferSize((void*) showingWindow, windowWidth, windowHeight);
+            GLFW_invoke_WindowSize((void*) showingWindow, windowWidth, windowHeight);
         }
     }
 }

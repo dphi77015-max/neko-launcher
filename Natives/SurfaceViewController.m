@@ -58,6 +58,8 @@ static GameSurfaceView* pojavWindow;
 
 @property(nonatomic) UIImpactFeedbackGenerator *lightHaptic;
 @property(nonatomic) UIImpactFeedbackGenerator *mediumHaptic;
+@property(nonatomic) CADisplayLink *inputDisplayLink;
+@property(nonatomic) BOOL gyroEnabled;
 
 @end
 
@@ -94,15 +96,15 @@ static GameSurfaceView* pojavWindow;
         [GyroInput tick];
         [ControllerInput tick];
     };
-    CADisplayLink *displayLink = [CADisplayLink displayLinkWithTarget:tickInput selector:@selector(invoke)];
+    self.inputDisplayLink = [CADisplayLink displayLinkWithTarget:tickInput selector:@selector(invoke)];
     if (@available(iOS 15.0, tvOS 15.0, *)) {
         if(getPrefBool(@"video.max_framerate")) {
-            displayLink.preferredFrameRateRange = CAFrameRateRangeMake(30, 120, 120);
+            self.inputDisplayLink.preferredFrameRateRange = CAFrameRateRangeMake(30, 120, 120);
         } else {
-            displayLink.preferredFrameRateRange = CAFrameRateRangeMake(30, 60, 60);
+            self.inputDisplayLink.preferredFrameRateRange = CAFrameRateRangeMake(30, 60, 60);
         }
     }
-    [displayLink addToRunLoop:NSRunLoop.currentRunLoop forMode:NSRunLoopCommonModes];
+    [self.inputDisplayLink addToRunLoop:NSRunLoop.currentRunLoop forMode:NSRunLoopCommonModes];
 
     CGFloat screenScale = UIScreen.mainScreen.scale;
 
@@ -235,6 +237,7 @@ static GameSurfaceView* pojavWindow;
         GCController* controller = note.object;
         [ControllerInput initKeycodeTable];
         [ControllerInput registerControllerCallbacks:controller];
+        [self updateInputDisplayLink];
         self.mousePointerView.hidden = isGrabbing;
         virtualMouseEnabled = YES;
         if (getPrefBool(@"control.hardware_hide")) {
@@ -245,6 +248,7 @@ static GameSurfaceView* pojavWindow;
         NSLog(@"Input: Controller disconnected!");
         GCController* controller = note.object;
         [ControllerInput unregisterControllerCallbacks:controller];
+        [self updateInputDisplayLink];
         if (getPrefBool(@"control.hardware_hide")) {
             self.ctrlView.hidden = NO;
         }
@@ -350,6 +354,13 @@ static GameSurfaceView* pojavWindow;
     NSLog(@"[MicSource] No matching data source found, using system default");
 }
 
+- (void)updateInputDisplayLink {
+    // The display link only ticks gyro and gamepad input. Pause it when
+    // neither is used to avoid 60/120 Hz wakeups during gameplay.
+    BOOL hasController = GCController.controllers.count > 0;
+    self.inputDisplayLink.paused = !(self.gyroEnabled || hasController);
+}
+
 - (void)updateJetsamControl {
     if (!getEntitlementValue(@"com.apple.private.memorystatus")) {
         return;
@@ -375,6 +386,8 @@ static GameSurfaceView* pojavWindow;
     BOOL gyroInvertX = getPrefBool(@"control.gyroscope_invert_x_axis");
     int gyroSensitivity = getPrefInt(@"control.gyroscope_sensitivity");
     [GyroInput updateSensitivity:gyroEnabled?gyroSensitivity:0 invertXAxis:gyroInvertX];
+    self.gyroEnabled = gyroEnabled && gyroSensitivity > 0;
+    [self updateInputDisplayLink];
 
     self.mouseSpeed = getPrefFloat(@"control.mouse_speed") / 100.0;
 
@@ -636,7 +649,7 @@ static GameSurfaceView* pojavWindow;
         }
 
         if (touchEvent == self.hotbarTouch && self.slideableHotbar && ![self isTouchInactive:self.hotbarTouch]) {
-            CGFloat screenScale = [[UIScreen mainScreen] scale];
+            CGFloat screenScale = self.screenScale;
             int slot = self.enableHotbarGestures ?
             callback_SurfaceViewController_touchHotbar(locationInView.x * screenScale, locationInView.y * screenScale) : -1;
             if (slot != -1 && currentHotbarSlot != slot && (event == ACTION_DOWN || currentHotbarSlot != -1)) {
@@ -771,7 +784,7 @@ static GameSurfaceView* pojavWindow;
     }
     
     if (sender.state == UIGestureRecognizerStateRecognized && isGrabbing) {
-        CGFloat screenScale = [[UIScreen mainScreen] scale];
+        CGFloat screenScale = self.screenScale;
         CGPoint point = [sender locationInView:self.rootView];
         int hotbarSlot = self.enableHotbarGestures ?
             callback_SurfaceViewController_touchHotbar(point.x * screenScale, point.y * screenScale) : -1;
@@ -815,7 +828,7 @@ static GameSurfaceView* pojavWindow;
     
     if (!self.slideableHotbar) {
         CGPoint location = [sender locationInView:self.rootView];
-        CGFloat screenScale = UIScreen.mainScreen.scale;
+        CGFloat screenScale = self.screenScale;
         currentHotbarSlot = self.enableHotbarGestures ?
             callback_SurfaceViewController_touchHotbar(location.x * screenScale, location.y * screenScale) : -1;
     }
@@ -1033,7 +1046,7 @@ int touchesMovedCount;
             continue; // handle this in a different place
         }
         CGPoint locationInView = [touch locationInView:self.rootView];
-        CGFloat screenScale = [[UIScreen mainScreen] scale];
+        CGFloat screenScale = self.screenScale;
         currentHotbarSlot = self.enableHotbarGestures ?
             callback_SurfaceViewController_touchHotbar(locationInView.x * screenScale, locationInView.y * screenScale) : -1;
         if ([self isTouchInactive:self.hotbarTouch] && currentHotbarSlot != -1) {
