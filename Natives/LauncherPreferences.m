@@ -102,6 +102,11 @@ UIEdgeInsets getDefaultSafeArea() {
 #pragma mark Java runtime
 
 NSString* getSelectedJavaHome(NSString* defaultJRETag, int minVersion) {
+    NSString *customJava = getPrefObject(@"java.custom_java_home");
+    if ([customJava isKindOfClass:NSString.class] && customJava.length > 0 &&
+        [NSFileManager.defaultManager fileExistsAtPath:[customJava stringByAppendingPathComponent:@"release"]]) {
+        return customJava;
+    }
     NSDictionary *pref = getPrefObject(@"java.java_homes");
     NSDictionary<NSString *, NSString *> *selected = pref[@"0"];
     NSString *selectedVer = selected[defaultJRETag];

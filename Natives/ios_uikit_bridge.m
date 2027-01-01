@@ -1,4 +1,5 @@
 #import "authenticator/BaseAuthenticator.h"
+#import "Minevex.h"
 #import "AppDelegate.h"
 #import "SceneDelegate.h"
 #import "LauncherNavigationController.h"
@@ -154,7 +155,7 @@ void UIKit_returnToSplitView() {
 }
 
 void launchInitialViewController(UIWindow *window) {
-    window.rootViewController = [[LauncherSplitViewController alloc] initWithStyle:UISplitViewControllerStyleDoubleColumn];
+    window.rootViewController = [[MinevexMainViewController alloc] init];
 #if 0
     if (getPrefBool(@"internal.internal_launch_on_boot")) {
         window.rootViewController = [[SurfaceViewController alloc] init];

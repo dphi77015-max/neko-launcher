@@ -218,6 +218,10 @@ add_executable(AngelAuraAmethyst
   LauncherPrefManageJREViewController.m
   LauncherProfileEditorViewController.m
   LauncherProfilesViewController.m
+  MinevexTheme.m
+  MinevexManagers.m
+  MinevexScreens.m
+  MinevexMainViewController.m
   LauncherSplitViewController.m
   MinecraftResourceDownloadTask.m
   MinecraftResourceUtils.m
