@@ -55,7 +55,7 @@
     
     self.isInitialVc = YES;
     
-    UIImageView *titleView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"AppLogo"]];
+    UIImageView *titleView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"NekoLauncherLogo.jpeg"]];
     [titleView setContentMode:UIViewContentModeScaleAspectFit];
     titleView.frame = CGRectMake(0, 0, 32, 32);
     self.navigationItem.titleView = titleView;

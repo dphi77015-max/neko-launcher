@@ -53,7 +53,7 @@
     subtitleLabel.textColor = [UIColor.secondaryLabelColor colorWithAlphaComponent:0.9];
     subtitleLabel.adjustsFontForContentSizeCategory = YES;
 
-    UIImageView *logoView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"AppLogo"]];
+    UIImageView *logoView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"NekoLauncherLogo.jpeg"]];
     logoView.contentMode = UIViewContentModeScaleAspectFit;
     logoView.layer.cornerRadius = 11;
     logoView.layer.masksToBounds = YES;
