@@ -22,8 +22,9 @@ public class PojavLauncher {
         try {
             // Some places use macOS-specific code, which is unavailable on iOS
             // In this case, try to get it to use Linux-specific code instead.
-            com.apple.eawt.Application.getApplication();
+            // Use reflection so this compiles on non-macOS JDKs that lack com.apple.eawt
             Class clazz = Class.forName("com.apple.eawt.Application");
+            clazz.getMethod("getApplication").invoke(null);
             Field field = clazz.getDeclaredField("sApplication");
             field.setAccessible(true);
             field.set(null, null);
