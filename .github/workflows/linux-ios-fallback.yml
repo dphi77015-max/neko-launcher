@@ -34,6 +34,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang-20 lld-20 llvm-20 perl
           mkdir -p "$RUNNER_TEMP/bin"
+          ln -s "$(command -v ld.lld-20)" "$RUNNER_TEMP/bin/ld.lld"
+          cat > "$RUNNER_TEMP/bin/lld" <<'TOOLS'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          if (($# == 0)); then exit 0; fi
+          exec ld.lld "$@"
+          TOOLS
+          chmod +x "$RUNNER_TEMP/bin/lld"
           curl --fail --location --retry 3 \
             https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_linux_x86_64 \
             -o "$RUNNER_TEMP/bin/ldid"
@@ -74,11 +82,6 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          if [ -f Natives/JavaLauncher.m ] && ! grep -q '#import <mach/mach.h>' Natives/JavaLauncher.m; then
-            { echo '#import <mach/mach.h>'; cat Natives/JavaLauncher.m; } > Natives/JavaLauncher.m.tmp
-            mv Natives/JavaLauncher.m.tmp Natives/JavaLauncher.m
-          fi
-
           export CC="clang --target=arm64-apple-ios16.0"
           export CXX="clang++ --target=arm64-apple-ios16.0"
           export LDFLAGS="-fuse-ld=lld -Wl,-syslibroot,$SDKPATH"
@@ -92,12 +95,12 @@ jobs:
             -DCMAKE_OSX_DEPLOYMENT_TARGET=16.0 -DCMAKE_BUILD_TYPE=Release)
           cmake -S Natives/external/MobileGlues/src/main/cpp -B Natives/build/mobileglues \
             "${args[@]}" -DMACOS=1 -DSPIRV_CROSS_SHARED=ON
-          cmake --build Natives/build/mobileglues -j2 --target mobileglues
+          cmake --build Natives/build/mobileglues -j2 --target mobileglues \
+            2>&1 | tee "$RUNNER_TEMP/mobileglues-build.log"
           cp Natives/build/mobileglues/libmobileglues*.dylib Natives/build/
           cmake -S Natives -B Natives/build "${args[@]}" \
-            -DCMAKE_C_FLAGS=-fptrauth-intrinsics \
             -DCONFIG_BRANCH="$GITHUB_REF_NAME" -DCONFIG_COMMIT="$GITHUB_SHA" -DCONFIG_RELEASE=0
-          cmake --build Natives/build -j2
+          cmake --build Natives/build -j1 2>&1 | tee "$RUNNER_TEMP/native-build.log"
           unlink Natives/build/libawt_headless.dylib
 
           make -o native -o dep_mg package PLATFORM=2 JOBS=2 \
@@ -105,6 +108,20 @@ jobs:
           make -o native -o dep_mg -o java -o jre -o assets package PLATFORM=2 JOBS=2 \
             SLIMMED=0 SLIMMED_ONLY=0 TROLLSTORE_JIT_ENT=1 \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=
+
+      - name: Upload CMake logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: linux-build-diagnostics
+          path: |
+            ${{ runner.temp }}/mobileglues-build.log
+            ${{ runner.temp }}/native-build.log
+            Natives/build/CMakeFiles/CMakeOutput.log
+            Natives/build/CMakeFiles/CMakeError.log
+            Natives/build/CMakeFiles/CMakeConfigureLog.yaml
+          if-no-files-found: ignore
+          compression-level: 0
 
       - name: Verify and prepare full delivery artifacts
         run: |
