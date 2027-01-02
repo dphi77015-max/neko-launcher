@@ -1533,11 +1533,6 @@ static NSTimer *gMVProgressTimer;
 
 // Runs on a background queue. Repairs files once when preflight reports damage.
 + (NSDictionary *)runPreflightWithProgress:(void (^)(NSString *))progress {
-    if ([MVHiiroRender isSafeMode]) {
-        [self reportProgress:progress text:@"Safe Mode: isolating mods and shaders..."];
-        NSArray *isolated = [MVPreflight applySafeModeIsolation];
-        [self reportProgress:progress text:[NSString stringWithFormat:@"Safe Mode: isolated %ld file(s)", (long)isolated.count]];
-    }
     [self reportProgress:progress text:@"Preflight: checking Java, version files, libraries, natives, assets..."];
     NSDictionary *preflight = [MVPreflight runWithProgress:progress];
     if ([preflight[@"needsRepair"] boolValue] && (getPrefBool(@"video.auto_repair") || getPrefBool(@"video.safe_retry"))) {
@@ -1586,7 +1581,6 @@ static NSTimer *gMVProgressTimer;
                 if (![preflight[@"ok"] boolValue]) {
                     NSArray *issues = preflight[@"issues"];
                     NSString *message = [NSString stringWithFormat:@"Preflight failed: %@", [issues componentsJoinedByString:@"; "] ?: @"unknown error"];
-                    [MVHiiroRender logRender:[NSString stringWithFormat:@"PREFLIGHT failed: %@", message]];
                     dispatch_async(dispatch_get_main_queue(), ^{
                         gMVLaunchTask = nil;
                         if (completion) completion(NO, message);
@@ -1594,10 +1588,7 @@ static NSTimer *gMVProgressTimer;
                     return;
                 }
             }
-            // Hiiro MC Render is the only renderer; write hiiro_render.json values + env before launch.
-            [MVHiiroRender applyToEnvironment];
-            NSString *hiiroNote = [MVHiiroRender isSafeMode] ? @"Running in Safe Mode" : @"Hiiro MC Render ready";
-            [self reportProgress:progress text:[NSString stringWithFormat:@"Launch: %@", hiiroNote]];
+            [self reportProgress:progress text:@"Launch: starting Minecraft..."];
             dispatch_async(dispatch_get_main_queue(), ^{
                 NSString *versionId = MVVersionIdForProfile();
                 NSDictionary *version = (NSDictionary *)[MinecraftResourceUtils findVersion:versionId inList:remoteVersionList];
@@ -1639,7 +1630,7 @@ static NSTimer *gMVProgressTimer;
                             UIWindow *window = vc.view.window ?: UIApplication.sharedApplication.windows.firstObject;
                             UIKit_launchMinecraftSurfaceVC(window, metadata);
                             if (progress) progress(@"Running");
-                            if (completion) completion(YES, @"Minecraft launched with Hiiro MC Render");
+                            if (completion) completion(YES, @"Minecraft launched");
                         }];
                     }
                 }];

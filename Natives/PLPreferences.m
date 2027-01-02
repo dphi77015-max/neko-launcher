@@ -32,7 +32,6 @@
             @"auto_repair": @YES,
             @"safe_retry": @YES,
             @"safe_mode": @NO,
-            @"hiiro_single_renderer": @YES
         }.mutableCopy,
         @"control": @{
             @"default_ctrl": @"default.json",

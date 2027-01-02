@@ -80,8 +80,7 @@ void init_loadCustomEnv() {
 
 void init_loadMobileGluesConfig() {
     NSString *renderer = [PLProfiles resolveKeyForCurrentProfile:@"renderer"];
-    BOOL usesMobileGlues = getPrefBool(@"video.hiiro_single_renderer") ||
-        [renderer isEqualToString:@ RENDERER_NAME_MOBILEGLUES] ||
+    BOOL usesMobileGlues = [renderer isEqualToString:@ RENDERER_NAME_MOBILEGLUES] ||
         [renderer isEqualToString:@"auto"] ||
         [renderer isEqualToString:@ RENDERER_NAME_VULKAN];
 
@@ -212,7 +211,6 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
 
     init_loadDefaultEnv();
     init_loadCustomEnv();
-    [MVHiiroRender applyToEnvironment];
     init_loadMobileGluesConfig();
 
     // Custom environment variables may override JIT_FLAGS, so refresh after
@@ -245,10 +243,6 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
 
         // Setup AMETHYST_RENDERER
         NSString *renderer = [PLProfiles resolveKeyForCurrentProfile:@"renderer"];
-        // Hiiro MC Render is the only renderer. Its GL core is MobileGlues.
-        if (getPrefBool(@"video.hiiro_single_renderer")) {
-            renderer = @ RENDERER_NAME_MOBILEGLUES;
-        }
         NSLog(@"[JavaLauncher] RENDERER is set to %@\n", renderer);
         setenv("AMETHYST_RENDERER", renderer.UTF8String, 1);
 
@@ -399,43 +393,6 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
     margv[++margc] = "-Dorg.lwjgl.system.allocator=system";
     margv[++margc] = "-Dorg.lwjgl.util.NoChecks=true";
     margv[++margc] = "-Dlog4j2.formatMsgNoLookups=true";
-
-    // Hiiro MC Render system properties (mirrors hiiro_render.json).
-    const char *hiiroPropMap[][2] = {
-        {"HIIRO_PRESENT_MODE", "hiiro.render.presentMode"},
-        {"HIIRO_VSYNC", "hiiro.render.vsync"},
-        {"HIIRO_FPS_CAP", "hiiro.render.fpsCap"},
-        {"HIIRO_TRIPLE_BUFFERING", "hiiro.render.tripleBuffering"},
-        {"HIIRO_UPLOAD_BUDGET_MB", "hiiro.render.uploadBudgetMB"},
-        {"HIIRO_STAGING_RING_MB", "hiiro.render.stagingRingMB"},
-        {"HIIRO_BATCHING", "hiiro.render.batching"},
-        {"HIIRO_UBO", "hiiro.render.ubo"},
-        {"HIIRO_SSBO", "hiiro.render.ssbo"},
-        {"HIIRO_INDIRECT_DRAW", "hiiro.render.indirectDraw"},
-        {"HIIRO_DEPTH_SHADOW_SAMPLER", "hiiro.render.depthShadowSampler"},
-        {"HIIRO_COMPUTE", "hiiro.render.computeShaders"},
-        {"HIIRO_RT", "hiiro.render.rayTracing"},
-        {"HIIRO_SHADOW_CASCADES", "hiiro.render.shadowCascades"},
-        {"HIIRO_SHADOW_SCALE", "hiiro.render.shadowScale"},
-        {"HIIRO_RENDER_DISTANCE", "hiiro.render.renderDistance"},
-        {"HIIRO_RESOLUTION_PERCENT", "hiiro.render.resolutionPercent"},
-        {"HIIRO_BRIGHTNESS", "hiiro.render.brightness"},
-        {"HIIRO_CONTRAST", "hiiro.render.contrast"},
-        {"HIIRO_GAMMA", "hiiro.render.gamma"},
-        {"HIIRO_SAFE_PROBE", "hiiro.render.safeProbe"},
-        {"HIIRO_VRAM_GUARD", "hiiro.render.vramGuard"},
-        {"HIIRO_THERMAL_GUARD", "hiiro.render.thermalGuard"},
-        {"HIIRO_SHADER_CACHE", "hiiro.render.shaderCache"},
-        {"HIIRO_SHADER_CACHE_DIR", "hiiro.render.shaderCacheDir"}
-    };
-    margv[++margc] = "-Dhiiro.render.enabled=true";
-    margv[++margc] = "-Dhiiro.renderer=Hiiro MC Render";
-    for (size_t i = 0; i < sizeof(hiiroPropMap) / sizeof(hiiroPropMap[0]); i++) {
-        const char *value = getenv(hiiroPropMap[i][0]);
-        if (value) {
-            margv[++margc] = [NSString stringWithFormat:@"-D%s=%s", hiiroPropMap[i][1], value].UTF8String;
-        }
-    }
 
     // Preset OpenGL libname
     const char *glLibName = getenv("AMETHYST_RENDERER");

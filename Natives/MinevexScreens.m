@@ -167,7 +167,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
 
     self.titleLabel = [MVTheme label:@"NEKO LAUNCHER" font:[MVTheme font:26 weight:UIFontWeightHeavy] color:UIColor.whiteColor];
     [controlStack addArrangedSubview:self.titleLabel];
-    self.badgeLabel = MVBadge(@"Hiiro MC Render", [MVTheme green]);
+    self.badgeLabel = MVBadge(@"Neko Launcher", [MVTheme purple]);
     self.badgeLabel.translatesAutoresizingMaskIntoConstraints = NO;
     [self.badgeLabel setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
     UIStackView *badgeRow = [[UIStackView alloc] initWithArrangedSubviews:@[self.badgeLabel, [UIView new]]];
@@ -229,10 +229,10 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     BOOL javaReady = getSelectedJavaHome(javaTag, javaMajor).length > 0;
     NSString *javaText = javaReady ? [NSString stringWithFormat:@"Java %d", javaMajor] : [NSString stringWithFormat:@"Java %d (missing)", javaMajor];
     NSString *gameVersion = MVGameVersionForProfile();
-    self.infoLabel.text = [NSString stringWithFormat:@"%@  |  %@  |  %@  |  Hiiro MC Render",
+    self.infoLabel.text = [NSString stringWithFormat:@"%@  |  %@  |  %@",
         gameVersion, loader, javaText];
-    self.badgeLabel.text = [MVHiiroRender isSafeMode] ? @" Hiiro MC Render · Safe Mode " : @" Hiiro MC Render ";
-    self.badgeLabel.textColor = [MVHiiroRender isSafeMode] ? [UIColor colorWithRed:1.0 green:0.75 blue:0.2 alpha:1.0] : [MVTheme green];
+    self.badgeLabel.text = @" Neko Launcher ";
+    self.badgeLabel.textColor = [MVTheme green];
     [self.versionButton setTitle:[NSString stringWithFormat:@"Version: %@  ·  Profile: %@", versionId, profileName.length ? profileName : @"Default"] forState:UIControlStateNormal];
     (void)profiles;
 
@@ -450,7 +450,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
         NSString *javaTag = javaMajor <= 8 ? @"1_16_5_older" : @"1_17_newer";
         BOOL javaReady = getSelectedJavaHome(javaTag, javaMajor).length > 0;
         NSString *healthText = issues.count == 0
-            ? [NSString stringWithFormat:@"Type: %@ • Files OK • Java %d%@ • Hiiro MC Render", version[@"type"], javaMajor, javaReady ? @"" : @" (missing)"]
+            ? [NSString stringWithFormat:@"Type: %@ • Files OK • Java %d%@", version[@"type"], javaMajor, javaReady ? @"" : @" (missing)"]
             : [NSString stringWithFormat:@"Type: %@ • ⚠ %@", version[@"type"], [issues componentsJoinedByString:@"; "]];
         UILabel *detail = [MVTheme label:healthText font:[MVTheme font:12 weight:UIFontWeightRegular]
                                     color:issues.count == 0 ? [MVTheme dim] : [UIColor colorWithRed:1.0 green:0.75 blue:0.2 alpha:1.0]];

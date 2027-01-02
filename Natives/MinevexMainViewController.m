@@ -180,16 +180,14 @@
     } else if ([lower isEqualToString:@"hud"]) {
         [self printLine:[NSString stringWithFormat:@"HUD state: %@", [MVHudManager statePath]]];
     } else if ([lower isEqualToString:@"render"]) {
-        [self printLine:[NSString stringWithFormat:@"Hiiro MC Render: %@", [MVHiiroRender summaryForConfig:[MVHiiroRender effectiveConfig]]]];
-        NSDictionary *t = [MVHiiroRender telemetry];
-        [self printLine:[t[@"available"] boolValue] ? [NSString stringWithFormat:@"FPS %@ | 1%% low %@ | frametime %@ ms", t[@"fps"], t[@"low1"], t[@"frametime"]] : (t[@"reason"] ?: @"No telemetry")];
+        NSString *renderer = [PLProfiles resolveKeyForCurrentProfile:@"renderer"];
+        [self printLine:[NSString stringWithFormat:@"Renderer: %@", renderer ?: @"(default)"]];
     } else if ([lower isEqualToString:@"crash"]) {
         NSDictionary *info = [MVCrashParser classifyLog:[MVCrashParser latestLogText] exitCode:-3];
         [self printLine:[NSString stringWithFormat:@"category=%@ reason=%@", info[@"category"], info[@"reason"]]];
         for (NSString *line in info[@"errorLines"]) [self printLine:[MVCrashParser maskedText:line]];
     } else if ([lower isEqualToString:@"safe on"] || [lower isEqualToString:@"safe off"]) {
         BOOL enable = [lower isEqualToString:@"safe on"];
-        [MVHiiroRender setSafeMode:enable];
         if (!enable) [MVPreflight restoreSafeModeIsolation];
         [self printLine:[NSString stringWithFormat:@"Safe Mode %@", enable ? @"enabled" : @"disabled"]];
     } else if ([lower isEqualToString:@"export"]) {
@@ -206,7 +204,6 @@
     NSDictionary *export = @{
         @"preferences": prefs ?: @{},
         @"profile": PLProfiles.current.selectedProfile ?: @{},
-        @"hiiro_render": [MVHiiroRender loadConfig],
         @"hud": [MVHudManager loadState]
     };
     NSString *path = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"minevex_config.json"];
@@ -558,7 +555,6 @@
     NSDictionary *export = @{
         @"preferences": prefs ?: @{},
         @"profile": PLProfiles.current.selectedProfile ?: @{},
-        @"hiiro_render": [MVHiiroRender loadConfig],
         @"hud": [MVHudManager loadState]
     };
     NSString *path = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"minevex_config.json"];
