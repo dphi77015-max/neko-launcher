@@ -2,6 +2,7 @@
 #import "SurfaceViewController.h"
 
 #include <dlfcn.h>
+#include <stdlib.h>
 #include "bridge_tbl.h"
 #include "environ.h"
 #include "gl_bridge.h"
@@ -11,16 +12,40 @@ static EGLDisplay g_EglDisplay;
 static egl_library handle;
 
 void dlsym_EGL() {
-    void* dl_handle = dlopen("@rpath/libtinygl4angle.dylib", RTLD_GLOBAL);
-    if (!dl_handle) {
-        dl_handle = dlopen("@rpath/libEGL.framework/libEGL", RTLD_LOCAL);
+    NSString *rendererName = NSProcessInfo.processInfo.environment[@"AMETHYST_RENDERER"];
+    void* dl_handle = NULL;
+    if ([@ RENDERER_NAME_MOBILEGL isEqualToString:rendererName]) {
+        // MobileGL implements EGL/GL on top of Vulkan (MoltenVK) or GLES.
+        // Load MoltenVK first with RTLD_GLOBAL so MobileGL's Vulkan symbols resolve.
+        NSString *fw = NSBundle.mainBundle.privateFrameworksPath;
+        dlopen([fw stringByAppendingPathComponent:@"libMoltenVK.dylib"].UTF8String,
+               RTLD_LAZY | RTLD_GLOBAL);
+        dlopen([fw stringByAppendingPathComponent:@"libvulkan.1.dylib"].UTF8String,
+               RTLD_LAZY | RTLD_GLOBAL);
+        const char *backendType = getenv("MOBILEGL_BACKEND_TYPE");
+        if (backendType && strcmp(backendType, "DirectGLES") == 0) {
+            const char *angleBackend = getenv("MOBILEGL_ANGLE_BACKEND");
+            BOOL useTgles = (angleBackend == NULL) || (strcmp(angleBackend, "tgles") == 0);
+            NSString *lib = useTgles ? @"libtgles.dylib" : @"libEGL_angle_vulkan";
+            dlopen([fw stringByAppendingPathComponent:lib].UTF8String, RTLD_LAZY | RTLD_GLOBAL);
+        }
+        dl_handle = dlopen([fw stringByAppendingPathComponent:@"libMobileGL.dylib"].UTF8String,
+                           RTLD_LAZY | RTLD_GLOBAL);
+        if (!dl_handle) {
+            NSLog(@"EGLBridge: Failed to load libMobileGL.dylib: %s", dlerror());
+            return;
+        }
+    } else {
+        dl_handle = dlopen("@rpath/libtinygl4angle.dylib", RTLD_GLOBAL);
+        if (!dl_handle) {
+            dl_handle = dlopen("@rpath/libEGL.framework/libEGL", RTLD_LOCAL);
+        }
+        if (!dl_handle) {
+            NSLog(@"EGLBridge: Failed to load ANGLE EGL library");
+            return;
+        }
     }
-    if (!dl_handle) {
-        NSLog(@"EGLBridge: Failed to load ANGLE EGL library");
-        return;
-    }
-    BOOL useLTW = [@ RENDERER_NAME_LTW isEqualToString:
-        NSProcessInfo.processInfo.environment[@"AMETHYST_RENDERER"]];
+    BOOL useLTW = [@ RENDERER_NAME_LTW isEqualToString:rendererName];
 
     handle.eglBindAPI = dlsym(dl_handle, "eglBindAPI");
     handle.eglChooseConfig = dlsym(dl_handle, "eglChooseConfig");

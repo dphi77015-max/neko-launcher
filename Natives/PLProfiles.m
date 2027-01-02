@@ -57,7 +57,10 @@ static PLProfiles* current;
 }
 
 + (id)resolveKeyForCurrentProfile:(id)key {
-    return [self profile:self.current.selectedProfile resolveKey:key];
+    // Reload from disk so edits made in the profile editor or renderer
+    // screen always reach the launcher/EGL layer on the next launch.
+    [self updateCurrent];
+    return [self profile:current.selectedProfile resolveKey:key];
 }
 
 - (id)initWithCurrentInstance {

@@ -82,6 +82,26 @@
             @"custom_gl_version": @(0),
             @"fsr1_setting": @(0)
         }.mutableCopy,
+        @"mobilegl": @{
+            @"backend_type": @(0),
+            @"angle_backend": @(1),
+            @"disable_timer_query": @NO,
+            @"disable_subgroup": @NO,
+            @"advertise_fp64": @NO,
+            @"frames_in_flight": @(3),
+            @"vma_block_size": @(32),
+            @"large_buffer_adopt_size": @(4),
+            @"coherent_as_flush": @NO,
+            @"async_shader_compile": @(0),
+            @"shader_cache": @(0),
+            @"r11g11b10f_fallback": @NO
+        }.mutableCopy,
+        @"tglmt": @{
+            @"frames_in_flight": @(4),
+            @"buf_pool_slots": @(4),
+            @"pool_mb": @(192),
+            @"diag": @NO
+        }.mutableCopy,
         @"zink": @{
             @"optimization_level": @(-1),
             @"gl_override": @(0),

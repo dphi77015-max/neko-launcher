@@ -1230,7 +1230,24 @@ static NSMutableSet *gMVInstallingProjects(void) {
                 completion(NO, message);
                 return;
             }
-            completion(YES, [NSString stringWithFormat:@"%@ installed", name]);
+            // Download the loader libraries and create/select a profile for it.
+            [self repairVersion:name completion:^(BOOL loaderOK, NSString *loaderMessage) {
+                if (!loaderOK) {
+                    completion(NO, loaderMessage ?: message);
+                    return;
+                }
+                [PLProfiles updateCurrent];
+                NSMutableDictionary *profile = [PLProfiles.current.selectedProfile isKindOfClass:NSDictionary.class]
+                    ? [PLProfiles.current.selectedProfile mutableCopy] : [NSMutableDictionary dictionary];
+                profile[@"lastVersionId"] = name;
+                NSString *profileName = PLProfiles.current.selectedProfileName ?: @"(Default)";
+                if (PLProfiles.current.profiles) {
+                    PLProfiles.current.profiles[profileName] = profile;
+                    [PLProfiles.current save];
+                    [PLProfiles updateCurrent];
+                }
+                completion(YES, [NSString stringWithFormat:@"%@ installed", name]);
+            }];
         }];
     });
 }

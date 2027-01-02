@@ -15,6 +15,38 @@
 
 #include "utils.h"
 #include "ZinkConfig.h"
+#import "MobileGLConfig.h"
+#import "TGLMTConfig.h"
+
+extern void PLPreloadRendererBackend(void);
+
+// Prime SDL3 before JLI_Launch. MC 26.x refuses SDL_Init until
+// SDL_SetMainReady runs; pojavInit (GLFW path) never fires on the SDL path.
+static void aasdl_setMainReady(NSString *nativesDir) {
+    static BOOL done = NO;
+    if (done) return;
+    done = YES;
+    NSString *libs = [NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:@"libs"];
+    NSArray *candidates = @[nativesDir ?: @"", @"lwjgl41_natives", @"Frameworks"];
+    for (NSString *candidate in candidates) {
+        if (candidate.length == 0) continue;
+        NSString *probe = [[libs stringByAppendingPathComponent:candidate]
+            stringByAppendingPathComponent:@"libSDL3.dylib"];
+        if (![NSFileManager.defaultManager fileExistsAtPath:probe]) {
+            probe = [[NSBundle.mainBundle.privateFrameworksPath stringByAppendingPathComponent:candidate]
+                stringByAppendingPathComponent:@"libSDL3.dylib"];
+        }
+        if (![NSFileManager.defaultManager fileExistsAtPath:probe]) continue;
+        void *handle = dlopen(probe.UTF8String, RTLD_LAZY | RTLD_GLOBAL);
+        if (!handle) continue;
+        void (*setMainReady)(void) = (void (*)(void))dlsym(handle, "SDL_SetMainReady");
+        if (setMainReady) {
+            setMainReady();
+            NSLog(@"[SDLInject] SDL_SetMainReady called from %@", probe);
+        }
+        break;
+    }
+}
 
 #import "ios_uikit_bridge.h"
 #import "Minevex.h"
@@ -243,8 +275,41 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
 
         // Setup AMETHYST_RENDERER
         NSString *renderer = [PLProfiles resolveKeyForCurrentProfile:@"renderer"];
+        if (![renderer isKindOfClass:NSString.class] || renderer.length == 0) renderer = @"auto";
+        if ([renderer isEqualToString:@"auto"]) {
+            if (!launchJar && minVersion >= 25) {
+                renderer = @ RENDERER_NAME_MOBILEGLUES;
+            } else if (!launchJar && minVersion <= 8) {
+                renderer = @ RENDERER_NAME_GL4ES;
+            } else {
+                renderer = @ RENDERER_NAME_MTL_ANGLE;
+            }
+        }
         NSLog(@"[JavaLauncher] RENDERER is set to %@\n", renderer);
         setenv("AMETHYST_RENDERER", renderer.UTF8String, 1);
+        if ([renderer isEqualToString:@ RENDERER_NAME_MOBILEGL]) {
+            [MobileGLConfig applyEnvironmentFromPreferences];
+            NSLog(@"[MobileGL] %@", [MobileGLConfig activeConfigSummary]);
+        }
+        if ([renderer isEqualToString:@ RENDERER_NAME_TGLMT] ||
+            [renderer isEqualToString:@ RENDERER_NAME_GL4METAL]) {
+            [TGLMTConfig applyEnvironmentFromPreferences];
+            NSLog(@"[TGLMT] %@", [TGLMTConfig activeConfigSummary]);
+        }
+        if ([renderer isEqualToString:@ RENDERER_NAME_METAL_MACOS]) {
+            setenv("WITCH_METAL_MACOS", "1", 1);
+            NSString *bridgeBundle = [NSBundle.mainBundle.privateFrameworksPath
+                stringByAppendingPathComponent:@"MetalBridgeKit.framework"];
+            NSString *bridgeBinary = [bridgeBundle stringByAppendingPathComponent:@"MetalBridgeKit"];
+            if ([NSFileManager.defaultManager fileExistsAtPath:bridgeBinary]) {
+                dlopen(bridgeBinary.UTF8String, RTLD_LAZY | RTLD_GLOBAL);
+                setenv("WITCH_METAL_BRIDGE_PATH", bridgeBinary.UTF8String, 1);
+                setenv("WITCH_METAL_BRIDGE_BUNDLE", bridgeBundle.UTF8String, 1);
+                NSLog(@"[MetalBridgeKit] Loaded %@", bridgeBinary);
+            }
+        }
+        PLPreloadRendererBackend();
+        aasdl_setMainReady(nil);
 
         // Apply Zink-specific environment variables if Zink renderer is selected
         if ([renderer hasPrefix:@"libOSMesa"]) {
@@ -384,7 +449,21 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
     }
     margv[++margc] = "-Xms128M";
     margv[++margc] = [NSString stringWithFormat:@"-Xmx%dM", allocmem].UTF8String;
-    margv[++margc] = [NSString stringWithFormat:@"-Djava.library.path=%@/Frameworks", NSBundle.mainBundle.bundlePath].UTF8String;
+    NSString *gameVersionForLwjgl = launchJar ? @"" : (MVGameVersionForProfile() ?: @"");
+    BOOL useLwjgl41 = [gameVersionForLwjgl hasPrefix:@"26"];
+    NSString *lwjglNativesDir = [NSString stringWithFormat:@"%@/libs/lwjgl41_natives", NSBundle.mainBundle.bundlePath];
+    NSString *javaLibraryPath = [NSString stringWithFormat:@"%@/Frameworks", NSBundle.mainBundle.bundlePath];
+    if (useLwjgl41 && [fm fileExistsAtPath:lwjglNativesDir]) {
+        javaLibraryPath = [NSString stringWithFormat:@"%@:%@", lwjglNativesDir, javaLibraryPath];
+    }
+    margv[++margc] = [NSString stringWithFormat:@"-Djava.library.path=%@", javaLibraryPath].UTF8String;
+    if (useLwjgl41 && [fm fileExistsAtPath:lwjglNativesDir]) {
+        margv[++margc] = [NSString stringWithFormat:@"-Dorg.lwjgl.librarypath=%@", lwjglNativesDir].UTF8String;
+        NSString *shadercPath = [lwjglNativesDir stringByAppendingPathComponent:@"libshaderc.dylib"];
+        if ([fm fileExistsAtPath:shadercPath]) {
+            margv[++margc] = [NSString stringWithFormat:@"-Dorg.lwjgl.shaderc.libname=%@", shadercPath].UTF8String;
+        }
+    }
     margv[++margc] = [NSString stringWithFormat:@"-Duser.dir=%@", gameDir].UTF8String;
     margv[++margc] = [NSString stringWithFormat:@"-Duser.home=%s", getenv("POJAV_HOME")].UTF8String;
     margv[++margc] = [NSString stringWithFormat:@"-Duser.timezone=%@", NSTimeZone.localTimeZone.name].UTF8String;
@@ -398,16 +477,13 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
     const char *glLibName = getenv("AMETHYST_RENDERER");
     if (glLibName) {
         if (!strcmp(glLibName, "auto")) {
-            // Minecraft versions that require Java 25 can reach texture-buffer
-            // paths unsupported by the bundled ANGLE build. Use MobileGlues
-            // for those versions while retaining the existing auto behavior
-            // for older games.
+            // JavaLauncher already resolved auto; keep a safe fallback here.
             if (!launchJar && requiredJavaVersion >= 25) {
                 glLibName = RENDERER_NAME_MOBILEGLUES;
-                setenv("AMETHYST_RENDERER", glLibName, 1);
             } else {
                 glLibName = RENDERER_NAME_MTL_ANGLE;
             }
+            setenv("AMETHYST_RENDERER", glLibName, 1);
         }
         // libMoltenVK is a Vulkan loader, not a GL implementation; binding it as
         // opengl.libname makes LWJGL fail looking up GL symbols. The Vulkan
@@ -432,10 +508,29 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
             setenv("MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS", "1", 1);
             setenv("MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS", "1", 1);
         }
-        const char *openglLibName = (strcmp(glLibName, RENDERER_NAME_VULKAN) == 0)
-            ? RENDERER_NAME_MOBILEGLUES
-            : glLibName;
-        margv[++margc] = [NSString stringWithFormat:@"-Dorg.lwjgl.opengl.libname=%s", openglLibName].UTF8String;
+        const char *openglLibName = glLibName;
+        if (strcmp(glLibName, RENDERER_NAME_VULKAN) == 0) {
+            openglLibName = RENDERER_NAME_MOBILEGLUES;
+        } else if (strcmp(glLibName, RENDERER_NAME_TGLMT) == 0 ||
+                   strcmp(glLibName, RENDERER_NAME_GL4METAL) == 0 ||
+                   strcmp(glLibName, RENDERER_NAME_METAL) == 0 ||
+                   strcmp(glLibName, RENDERER_NAME_METAL_MACOS) == 0) {
+            // Metal renderers use libtglmt as the GL symbol table provider.
+            openglLibName = RENDERER_NAME_TGLMT;
+        }
+        NSString *frameworks = NSBundle.mainBundle.privateFrameworksPath;
+        NSString *openglAbs = [frameworks stringByAppendingPathComponent:@(openglLibName)];
+        if ([fm fileExistsAtPath:openglAbs]) {
+            margv[++margc] = [NSString stringWithFormat:@"-Dorg.lwjgl.opengl.libname=%@", openglAbs].UTF8String;
+            NSLog(@"[JavaLauncher] opengl.libname absolute → %@", openglAbs);
+        } else {
+            margv[++margc] = [NSString stringWithFormat:@"-Dorg.lwjgl.opengl.libname=%s", openglLibName].UTF8String;
+            NSLog(@"[JavaLauncher] opengl.libname bare (not in Frameworks) → %s", openglLibName);
+        }
+        NSString *mvkPath = [frameworks stringByAppendingPathComponent:@"libMoltenVK.dylib"];
+        if ([fm fileExistsAtPath:mvkPath]) {
+            margv[++margc] = [NSString stringWithFormat:@"-Dorg.lwjgl.vulkan.libname=%@", mvkPath].UTF8String;
+        }
     }
 
     // Point LWJGL spvc bindings at libspirv-cross-c-shared.0.dylib (the one
@@ -568,10 +663,25 @@ int launchJVM(NSString *username, id launchTarget, int width, int height, int mi
     init_loadCustomJvmFlags(&margc, (const char **)margv);
     NSLog(@"[Init] Found JLI lib");
 
-    NSString *classpath = [NSString stringWithFormat:@"%@/*", librariesPath];
+    // Pick exactly one LWJGL runtime jar. MC 26.1+ uses LWJGL 3.4.1 (SDL3).
+    NSMutableArray<NSString *> *cpEntries = [NSMutableArray array];
+    for (NSString *file in [fm contentsOfDirectoryAtPath:librariesPath error:nil]) {
+        if (![file hasSuffix:@".jar"]) continue;
+        if ([file isEqualToString:@"lwjgl.jar"] || [file isEqualToString:@"lwjgl-3.4.1.jar"]) continue;
+        [cpEntries addObject:[librariesPath stringByAppendingPathComponent:file]];
+    }
+    NSString *lwjglJar = [librariesPath stringByAppendingPathComponent:(useLwjgl41 ? @"lwjgl-3.4.1.jar" : @"lwjgl.jar")];
+    if ([fm fileExistsAtPath:lwjglJar]) {
+        [cpEntries addObject:lwjglJar];
+    } else {
+        [cpEntries addObject:[librariesPath stringByAppendingPathComponent:@"lwjgl.jar"]];
+    }
+    NSString *classpath = [cpEntries componentsJoinedByString:@":"];
     if (launchJar) {
         classpath = [classpath stringByAppendingFormat:@":%@", launchTarget];
     }
+    margv[++margc] = [NSString stringWithFormat:@"-Dio.netty.transport.noNative=true"].UTF8String;
+    if (useLwjgl41) margv[++margc] = "-Dorg.lwjgl.util.NoChecks=true";
     margv[++margc] = "-cp";
     margv[++margc] = classpath.UTF8String;
     margv[++margc] = "net.kdt.pojavlaunch.PojavLauncher";

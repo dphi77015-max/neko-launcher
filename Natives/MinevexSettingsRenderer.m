@@ -59,13 +59,19 @@ static NSString *MVSRCurrentRendererKey(void) {
 }
 
 static void MVSRSetRendererKey(NSString *key) {
-    NSMutableDictionary *profile = PLProfiles.current.selectedProfile;
-    if ([profile isKindOfClass:NSMutableDictionary.class]) {
-        profile[@"renderer"] = key;
+    [PLProfiles updateCurrent];
+    NSDictionary *currentProfile = PLProfiles.current.selectedProfile;
+    NSMutableDictionary *profile = [currentProfile isKindOfClass:NSDictionary.class]
+        ? [currentProfile mutableCopy] : [NSMutableDictionary dictionary];
+    profile[@"renderer"] = key ?: @"auto";
+    NSString *name = PLProfiles.current.selectedProfileName;
+    if (name.length > 0 && PLProfiles.current.profiles) {
+        PLProfiles.current.profiles[name] = profile;
         [PLProfiles.current save];
     } else {
-        setPrefObject(@"video.renderer", key);
+        setPrefObject(@"video.renderer", key ?: @"auto");
     }
+    [PLProfiles updateCurrent];
 }
 
 static NSString *MVSRRendererDisplayName(NSString *key) {
@@ -166,6 +172,35 @@ static void MVSRStyleNav(UINavigationController *nav) {
     [self addPickRow:@"FSR1 upscaling" key:@"mobileglues.fsr1_setting"
               values:@[@"0", @"1", @"2", @"3"]
                names:@[@"Off", @"Quality", @"Balanced", @"Performance"] to:stack];
+
+    [stack addArrangedSubview:MVSRSection(@"MOBILEGL (VULKAN)")];
+    [self addPickRow:@"Backend type" key:@"mobilegl.backend_type"
+              values:@[@"0", @"1"]
+               names:@[@"DirectVulkan (MoltenVK)", @"DirectGLES"] to:stack];
+    [self addPickRow:@"GLES backend" key:@"mobilegl.angle_backend"
+              values:@[@"0", @"1"]
+               names:@[@"Vulkan ANGLE", @"TGLES (Metal)"] to:stack];
+    [self addSwitchRow:@"Disable timer query" key:@"mobilegl.disable_timer_query" to:stack];
+    [self addSwitchRow:@"Disable subgroup" key:@"mobilegl.disable_subgroup" to:stack];
+    [self addSwitchRow:@"Advertise FP64" key:@"mobilegl.advertise_fp64" to:stack];
+    [self addPickRow:@"Frames in flight" key:@"mobilegl.frames_in_flight"
+              values:@[@"1", @"2", @"3", @"4"] names:@[@"1", @"2", @"3", @"4"] to:stack];
+    [self addPickRow:@"Async shader compile" key:@"mobilegl.async_shader_compile"
+              values:@[@"0", @"1", @"2"] names:@[@"Auto", @"On", @"Off"] to:stack];
+    [self addPickRow:@"Shader cache" key:@"mobilegl.shader_cache"
+              values:@[@"0", @"1", @"2"] names:@[@"Auto", @"On", @"Off"] to:stack];
+    [self addSwitchRow:@"Coherent as flush" key:@"mobilegl.coherent_as_flush" to:stack];
+    [self addSwitchRow:@"R11G11B10F fallback" key:@"mobilegl.r11g11b10f_fallback" to:stack];
+
+    [stack addArrangedSubview:MVSRSection(@"TGLMT / GL4METAL (METAL)")];
+    [self addPickRow:@"Frames in flight" key:@"tglmt.frames_in_flight"
+              values:@[@"1", @"2", @"3", @"4", @"5", @"6", @"7", @"8"]
+               names:@[@"1", @"2", @"3", @"4", @"5", @"6", @"7", @"8"] to:stack];
+    [self addPickRow:@"Buffer pool slots" key:@"tglmt.buf_pool_slots"
+              values:@[@"1", @"2", @"3", @"4", @"5", @"6", @"7", @"8"]
+               names:@[@"1", @"2", @"3", @"4", @"5", @"6", @"7", @"8"] to:stack];
+    [self addSliderRow:@"Pool budget (MB)" key:@"tglmt.pool_mb" min:32 max:512 step:32 to:stack];
+    [self addSwitchRow:@"Diagnostics" key:@"tglmt.diag" to:stack];
 
     [stack addArrangedSubview:MVSRSection(@"ZINK (VULKAN)")];
     [self addPickRow:@"Optimization level" key:@"zink.optimization_level"
@@ -278,7 +313,7 @@ static void MVSRStyleNav(UINavigationController *nav) {
 
 - (void)resetDefaults {
     NSDictionary<NSString *, NSDictionary *> *defaults = [PLPreferences defaultPrefForGlobal:NO];
-    for (NSString *section in @[@"video", @"mobileglues", @"zink"]) {
+    for (NSString *section in @[@"video", @"mobileglues", @"mobilegl", @"tglmt", @"zink"]) {
         NSDictionary *entries = defaults[section];
         for (NSString *key in entries.allKeys) {
             if ([key isEqualToString:@"renderer"]) continue;

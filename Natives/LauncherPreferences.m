@@ -149,7 +149,12 @@ NSArray* getRendererKeys(BOOL containsDefault) {
         @ RENDERER_NAME_MOBILEGLUES,
         @ RENDERER_NAME_LTW,
         @ RENDERER_NAME_VK_ZINK,
-        @ RENDERER_NAME_VULKAN
+        @ RENDERER_NAME_VULKAN,
+        @ RENDERER_NAME_MOBILEGL,
+        @ RENDERER_NAME_TGLMT,
+        @ RENDERER_NAME_GL4METAL,
+        @ RENDERER_NAME_METAL,
+        @ RENDERER_NAME_METAL_MACOS
     ].mutableCopy;
 
     if (containsDefault) {
@@ -165,13 +170,18 @@ NSArray* getRendererNames(BOOL containsDefault) {
         [array addObject:@"(default)"];
     }
     NSString *names[] = {
-        localize(@"preference.title.renderer.debug.auto", nil),
-        localize(@"preference.title.renderer.debug.gl4es", nil),
-        localize(@"preference.title.renderer.debug.angle", nil),
-        localize(@"preference.title.renderer.debug.mg", nil),
-        localize(@"preference.title.renderer.debug.ltw", nil),
-        localize(@"preference.title.renderer.debug.zink", nil),
-        localize(@"preference.title.renderer.debug.vulkan", nil)
+        @"Auto (gl4es or ANGLE)",
+        @"gl4es 1.1.4 - OpenGL 2.1",
+        @"tinygl4angle (1.17+) - OpenGL 3.2 Core (limited)",
+        @"MobileGlues (1.17+) - OpenGL 4.0 (experimental)",
+        @"LTW (1.17+) - OpenGL 3.3 via OpenGL ES/Metal (experimental)",
+        @"Zink (Mesa 25) - OpenGL 4.1 via MoltenVK",
+        @"MoltenVK (Vulkan -> Metal direct)",
+        @"MobileGL (Vulkan) - OpenGL 4.2 via MoltenVK",
+        @"TGLMT (Metal) - OpenGL 4.6 Core via Metal (A11+)",
+        @"GL4Metal (Metal) - OpenGL 3.3 Core via Metal (experimental)",
+        @"Metal - direct CAMetalLayer on iOS (needs Metal mod)",
+        @"Metal (macOS port) - Metal mod ported from macOS to iOS"
     };
     for (int i = 0; i < sizeof(names)/sizeof(names[0]); i++) {
         if (names[i]) {

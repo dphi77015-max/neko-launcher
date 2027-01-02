@@ -167,7 +167,10 @@ add_executable(AngelAuraAmethyst
 
   ctxbridges/gl_bridge.m
   ctxbridges/osm_bridge.m
+  ctxbridges/tglmt_bridge.m
   ctxbridges/vk_bridge.m
+  MobileGLConfig.m
+  TGLMTConfig.m
 
   debug/DebugServer.m
  

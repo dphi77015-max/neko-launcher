@@ -191,6 +191,7 @@
     }
 
     [PLProfiles.current save];
+    [PLProfiles updateCurrent];
     [self actionClose];
 
     // Call LauncherProfilesViewController's viewWillAppear

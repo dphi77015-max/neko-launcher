@@ -210,7 +210,10 @@ static GameSurfaceView* pojavWindow;
         NSLog(@"Input: Mouse connected!");
         GCMouse* mouse = note.object;
         [self registerMouseCallbacks:mouse];
-        self.mousePointerView.hidden = isGrabbing || !virtualMouseEnabled;
+        // OTG mouse: own cursor only. Hide the iOS pointer by locking it and
+        // always show the launcher cursor while the mouse is attached.
+        virtualMouseEnabled = YES;
+        self.mousePointerView.hidden = isGrabbing;
         [self setNeedsUpdateOfPrefersPointerLocked];
     }];
     self.mouseDisconnectCallback = [[NSNotificationCenter defaultCenter] addObserverForName:GCMouseDidDisconnectNotification object:nil queue:[NSOperationQueue mainQueue] usingBlock:^(NSNotification *note) {
@@ -221,6 +224,8 @@ static GameSurfaceView* pojavWindow;
         mouse.mouseInput.middleButton.pressedChangedHandler = nil;
         mouse.mouseInput.rightButton.pressedChangedHandler = nil;
         [mouse.mouseInput.auxiliaryButtons makeObjectsPerformSelector:@selector(setPressedChangedHandler:) withObject:nil];
+        virtualMouseEnabled = getPrefBool(@"control.virtmouse_enable");
+        self.mousePointerView.hidden = YES;
         [self setNeedsUpdateOfPrefersPointerLocked];
         if (getPrefBool(@"controll.hardware_hide")) {
             self.ctrlView.hidden = NO;
@@ -228,6 +233,8 @@ static GameSurfaceView* pojavWindow;
     }];
     if (GCMouse.current != nil) {
         [self registerMouseCallbacks:GCMouse.current];
+        virtualMouseEnabled = YES;
+        self.mousePointerView.hidden = isGrabbing;
     }
     
 
@@ -391,8 +398,9 @@ static GameSurfaceView* pojavWindow;
 
     self.mouseSpeed = getPrefFloat(@"control.mouse_speed") / 100.0;
 
-    virtualMouseEnabled = getPrefBool(@"control.virtmouse_enable");
+    virtualMouseEnabled = getPrefBool(@"control.virtmouse_enable") || GCMouse.mice.count > 0;
     self.mousePointerView.hidden = isGrabbing || !virtualMouseEnabled;
+    [self setNeedsUpdateOfPrefersPointerLocked];
 
     // Update virtual mouse scale
     CGFloat mouseScale = getPrefFloat(@"control.mouse_scale") / 100.0;
@@ -708,7 +716,9 @@ static GameSurfaceView* pojavWindow;
 }
 
 - (BOOL)prefersPointerLocked {
-    return GCMouse.mice.count > 0 && (isGrabbing || virtualMouseEnabled);
+    // Lock the pointer whenever a hardware mouse/trackpad is attached. iOS then
+    // hides its system cursor completely; only mousePointerView is drawn.
+    return GCMouse.mice.count > 0 || virtualMouseEnabled;
 }
 
 - (void)registerMouseCallbacks:(GCMouse *)mouse {
