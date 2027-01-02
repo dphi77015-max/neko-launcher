@@ -114,3 +114,33 @@ NSString *MVGameVersionForProfile(void);
 + (void)presentCrashAlertForCode:(int)code info:(NSDictionary *)info;
 + (void)handleExitCode:(int)code;
 @end
+// MARK: - Screens
+@interface MinevexHomeViewController : UIViewController
+- (void)reloadData;
+@end
+@interface MinevexVersionsViewController : UIViewController
+- (void)reloadData;
+@end
+@interface MinevexModsViewController : UIViewController
+- (void)reloadData;
+@end
+@interface MinevexImportViewController : UIViewController
+@end
+@interface MinevexHudViewController : UIViewController
+- (void)reloadData;
+@end
+@interface MinevexSkinsViewController : UIViewController
+@end
+@interface MinevexAccountsViewController : UIViewController
+- (void)reloadData;
+@end
+@interface MinevexSettingsViewController : UIViewController
+- (void)reloadData;
+@end
+@interface MinevexRendererViewController : UIViewController
+- (void)reloadData;
+@end
+
+@interface MinevexMainViewController : UIViewController
+- (void)refreshAll;
+@end
