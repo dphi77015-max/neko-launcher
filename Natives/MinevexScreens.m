@@ -9,6 +9,7 @@
 #import "LauncherPrefManageJREViewController.h"
 #import "CustomControlsViewController.h"
 #import "AccountListViewController.h"
+#import "installer/ForgeInstallViewController.h"
 #import "authenticator/BaseAuthenticator.h"
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
@@ -368,6 +369,21 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     [self.versionSearch.heightAnchor constraintGreaterThanOrEqualToConstant:44].active = YES;
     [stack addArrangedSubview:self.versionSearch];
 
+    NSArray *loaderNames = @[@"Fabric", @"Quilt", @"Forge", @"NeoForge"];
+    NSMutableArray *loaderButtons = [NSMutableArray new];
+    for (NSString *loaderName in loaderNames) {
+        UIButton *b = [MVTheme glassButton:loaderName symbol:@"square.stack.3d.up"];
+        b.accessibilityIdentifier = loaderName;
+        b.titleLabel.font = [MVTheme font:12 weight:UIFontWeightSemibold];
+        [b addTarget:self action:@selector(loaderTapped:) forControlEvents:UIControlEventTouchUpInside];
+        [loaderButtons addObject:b];
+    }
+    UIStackView *loaderRow = [[UIStackView alloc] initWithArrangedSubviews:loaderButtons];
+    loaderRow.axis = UILayoutConstraintAxisHorizontal;
+    loaderRow.spacing = 6;
+    loaderRow.distribution = UIStackViewDistributionFillEqually;
+    [stack addArrangedSubview:loaderRow];
+
     [stack addArrangedSubview:[MVTheme label:@"INSTALLED VERSIONS" font:[MVTheme font:12 weight:UIFontWeightBold] color:[MVTheme dim]]];
     self.installedStack = [UIStackView new];
     self.installedStack.axis = UILayoutConstraintAxisVertical;
@@ -585,10 +601,50 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     profiles.selectedProfileName = profileName;
     [profiles save];
     [NSNotificationCenter.defaultCenter postNotificationName:@"LauncherProfileDidChange" object:nil];
+    sender.enabled = NO;
+    [sender setTitle:localize(@"Downloading...", nil) forState:UIControlStateNormal];
     [MVTheme toast:[NSString stringWithFormat:@"Downloading %@...", versionId] inView:self.view];
-    [MVVersionsManager repairVersion:versionId completion:^(BOOL ok, NSString *message) {
+    [MVVersionsManager installVanillaVersion:versionId completion:^(BOOL ok, NSString *message) {
         [MVTheme toast:message inView:self.view];
+        if (!ok) MVAlert(self, @"Download failed", message);
         [self reloadData];
+    }];
+}
+
+- (void)loaderTapped:(UIButton *)sender {
+    NSString *loader = sender.accessibilityIdentifier;
+    if ([loader isEqualToString:@"Forge"] || [loader isEqualToString:@"NeoForge"]) {
+        MVPresentModal(self, [ForgeInstallViewController new]);
+        return;
+    }
+    NSString *mc = MVGameVersionForProfile();
+    __weak typeof(self) weakSelf = self;
+    [MVTheme toast:[NSString stringWithFormat:@"Loading %@...", loader] inView:self.view];
+    [MVVersionsManager fetchLoaderVersions:loader mcVersion:mc completion:^(NSArray *versions, NSError *error) {
+        if (!weakSelf) return;
+        if (error || versions.count == 0) {
+            MVAlert(weakSelf, @"Loader list failed", error.localizedDescription ?: @"No loader version found for this Minecraft version");
+            return;
+        }
+        UIAlertController *sheet = [UIAlertController alertControllerWithTitle:[NSString stringWithFormat:@"%@ for %@", loader, mc] message:@"Choose a loader version" preferredStyle:UIAlertControllerStyleActionSheet];
+        NSUInteger limit = MIN(versions.count, 15);
+        for (NSUInteger i = 0; i < limit; i++) {
+            NSDictionary *entry = versions[i];
+            NSString *ver = entry[@"version"] ?: @"?";
+            NSString *title = [NSString stringWithFormat:@"%@%@", ver, [entry[@"stable"] boolValue] ? @"  (stable)" : @""];
+            [sheet addAction:[UIAlertAction actionWithTitle:title style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+                [MVTheme toast:[NSString stringWithFormat:@"Installing %@...", entry[@"name"] ?: ver] inView:weakSelf.view];
+                [MVVersionsManager installLoaderProfile:entry loader:loader mcVersion:mc completion:^(BOOL ok, NSString *message) {
+                    [MVTheme toast:message inView:weakSelf.view];
+                    if (!ok) MVAlert(weakSelf, @"Install failed", message);
+                    [weakSelf reloadData];
+                }];
+            }]];
+        }
+        [sheet addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+        sheet.popoverPresentationController.sourceView = sender;
+        sheet.popoverPresentationController.sourceRect = sender.bounds;
+        [weakSelf presentViewController:sheet animated:YES completion:nil];
     }];
 }
 
@@ -654,6 +710,9 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
 @property(nonatomic) NSArray *hits;
 @property(nonatomic) NSString *projectType;
 @property(nonatomic) NSString *pendingImportType;
+@property(nonatomic) UISegmentedControl *sourceControl;
+@property(nonatomic) NSString *source;
+@property(nonatomic) NSInteger offset;
 @end
 
 @implementation MinevexModsViewController
@@ -672,6 +731,14 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     [self.tabs addTarget:self action:@selector(tabChanged) forControlEvents:UIControlEventValueChanged];
     [stack addArrangedSubview:self.tabs];
 
+    self.source = @"modrinth";
+    self.sourceControl = [[UISegmentedControl alloc] initWithItems:@[@"Modrinth", @"CurseForge"]];
+    self.sourceControl.selectedSegmentIndex = 0;
+    self.sourceControl.selectedSegmentTintColor = [MVTheme purple];
+    [self.sourceControl setTitleTextAttributes:@{NSForegroundColorAttributeName: UIColor.whiteColor} forState:UIControlStateNormal];
+    [self.sourceControl addTarget:self action:@selector(sourceChanged) forControlEvents:UIControlEventValueChanged];
+    [stack addArrangedSubview:self.sourceControl];
+
     self.searchBar = [UISearchBar new];
     self.searchBar.delegate = self;
     self.searchBar.placeholder = localize(@"Search Modrinth", nil);
@@ -687,6 +754,10 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     self.searchBar.searchTextField.leftView.tintColor = [UIColor colorWithWhite:1 alpha:0.75];
     [self.searchBar.heightAnchor constraintGreaterThanOrEqualToConstant:44].active = YES;
     [stack addArrangedSubview:self.searchBar];
+
+    UIButton *keyButton = [MVTheme glassButton:@"CurseForge API key" symbol:@"key"];
+    [keyButton addTarget:self action:@selector(askCurseForgeKey) forControlEvents:UIControlEventTouchUpInside];
+    [stack addArrangedSubview:keyButton];
 
     UIStackView *actions = [[UIStackView alloc] initWithArrangedSubviews:@[
         [MVTheme glassButton:@"Clean" symbol:@"sparkles"],
@@ -719,6 +790,28 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     [self reloadData];
 }
 
+- (void)sourceChanged {
+    self.source = self.sourceControl.selectedSegmentIndex == 1 ? @"curseforge" : @"modrinth";
+    [self reloadData];
+}
+
+- (void)askCurseForgeKey {
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"CurseForge API key" message:@"Paste your own CurseForge API key. It is stored only on this device." preferredStyle:UIAlertControllerStyleAlert];
+    [alert addTextFieldWithConfigurationHandler:^(UITextField *textField) {
+        textField.placeholder = @"API key";
+        textField.secureTextEntry = YES;
+        textField.autocapitalizationType = UITextAutocapitalizationTypeNone;
+        textField.text = getPrefObject(@"mods.curseforge_api_key") ?: @"";
+    }];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Save" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        NSString *key = [alert.textFields.firstObject.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
+        setPrefObject(@"mods.curseforge_api_key", key ?: @"");
+        [MVTheme toast:key.length ? @"CurseForge API key saved" : @"CurseForge API key cleared" inView:self.view];
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+
 - (void)reloadData {
     for (UIView *view in self.listStack.arrangedSubviews) [view removeFromSuperview];
     if (self.tabs.selectedSegmentIndex == 1) {
@@ -736,19 +829,61 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     [self.listStack addArrangedSubview:spinner];
     [spinner startAnimating];
     __weak typeof(self) weakSelf = self;
-    [MVModsManager search:self.searchBar.text ?: @"" type:self.projectType completion:^(NSArray *hits, NSError *error) {
+    NSString *source = self.source ?: @"modrinth";
+    self.offset = 0;
+    [MVModsManager search:self.searchBar.text ?: @"" type:self.projectType source:source offset:0 completion:^(NSArray *hits, NSError *error) {
         [spinner stopAnimating];
         [spinner removeFromSuperview];
+        if (!weakSelf) return;
         if (error) {
             [weakSelf.listStack addArrangedSubview:[MVTheme label:error.localizedDescription ?: @"Search failed" font:[MVTheme font:13 weight:UIFontWeightRegular] color:[MVTheme dim]]];
             return;
         }
         weakSelf.hits = hits;
+        weakSelf.offset = hits.count;
         if (hits.count == 0) {
             [weakSelf.listStack addArrangedSubview:[MVTheme label:@"No results." font:[MVTheme font:13 weight:UIFontWeightRegular] color:[MVTheme dim]]];
         }
         for (NSDictionary *hit in hits) {
             [weakSelf.listStack addArrangedSubview:[weakSelf cardForHit:hit]];
+        }
+        if (hits.count >= 20) {
+            UIButton *more = [MVTheme glassButton:@"Load more" symbol:@"arrow.down.circle"];
+            [more addTarget:weakSelf action:@selector(loadMore) forControlEvents:UIControlEventTouchUpInside];
+            [weakSelf.listStack addArrangedSubview:more];
+        }
+    }];
+}
+
+- (void)loadMore {
+    UIView *sender = self.listStack.arrangedSubviews.lastObject;
+    if ([sender isKindOfClass:UIButton.class]) [sender removeFromSuperview];
+    UIActivityIndicatorView *spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
+    spinner.color = UIColor.whiteColor;
+    [self.listStack addArrangedSubview:spinner];
+    [spinner startAnimating];
+    __weak typeof(self) weakSelf = self;
+    NSString *source = self.source ?: @"modrinth";
+    NSInteger nextOffset = self.offset;
+    [MVModsManager search:self.searchBar.text ?: @"" type:self.projectType source:source offset:nextOffset completion:^(NSArray *hits, NSError *error) {
+        [spinner stopAnimating];
+        [spinner removeFromSuperview];
+        if (!weakSelf) return;
+        if (error) {
+            [weakSelf.listStack addArrangedSubview:[MVTheme label:error.localizedDescription ?: @"Search failed" font:[MVTheme font:13 weight:UIFontWeightRegular] color:[MVTheme dim]]];
+            return;
+        }
+        weakSelf.hits = [(weakSelf.hits ?: @[]) arrayByAddingObjectsFromArray:hits];
+        weakSelf.offset = nextOffset + hits.count;
+        for (NSDictionary *hit in hits) {
+            [weakSelf.listStack addArrangedSubview:[weakSelf cardForHit:hit]];
+        }
+        if (hits.count < 20) {
+            [weakSelf.listStack addArrangedSubview:[MVTheme label:@"End of results." font:[MVTheme font:13 weight:UIFontWeightRegular] color:[MVTheme dim]]];
+        } else {
+            UIButton *more = [MVTheme glassButton:@"Load more" symbol:@"arrow.down.circle"];
+            [more addTarget:weakSelf action:@selector(loadMore) forControlEvents:UIControlEventTouchUpInside];
+            [weakSelf.listStack addArrangedSubview:more];
         }
     }];
 }
@@ -843,7 +978,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
             break;
         }
     }
-    if (!hit) hit = @{@"project_id": sender.accessibilityIdentifier ?: @"", @"project_type": self.projectType};
+    if (!hit) hit = @{@"project_id": sender.accessibilityIdentifier ?: @"", @"project_type": self.projectType, @"source": self.source ?: @"modrinth"};
     sender.enabled = NO;
     [sender setTitle:@"Installing..." forState:UIControlStateNormal];
     [MVModsManager installProject:hit completion:^(BOOL ok, NSString *message) {

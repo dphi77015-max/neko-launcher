@@ -98,6 +98,23 @@ static void MVJSONRequest(NSString *url, NSString *method, NSDictionary *body, v
     (void)task;
 }
 
+static void MVJSONRequestHeaders(NSString *url, NSDictionary *headers, void (^completion)(id json, NSError *error)) {
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:url]];
+    request.HTTPMethod = @"GET";
+    [request setValue:kMVUserAgent forHTTPHeaderField:@"User-Agent"];
+    [request setValue:@"application/json" forHTTPHeaderField:@"Accept"];
+    for (NSString *key in headers) [request setValue:headers[key] forHTTPHeaderField:key];
+    NSURLSessionDataTask *task = [NSURLSession.sharedSession dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+        if (error) { dispatch_async(dispatch_get_main_queue(), ^{ completion(nil, error); }); return; }
+        NSError *jsonError = nil;
+        id json = data.length ? [NSJSONSerialization JSONObjectWithData:data options:kNilOptions error:&jsonError] : nil;
+        if (!json && data.length) jsonError = jsonError ?: [NSError errorWithDomain:@"NekoLauncher" code:1 userInfo:@{NSLocalizedDescriptionKey: @"Invalid response from server"}];
+        dispatch_async(dispatch_get_main_queue(), ^{ completion(json, jsonError); });
+    }];
+    [task resume];
+    (void)task;
+}
+
 static void MVDownloadData(NSString *url, void (^completion)(NSData *data, NSError *error)) {
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:url]];
     [request setValue:kMVUserAgent forHTTPHeaderField:@"User-Agent"];
@@ -144,18 +161,64 @@ static void MVToastOnMain(UIView *view, NSString *text) {
 }
 
 + (void)search:(NSString *)query type:(NSString *)projectType completion:(void (^)(NSArray *hits, NSError *error))completion {
+    [self search:query type:projectType source:@"modrinth" offset:0 completion:completion];
+}
+
++ (void)search:(NSString *)query type:(NSString *)projectType source:(NSString *)source offset:(NSInteger)offset completion:(void (^)(NSArray *hits, NSError *error))completion {
     NSString *type = projectType ?: @"mod";
+    if ([source isEqualToString:@"curseforge"]) {
+        NSString *key = getPrefObject(@"mods.curseforge_api_key");
+        if (![key isKindOfClass:NSString.class] || key.length == 0) {
+            completion(@[], [NSError errorWithDomain:@"CurseForge" code:401 userInfo:@{NSLocalizedDescriptionKey: @"CurseForge API key is not set. Open the API key button and enter your key."}]);
+            return;
+        }
+        NSDictionary *classIds = @{@"mod": @6, @"modpack": @4471, @"resourcepack": @12, @"shader": @6552};
+        NSNumber *classId = classIds[type] ?: @6;
+        NSString *url = [NSString stringWithFormat:@"https://api.curseforge.com/v1/mods/search?gameId=432&classId=%@&searchFilter=%@&sortField=2&sortOrder=desc&index=%ld&pageSize=20&gameVersion=%@",
+            classId, MVURLEncode(query ?: @""), (long)MAX(0, offset), MVURLEncode(MVGameVersionForProfile())];
+        MVJSONRequestHeaders(url, @{@"x-api-key": key}, ^(id json, NSError *error) {
+            NSArray *data = [json isKindOfClass:NSDictionary.class] && [json[@"data"] isKindOfClass:NSArray.class] ? json[@"data"] : nil;
+            if (error || !data) {
+                completion(@[], error ?: [NSError errorWithDomain:@"CurseForge" code:2 userInfo:@{NSLocalizedDescriptionKey: @"Bad CurseForge response"}]);
+                return;
+            }
+            NSMutableArray *hits = [NSMutableArray new];
+            for (NSDictionary *mod in data) {
+                if (![mod isKindOfClass:NSDictionary.class]) continue;
+                NSString *pid = mod[@"id"] ? [NSString stringWithFormat:@"%@", mod[@"id"]] : @"";
+                if (pid.length == 0) continue;
+                NSArray *authors = [mod[@"authors"] isKindOfClass:NSArray.class] ? mod[@"authors"] : @[];
+                NSString *author = [authors.firstObject isKindOfClass:NSDictionary.class] ? authors.firstObject[@"name"] : @"unknown";
+                [hits addObject:@{
+                    @"project_id": pid, @"id": pid, @"title": mod[@"name"] ?: @"Unknown",
+                    @"description": mod[@"summary"] ?: @"", @"author": author ?: @"unknown",
+                    @"downloads": mod[@"downloadCount"] ?: @0, @"versions": @[],
+                    @"project_type": type, @"source": @"curseforge"
+                }];
+            }
+            completion(hits, nil);
+        });
+        return;
+    }
     NSMutableString *facets = [NSMutableString stringWithFormat:@"[[\"project_type:%@\"]", type];
-    if ([type isEqualToString:@"mod"]) [facets appendString:@",[\"categories:fabric\"]"];
+    if ([type isEqualToString:@"mod"]) [facets appendString:@",[\"categories:%@\"]"];
     [facets appendString:@"]"];
-    NSString *url = [NSString stringWithFormat:@"%@search?query=%@&limit=20&index=downloads&facets=%@",
-        kMVIndexFormat, MVURLEncode(query ?: @""), MVURLEncode(facets)];
+    NSString *url = [NSString stringWithFormat:@"%@search?query=%@&limit=20&offset=%ld&index=downloads&facets=%@",
+        kMVIndexFormat, MVURLEncode(query ?: @""), (long)MAX(0, offset), MVURLEncode(facets)];
     MVJSONRequest(url, @"GET", nil, ^(id json, NSError *error) {
         if (error || ![json isKindOfClass:NSDictionary.class]) {
             completion(@[], error ?: [NSError errorWithDomain:@"NekoLauncher" code:2 userInfo:@{NSLocalizedDescriptionKey: @"Bad search response"}]);
             return;
         }
-        completion(json[@"hits"] ?: @[], nil);
+        NSMutableArray *hits = [NSMutableArray new];
+        for (NSDictionary *hit in json[@"hits"] ?: @[]) {
+            if (![hit isKindOfClass:NSDictionary.class]) continue;
+            NSMutableDictionary *copy = [hit mutableCopy];
+            copy[@"source"] = @"modrinth";
+            copy[@"project_type"] = type;
+            [hits addObject:copy];
+        }
+        completion(hits, nil);
     });
 }
 
@@ -206,15 +269,135 @@ static void MVToastOnMain(UIView *view, NSString *text) {
 
 + (void)installProject:(NSDictionary *)hit completion:(void (^)(BOOL, NSString *))completion {
     NSString *projectId = hit[@"project_id"] ?: hit[@"id"];
-    if (projectId.length == 0) {
+    if (![projectId isKindOfClass:NSString.class] || projectId.length == 0) {
         completion(NO, @"Missing project id");
         return;
     }
-    [self installProjectId:projectId type:hit[@"project_type"] ?: @"mod" completion:completion];
+    NSString *type = hit[@"project_type"] ?: @"mod";
+    if ([hit[@"source"] isEqualToString:@"curseforge"]) {
+        [self installCurseForgeProjectId:projectId type:type completion:completion];
+        return;
+    }
+    [self installProjectId:projectId type:type completion:completion];
+}
+
+static NSMutableSet *gMVInstallingProjects(void) {
+    static NSMutableSet *set;
+    if (!set) set = [NSMutableSet new];
+    return set;
+}
+
++ (void)installDependencies:(NSArray *)dependencies index:(NSUInteger)index type:(NSString *)type source:(NSString *)source completion:(void (^)(void))completion {
+    if (![dependencies isKindOfClass:NSArray.class] || index >= dependencies.count) {
+        completion();
+        return;
+    }
+    NSDictionary *dep = dependencies[index];
+    NSString *depId = nil;
+    BOOL required = NO;
+    if ([dep isKindOfClass:NSDictionary.class]) {
+        if ([source isEqualToString:@"curseforge"]) {
+            required = [dep[@"relationType"] integerValue] == 3;
+            depId = dep[@"modId"] ? [NSString stringWithFormat:@"%@", dep[@"modId"]] : nil;
+        } else {
+            required = [dep[@"dependency_type"] isEqualToString:@"required"];
+            depId = [dep[@"project_id"] isKindOfClass:NSString.class] ? dep[@"project_id"] : nil;
+        }
+    }
+    __weak typeof(self) weakSelf = self;
+    if (!required || depId.length == 0 || [self isInstalledProject:depId] || [gMVInstallingProjects() containsObject:depId]) {
+        [self installDependencies:dependencies index:index + 1 type:type source:source completion:completion];
+        return;
+    }
+    void (^next)(void) = ^{
+        [weakSelf installDependencies:dependencies index:index + 1 type:type source:source completion:completion];
+    };
+    if ([source isEqualToString:@"curseforge"]) {
+        [self installCurseForgeProjectId:depId type:type completion:^(BOOL ok, NSString *message) { next(); }];
+    } else {
+        [self installProjectId:depId type:type completion:^(BOOL ok, NSString *message) { next(); }];
+    }
+}
+
++ (void)installCurseForgeProjectId:(NSString *)projectId type:(NSString *)projectType completion:(void (^)(BOOL, NSString *))completion {
+    NSString *key = getPrefObject(@"mods.curseforge_api_key");
+    if (![key isKindOfClass:NSString.class] || key.length == 0) {
+        completion(NO, @"CurseForge API key is not set");
+        return;
+    }
+    NSString *type = projectType ?: @"mod";
+    if ([gMVInstallingProjects() containsObject:projectId]) {
+        completion(YES, @"Dependency cycle skipped");
+        return;
+    }
+    [gMVInstallingProjects() addObject:projectId];
+    void (^finish)(BOOL, NSString *) = ^(BOOL ok, NSString *message) {
+        [gMVInstallingProjects() removeObject:projectId];
+        completion(ok, message);
+    };
+    NSString *url = [NSString stringWithFormat:@"https://api.curseforge.com/v1/mods/%@/files?gameVersion=%@&pageSize=50", projectId, MVURLEncode(MVGameVersionForProfile())];
+    MVJSONRequestHeaders(url, @{@"x-api-key": key}, ^(id json, NSError *error) {
+        NSArray *files = [json isKindOfClass:NSDictionary.class] && [json[@"data"] isKindOfClass:NSArray.class] ? json[@"data"] : nil;
+        if (error || files.count == 0) {
+            finish(NO, error.localizedDescription ?: @"No CurseForge file for this Minecraft version");
+            return;
+        }
+        NSDictionary *chosen = nil;
+        for (NSDictionary *f in files) {
+            if (![f isKindOfClass:NSDictionary.class]) continue;
+            if (!chosen) chosen = f;
+            if ([f[@"releaseType"] integerValue] == 1) { chosen = f; break; }
+        }
+        NSString *fileName = chosen[@"fileName"];
+        if (![fileName isKindOfClass:NSString.class] || fileName.length == 0) {
+            finish(NO, @"CurseForge file has no name");
+            return;
+        }
+        [self installDependencies:chosen[@"dependencies"] index:0 type:type source:@"curseforge" completion:^{
+            void (^download)(NSString *) = ^(NSString *fileUrl) {
+                MVDownloadData(fileUrl, ^(NSData *data, NSError *downloadError) {
+                    if (downloadError || data.length == 0) {
+                        finish(NO, downloadError.localizedDescription ?: @"Download failed");
+                        return;
+                    }
+                    NSString *dir = [self dirForType:type];
+                    [NSFileManager.defaultManager createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
+                    NSError *writeError = nil;
+                    BOOL ok = [data writeToFile:[dir stringByAppendingPathComponent:fileName] options:NSDataWritingAtomic error:&writeError];
+                    if (ok) {
+                        NSMutableDictionary *meta = [self metaForType:type];
+                        meta[projectId] = fileName;
+                        [meta writeToFile:[self metaPathForType:type] atomically:YES];
+                    }
+                    finish(ok, ok ? [NSString stringWithFormat:@"Installed %@", fileName] : (writeError.localizedDescription ?: @"Write failed"));
+                });
+            };
+            NSString *fileUrl = chosen[@"downloadUrl"];
+            if ([fileUrl isKindOfClass:NSString.class] && fileUrl.length > 0) {
+                download(fileUrl);
+                return;
+            }
+            NSString *idUrl = [NSString stringWithFormat:@"https://api.curseforge.com/v1/mods/%@/files/%@/download-url", projectId, chosen[@"id"] ?: @""];
+            MVJSONRequestHeaders(idUrl, @{@"x-api-key": key}, ^(id idJson, NSError *idError) {
+                NSString *resolved = [idJson isKindOfClass:NSDictionary.class] && [idJson[@"data"] isKindOfClass:NSString.class] ? idJson[@"data"] : nil;
+                if (idError || resolved.length == 0) {
+                    finish(NO, idError.localizedDescription ?: @"CurseForge did not return a download URL");
+                    return;
+                }
+                download(resolved);
+            });
+        }];
+    });
 }
 
 + (void)installProjectId:(NSString *)projectId type:(NSString *)projectType completion:(void (^)(BOOL, NSString *))completion {
     NSString *type = projectType ?: @"mod";
+    BOOL isMod = [type isEqualToString:@"mod"];
+    if (isMod && [gMVInstallingProjects() containsObject:projectId]) {
+        completion(YES, @"Dependency cycle skipped");
+        return;
+    }
+    [gMVInstallingProjects() addObject:projectId];
     NSMutableArray *query = [NSMutableArray new];
     if ([type isEqualToString:@"mod"]) {
         [query addObject:[NSString stringWithFormat:@"loaders=%@", MVURLEncode([NSString stringWithFormat:@"[\"%@\"]", MVLoaderForProfile()])]];
@@ -230,14 +413,24 @@ static void MVToastOnMain(UIView *view, NSString *text) {
             MVJSONRequest(fallback, @"GET", nil, ^(id json2, NSError *error2) {
                 NSArray *all = [json2 isKindOfClass:NSArray.class] ? json2 : nil;
                 if (error2 || all.count == 0) {
+                    [gMVInstallingProjects() removeObject:projectId];
                     completion(NO, error2.localizedDescription ?: @"No compatible version found on Modrinth");
                     return;
                 }
-                [self downloadPrimaryFileOfVersion:all.firstObject projectId:projectId type:type completion:completion];
+                [self downloadPrimaryFileOfVersion:all.firstObject projectId:projectId type:type completion:^(BOOL ok, NSString *message) {
+                    [gMVInstallingProjects() removeObject:projectId];
+                    completion(ok, message);
+                }];
             });
             return;
         }
-        [self downloadPrimaryFileOfVersion:versions.firstObject projectId:projectId type:type completion:completion];
+        NSDictionary *chosen = versions.firstObject;
+        [self installDependencies:chosen[@"dependencies"] index:0 type:type source:@"modrinth" completion:^{
+            [self downloadPrimaryFileOfVersion:chosen projectId:projectId type:type completion:^(BOOL ok, NSString *message) {
+                [gMVInstallingProjects() removeObject:projectId];
+                completion(ok, message);
+            }];
+        }];
     });
 }
 
@@ -253,6 +446,7 @@ static void MVToastOnMain(UIView *view, NSString *text) {
     NSString *fileUrl = file[@"url"];
     NSString *fileName = file[@"filename"];
     if (fileUrl.length == 0 || fileName.length == 0) {
+        [gMVInstallingProjects() removeObject:projectId];
         completion(NO, @"Version has no downloadable file");
         return;
     }
@@ -896,6 +1090,149 @@ static void MVToastOnMain(UIView *view, NSString *text) {
         }
         run();
     }];
+}
+
+// Download the Mojang version profile JSON, write versions/<id>/<id>.json,
+// then let repairVersion download the client jar, libraries, natives and assets.
++ (void)installVanillaVersion:(NSString *)versionId completion:(void (^)(BOOL, NSString *))completion {
+    if (completion == nil) return;
+    if (![versionId isKindOfClass:NSString.class] || versionId.length == 0 || [versionId containsString:@"/"] || [versionId containsString:@".."]) {
+        completion(NO, @"Invalid version id");
+        return;
+    }
+    [self liveVersionList:^(NSArray *versions, NSError *error) {
+        NSDictionary *version = nil;
+        for (NSDictionary *v in versions) {
+            if ([v isKindOfClass:NSDictionary.class] && [v[@"id"] isEqualToString:versionId]) { version = v; break; }
+        }
+        if (!version) {
+            NSMutableDictionary *manifest = parseJSONFromFile([MVHomeDir() stringByAppendingPathComponent:@"version_manifest_v2.json"]);
+            for (NSDictionary *v in [manifest isKindOfClass:NSDictionary.class] ? manifest[@"versions"] : nil) {
+                if ([v isKindOfClass:NSDictionary.class] && [v[@"id"] isEqualToString:versionId]) { version = v; break; }
+            }
+        }
+        NSString *url = version[@"url"];
+        if (![url isKindOfClass:NSString.class] || url.length == 0) {
+            completion(NO, error.localizedDescription ?: @"Version not found on Mojang");
+            return;
+        }
+        MVDownloadData(url, ^(NSData *data, NSError *downloadError) {
+            id profile = data.length ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
+            if (downloadError || ![profile isKindOfClass:NSDictionary.class]) {
+                completion(NO, downloadError.localizedDescription ?: @"Cannot download version JSON");
+                return;
+            }
+            NSString *versionsDir = [MVGameDir() stringByAppendingPathComponent:@"versions"];
+            NSString *versionDir = [versionsDir stringByAppendingPathComponent:versionId];
+            NSError *fileError = nil;
+            [NSFileManager.defaultManager createDirectoryAtPath:versionDir withIntermediateDirectories:YES attributes:nil error:nil];
+            NSString *jsonPath = [versionDir stringByAppendingPathComponent:[versionId stringByAppendingString:@".json"]];
+            if (![data writeToFile:jsonPath options:NSDataWritingAtomic error:&fileError]) {
+                completion(NO, fileError.localizedDescription ?: @"Cannot save version JSON");
+                return;
+            }
+            [self repairVersion:versionId completion:completion];
+        });
+    }];
+}
+
+// Loader version list, same endpoints as Witch Launcher (Fabric, Quilt, Forge, NeoForge).
++ (void)fetchLoaderVersions:(NSString *)loader mcVersion:(NSString *)mcVersion completion:(void (^)(NSArray *versions, NSError *error))completion {
+    if (completion == nil) return;
+    NSString *mc = mcVersion ?: @"";
+    if (mc.length == 0) {
+        completion(@[], [NSError errorWithDomain:@"NekoLauncher" code:20 userInfo:@{NSLocalizedDescriptionKey: @"No Minecraft version selected"}]);
+        return;
+    }
+    NSString *apiURL = nil;
+    BOOL forgeList = NO;
+    if ([loader isEqualToString:@"Fabric"]) {
+        apiURL = [NSString stringWithFormat:@"https://meta.fabricmc.net/v2/versions/loader/%@", MVURLEncode(mc)];
+    } else if ([loader isEqualToString:@"Quilt"]) {
+        apiURL = [NSString stringWithFormat:@"https://meta.quiltmc.org/v3/versions/loader/%@", MVURLEncode(mc)];
+    } else if ([loader isEqualToString:@"Forge"]) {
+        apiURL = [NSString stringWithFormat:@"https://bmclapi2.bangbang93.com/forge/minecraft/%@", MVURLEncode(mc)];
+        forgeList = YES;
+    } else if ([loader isEqualToString:@"NeoForge"]) {
+        apiURL = @"https://maven.neoforged.net/api/maven/versions/releases/net/neoforged/neoforge";
+    }
+    if (apiURL == nil) {
+        completion(@[], [NSError errorWithDomain:@"NekoLauncher" code:21 userInfo:@{NSLocalizedDescriptionKey: @"Unknown loader"}]);
+        return;
+    }
+    MVJSONRequest(apiURL, @"GET", nil, ^(id json, NSError *error) {
+        if (error) {
+            completion(@[], error);
+            return;
+        }
+        NSMutableArray *result = [NSMutableArray new];
+        if ([loader isEqualToString:@"Fabric"] || [loader isEqualToString:@"Quilt"]) {
+            for (NSDictionary *entry in [json isKindOfClass:NSArray.class] ? json : @[]) {
+                if (![entry isKindOfClass:NSDictionary.class]) continue;
+                NSDictionary *loaderInfo = [entry[@"loader"] isKindOfClass:NSDictionary.class] ? entry[@"loader"] : nil;
+                NSString *ver = loaderInfo[@"version"];
+                if (![ver isKindOfClass:NSString.class] || ver.length == 0) continue;
+                NSString *name = [NSString stringWithFormat:@"%@-loader-%@-%@", loader.lowercaseString, ver, mc];
+                NSString *base = [loader isEqualToString:@"Fabric"] ? @"https://meta.fabricmc.net/v2/versions/loader" : @"https://meta.quiltmc.org/v3/versions/loader";
+                [result addObject:@{
+                    @"name": name, @"version": ver, @"mc_version": mc,
+                    @"stable": @([loaderInfo[@"stable"] boolValue]),
+                    @"url": [NSString stringWithFormat:@"%@/%@/%@/profile/json", base, mc, ver]
+                }];
+            }
+        } else if (forgeList) {
+            for (id entry in [json isKindOfClass:NSArray.class] ? json : @[]) {
+                NSString *ver = [entry isKindOfClass:NSDictionary.class] ? entry[@"version"] : ([entry isKindOfClass:NSString.class] ? entry : nil);
+                if (![ver isKindOfClass:NSString.class] || ver.length == 0) continue;
+                [result addObject:@{"name": [NSString stringWithFormat:@"forge-%@-%@", mc, ver], @"version": ver, @"mc_version": mc, @"stable": @YES}];
+            }
+        } else if ([loader isEqualToString:@"NeoForge"]) {
+            NSArray *all = [json isKindOfClass:NSDictionary.class] ? json[@"versions"] : ([json isKindOfClass:NSArray.class] ? json : nil);
+            NSArray *parts = [mc componentsSeparatedByString:@"."];
+            NSString *prefix = parts.count >= 3 ? [NSString stringWithFormat:@"%@.%@", parts[1], parts[2]] : (parts.count == 2 ? parts[1] : @"");
+            for (id verObj in all ?: @[]) {
+                NSString *ver = [verObj isKindOfClass:NSString.class] ? verObj : nil;
+                if (ver.length == 0 || (prefix.length > 0 && ![ver hasPrefix:prefix])) continue;
+                [result addObject:@{"name": [NSString stringWithFormat:@"neoforge-%@-%@", mc, ver], @"version": ver, @"mc_version": mc, @"stable": @YES}];
+            }
+            [result sortUsingComparator:^NSComparisonResult(NSDictionary *a, NSDictionary *b) {
+                return [b[@"version"] compare:a[@"version"] options:NSNumericSearch];
+            }];
+        }
+        completion(result, nil);
+    });
+}
+
+// Fabric/Quilt: write the loader profile JSON into versions/<name>/ then fetch the base version.
++ (void)installLoaderProfile:(NSDictionary *)entry loader:(NSString *)loader mcVersion:(NSString *)mcVersion completion:(void (^)(BOOL, NSString *))completion {
+    if (completion == nil) return;
+    NSString *name = entry[@"name"];
+    NSString *url = entry[@"url"];
+    if (![name isKindOfClass:NSString.class] || name.length == 0 || ![url isKindOfClass:NSString.class] || url.length == 0) {
+        completion(NO, @"Unsupported loader entry");
+        return;
+    }
+    MVDownloadData(url, ^(NSData *data, NSError *downloadError) {
+        id profile = data.length ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
+        if (downloadError || ![profile isKindOfClass:NSDictionary.class]) {
+            completion(NO, downloadError.localizedDescription ?: @"Cannot download loader profile");
+            return;
+        }
+        NSString *versionDir = [MVGameDir() stringByAppendingPathComponent:[@"versions" stringByAppendingPathComponent:name]];
+        [NSFileManager.defaultManager createDirectoryAtPath:versionDir withIntermediateDirectories:YES attributes:nil error:nil];
+        NSString *jsonPath = [versionDir stringByAppendingPathComponent:[name stringByAppendingString:@".json"]];
+        if (![data writeToFile:jsonPath options:NSDataWritingAtomic error:nil]) {
+            completion(NO, @"Cannot save loader profile JSON");
+            return;
+        }
+        [self installVanillaVersion:mcVersion completion:^(BOOL ok, NSString *message) {
+            if (!ok) {
+                completion(NO, message);
+                return;
+            }
+            completion(YES, [NSString stringWithFormat:@"%@ installed", name]);
+        }];
+    });
 }
 
 // Minimal stored (no compression) zip writer for profile export.
