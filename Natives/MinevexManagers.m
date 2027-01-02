@@ -988,7 +988,7 @@ static NSMutableSet *gMVInstallingProjects(void) {
                 NSArray *parts = [release componentsSeparatedByString:@"JAVA_VERSION=\""];
                 if (parts.count > 1) version = [parts[1] componentsSeparatedByString:@"\""].firstObject;
             }
-            [result addObject:@{@"name": name, @"version": version, @"internal": @(i == 0), @"path": runtimeDir}];
+            [result addObject:@{"name": name, @"version": version, @"internal": @(i == 0), @"path": runtimeDir}];
         }
     }
     return result;
@@ -1405,7 +1405,7 @@ static NSData *MVBuildZip(NSDictionary<NSString *, NSData *> *entries) {
         return;
     }
     NSDictionary *body = @{
-        @"agent": @{@"name": @"Minecraft", @"version": @1},
+        @"agent": @{"name": @"Minecraft", @"version": @1},
         @"username": username,
         @"password": password,
         @"clientToken": NSUUID.UUID.UUIDString,
