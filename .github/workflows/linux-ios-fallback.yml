@@ -1,4 +1,4 @@
-name: Neko Launcher iOS Linux build
+name: Neko Launcher Beta 1.0 iOS build
 
 on:
   workflow_dispatch:
@@ -133,15 +133,15 @@ jobs:
           python3 scripts/verify-neko-ipa.py "${ipas[0]}"
           python3 scripts/verify-neko-ipa.py "${tipas[0]}"
           mkdir -p delivery
-          cp "${ipas[0]}" delivery/NekoLauncher-Full.ipa
-          cp "${tipas[0]}" delivery/NekoLauncher-Full.tipa
+          cp "${ipas[0]}" delivery/NekoLauncher-Beta-1.0.ipa
+          cp "${tipas[0]}" delivery/NekoLauncher-Beta-1.0.tipa
           git rev-parse HEAD > delivery/COMMIT
-          (cd delivery && sha256sum NekoLauncher-Full.ipa NekoLauncher-Full.tipa | tee SHA256SUMS)
+          (cd delivery && sha256sum NekoLauncher-Beta-1.0.ipa NekoLauncher-Beta-1.0.tipa | tee SHA256SUMS)
 
       - name: Upload full IPA and TrollStore package
         uses: actions/upload-artifact@v5
         with:
-          name: NekoLauncher-Full-Linux
+          name: NekoLauncher-Beta-1.0
           path: delivery/
           if-no-files-found: error
           compression-level: 0
