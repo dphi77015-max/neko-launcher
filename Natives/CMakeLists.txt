@@ -220,6 +220,7 @@ add_executable(AngelAuraAmethyst
   LauncherProfilesViewController.m
   MinevexTheme.m
   MinevexManagers.m
+  MinevexPreflight.m
   MinevexScreens.m
   MinevexMainViewController.m
   LauncherSplitViewController.m
