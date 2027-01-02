@@ -53,7 +53,9 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     [self dismissViewControllerAnimated:YES completion:nil];
 
-    self.whenItemSelected(self.fileList [indexPath.row]);
+    if (self.whenItemSelected != nil) {
+        self.whenItemSelected(self.fileList [indexPath.row]);
+    }
 }
 
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {

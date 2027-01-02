@@ -115,7 +115,8 @@ static BOOL MVBool(id value, BOOL fallback) {
 }
 
 + (NSDictionary *)loadConfig {
-    NSDictionary *raw = [NSDictionary dictionaryWithContentsOfFile:[self configPath]];
+    NSMutableDictionary *parsed = parseJSONFromFile([self configPath]);
+    NSDictionary *raw = ([parsed isKindOfClass:NSDictionary.class] && parsed[@"NSErrorObject"] == nil) ? parsed : @{};
     NSDictionary *normalized = [self normalize:raw];
     if (![raw isEqualToDictionary:normalized]) {
         [self writeConfig:normalized];
@@ -602,8 +603,9 @@ static BOOL MVBool(id value, BOOL fallback) {
 
 + (NSInteger)restoreSafeModeIsolation {
     NSString *record = [MVHomeDir() stringByAppendingPathComponent:@"safe_mode_isolated.json"];
-    NSDictionary *data = [NSDictionary dictionaryWithContentsOfFile:record];
-    NSArray *files = data[@"files"];
+    NSMutableDictionary *parsed = parseJSONFromFile(record);
+    NSDictionary *data = ([parsed isKindOfClass:NSDictionary.class] && parsed[@"NSErrorObject"] == nil) ? parsed : @{};
+    NSArray *files = [data[@"files"] isKindOfClass:NSArray.class] ? data[@"files"] : @[];
     NSInteger restored = 0;
     for (NSString *path in files) {
         if (![path isKindOfClass:NSString.class] || ![path hasSuffix:@".disabled"]) continue;

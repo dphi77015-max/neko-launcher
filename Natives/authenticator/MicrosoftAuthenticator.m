@@ -21,8 +21,16 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
 
     AFHTTPSessionManager *manager = AFHTTPSessionManager.manager;
     [manager GET:@"https://login.live.com/oauth20_token.srf" parameters:data headers:nil progress:nil success:^(NSURLSessionDataTask *task, NSDictionary *response) {
-        self.authData[@"msaRefreshToken"] = response[@"refresh_token"];
-        [self acquireXBLToken:response[@"access_token"] callback:callback];
+        NSString *accessToken = response[@"access_token"];
+        if (![accessToken isKindOfClass:NSString.class] || accessToken.length == 0) {
+            callback([NSError errorWithDomain:@"MicrosoftAuth" code:1 userInfo:@{NSLocalizedDescriptionKey: @"Microsoft login did not return an access token"}], NO);
+            return;
+        }
+        NSString *refreshToken = response[@"refresh_token"];
+        if ([refreshToken isKindOfClass:NSString.class]) {
+            self.authData[@"msaRefreshToken"] = refreshToken;
+        }
+        [self acquireXBLToken:accessToken callback:callback];
     } failure:^(NSURLSessionDataTask *task, NSError *error) {
         if (error.code == NSURLErrorDataNotAllowed) {
             // The account token is expired and offline
@@ -50,6 +58,11 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
     AFHTTPSessionManager *manager = AFHTTPSessionManager.manager;
     manager.requestSerializer = AFJSONRequestSerializer.serializer;
     [manager POST:@"https://user.auth.xboxlive.com/user/authenticate" parameters:data headers:nil progress:nil success:^(NSURLSessionDataTask *task, NSDictionary *response) {
+        NSString *xblToken = response[@"Token"];
+        if (![xblToken isKindOfClass:NSString.class] || xblToken.length == 0) {
+            callback([NSError errorWithDomain:@"MicrosoftAuth" code:2 userInfo:@{NSLocalizedDescriptionKey: @"Xbox Live did not return a token"}], NO);
+            return;
+        }
         Callback innerCallback = ^(NSString* status, BOOL success) {
             if (!success) {
                 callback(status, NO);
@@ -58,7 +71,7 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
                 return;
             }
             // Obtain XSTS for authenticating to Minecraft
-            [self acquireXSTSFor:@"rp://api.minecraftservices.com/" token:response[@"Token"] xstsCallback:^(NSString *xsts, NSString *uhs){
+            [self acquireXSTSFor:@"rp://api.minecraftservices.com/" token:xblToken xstsCallback:^(NSString *xsts, NSString *uhs){
                 if (xsts == nil) {
                     callback(nil, NO);
                     return;
@@ -69,7 +82,7 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
         };
 
         // Obtain XSTS for getting the Xbox gamertag
-        [self acquireXSTSFor:@"http://xboxlive.com" token:response[@"Token"] xstsCallback:^(NSString *xsts, NSString *uhs){
+        [self acquireXSTSFor:@"http://xboxlive.com" token:xblToken xstsCallback:^(NSString *xsts, NSString *uhs){
             if (xsts == nil) {
                 callback(nil, NO);
                 return;
@@ -107,7 +120,12 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
             callback(error, NO);
             return;
         }
-        NSDictionary *errorDict = [NSJSONSerialization JSONObjectWithData:errorData options:kNilOptions error:nil];
+        id parsedError = [NSJSONSerialization JSONObjectWithData:errorData options:kNilOptions error:nil];
+        NSDictionary *errorDict = [parsedError isKindOfClass:NSDictionary.class] ? parsedError : nil;
+        if (errorDict == nil) {
+            callback(error, NO);
+            return;
+        }
         switch ((int)([errorDict[@"XErr"] longValue]-2148916230l)) {
             case 3:
                 errorString = @"login.msa.error.xsts.noxboxacc";
@@ -141,8 +159,20 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
 
     AFHTTPSessionManager *manager = AFHTTPSessionManager.manager;
     [manager GET:@"https://profile.xboxlive.com/users/me/profile/settings?settings=PublicGamerpic,Gamertag" parameters:nil headers:headers progress:nil success:^(NSURLSessionDataTask *task, NSDictionary *response) {
-        self.authData[@"profilePicURL"] = [NSString stringWithFormat:@"%@&h=120&w=120", response[@"profileUsers"][0][@"settings"][0][@"value"]];
-        self.authData[@"xboxGamertag"] = response[@"profileUsers"][0][@"settings"][1][@"value"];
+        NSArray *users = [response[@"profileUsers"] isKindOfClass:NSArray.class] ? response[@"profileUsers"] : nil;
+        NSDictionary *user = users.count > 0 && [users[0] isKindOfClass:NSDictionary.class] ? users[0] : nil;
+        NSArray *settings = [user[@"settings"] isKindOfClass:NSArray.class] ? user[@"settings"] : nil;
+        for (id item in settings) {
+            if (![item isKindOfClass:NSDictionary.class]) continue;
+            NSString *settingId = item[@"id"];
+            NSString *value = item[@"value"];
+            if (![value isKindOfClass:NSString.class] || value.length == 0) continue;
+            if ([settingId isEqualToString:@"PublicGamerpic"]) {
+                self.authData[@"profilePicURL"] = [NSString stringWithFormat:@"%@&h=120&w=120", value];
+            } else if ([settingId isEqualToString:@"Gamertag"]) {
+                self.authData[@"xboxGamertag"] = value;
+            }
+        }
         callback(nil, YES);
     } failure:^(NSURLSessionDataTask *task, NSError *error) {
         callback(error, NO);
@@ -159,8 +189,13 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
     AFHTTPSessionManager *manager = AFHTTPSessionManager.manager;
     manager.requestSerializer = AFJSONRequestSerializer.serializer;
     [manager POST:@"https://api.minecraftservices.com/authentication/login_with_xbox" parameters:data headers:nil progress:nil success:^(NSURLSessionDataTask *task, NSDictionary *response) {
-        self.authData[@"accessToken"] = response[@"access_token"];
-        [self checkMCProfile:response[@"access_token"] callback:callback];
+        NSString *mcToken = response[@"access_token"];
+        if (![mcToken isKindOfClass:NSString.class] || mcToken.length == 0) {
+            callback([NSError errorWithDomain:@"MicrosoftAuth" code:3 userInfo:@{NSLocalizedDescriptionKey: @"Minecraft services did not return a token"}], NO);
+            return;
+        }
+        self.authData[@"accessToken"] = mcToken;
+        [self checkMCProfile:mcToken callback:callback];
     } failure:^(NSURLSessionDataTask *task, NSError *error) {
         callback(error, NO);
     }];
@@ -178,6 +213,11 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
     manager.requestSerializer = AFJSONRequestSerializer.serializer;
     [manager GET:@"https://api.minecraftservices.com/minecraft/profile" parameters:nil headers:headers progress:nil success:^(NSURLSessionDataTask *task, NSDictionary *response) {
         NSString *uuid = response[@"id"];
+        NSString *name = response[@"name"];
+        if (![uuid isKindOfClass:NSString.class] || uuid.length < 32 || ![name isKindOfClass:NSString.class] || name.length == 0) {
+            callback([NSError errorWithDomain:@"MicrosoftAuth" code:4 userInfo:@{NSLocalizedDescriptionKey: @"Minecraft profile response is incomplete"}], NO);
+            return;
+        }
         self.authData[@"profileId"] = [NSString stringWithFormat:@"%@-%@-%@-%@-%@",
             [uuid substringWithRange:NSMakeRange(0, 8)],
             [uuid substringWithRange:NSMakeRange(8, 4)],
@@ -187,11 +227,15 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
         ];
         self.authData[@"profilePicURL"] = [NSString stringWithFormat:@"https://mc-heads.net/head/%@/120", self.authData[@"profileId"]];
         self.authData[@"oldusername"] = self.authData[@"username"];
-        self.authData[@"username"] = response[@"name"];
+        self.authData[@"username"] = name;
         callback(nil, [self saveChanges]);
     } failure:^(NSURLSessionDataTask *task, NSError *error) {
         NSData *errorData = error.userInfo[AFNetworkingOperationFailingURLResponseDataErrorKey];
-        NSDictionary *errorDict = [NSJSONSerialization JSONObjectWithData: errorData options:kNilOptions error:nil];
+        NSDictionary *errorDict = nil;
+        if ([errorData isKindOfClass:NSData.class] && errorData.length > 0) {
+            id parsedError = [NSJSONSerialization JSONObjectWithData:errorData options:kNilOptions error:nil];
+            if ([parsedError isKindOfClass:NSDictionary.class]) errorDict = parsedError;
+        }
         if ([errorDict[@"error"] isEqualToString:@"NOT_FOUND"]) {
             // If there is no profile, use the Xbox gamertag as username with Demo mode
             self.authData[@"profileId"] = @"00000000-0000-0000-0000-000000000000";
@@ -278,8 +322,9 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
 }
 
 - (BOOL)setAccessToken:(NSString *)accessToken refreshToken:(NSString *)refreshToken {
-    if (!accessToken || !refreshToken) {
-        NSDebugLog(@"[MicrosoftAuthenticator] BUG: nil accessToken:%d, refreshToken:%d", !accessToken, !refreshToken);
+    NSString *profile = self.authData[@"xuid"];
+    if (![accessToken isKindOfClass:NSString.class] || accessToken.length == 0 || ![refreshToken isKindOfClass:NSString.class] || refreshToken.length == 0 || ![profile isKindOfClass:NSString.class] || profile.length == 0) {
+        NSDebugLog(@"[MicrosoftAuthenticator] BUG: missing token data before keychain save");
         return NO;
     }
     NSData *data = [NSKeyedArchiver archivedDataWithRootObject:@{

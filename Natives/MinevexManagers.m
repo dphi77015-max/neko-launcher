@@ -138,8 +138,9 @@ static void MVToastOnMain(UIView *view, NSString *text) {
 }
 
 + (NSMutableDictionary *)metaForType:(NSString *)projectType {
-    NSMutableDictionary *meta = [NSMutableDictionary dictionaryWithContentsOfFile:[self metaPathForType:projectType]];
-    return meta ?: [NSMutableDictionary new];
+    NSMutableDictionary *parsed = parseJSONFromFile([self metaPathForType:projectType]);
+    if (![parsed isKindOfClass:NSDictionary.class] || parsed[@"NSErrorObject"] != nil) return [NSMutableDictionary new];
+    return [parsed mutableCopy] ?: [NSMutableDictionary new];
 }
 
 + (void)search:(NSString *)query type:(NSString *)projectType completion:(void (^)(NSArray *hits, NSError *error))completion {
@@ -613,7 +614,8 @@ static void MVToastOnMain(UIView *view, NSString *text) {
 }
 
 + (NSDictionary *)loadState {
-    NSDictionary *state = [NSDictionary dictionaryWithContentsOfFile:[self statePath]];
+    NSMutableDictionary *parsed = parseJSONFromFile([self statePath]);
+    NSDictionary *state = ([parsed isKindOfClass:NSDictionary.class] && parsed[@"NSErrorObject"] == nil) ? parsed : nil;
     if (![state isKindOfClass:NSDictionary.class] || ![state[@"widgets"] isKindOfClass:NSDictionary.class]) {
         return [self presetNamed:@"Clean"];
     }
@@ -753,7 +755,9 @@ static void MVToastOnMain(UIView *view, NSString *text) {
     for (NSString *name in list) {
         NSString *jsonPath = [NSString stringWithFormat:@"%@/%@/%@.json", dir, name, name];
         if (![NSFileManager.defaultManager fileExistsAtPath:jsonPath]) continue;
-        NSDictionary *json = [NSDictionary dictionaryWithContentsOfFile:jsonPath];
+        NSMutableDictionary *parsedJson = parseJSONFromFile(jsonPath);
+        NSDictionary *json = ([parsedJson isKindOfClass:NSDictionary.class] && parsedJson[@"NSErrorObject"] == nil) ? parsedJson : nil;
+        if (!json) continue;
         NSString *type = json[@"type"] ?: @"custom";
         if (json[@"inheritsFrom"]) type = json[@"id"] ?: type;
         [result addObject:@{@"id": name, @"type": type, @"active": @([name isEqualToString:active])}];
@@ -811,23 +815,56 @@ static void MVToastOnMain(UIView *view, NSString *text) {
 }
 
 + (void)repairVersion:(NSString *)versionId completion:(void (^)(BOOL, NSString *))completion {
-    if (versionId.length == 0) {
+    if (completion == nil) return;
+    if (![versionId isKindOfClass:NSString.class] || versionId.length == 0) {
         completion(NO, @"No version selected");
         return;
     }
-    // Delete cached version json files so MinecraftResourceDownloadTask re-fetches them.
-    NSString *versionDir = [NSString stringWithFormat:@"%s/versions/%@", getenv("POJAV_GAME_DIR"), versionId];
-    [NSFileManager.defaultManager removeItemAtPath:versionDir error:nil];
+    if ([versionId containsString:@"/"] || [versionId containsString:@".."]) {
+        completion(NO, @"Invalid version id");
+        return;
+    }
+    NSFileManager *fm = NSFileManager.defaultManager;
+    NSString *versionsDir = [MVGameDir() stringByAppendingPathComponent:@"versions"];
+    NSString *versionDir = [versionsDir stringByAppendingPathComponent:versionId];
+    [fm createDirectoryAtPath:versionsDir withIntermediateDirectories:YES attributes:nil error:nil];
+    // Back up the existing version folder instead of deleting it first.
+    // Fabric/Forge/Quilt version JSON and jars stay in place until the download succeeds.
+    NSString *backupDir = [NSTemporaryDirectory() stringByAppendingPathComponent:[NSString stringWithFormat:@"neko-repair-%@", NSUUID.UUID.UUIDString]];
+    BOOL hadExisting = [fm fileExistsAtPath:versionDir];
+    BOOL backedUp = hadExisting && [fm copyItemAtPath:versionDir toPath:backupDir error:nil];
+    __block BOOL finished = NO;
+    void (^restore)(void) = ^{
+        if (backedUp) {
+            [fm removeItemAtPath:versionDir error:nil];
+            [fm copyItemAtPath:backupDir toPath:versionDir error:nil];
+        }
+        [fm removeItemAtPath:backupDir error:nil];
+    };
+    void (^fail)(NSString *) = ^(NSString *message) {
+        if (finished) return;
+        finished = YES;
+        restore();
+        dispatch_async(dispatch_get_main_queue(), ^{
+            completion(NO, message ?: @"Repair failed while downloading");
+        });
+    };
     void (^run)(void) = ^{
-        NSDictionary *version = (NSDictionary *)[MinecraftResourceUtils findVersion:versionId inList:remoteVersionList];
-        if (!version) version = @{@"id": versionId, @"type": @"custom"};
+        NSDictionary *manifestVersion = (NSDictionary *)[MinecraftResourceUtils findVersion:versionId inList:remoteVersionList];
+        if (!manifestVersion) {
+            // Loader version (Fabric/Forge/Quilt/NeoForge) is not in Mojang's manifest.
+            // It needs an existing local JSON so the download task can resolve its base version.
+            NSString *localJson = [versionDir stringByAppendingPathComponent:[versionId stringByAppendingString:@".json"]];
+            NSMutableDictionary *json = parseJSONFromFile(localJson);
+            if (![json isKindOfClass:NSDictionary.class] || json[@"NSErrorObject"] != nil) {
+                fail(@"Version is not in the Mojang list and its local JSON is missing or unreadable");
+                return;
+            }
+        }
+        NSDictionary *version = manifestVersion ?: @{@"id": versionId, @"type": @"custom"};
         MinecraftResourceDownloadTask *task = [MinecraftResourceDownloadTask new];
-        __block BOOL finished = NO;
         task.handleError = ^{
-            finished = YES;
-            dispatch_async(dispatch_get_main_queue(), ^{
-                completion(NO, @"Repair failed while downloading");
-            });
+            fail(@"Repair failed while downloading");
         };
         dispatch_async(dispatch_get_global_queue(0, 0), ^{
             [task downloadVersion:version];
@@ -840,7 +877,9 @@ static void MVToastOnMain(UIView *view, NSString *text) {
                     return;
                 }
                 if (task.progress.finished) {
+                    finished = YES;
                     [t invalidate];
+                    [fm removeItemAtPath:backupDir error:nil];
                     completion(YES, [NSString stringWithFormat:@"Repaired %@", versionId]);
                 }
             }];
@@ -849,7 +888,10 @@ static void MVToastOnMain(UIView *view, NSString *text) {
     };
     [self liveVersionList:^(NSArray *versions, NSError *error) {
         if (error && remoteVersionList.count == 0) {
-            completion(NO, error.localizedDescription ?: @"Cannot fetch version manifest");
+            restore();
+            dispatch_async(dispatch_get_main_queue(), ^{
+                completion(NO, error.localizedDescription ?: @"Cannot fetch version manifest");
+            });
             return;
         }
         run();
@@ -988,7 +1030,8 @@ static NSData *MVBuildZip(NSDictionary<NSString *, NSData *> *entries) {
     for (NSString *file in files) {
         if (![file hasSuffix:@".json"]) continue;
         NSString *username = file.stringByDeletingPathExtension;
-        NSDictionary *data = [NSDictionary dictionaryWithContentsOfFile:[dir stringByAppendingPathComponent:file]];
+        NSMutableDictionary *parsedData = parseJSONFromFile([dir stringByAppendingPathComponent:file]);
+        NSDictionary *data = ([parsedData isKindOfClass:NSDictionary.class] && parsedData[@"NSErrorObject"] == nil) ? parsedData : @{};
         NSString *type = data[@"elyBy"] ? @"Ely.by" : (data[@"expiresAt"] ? @"Microsoft" : @"Offline");
         [result addObject:@{@"username": username, @"type": type, @"selected": @([username isEqualToString:selected])}];
     }
@@ -1085,8 +1128,9 @@ static NSData *MVBuildZip(NSDictionary<NSString *, NSData *> *entries) {
 
 + (BOOL)deleteAccount:(NSString *)username error:(NSString **)errorMessage {
     NSString *path = [NSString stringWithFormat:@"%s/accounts/%@.json", getenv("POJAV_HOME"), username];
-    NSDictionary *data = [NSDictionary dictionaryWithContentsOfFile:path];
-    if (data[@"xuid"]) [MicrosoftAuthenticator clearTokenDataOfProfile:data[@"xuid"]];
+    NSMutableDictionary *parsedData = parseJSONFromFile(path);
+    NSDictionary *data = ([parsedData isKindOfClass:NSDictionary.class] && parsedData[@"NSErrorObject"] == nil) ? parsedData : @{};
+    if ([data[@"xuid"] isKindOfClass:NSString.class]) [MicrosoftAuthenticator clearTokenDataOfProfile:data[@"xuid"]];
     NSError *error = nil;
     BOOL ok = [NSFileManager.defaultManager removeItemAtPath:path error:&error];
     if (ok && [[self selectedAccountName] isEqualToString:username]) {

@@ -9,6 +9,7 @@
 #import "LauncherPrefManageJREViewController.h"
 #import "CustomControlsViewController.h"
 #import "AccountListViewController.h"
+#import "authenticator/BaseAuthenticator.h"
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 static UIScrollView *MVScrollContainer(UIView *host, UIStackView **outStack) {
@@ -1522,7 +1523,26 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
 }
 
 - (void)addMicrosoft {
-    MVPresentModal(self, [AccountListViewController new]);
+    AccountListViewController *list = [AccountListViewController new];
+    __weak typeof(self) weakSelf = self;
+    list.whenItemSelected = ^{ 
+        if (!weakSelf) return;
+        NSString *username = BaseAuthenticator.current.authData[@"username"];
+        if (![username isKindOfClass:NSString.class] || username.length == 0) {
+            username = [MVAccountsManager selectedAccountName];
+        }
+        if (username.length > 0) {
+            NSString *error = nil;
+            if ([MVAccountsManager selectAccount:username error:&error]) {
+                [MVTheme toast:[NSString stringWithFormat:@"Using %@", username] inView:weakSelf.view];
+            } else {
+                MVAlert(weakSelf, @"Cannot select account", error ?: @"Unknown error");
+            }
+        }
+        [weakSelf reloadData];
+        [NSNotificationCenter.defaultCenter postNotificationName:@"LauncherProfileDidChange" object:nil];
+    };
+    MVPresentModal(self, list);
 }
 
 - (void)selectAccount:(UIButton *)sender {

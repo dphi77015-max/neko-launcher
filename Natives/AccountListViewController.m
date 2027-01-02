@@ -35,7 +35,10 @@
         BOOL isDir = NO;
         [fm fileExistsAtPath:path isDirectory:(&isDir)];
         if(!isDir && [file hasSuffix:@".json"]) {
-            [self.accountList addObject:parseJSONFromFile(path)];
+            NSMutableDictionary *data = parseJSONFromFile(path);
+            if ([data isKindOfClass:NSDictionary.class] && data[@"NSErrorObject"] == nil && data[@"username"] != nil) {
+                [self.accountList addObject:data];
+            }
         }
     }
 
@@ -99,7 +102,15 @@
             [self callbackMicrosoftAuth:status success:success forCell:cell];
         });
     };
-    [[BaseAuthenticator loadSavedName:self.accountList[indexPath.row][@"username"]] refreshTokenWithCallback:callback];
+    BaseAuthenticator *auth = [BaseAuthenticator loadSavedName:self.accountList[indexPath.row][@"username"]];
+    if (auth == nil) {
+        self.modalInPresentation = NO;
+        self.tableView.userInteractionEnabled = YES;
+        [self removeActivityIndicatorFrom:cell];
+        showDialog(localize(@"Error", nil), @"Cannot load account file");
+        return;
+    }
+    [auth refreshTokenWithCallback:callback];
 }
 
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -184,8 +195,12 @@
             [self presentViewController:controller animated:YES completion:nil];
         } else {
             id callback = ^(id status, BOOL success) {
-                self.whenItemSelected();
-                [self dismissViewControllerAnimated:YES completion:nil];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    if (self.whenItemSelected != nil) {
+                        self.whenItemSelected();
+                    }
+                    [self dismissViewControllerAnimated:YES completion:nil];
+                });
             };
             [[[LocalAuthenticator alloc] initWithInput:usernameField.text] loginWithCallback:callback];
         }
@@ -258,24 +273,42 @@
 }
 
 - (void)callbackMicrosoftAuth:(id)status success:(BOOL)success forCell:(UITableViewCell *)cell {
-    if (status != nil) {
-        if (success) {
-            cell.detailTextLabel.text = status;
-        } else {
-            self.modalInPresentation = NO;
-            self.tableView.userInteractionEnabled = YES;
-            [self removeActivityIndicatorFrom:cell];
-            cell.detailTextLabel.text = [status localizedDescription];
-            NSData *errorData = ((NSError *)status).userInfo[AFNetworkingOperationFailingURLResponseDataErrorKey];
-            NSString *errorStr = [[NSString alloc] initWithData:errorData encoding:NSUTF8StringEncoding];
-            NSLog(@"[MSA] Error: %@", errorStr);
-            showDialog(localize(@"Error", nil), errorStr);
-        }
-    } else if (success) {
-        self.whenItemSelected();
+    if (!success) {
+        self.modalInPresentation = NO;
+        self.tableView.userInteractionEnabled = YES;
         [self removeActivityIndicatorFrom:cell];
-        [self dismissViewControllerAnimated:YES completion:nil];
+        NSString *detail = @"Unknown error";
+        NSString *message = nil;
+        if ([status isKindOfClass:NSError.class]) {
+            NSError *error = (NSError *)status;
+            detail = error.localizedDescription.length ? error.localizedDescription : detail;
+            message = detail;
+            NSData *errorData = error.userInfo[AFNetworkingOperationFailingURLResponseDataErrorKey];
+            if ([errorData isKindOfClass:NSData.class] && errorData.length > 0) {
+                NSString *errorStr = [[NSString alloc] initWithData:errorData encoding:NSUTF8StringEncoding];
+                if (errorStr.length > 0) message = errorStr;
+            }
+        } else if ([status isKindOfClass:NSString.class]) {
+            detail = ((NSString *)status).length ? (NSString *)status : detail;
+            message = detail;
+        } else if (status != nil) {
+            detail = [NSString stringWithFormat:@"%@", status];
+            message = detail;
+        }
+        cell.detailTextLabel.text = detail;
+        NSLog(@"[MSA] Error: %@", message ?: detail);
+        showDialog(localize(@"Error", nil), message ?: detail);
+        return;
     }
+    if ([status isKindOfClass:NSString.class] && ((NSString *)status).length > 0) {
+        cell.detailTextLabel.text = (NSString *)status;
+        return;
+    }
+    if (self.whenItemSelected != nil) {
+        self.whenItemSelected();
+    }
+    [self removeActivityIndicatorFrom:cell];
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 #pragma mark - UIPopoverPresentationControllerDelegate
