@@ -55,3 +55,8 @@ Các phần sau mới được kiểm tra bằng biên dịch:
 - Cài Fabric/Quilt/Forge/NeoForge.
 - Tìm và cài mod từ CurseForge bằng API key, tự cài mod phụ thuộc.
 - Giao diện xoay ngang và tiếng Việt.
+
+## Cập nhật giao diện kiểu Zalith Launcher 2 và logo
+- **Màu giao diện**: dùng bảng màu tối của Zalith Launcher 2 (nền nâu cam `#1C110E`, thẻ `#291D19`, nút chính cam `#C4502B`, chữ phụ `#DFC0B7`). Thẻ bo góc 24pt.
+- **Logo app**: thay toàn bộ icon iOS (Light, Dark, Development, iPad, 120/152px) bằng logo mèo Neko pixel. Logo trong app cũng đổi màu theo bảng màu mới.
+- **Renderer**: giữ đủ bộ renderer như Witch Launcher: Auto, GL4ES, ANGLE, MobileGlues, LTW, Zink (Vulkan), Vulkan. Không xóa renderer nào.

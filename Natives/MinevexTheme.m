@@ -3,13 +3,13 @@
 
 @implementation MVTheme
 
-+ (UIColor *)bg { return [UIColor colorWithRed:0.039 green:0.039 blue:0.047 alpha:1.0]; }
-+ (UIColor *)panel { return [UIColor colorWithWhite:0.09 alpha:0.82]; }
-+ (UIColor *)panelLight { return [UIColor colorWithWhite:0.16 alpha:0.90]; }
-+ (UIColor *)border { return [UIColor colorWithWhite:1.0 alpha:0.10]; }
-+ (UIColor *)purple { return [UIColor colorWithRed:0x7C/255.0 green:0x3A/255.0 blue:0xED/255.0 alpha:1.0]; }
-+ (UIColor *)green { return [UIColor colorWithRed:0x10/255.0 green:0xB9/255.0 blue:0x81/255.0 alpha:1.0]; }
-+ (UIColor *)dim { return [UIColor colorWithWhite:1.0 alpha:0.62]; }
++ (UIColor *)bg { return [UIColor colorWithRed:0x1C/255.0 green:0x11/255.0 blue:0x0E/255.0 alpha:1.0]; }
++ (UIColor *)panel { return [UIColor colorWithRed:0x29/255.0 green:0x1D/255.0 blue:0x19/255.0 alpha:0.96]; }
++ (UIColor *)panelLight { return [UIColor colorWithRed:0x34/255.0 green:0x27/255.0 blue:0x23/255.0 alpha:1.0]; }
++ (UIColor *)border { return [UIColor colorWithRed:0x58/255.0 green:0x42/255.0 blue:0x3B/255.0 alpha:0.70]; }
++ (UIColor *)purple { return [UIColor colorWithRed:0xC4/255.0 green:0x50/255.0 blue:0x2B/255.0 alpha:1.0]; }
++ (UIColor *)green { return [UIColor colorWithRed:0x8E/255.0 green:0xD8/255.0 blue:0x8E/255.0 alpha:1.0]; }
++ (UIColor *)dim { return [UIColor colorWithRed:0xDF/255.0 green:0xC0/255.0 blue:0xB7/255.0 alpha:0.80]; }
 
 + (UIFont *)font:(CGFloat)size weight:(UIFontWeight)weight {
     return [UIFont systemFontOfSize:size weight:weight];
@@ -18,7 +18,7 @@
 + (UIView *)card {
     UIView *view = [UIView new];
     view.backgroundColor = [self panel];
-    view.layer.cornerRadius = 18;
+    view.layer.cornerRadius = 24;
     view.layer.borderWidth = 1.0;
     view.layer.borderColor = [self border].CGColor;
     view.layer.masksToBounds = YES;
@@ -57,7 +57,7 @@
     [button setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];
     button.titleLabel.font = [self font:13 weight:UIFontWeightMedium];
     button.tintColor = UIColor.whiteColor;
-    button.backgroundColor = [UIColor colorWithWhite:1.0 alpha:0.08];
+    button.backgroundColor = [UIColor colorWithRed:0x34/255.0 green:0x27/255.0 blue:0x23/255.0 alpha:1.0];
     button.layer.cornerRadius = 12;
     button.layer.borderWidth = 1.0;
     button.layer.borderColor = [self border].CGColor;
@@ -113,7 +113,7 @@
         CGFloat s = size;
         CGRect bounds = CGRectMake(0, 0, s, s);
         UIBezierPath *squircle = [UIBezierPath bezierPathWithRoundedRect:bounds cornerRadius:s * 0.225];
-        [[UIColor colorWithRed:0.039 green:0.039 blue:0.047 alpha:1.0] setFill];
+        [[UIColor colorWithRed:0x1C/255.0 green:0x11/255.0 blue:0x0E/255.0 alpha:1.0] setFill];
         [squircle fill];
         [[UIColor colorWithWhite:1.0 alpha:0.08] setStroke];
         squircle.lineWidth = MAX(1.0, s * 0.012);
@@ -138,9 +138,9 @@
 
         CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
         CGFloat colors[] = {
-            1.0, 1.0, 1.0, 1.0,
-            0.72, 0.83, 1.0, 1.0,
-            1.0, 0.80, 0.90, 1.0
+            1.0, 0.71, 0.62, 1.0,
+            0.77, 0.31, 0.17, 1.0,
+            0.45, 0.82, 0.98, 1.0
         };
         CGFloat locations[] = {0.0, 0.55, 1.0};
         CGGradientRef gradient = CGGradientCreateWithColorComponents(space, colors, locations, 3);
@@ -162,7 +162,7 @@
         [cut addLineToPoint:CGPointMake(cx - rx * 0.86, cy + ry * 0.04)];
         [cut closePath];
         cut.lineJoinStyle = kCGLineJoinRound;
-        [[UIColor colorWithRed:0.039 green:0.039 blue:0.047 alpha:1.0] setFill];
+        [[UIColor colorWithRed:0x1C/255.0 green:0x11/255.0 blue:0x0E/255.0 alpha:1.0] setFill];
         [cut fill];
     }];
 }
