@@ -94,3 +94,23 @@ NSString *MVGameVersionForProfile(void);
 + (void)reportProgress:(void (^)(NSString *text))progress text:(NSString *)text;
 + (NSDictionary *)runPreflightWithProgress:(void (^)(NSString *text))progress;
 @end
+
+@interface MVPreflight : NSObject
++ (NSString *)resolveVersionId:(NSString *)versionId;
++ (NSDictionary *)versionJSONForId:(NSString *)versionId;
++ (int)requiredJavaMajorForVersion:(NSString *)versionId;
++ (NSArray<NSString *> *)issueListForVersion:(NSString *)versionId needsRepair:(BOOL *)outNeedsRepair;
++ (NSDictionary *)runWithProgress:(void (^)(NSString *text))progress;
++ (NSArray<NSString *> *)applySafeModeIsolation;
++ (NSInteger)restoreSafeModeIsolation;
+@end
+
+@interface MVCrashParser : NSObject
++ (NSString *)maskedText:(NSString *)text;
++ (NSArray<NSString *> *)errorLinesFromLog:(NSString *)log limit:(NSInteger)limit;
++ (NSDictionary *)classifyLog:(NSString *)log exitCode:(int)code;
++ (NSString *)latestLogText;
++ (NSString *)diagnosticReportWithExitCode:(int)code;
++ (void)presentCrashAlertForCode:(int)code info:(NSDictionary *)info;
++ (void)handleExitCode:(int)code;
+@end
