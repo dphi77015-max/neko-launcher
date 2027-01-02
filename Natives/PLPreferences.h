@@ -5,6 +5,8 @@
 @property(nonatomic) NSString *globalPath, *instancePath;
 @property(nonatomic) NSMutableDictionary<NSString *, NSMutableDictionary *> *globalPref, *instancePref;
 
++ (id)defaultPrefForGlobal:(BOOL)global;
+
 - (id)initWithGlobalPath:(NSString *)path;
 - (id)initWithAutomaticMigrator;
 

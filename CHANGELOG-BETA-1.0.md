@@ -60,3 +60,8 @@ Các phần sau mới được kiểm tra bằng biên dịch:
 - **Màu giao diện**: dùng bảng màu tối của Zalith Launcher 2 (nền nâu cam `#1C110E`, thẻ `#291D19`, nút chính cam `#C4502B`, chữ phụ `#DFC0B7`). Thẻ bo góc 24pt.
 - **Logo app**: thay toàn bộ icon iOS (Light, Dark, Development, iPad, 120/152px) bằng logo mèo Neko pixel. Logo trong app cũng đổi màu theo bảng màu mới.
 - **Renderer**: giữ đủ bộ renderer như Witch Launcher: Auto, GL4ES, ANGLE, MobileGlues, LTW, Zink (Vulkan), Vulkan. Không xóa renderer nào.
+
+## Sửa lỗi văng ngay khi mở app
+- **Nguyên nhân**: sau khi xóa Hiiro MC Render, file `MinevexHiiroUI.m` bị xóa theo. File này chứa phần code của hai màn `MinevexSettingsViewController` và `MinevexRendererViewController`. Hai lớp vẫn được khai báo và gọi ở chỗ khác nhưng không còn code. Khi mở app, iOS không tìm thấy hai lớp này nên văng ngay, trước cả khi màn hình chính hiện ra.
+- **Đã sửa**: thêm `Natives/MinevexSettingsRenderer.m`, viết lại màn Renderer (chọn backend, độ phân giải, MobileGlues, Zink, đặt lại mặc định) và màn Settings (preflight, Safe Mode, renderer, Java/RAM, chẩn đoán). Bỏ màn hình chẩn đoán xanh, mở lại giao diện chính.
+- **Chưa kiểm tra trên máy**: cần cài bản mới và mở app để xác nhận.

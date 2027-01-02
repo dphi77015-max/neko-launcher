@@ -155,20 +155,5 @@ void UIKit_returnToSplitView() {
 }
 
 void launchInitialViewController(UIWindow *window) {
-    UIViewController *vc = [UIViewController new];
-    vc.view.backgroundColor = UIColor.systemBlueColor;
-    UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(0,0,300,60)];
-    label.text = @"Neko diagnostic";
-    label.textColor = UIColor.whiteColor;
-    label.center = vc.view.center;
-    label.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleRightMargin | UIViewAutoresizingFlexibleTopMargin | UIViewAutoresizingFlexibleBottomMargin;
-    [vc.view addSubview:label];
-    window.rootViewController = vc;
-#if 0
-    if (getPrefBool(@"internal.internal_launch_on_boot")) {
-        window.rootViewController = [[SurfaceViewController alloc] init];
-    } else {
-        window.rootViewController = [[LauncherSplitViewController alloc] initWithStyle:UISplitViewControllerStyleDoubleColumn];
-    }
-#endif
+    window.rootViewController = [[MinevexMainViewController alloc] init];
 }

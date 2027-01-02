@@ -441,6 +441,7 @@
     else if ([name isEqualToString:@"Skins"]) vc = [MinevexSkinsViewController new];
     else if ([name isEqualToString:@"Accounts"]) vc = [MinevexAccountsViewController new];
     else if ([name isEqualToString:@"Settings"]) vc = [MinevexSettingsViewController new];
+    else if ([name isEqualToString:@"Renderer"]) vc = [MinevexRendererViewController new];
     if (vc) self.screens[name] = vc;
     return vc;
 }
