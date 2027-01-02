@@ -1,5 +1,7 @@
 #import <UIKit/UIKit.h>
 
+extern NSMutableArray<NSDictionary *> *localVersionList, *remoteVersionList;
+
 #define TYPE_INSTALLED 0
 #define TYPE_RELEASE 1
 #define TYPE_SNAPSHOT 2
