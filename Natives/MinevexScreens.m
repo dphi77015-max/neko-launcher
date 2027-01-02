@@ -84,6 +84,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
 @property(nonatomic) UIButton *versionButton;
 @property(nonatomic) UILabel *badgeLabel;
 @property(nonatomic) NSString *skinUsername;
+@property(nonatomic) UIStackView *columns;
 @end
 
 @implementation MinevexHomeViewController
@@ -105,10 +106,20 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     UIStackView *stack = nil;
     MVScrollContainer(self.view, &stack);
 
+    // Two columns in landscape: player card on the left, controls and PLAY on the right.
+    self.columns = [UIStackView new];
+    self.columns.axis = UILayoutConstraintAxisHorizontal;
+    self.columns.spacing = 12;
+    self.columns.alignment = UIStackViewAlignmentTop;
+    [stack addArrangedSubview:self.columns];
+
     UIView *hero = [MVTheme card];
     hero.backgroundColor = [UIColor colorWithWhite:0.06 alpha:0.55];
-    [stack addArrangedSubview:hero];
-    self.skinView = [[UIImageView alloc] initWithImage:[MVTheme logoImage:120]];
+    [self.columns addArrangedSubview:hero];
+    NSLayoutConstraint *heroWidth = [hero.widthAnchor constraintEqualToConstant:168];
+    heroWidth.priority = UILayoutPriorityDefaultHigh;
+    heroWidth.active = YES;
+    self.skinView = [[UIImageView alloc] initWithImage:[MVTheme logoImage:110]];
     self.skinView.contentMode = UIViewContentModeScaleAspectFit;
     self.skinView.image = nil;
     self.skinView.layer.cornerRadius = 18;
@@ -116,26 +127,31 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     self.skinView.backgroundColor = [UIColor colorWithWhite:1 alpha:0.04];
     self.skinView.translatesAutoresizingMaskIntoConstraints = NO;
     [hero addSubview:self.skinView];
-    self.playerLabel = [MVTheme label:@"" font:[MVTheme font:18 weight:UIFontWeightBold] color:UIColor.whiteColor];
+    self.playerLabel = [MVTheme label:@"" font:[MVTheme font:16 weight:UIFontWeightBold] color:UIColor.whiteColor];
+    self.playerLabel.textAlignment = NSTextAlignmentCenter;
     self.playerLabel.translatesAutoresizingMaskIntoConstraints = NO;
     [hero addSubview:self.playerLabel];
-    UILabel *hint = [MVTheme label:@"Minecraft Java Edition" font:[MVTheme font:12 weight:UIFontWeightMedium] color:[MVTheme dim]];
+    UILabel *hint = [MVTheme label:@"Minecraft Java Edition" font:[MVTheme font:11 weight:UIFontWeightMedium] color:[MVTheme dim]];
+    hint.textAlignment = NSTextAlignmentCenter;
     hint.translatesAutoresizingMaskIntoConstraints = NO;
     [hero addSubview:hint];
     [NSLayoutConstraint activateConstraints:@[
-        [self.skinView.topAnchor constraintEqualToAnchor:hero.topAnchor constant:18],
+        [self.skinView.topAnchor constraintEqualToAnchor:hero.topAnchor constant:14],
         [self.skinView.centerXAnchor constraintEqualToAnchor:hero.centerXAnchor],
-        [self.skinView.widthAnchor constraintEqualToConstant:150],
-        [self.skinView.heightAnchor constraintEqualToConstant:150],
-        [self.playerLabel.topAnchor constraintEqualToAnchor:self.skinView.bottomAnchor constant:10],
-        [self.playerLabel.centerXAnchor constraintEqualToAnchor:hero.centerXAnchor],
+        [self.skinView.widthAnchor constraintEqualToConstant:110],
+        [self.skinView.heightAnchor constraintEqualToConstant:110],
+        [self.playerLabel.topAnchor constraintEqualToAnchor:self.skinView.bottomAnchor constant:8],
+        [self.playerLabel.leadingAnchor constraintEqualToAnchor:hero.leadingAnchor constant:8],
+        [self.playerLabel.trailingAnchor constraintEqualToAnchor:hero.trailingAnchor constant:-8],
         [hint.topAnchor constraintEqualToAnchor:self.playerLabel.bottomAnchor constant:2],
-        [hint.centerXAnchor constraintEqualToAnchor:hero.centerXAnchor],
-        [hint.bottomAnchor constraintEqualToAnchor:hero.bottomAnchor constant:-16]
+        [hint.leadingAnchor constraintEqualToAnchor:hero.leadingAnchor constant:8],
+        [hint.trailingAnchor constraintEqualToAnchor:hero.trailingAnchor constant:-8],
+        [hint.bottomAnchor constraintEqualToAnchor:hero.bottomAnchor constant:-12]
     ]];
 
     UIView *controlCard = [MVTheme card];
-    [stack addArrangedSubview:controlCard];
+    [self.columns addArrangedSubview:controlCard];
+    [controlCard setContentCompressionResistancePriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
     UIStackView *controlStack = [UIStackView new];
     controlStack.axis = UILayoutConstraintAxisVertical;
     controlStack.spacing = 10;
@@ -148,7 +164,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
         [controlStack.bottomAnchor constraintEqualToAnchor:controlCard.bottomAnchor constant:-16]
     ]];
 
-    self.titleLabel = [MVTheme label:@"MINEVEX CLIENT" font:[MVTheme font:26 weight:UIFontWeightHeavy] color:UIColor.whiteColor];
+    self.titleLabel = [MVTheme label:@"NEKO LAUNCHER" font:[MVTheme font:26 weight:UIFontWeightHeavy] color:UIColor.whiteColor];
     [controlStack addArrangedSubview:self.titleLabel];
     self.badgeLabel = MVBadge(@"Hiiro MC Render", [MVTheme green]);
     self.badgeLabel.translatesAutoresizingMaskIntoConstraints = NO;
@@ -164,8 +180,9 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     [controlStack addArrangedSubview:self.infoLabel];
     self.playButton = MVActionButton(@"PLAY", [MVTheme purple], self, @selector(play));
     self.playButton.titleLabel.font = [MVTheme font:20 weight:UIFontWeightHeavy];
-    self.playButton.contentEdgeInsets = UIEdgeInsetsMake(16, 24, 16, 24);
+    self.playButton.contentEdgeInsets = UIEdgeInsetsMake(14, 24, 14, 24);
     self.playButton.layer.cornerRadius = 20;
+    [self.playButton.heightAnchor constraintGreaterThanOrEqualToConstant:52].active = YES;
     [controlStack addArrangedSubview:self.playButton];
     self.statusLabel = [MVTheme label:@"" font:[MVTheme font:12 weight:UIFontWeightMedium] color:[MVTheme dim]];
     [controlStack addArrangedSubview:self.statusLabel];
@@ -181,6 +198,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     if ([self.view.layer.sublayers.firstObject isKindOfClass:CAGradientLayer.class]) {
         self.view.layer.sublayers.firstObject.frame = self.view.bounds;
     }
+    self.columns.axis = self.view.bounds.size.width >= 500 ? UILayoutConstraintAxisHorizontal : UILayoutConstraintAxisVertical;
 }
 
 - (void)handleLaunchRequested {
@@ -203,7 +221,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     NSDictionary *profile = PLProfiles.current.selectedProfile;
     self.playerLabel.text = [MVAccountsManager selectedAccountName].length ? [MVAccountsManager selectedAccountName] : @"Offline";
     NSString *versionId = MVVersionIdForProfile();
-    self.titleLabel.text = @"MINEVEX CLIENT";
+    self.titleLabel.text = localize(@"NEKO LAUNCHER", nil);
     NSString *loader = MVLoaderForProfile().capitalizedString;
     int javaMajor = [MVPreflight requiredJavaMajorForVersion:versionId];
     NSString *javaTag = javaMajor <= 8 ? @"1_16_5_older" : @"1_17_newer";
@@ -293,11 +311,14 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
 @end
 
 // MARK: - Versions
-@interface MinevexVersionsViewController () <UIDocumentPickerDelegate>
+@interface MinevexVersionsViewController () <UIDocumentPickerDelegate, UITextFieldDelegate>
 @property(nonatomic) UIStackView *installedStack;
 @property(nonatomic) UIStackView *remoteStack;
 @property(nonatomic) UIStackView *runtimeStack;
 @property(nonatomic) UIActivityIndicatorView *spinner;
+@property(nonatomic) UISegmentedControl *typeFilter;
+@property(nonatomic) UITextField *versionSearch;
+@property(nonatomic) NSArray *liveVersions;
 @end
 
 @implementation MinevexVersionsViewController
@@ -317,6 +338,35 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     actions.spacing = 8;
     actions.distribution = UIStackViewDistributionFillEqually;
     [stack addArrangedSubview:actions];
+
+    self.typeFilter = [[UISegmentedControl alloc] initWithItems:@[@"All", @"Release", @"Snapshot", @"Beta", @"Alpha"]];
+    self.typeFilter.selectedSegmentIndex = 0;
+    self.typeFilter.selectedSegmentTintColor = [MVTheme purple];
+    [self.typeFilter setTitleTextAttributes:@{NSForegroundColorAttributeName: UIColor.whiteColor} forState:UIControlStateNormal];
+    [self.typeFilter addTarget:self action:@selector(reloadData) forControlEvents:UIControlEventValueChanged];
+    [stack addArrangedSubview:self.typeFilter];
+
+    self.versionSearch = [UITextField new];
+    self.versionSearch.placeholder = @"Search versions (example: 1.21.4 or 26.2)";
+    self.versionSearch.attributedPlaceholder = [[NSAttributedString alloc] initWithString:self.versionSearch.placeholder attributes:@{NSForegroundColorAttributeName: [UIColor colorWithWhite:1 alpha:0.55]}];
+    self.versionSearch.textColor = UIColor.whiteColor;
+    self.versionSearch.backgroundColor = [UIColor colorWithWhite:1 alpha:0.10];
+    self.versionSearch.layer.cornerRadius = 12;
+    self.versionSearch.layer.borderWidth = 1;
+    self.versionSearch.layer.borderColor = [MVTheme border].CGColor;
+    self.versionSearch.font = [MVTheme font:14 weight:UIFontWeightMedium];
+    self.versionSearch.clearButtonMode = UITextFieldViewModeWhileEditing;
+    self.versionSearch.autocapitalizationType = UITextAutocapitalizationTypeNone;
+    self.versionSearch.autocorrectionType = UITextAutocorrectionTypeNo;
+    self.versionSearch.returnKeyType = UIReturnKeySearch;
+    self.versionSearch.delegate = self;
+    self.versionSearch.leftView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 12, 12)];
+    self.versionSearch.leftViewMode = UITextFieldViewModeAlways;
+    self.versionSearch.rightView = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"magnifyingglass"]];
+    self.versionSearch.rightViewMode = UITextFieldViewModeAlways;
+    self.versionSearch.rightView.tintColor = [UIColor colorWithWhite:1 alpha:0.7];
+    [self.versionSearch.heightAnchor constraintGreaterThanOrEqualToConstant:44].active = YES;
+    [stack addArrangedSubview:self.versionSearch];
 
     [stack addArrangedSubview:[MVTheme label:@"INSTALLED VERSIONS" font:[MVTheme font:12 weight:UIFontWeightBold] color:[MVTheme dim]]];
     self.installedStack = [UIStackView new];
@@ -393,14 +443,18 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
         buttons.axis = UILayoutConstraintAxisHorizontal;
         buttons.spacing = 8;
         buttons.distribution = UIStackViewDistributionFillEqually;
-        UIButton *use = MVActionButton(@"Use", [MVTheme purple], self, @selector(useVersion:));
+        BOOL activeVersion = [version[@"active"] boolValue];
+        UIButton *use = activeVersion ? [MVTheme button:localize(@"Selected ✓", nil) color:[MVTheme green]] : MVActionButton(@"Use", [MVTheme purple], self, @selector(useVersion:));
         use.accessibilityIdentifier = version[@"id"];
         use.tag = 1001;
-        UIButton *repair = [MVTheme glassButton:@"Repair" symbol:@"wrench.and.screwdriver"];
+        use.enabled = !activeVersion;
+        UIButton *repair = [MVTheme glassButton:activeVersion ? @"Repair" : @"Repair" symbol:@"wrench.and.screwdriver"];
         repair.tag = 1002;
         repair.accessibilityIdentifier = version[@"id"];
         [repair addTarget:self action:@selector(versionAction:) forControlEvents:UIControlEventTouchUpInside];
         UIButton *del = [MVTheme glassButton:@"Delete" symbol:@"trash"];
+        del.enabled = !activeVersion;
+        del.alpha = activeVersion ? 0.45 : 1.0;
         del.tag = 1003;
         del.accessibilityIdentifier = version[@"id"];
         [del addTarget:self action:@selector(versionAction:) forControlEvents:UIControlEventTouchUpInside];
@@ -435,10 +489,24 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
             [weakSelf.remoteStack addArrangedSubview:[MVTheme label:error.localizedDescription ?: @"Cannot load version list" font:[MVTheme font:13 weight:UIFontWeightRegular] color:[MVTheme dim]]];
             return;
         }
+        weakSelf.liveVersions = versions;
+        NSArray *types = @[@"", @"release", @"snapshot", @"old_beta", @"old_alpha"];
+        NSInteger typeIndex = MAX(0, MIN((NSInteger)types.count - 1, (NSInteger)weakSelf.typeFilter.selectedSegmentIndex));
+        NSString *wantedType = types[(NSUInteger)typeIndex];
+        NSString *query = [weakSelf.versionSearch.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet].lowercaseString;
         NSMutableArray *releases = [NSMutableArray new];
         for (NSDictionary *v in versions) {
             NSString *type = v[@"type"];
-            if ([type isEqualToString:@"release"] && [v[@"id"] isKindOfClass:NSString.class] && releases.count < 12) [releases addObject:v];
+            NSString *vid = v[@"id"];
+            if (![vid isKindOfClass:NSString.class] || ![type isKindOfClass:NSString.class]) continue;
+            if ([vid hasPrefix:@"latest-"]) continue;
+            if (wantedType.length > 0 && ![type isEqualToString:wantedType]) continue;
+            if (query.length > 0 && ![vid.lowercaseString containsString:query]) continue;
+            [releases addObject:v];
+            if (releases.count >= 80) break;
+        }
+        if (releases.count == 0) {
+            [weakSelf.remoteStack addArrangedSubview:[MVTheme label:@"No versions match this filter." font:[MVTheme font:13 weight:UIFontWeightRegular] color:[MVTheme dim]]];
         }
         for (NSDictionary *version in releases) {
             UIView *card = [MVTheme card];
@@ -464,6 +532,12 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
             [weakSelf.remoteStack addArrangedSubview:card];
         }
     }];
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    [textField resignFirstResponder];
+    [self reloadData];
+    return YES;
 }
 
 - (void)useVersion:(UIButton *)sender {
@@ -600,9 +674,18 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
 
     self.searchBar = [UISearchBar new];
     self.searchBar.delegate = self;
-    self.searchBar.placeholder = @"Search Modrinth";
+    self.searchBar.placeholder = localize(@"Search Modrinth", nil);
     self.searchBar.searchBarStyle = UISearchBarStyleMinimal;
     self.searchBar.tintColor = [MVTheme purple];
+    self.searchBar.searchTextField.backgroundColor = [UIColor colorWithWhite:1 alpha:0.12];
+    self.searchBar.searchTextField.textColor = UIColor.whiteColor;
+    self.searchBar.searchTextField.layer.cornerRadius = 12;
+    self.searchBar.searchTextField.layer.borderWidth = 1;
+    self.searchBar.searchTextField.layer.borderColor = [MVTheme border].CGColor;
+    self.searchBar.searchTextField.layer.masksToBounds = YES;
+    self.searchBar.searchTextField.attributedPlaceholder = [[NSAttributedString alloc] initWithString:localize(@"Search Modrinth", nil) attributes:@{NSForegroundColorAttributeName: [UIColor colorWithWhite:1 alpha:0.62]}];
+    self.searchBar.searchTextField.leftView.tintColor = [UIColor colorWithWhite:1 alpha:0.75];
+    [self.searchBar.heightAnchor constraintGreaterThanOrEqualToConstant:44].active = YES;
     [stack addArrangedSubview:self.searchBar];
 
     UIStackView *actions = [[UIStackView alloc] initWithArrangedSubviews:@[

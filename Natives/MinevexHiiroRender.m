@@ -751,7 +751,7 @@ static BOOL MVBool(id value, BOOL fallback) {
     NSString *raw = [self latestLogText];
     NSDictionary *info = [self classifyLog:raw exitCode:code];
     NSMutableString *report = [NSMutableString new];
-    [report appendFormat:@"Minevex Client diagnostic report\n"];
+    [report appendFormat:@"Neko Launcher diagnostic report\n"];
     [report appendFormat:@"Generated: %@\n", [NSISO8601DateFormatter.new stringFromDate:NSDate.date]];
     [report appendFormat:@"Exit code: %d\nCategory: %@\nReason: %@\nSuggested action: %@\n", code, info[@"category"], info[@"reason"], info[@"action"]];
     [report appendFormat:@"Version: %@ | Loader: %@ | Java major: %d\n", MVVersionIdForProfile(), MVLoaderForProfile(), [MVPreflight requiredJavaMajorForVersion:nil]];

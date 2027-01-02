@@ -247,10 +247,12 @@
 #pragma mark Version picker
 
 - (void)setupVersionPicker {
-    self.versionPickerView = [[UIPickerView alloc] init];
+    self.versionPickerView = [[UIPickerView alloc] initWithFrame:CGRectMake(0, 0, 390, 150.0)];
     self.versionPickerView.delegate = self;
     self.versionPickerView.dataSource = self;
-    self.versionPickerToolbar = [[UIToolbar alloc] initWithFrame:CGRectMake(0, 0, 390, 44.0)];
+    self.versionPickerToolbar = [[UIToolbar alloc] initWithFrame:CGRectMake(0, 0, 390, 38.0)];
+    self.versionPickerToolbar.barTintColor = [UIColor colorWithWhite:0.09 alpha:1.0];
+    self.versionPickerToolbar.tintColor = UIColor.whiteColor;
     self.versionTypeControl = [[UISegmentedControl alloc] initWithItems:@[
         localize(@"Installed", nil),
         localize(@"Releases", nil),
@@ -258,7 +260,10 @@
         localize(@"Old-beta", nil),
         localize(@"Old-alpha", nil)
     ]];
-    self.versionTypeControl.frame = CGRectMake(0, 0, 390, 44.0);
+    self.versionTypeControl.frame = CGRectMake(0, 0, 390, 38.0);
+    self.versionTypeControl.selectedSegmentTintColor = [UIColor colorWithRed:0x7C/255.0 green:0x3A/255.0 blue:0xED/255.0 alpha:1.0];
+    [self.versionTypeControl setTitleTextAttributes:@{NSForegroundColorAttributeName: UIColor.whiteColor} forState:UIControlStateNormal];
+    [self.versionTypeControl setTitleTextAttributes:@{NSForegroundColorAttributeName: UIColor.whiteColor} forState:UIControlStateSelected];
     self.versionTypeControl.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     [self.versionTypeControl addTarget:self action:@selector(changeVersionType:) forControlEvents:UIControlEventValueChanged];
     // here we go some random private apis I found

@@ -544,9 +544,9 @@ static void MVToastOnMain(UIView *view, NSString *text) {
 }
 
 + (NSArray<NSString *> *)toggleNames {
+    // HUD-only indicators. PvP advantage toggles (Anti Bot, Fast Break, Auto Tool) were removed.
     return @[@"Sprint Reset", @"Jump Reset", @"Hit Color", @"Damage Tint", @"Crosshair", @"Enemy Info", @"Totem Pop",
-             @"Potion Timer", @"Arrow Counter", @"Shield Status", @"Glowing", @"Anti Bot", @"Fast Break", @"Auto Tool",
-             @"Soup", @"Pearl"];
+             @"Potion Timer", @"Arrow Counter", @"Shield Status", @"Glowing", @"Pearl"];
 }
 
 + (NSString *)statePath { return [MVProfileDir() stringByAppendingPathComponent:@"config/neko_hud.json"]; }

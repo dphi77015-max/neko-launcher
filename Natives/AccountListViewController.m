@@ -43,6 +43,19 @@
     }
 
     [self.tableView setSeparatorStyle:UITableViewCellSeparatorStyleSingleLine];
+    self.title = localize(@"Microsoft account", nil);
+    UIColor *bg = [UIColor colorWithRed:0.039 green:0.039 blue:0.047 alpha:1.0];
+    self.view.backgroundColor = bg;
+    self.tableView.backgroundColor = bg;
+    self.tableView.separatorColor = [UIColor colorWithWhite:1 alpha:0.12];
+    self.navigationController.navigationBar.tintColor = UIColor.whiteColor;
+    if (self.navigationController != nil && self.navigationController.viewControllers.firstObject == self) {
+        self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemClose target:self action:@selector(closeModal)];
+    }
+}
+
+- (void)closeModal {
+    [self.navigationController dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
@@ -56,6 +69,13 @@
 
     if (cell == nil) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"cell"];
+        cell.backgroundColor = [UIColor colorWithWhite:0.09 alpha:1.0];
+        cell.textLabel.textColor = UIColor.whiteColor;
+        cell.detailTextLabel.textColor = [UIColor colorWithWhite:1 alpha:0.62];
+        cell.tintColor = [UIColor colorWithRed:0x7C/255.0 green:0x3A/255.0 blue:0xED/255.0 alpha:1.0];
+        UIView *picked = [UIView new];
+        picked.backgroundColor = [UIColor colorWithRed:0x7C/255.0 green:0x3A/255.0 blue:0xED/255.0 alpha:0.35];
+        cell.selectedBackgroundView = picked;
     }
 
     if (indexPath.row == self.accountList.count) {

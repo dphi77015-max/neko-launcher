@@ -1,4 +1,5 @@
 #import "Minevex.h"
+#import "utils.h"
 
 @implementation MVTheme
 
@@ -26,7 +27,7 @@
 
 + (UILabel *)label:(NSString *)text font:(UIFont *)font color:(UIColor *)color {
     UILabel *label = [UILabel new];
-    label.text = text;
+    label.text = text.length ? localize(text, nil) : text;
     label.font = font;
     label.textColor = color;
     label.numberOfLines = 0;
@@ -35,19 +36,20 @@
 
 + (UIButton *)button:(NSString *)title color:(UIColor *)color {
     UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
-    [button setTitle:title forState:UIControlStateNormal];
+    [button setTitle:title.length ? localize(title, nil) : title forState:UIControlStateNormal];
     [button setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];
     button.titleLabel.font = [self font:15 weight:UIFontWeightSemibold];
     button.backgroundColor = color;
     button.layer.cornerRadius = 14;
-    button.contentEdgeInsets = UIEdgeInsetsMake(10, 18, 10, 18);
+    button.contentEdgeInsets = UIEdgeInsetsMake(12, 18, 12, 18);
+    [button.heightAnchor constraintGreaterThanOrEqualToConstant:44].active = YES;
     return button;
 }
 
 + (UIButton *)glassButton:(NSString *)title symbol:(NSString *)symbol {
     UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
     if (title.length > 0) {
-        [button setTitle:title forState:UIControlStateNormal];
+        [button setTitle:localize(title, nil) forState:UIControlStateNormal];
     }
     if (symbol.length > 0) {
         [button setImage:[UIImage systemImageNamed:symbol] forState:UIControlStateNormal];
@@ -59,8 +61,9 @@
     button.layer.cornerRadius = 12;
     button.layer.borderWidth = 1.0;
     button.layer.borderColor = [self border].CGColor;
-    button.contentEdgeInsets = UIEdgeInsetsMake(8, 12, 8, 12);
+    button.contentEdgeInsets = UIEdgeInsetsMake(11, 12, 11, 12);
     button.imageEdgeInsets = UIEdgeInsetsMake(0, 0, 0, 6);
+    [button.heightAnchor constraintGreaterThanOrEqualToConstant:44].active = YES;
     return button;
 }
 

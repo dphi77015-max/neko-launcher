@@ -144,7 +144,7 @@
         [self.input.heightAnchor constraintEqualToConstant:42]
     ]];
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Done" style:UIBarButtonItemStyleDone target:self action:@selector(close)];
-    [self printLine:@"Minevex Client terminal. Type 'help' for commands."];
+    [self printLine:@"Neko Launcher terminal. Type 'help' for commands."];
 }
 - (void)close { [self dismissViewControllerAnimated:YES completion:nil]; }
 - (void)printLine:(NSString *)line {
@@ -280,7 +280,7 @@
     UIImageView *logo = [[UIImageView alloc] initWithImage:[MVTheme logoImage:34]];
     logo.translatesAutoresizingMaskIntoConstraints = NO;
     [self.topBar addSubview:logo];
-    UILabel *title = [MVTheme label:@"MINEVEX CLIENT" font:[MVTheme font:15 weight:UIFontWeightHeavy] color:UIColor.whiteColor];
+    UILabel *title = [MVTheme label:@"NEKO LAUNCHER" font:[MVTheme font:15 weight:UIFontWeightHeavy] color:UIColor.whiteColor];
     title.translatesAutoresizingMaskIntoConstraints = NO;
     title.adjustsFontSizeToFitWidth = YES;
     title.minimumScaleFactor = 0.7;

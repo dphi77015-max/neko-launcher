@@ -16,3 +16,6 @@ entitlements.codesign.xml
 /Compare
 /.rule/
 /sample/
+# Local build artifacts
+/Natives/build_dbg
+/Natives/build_ltw
