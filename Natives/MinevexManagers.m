@@ -1,4 +1,5 @@
 #import "Minevex.h"
+#include <math.h>
 #import "UnzipKit.h"
 #import "LauncherPreferences.h"
 #import "PLProfiles.h"
@@ -550,6 +551,38 @@ static void MVToastOnMain(UIView *view, NSString *text) {
 + (NSString *)statePath { return [MVProfileDir() stringByAppendingPathComponent:@"config/neko_hud.json"]; }
 + (NSString *)exportPath { return [MVProfileDir() stringByAppendingPathComponent:@"config/neko-hud.json"]; }
 
+// Place enabled widgets on two columns with enough pitch so labels never overlap.
++ (NSDictionary *)snapWidgets:(NSDictionary *)widgets {
+    NSMutableDictionary *out = [widgets mutableCopy];
+    NSUInteger slot = 0;
+    for (NSString *name in [self widgetNames]) {
+        NSDictionary *info = widgets[name];
+        if (![info isKindOfClass:NSDictionary.class]) continue;
+        NSMutableDictionary *item = [info mutableCopy];
+        if ([info[@"enabled"] boolValue]) {
+            NSUInteger col = slot % 2;
+            NSUInteger row = slot / 2;
+            item[@"x"] = @(col == 0 ? 0.04 : 0.54);
+            item[@"y"] = @(0.025 + row * 0.073);
+            slot++;
+        }
+        out[name] = item;
+    }
+    return out;
+}
+
++ (BOOL)usesLegacyDefaultLayout:(NSDictionary *)widgets {
+    NSArray *names = [self widgetNames];
+    for (NSUInteger i = 0; i < names.count; i++) {
+        NSDictionary *info = widgets[names[i]];
+        if (![info isKindOfClass:NSDictionary.class]) continue;
+        double oldX = 0.04 + (i % 3) * 0.05;
+        double oldY = 0.04 + ((i / 3) % 8) * 0.085;
+        if (fabs([info[@"x"] doubleValue] - oldX) > 0.001 || fabs([info[@"y"] doubleValue] - oldY) > 0.001) return NO;
+    }
+    return YES;
+}
+
 + (NSDictionary *)presetNamed:(NSString *)name {
     NSMutableDictionary *widgets = [NSMutableDictionary new];
     NSArray *names = [self widgetNames];
@@ -561,15 +594,11 @@ static void MVToastOnMain(UIView *view, NSString *text) {
     } else {
         presetNames = names;
     }
-    for (NSUInteger i = 0; i < names.count; i++) {
-        NSString *widget = names[i];
-        BOOL enabled = [presetNames containsObject:widget];
-        CGFloat col = i % 3;
-        CGFloat row = (i / 3) % 8;
+    for (NSString *widget in names) {
         widgets[widget] = @{
-            @"enabled": @(enabled),
-            @"x": @(0.04 + col * 0.05),
-            @"y": @(0.04 + row * 0.085),
+            @"enabled": @([presetNames containsObject:widget]),
+            @"x": @0.04,
+            @"y": @0.025,
             @"scale": @(1.0),
             @"opacity": @(0.9),
             @"color": @"white",
@@ -580,13 +609,22 @@ static void MVToastOnMain(UIView *view, NSString *text) {
     for (NSString *toggle in [self toggleNames]) {
         toggles[toggle] = @([toggle isEqualToString:@"Crosshair"] || [toggle isEqualToString:@"Hit Color"] || [toggle isEqualToString:@"Totem Pop"]);
     }
-    return @{@"preset": name ?: @"Clean", @"widgets": widgets, @"toggles": toggles, @"grid": @YES, @"snap": @YES};
+    return @{@"preset": name ?: @"Clean", @"widgets": [self snapWidgets:widgets], @"toggles": toggles, @"grid": @YES, @"snap": @YES, @"layoutVersion": @2};
 }
 
 + (NSDictionary *)loadState {
     NSDictionary *state = [NSDictionary dictionaryWithContentsOfFile:[self statePath]];
-    if (![state isKindOfClass:NSDictionary.class] || !state[@"widgets"]) {
+    if (![state isKindOfClass:NSDictionary.class] || ![state[@"widgets"] isKindOfClass:NSDictionary.class]) {
         return [self presetNamed:@"Clean"];
+    }
+    if (![state[@"layoutVersion"] isEqual:@2]) {
+        NSMutableDictionary *fixed = [state mutableCopy];
+        if ([self usesLegacyDefaultLayout:state[@"widgets"]]) {
+            fixed[@"widgets"] = [self snapWidgets:state[@"widgets"]];
+        }
+        fixed[@"layoutVersion"] = @2;
+        [self saveState:fixed];
+        return fixed;
     }
     return state;
 }
