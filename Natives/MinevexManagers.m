@@ -988,7 +988,7 @@ static NSMutableSet *gMVInstallingProjects(void) {
                 NSArray *parts = [release componentsSeparatedByString:@"JAVA_VERSION=\""];
                 if (parts.count > 1) version = [parts[1] componentsSeparatedByString:@"\""].firstObject;
             }
-            [result addObject:@{"name": name, @"version": version, @"internal": @(i == 0), @"path": runtimeDir}];
+            [result addObject:@{@"name": name, @"version": version, @"internal": @(i == 0), @"path": runtimeDir}];
         }
     }
     return result;
@@ -1184,7 +1184,7 @@ static NSMutableSet *gMVInstallingProjects(void) {
             for (id entry in [json isKindOfClass:NSArray.class] ? json : @[]) {
                 NSString *ver = [entry isKindOfClass:NSDictionary.class] ? entry[@"version"] : ([entry isKindOfClass:NSString.class] ? entry : nil);
                 if (![ver isKindOfClass:NSString.class] || ver.length == 0) continue;
-                [result addObject:@{"name": [NSString stringWithFormat:@"forge-%@-%@", mc, ver], @"version": ver, @"mc_version": mc, @"stable": @YES}];
+                [result addObject:@{@"name": [NSString stringWithFormat:@"forge-%@-%@", mc, ver], @"version": ver, @"mc_version": mc, @"stable": @YES}];
             }
         } else if ([loader isEqualToString:@"NeoForge"]) {
             NSArray *all = [json isKindOfClass:NSDictionary.class] ? json[@"versions"] : ([json isKindOfClass:NSArray.class] ? json : nil);
@@ -1193,7 +1193,7 @@ static NSMutableSet *gMVInstallingProjects(void) {
             for (id verObj in all ?: @[]) {
                 NSString *ver = [verObj isKindOfClass:NSString.class] ? verObj : nil;
                 if (ver.length == 0 || (prefix.length > 0 && ![ver hasPrefix:prefix])) continue;
-                [result addObject:@{"name": [NSString stringWithFormat:@"neoforge-%@-%@", mc, ver], @"version": ver, @"mc_version": mc, @"stable": @YES}];
+                [result addObject:@{@"name": [NSString stringWithFormat:@"neoforge-%@-%@", mc, ver], @"version": ver, @"mc_version": mc, @"stable": @YES}];
             }
             [result sortUsingComparator:^NSComparisonResult(NSDictionary *a, NSDictionary *b) {
                 return [b[@"version"] compare:a[@"version"] options:NSNumericSearch];
@@ -1405,7 +1405,7 @@ static NSData *MVBuildZip(NSDictionary<NSString *, NSData *> *entries) {
         return;
     }
     NSDictionary *body = @{
-        @"agent": @{"name": @"Minecraft", @"version": @1},
+        @"agent": @{@"name": @"Minecraft", @"version": @1},
         @"username": username,
         @"password": password,
         @"clientToken": NSUUID.UUID.UUIDString,
