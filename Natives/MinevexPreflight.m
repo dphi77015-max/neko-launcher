@@ -1,5 +1,7 @@
 #import "Minevex.h"
 #import "utils.h"
+#import "LauncherPreferences.h"
+#import "PLProfiles.h"
 // MARK: - Preflight
 
 @implementation MVPreflight
@@ -341,7 +343,6 @@
     NSMutableString *all = [NSMutableString new];
     NSArray<NSString *> *paths = @[
         [MVHomeDir() stringByAppendingPathComponent:@"latestlog.txt"],
-        nil,
         [MVProfileDir() stringByAppendingPathComponent:@"logs/latest.log"]
     ];
     for (NSString *path in paths) {
