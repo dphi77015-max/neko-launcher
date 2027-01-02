@@ -107,45 +107,52 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     UIStackView *stack = nil;
     MVScrollContainer(self.view, &stack);
 
-    // Zalith-style home: account row on top, then main card.
-    UIView *accountRow = [MVTheme card];
-    UIStackView *accountStack = [UIStackView new];
-    accountStack.axis = UILayoutConstraintAxisHorizontal;
-    accountStack.alignment = UIStackViewAlignmentCenter;
-    accountStack.spacing = 14;
-    accountStack.translatesAutoresizingMaskIntoConstraints = NO;
-    [accountRow addSubview:accountStack];
-    [NSLayoutConstraint activateConstraints:@[
-        [accountStack.topAnchor constraintEqualToAnchor:accountRow.topAnchor constant:14],
-        [accountStack.leadingAnchor constraintEqualToAnchor:accountRow.leadingAnchor constant:14],
-        [accountStack.trailingAnchor constraintEqualToAnchor:accountRow.trailingAnchor constant:-14],
-        [accountStack.bottomAnchor constraintEqualToAnchor:accountRow.bottomAnchor constant:-14]
-    ]];
+    // Two columns in landscape: player card on the left, controls and PLAY on the right.
+    self.columns = [UIStackView new];
+    self.columns.axis = UILayoutConstraintAxisHorizontal;
+    self.columns.spacing = 12;
+    self.columns.alignment = UIStackViewAlignmentTop;
+    [stack addArrangedSubview:self.columns];
 
-    self.skinView = [[UIImageView alloc] initWithImage:[MVTheme logoImage:64]];
+    UIView *hero = [MVTheme card];
+    hero.backgroundColor = [UIColor colorWithWhite:0.06 alpha:0.55];
+    [self.columns addArrangedSubview:hero];
+    NSLayoutConstraint *heroWidth = [hero.widthAnchor constraintEqualToConstant:168];
+    heroWidth.priority = UILayoutPriorityDefaultHigh;
+    heroWidth.active = YES;
+    self.skinView = [[UIImageView alloc] initWithImage:[MVTheme logoImage:110]];
     self.skinView.contentMode = UIViewContentModeScaleAspectFit;
-    self.skinView.layer.cornerRadius = 16;
+    self.skinView.image = nil;
+    self.skinView.layer.cornerRadius = 18;
     self.skinView.layer.masksToBounds = YES;
     self.skinView.backgroundColor = [UIColor colorWithWhite:1 alpha:0.04];
     self.skinView.translatesAutoresizingMaskIntoConstraints = NO;
-    [self.skinView.widthAnchor constraintEqualToConstant:64].active = YES;
-    [self.skinView.heightAnchor constraintEqualToConstant:64].active = YES;
-    [accountStack addArrangedSubview:self.skinView];
-
-    UIStackView *nameStack = [UIStackView new];
-    nameStack.axis = UILayoutConstraintAxisVertical;
-    nameStack.spacing = 2;
-    self.playerLabel = [MVTheme label:@"" font:[MVTheme font:18 weight:UIFontWeightBold] color:UIColor.whiteColor];
-    [nameStack addArrangedSubview:self.playerLabel];
-    UILabel *hint = [MVTheme label:@"Minecraft Java Edition" font:[MVTheme font:12 weight:UIFontWeightMedium] color:[MVTheme dim]];
-    [nameStack addArrangedSubview:hint];
-    [accountStack addArrangedSubview:nameStack];
-    [accountStack addArrangedSubview:[UIView new]];
-
-    [stack addArrangedSubview:accountRow];
+    [hero addSubview:self.skinView];
+    self.playerLabel = [MVTheme label:@"" font:[MVTheme font:16 weight:UIFontWeightBold] color:UIColor.whiteColor];
+    self.playerLabel.textAlignment = NSTextAlignmentCenter;
+    self.playerLabel.translatesAutoresizingMaskIntoConstraints = NO;
+    [hero addSubview:self.playerLabel];
+    UILabel *hint = [MVTheme label:@"Minecraft Java Edition" font:[MVTheme font:11 weight:UIFontWeightMedium] color:[MVTheme dim]];
+    hint.textAlignment = NSTextAlignmentCenter;
+    hint.translatesAutoresizingMaskIntoConstraints = NO;
+    [hero addSubview:hint];
+    [NSLayoutConstraint activateConstraints:@[
+        [self.skinView.topAnchor constraintEqualToAnchor:hero.topAnchor constant:14],
+        [self.skinView.centerXAnchor constraintEqualToAnchor:hero.centerXAnchor],
+        [self.skinView.widthAnchor constraintEqualToConstant:110],
+        [self.skinView.heightAnchor constraintEqualToConstant:110],
+        [self.playerLabel.topAnchor constraintEqualToAnchor:self.skinView.bottomAnchor constant:8],
+        [self.playerLabel.leadingAnchor constraintEqualToAnchor:hero.leadingAnchor constant:8],
+        [self.playerLabel.trailingAnchor constraintEqualToAnchor:hero.trailingAnchor constant:-8],
+        [hint.topAnchor constraintEqualToAnchor:self.playerLabel.bottomAnchor constant:2],
+        [hint.leadingAnchor constraintEqualToAnchor:hero.leadingAnchor constant:8],
+        [hint.trailingAnchor constraintEqualToAnchor:hero.trailingAnchor constant:-8],
+        [hint.bottomAnchor constraintEqualToAnchor:hero.bottomAnchor constant:-12]
+    ]];
 
     UIView *controlCard = [MVTheme card];
-    [stack addArrangedSubview:controlCard];
+    [self.columns addArrangedSubview:controlCard];
+    [controlCard setContentCompressionResistancePriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
     UIStackView *controlStack = [UIStackView new];
     controlStack.axis = UILayoutConstraintAxisVertical;
     controlStack.spacing = 10;
@@ -162,6 +169,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     [controlStack addArrangedSubview:self.titleLabel];
     self.badgeLabel = MVBadge(@"Neko Launcher", [MVTheme purple]);
     self.badgeLabel.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.badgeLabel setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
     UIStackView *badgeRow = [[UIStackView alloc] initWithArrangedSubviews:@[self.badgeLabel, [UIView new]]];
     badgeRow.axis = UILayoutConstraintAxisHorizontal;
     badgeRow.spacing = 6;
