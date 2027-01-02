@@ -161,7 +161,7 @@ void launchInitialViewController(UIWindow *window) {
     label.text = @"Neko diagnostic";
     label.textColor = UIColor.whiteColor;
     label.center = vc.view.center;
-    label.autoresizingMask = UIViewAutoresizingFlexibleMargins;
+    label.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleRightMargin | UIViewAutoresizingFlexibleTopMargin | UIViewAutoresizingFlexibleBottomMargin;
     [vc.view addSubview:label];
     window.rootViewController = vc;
 #if 0
