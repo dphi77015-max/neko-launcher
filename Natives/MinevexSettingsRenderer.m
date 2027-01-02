@@ -177,7 +177,7 @@ static void MVSRStyleNav(UINavigationController *nav) {
     [self addSwitchRow:@"GL thread" key:@"zink.enable_gl_thread" to:stack];
     [self addSliderRow:@"Shader cache (MB)" key:@"zink.glsl_cache_size" min:0 max:256 step:16 to:stack];
     [self addPickRow:@"API features" key:@"zink.api_features"
-              values:@["0", @"1", @"2", @"3", @"4294967295"]
+              values:@[@"0", @"1", @"2", @"3", @"4294967295"]
                names:@[@"Minimal", @"Basic", @"Standard", @"Full", @"Full (default)"] to:stack];
 
     UIButton *resetButton = [MVTheme glassButton:@"Reset renderer defaults" symbol:@"arrow.counterclockwise"];
@@ -227,7 +227,7 @@ static void MVSRStyleNav(UINavigationController *nav) {
 }
 
 - (void)rendererTapped:(UIButton *)sender {
-    [MVSRSetRendererKey:sender.accessibilityIdentifier];
+    MVSRSetRendererKey(sender.accessibilityIdentifier);
     [self reloadData];
     [MVTheme toast:[NSString stringWithFormat:@"Renderer: %@ (applies on next launch)", MVSRRendererDisplayName(sender.accessibilityIdentifier)] inView:self.view];
 }
