@@ -1,4 +1,5 @@
 #import "PLLogOutputView.h"
+#import "Minevex.h"
 #import "SurfaceViewController.h"
 #import "utils.h"
 
@@ -170,6 +171,11 @@ static PLLogOutputView* current;
 }
 
 + (void)handleExitCode:(int)code {
+    if (code != 0) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [MVCrashParser handleExitCode:code];
+        });
+    }
     if (!current) return;
     dispatch_async(dispatch_get_main_queue(), ^(void){
         if (current.navController.view.hidden) {

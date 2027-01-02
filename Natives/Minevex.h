@@ -89,6 +89,49 @@ NSString *MVGameVersionForProfile(void);
 + (void)invokeAfterJITEnabled:(void (^)(void))handler;
 @end
 
+// MARK: - Hiiro MC Render
+@interface MVHiiroRender : NSObject
++ (NSString *)configPath;
++ (NSString *)renderLogPath;
++ (NSString *)shaderCachePath;
++ (NSDictionary *)defaults;
++ (NSDictionary *)normalize:(NSDictionary *)raw;
++ (NSDictionary *)loadConfig;
++ (BOOL)saveConfig:(NSDictionary *)config;
++ (void)resetDefaults;
++ (NSDictionary *)capabilities;
++ (NSDictionary *)effectiveConfig;
++ (BOOL)applyToEnvironment;
++ (void)logRender:(NSString *)line;
++ (NSDictionary *)telemetry;
++ (NSInteger)shaderCacheEntries;
++ (NSInteger)clearShaderCache;
++ (NSInteger)rebuildShaderCache;
++ (BOOL)isSafeMode;
++ (void)setSafeMode:(BOOL)enabled;
++ (NSString *)summaryForConfig:(NSDictionary *)config;
+@end
+
+@interface MVPreflight : NSObject
++ (NSString *)resolveVersionId:(NSString *)versionId;
++ (NSDictionary *)versionJSONForId:(NSString *)versionId;
++ (int)requiredJavaMajorForVersion:(NSString *)versionId;
++ (NSArray<NSString *> *)issueListForVersion:(NSString *)versionId needsRepair:(BOOL *)outNeedsRepair;
++ (NSDictionary *)runWithProgress:(void (^)(NSString *text))progress;
++ (NSArray<NSString *> *)applySafeModeIsolation;
++ (NSInteger)restoreSafeModeIsolation;
+@end
+
+@interface MVCrashParser : NSObject
++ (NSString *)maskedText:(NSString *)text;
++ (NSArray<NSString *> *)errorLinesFromLog:(NSString *)log limit:(NSInteger)limit;
++ (NSDictionary *)classifyLog:(NSString *)log exitCode:(int)code;
++ (NSString *)latestLogText;
++ (NSString *)diagnosticReportWithExitCode:(int)code;
++ (void)presentCrashAlertForCode:(int)code info:(NSDictionary *)info;
++ (void)handleExitCode:(int)code;
+@end
+
 // MARK: - Screens
 @interface MinevexHomeViewController : UIViewController
 - (void)reloadData;
@@ -107,6 +150,12 @@ NSString *MVGameVersionForProfile(void);
 @interface MinevexSkinsViewController : UIViewController
 @end
 @interface MinevexAccountsViewController : UIViewController
+- (void)reloadData;
+@end
+@interface MinevexSettingsViewController : UIViewController
+- (void)reloadData;
+@end
+@interface MinevexRendererViewController : UIViewController
 - (void)reloadData;
 @end
 

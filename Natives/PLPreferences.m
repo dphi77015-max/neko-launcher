@@ -27,7 +27,12 @@
             @"silence_other_audio": @NO,
             @"silence_with_switch": @NO,
             @"allow_microphone": @NO,
-            @"microphone_source": @"auto"
+            @"microphone_source": @"auto",
+            @"auto_preflight": @YES,
+            @"auto_repair": @YES,
+            @"safe_retry": @YES,
+            @"safe_mode": @NO,
+            @"hiiro_single_renderer": @YES
         }.mutableCopy,
         @"control": @{
             @"default_ctrl": @"default.json",

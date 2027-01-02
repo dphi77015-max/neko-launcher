@@ -103,7 +103,7 @@ bool init_checkForJailbreak() {
 
 void init_logDeviceAndVer(char *argument) {
     // Launcher version
-    NSLog(@"[Pre-Init] Neko Launcher INIT!");
+    NSLog(@"[Pre-Init] Minevex Client INIT!");
     NSLog(@"[Pre-Init] Version: %@-%s", NSBundle.mainBundle.infoDictionary[@"CFBundleShortVersionString"], CONFIG_TYPE);
     NSLog(@"[Pre-Init] Commit: %s (%s)", CONFIG_COMMIT, CONFIG_BRANCH);
     

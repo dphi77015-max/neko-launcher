@@ -81,6 +81,7 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
 @property(nonatomic) UILabel *statusLabel;
 @property(nonatomic) UIButton *playButton;
 @property(nonatomic) UIButton *versionButton;
+@property(nonatomic) UILabel *badgeLabel;
 @property(nonatomic) NSString *skinUsername;
 @end
 
@@ -146,8 +147,15 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
         [controlStack.bottomAnchor constraintEqualToAnchor:controlCard.bottomAnchor constant:-16]
     ]];
 
-    self.titleLabel = [MVTheme label:@"" font:[MVTheme font:26 weight:UIFontWeightHeavy] color:UIColor.whiteColor];
+    self.titleLabel = [MVTheme label:@"MINEVEX CLIENT" font:[MVTheme font:26 weight:UIFontWeightHeavy] color:UIColor.whiteColor];
     [controlStack addArrangedSubview:self.titleLabel];
+    self.badgeLabel = MVBadge(@"Hiiro MC Render", [MVTheme green]);
+    self.badgeLabel.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.badgeLabel setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
+    UIStackView *badgeRow = [[UIStackView alloc] initWithArrangedSubviews:@[self.badgeLabel, [UIView new]]];
+    badgeRow.axis = UILayoutConstraintAxisHorizontal;
+    badgeRow.spacing = 6;
+    [controlStack addArrangedSubview:badgeRow];
     self.versionButton = [MVTheme glassButton:@"Change version" symbol:@"chevron.down"];
     [self.versionButton addTarget:self action:@selector(changeVersion) forControlEvents:UIControlEventTouchUpInside];
     [controlStack addArrangedSubview:self.versionButton];
@@ -162,6 +170,8 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     [controlStack addArrangedSubview:self.statusLabel];
 
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(reloadData) name:@"LauncherProfileDidChange" object:nil];
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(handleLaunchRequested) name:@"MVLaunchRequested" object:nil];
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(handleCrashDetected:) name:@"MVCrashDetected" object:nil];
     [self reloadData];
 }
 
@@ -172,6 +182,19 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     }
 }
 
+- (void)handleLaunchRequested {
+    self.playButton.enabled = YES;
+    [self play];
+}
+
+- (void)handleCrashDetected:(NSNotification *)notification {
+    NSString *category = notification.userInfo[@"category"] ?: @"unknown";
+    NSString *reason = notification.userInfo[@"reason"] ?: @"";
+    self.playButton.enabled = YES;
+    self.playButton.alpha = 1.0;
+    self.statusLabel.text = [NSString stringWithFormat:@"Crash detected: %@ — %@", category, reason];
+}
+
 - (void)reloadData {
     PLProfiles *profiles = PLProfiles.current;
     [PLProfiles updateCurrent];
@@ -179,13 +202,18 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     NSDictionary *profile = PLProfiles.current.selectedProfile;
     self.playerLabel.text = [MVAccountsManager selectedAccountName].length ? [MVAccountsManager selectedAccountName] : @"Offline";
     NSString *versionId = MVVersionIdForProfile();
-    self.titleLabel.text = [NSString stringWithFormat:@"Neko %@", versionId];
+    self.titleLabel.text = @"MINEVEX CLIENT";
     NSString *loader = MVLoaderForProfile().capitalizedString;
-    NSString *javaVersion = profile[@"javaVersion"];
-    if (javaVersion.length == 0) javaVersion = @"Auto";
-    self.infoLabel.text = [NSString stringWithFormat:@"%@  |  %@  |  Java %@  |  Profile: %@",
-        MVGameVersionForProfile(), loader, javaVersion, profileName.length ? profileName : @"Default"];
-    [self.versionButton setTitle:[NSString stringWithFormat:@"Profile: %@", profileName.length ? profileName : @"Default"] forState:UIControlStateNormal];
+    int javaMajor = [MVPreflight requiredJavaMajorForVersion:versionId];
+    NSString *javaTag = javaMajor <= 8 ? @"1_16_5_older" : @"1_17_newer";
+    BOOL javaReady = getSelectedJavaHome(javaTag, javaMajor).length > 0;
+    NSString *javaText = javaReady ? [NSString stringWithFormat:@"Java %d", javaMajor] : [NSString stringWithFormat:@"Java %d (missing)", javaMajor];
+    NSString *gameVersion = MVGameVersionForProfile();
+    self.infoLabel.text = [NSString stringWithFormat:@"%@  |  %@  |  %@  |  Hiiro MC Render",
+        gameVersion, loader, javaText];
+    self.badgeLabel.text = [MVHiiroRender isSafeMode] ? @" Hiiro MC Render · Safe Mode " : @" Hiiro MC Render ";
+    self.badgeLabel.textColor = [MVHiiroRender isSafeMode] ? [UIColor colorWithRed:1.0 green:0.75 blue:0.2 alpha:1.0] : [MVTheme green];
+    [self.versionButton setTitle:[NSString stringWithFormat:@"Version: %@  ·  Profile: %@", versionId, profileName.length ? profileName : @"Default"] forState:UIControlStateNormal];
     (void)profiles;
 
     NSString *skinPath = [MVSkinsManager currentSkinPath];
@@ -235,10 +263,21 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
 - (void)play {
     self.playButton.enabled = NO;
     self.playButton.alpha = 0.6;
-    self.statusLabel.text = @"Checking version files...";
+    [self.playButton setTitle:@"Preflight..." forState:UIControlStateNormal];
+    self.statusLabel.text = @"Preflight: checking Java and files...";
     [MVLaunchManager launchSelectedProfileFromVC:self progress:^(NSString *text) {
         self.statusLabel.text = text;
+        if ([text hasPrefix:@"Repair"]) {
+            [self.playButton setTitle:@"Repair..." forState:UIControlStateNormal];
+        } else if ([text hasPrefix:@"Download"]) {
+            [self.playButton setTitle:@"Download..." forState:UIControlStateNormal];
+        } else if ([text hasPrefix:@"Launch"]) {
+            [self.playButton setTitle:@"Launch..." forState:UIControlStateNormal];
+        } else if ([text isEqualToString:@"Running"]) {
+            [self.playButton setTitle:@"Running" forState:UIControlStateNormal];
+        }
     } completion:^(BOOL ok, NSString *message) {
+        [self.playButton setTitle:@"PLAY" forState:UIControlStateNormal];
         self.playButton.enabled = YES;
         self.playButton.alpha = 1.0;
         self.statusLabel.text = message;
@@ -327,10 +366,27 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
             [row.trailingAnchor constraintEqualToAnchor:card.trailingAnchor constant:-12],
             [row.bottomAnchor constraintEqualToAnchor:card.bottomAnchor constant:-12]
         ]];
-        UILabel *title = [MVTheme label:version[@"id"] font:[MVTheme font:16 weight:UIFontWeightSemibold] color:UIColor.whiteColor];
-        [row addArrangedSubview:title];
-        UILabel *detail = [MVTheme label:[NSString stringWithFormat:@"Type: %@%@", version[@"type"], [version[@"active"] boolValue] ? @"   • Active" : @""]
-                                     font:[MVTheme font:12 weight:UIFontWeightRegular] color:[MVTheme dim]];
+        NSString *versionId = version[@"id"];
+        BOOL missingFiles = NO;
+        NSArray<NSString *> *issues = [MVPreflight issueListForVersion:versionId needsRepair:&missingFiles];
+        NSString *stateText = [version[@"active"] boolValue] ? @"Active" : @"Installed";
+        UIStackView *titleRow = [[UIStackView alloc] initWithArrangedSubviews:@[
+            [MVTheme label:versionId font:[MVTheme font:16 weight:UIFontWeightSemibold] color:UIColor.whiteColor],
+            MVBadge(stateText, [version[@"active"] boolValue] ? [MVTheme green] : [MVTheme purple]),
+            [UIView new]
+        ]];
+        titleRow.axis = UILayoutConstraintAxisHorizontal;
+        titleRow.spacing = 8;
+        titleRow.alignment = UIStackViewAlignmentCenter;
+        [row addArrangedSubview:titleRow];
+        int javaMajor = [MVPreflight requiredJavaMajorForVersion:versionId];
+        NSString *javaTag = javaMajor <= 8 ? @"1_16_5_older" : @"1_17_newer";
+        BOOL javaReady = getSelectedJavaHome(javaTag, javaMajor).length > 0;
+        NSString *healthText = issues.count == 0
+            ? [NSString stringWithFormat:@"Type: %@ • Files OK • Java %d%@ • Hiiro MC Render", version[@"type"], javaMajor, javaReady ? @"" : @" (missing)"]
+            : [NSString stringWithFormat:@"Type: %@ • ⚠ %@", version[@"type"], [issues componentsJoinedByString:@"; "]];
+        UILabel *detail = [MVTheme label:healthText font:[MVTheme font:12 weight:UIFontWeightRegular]
+                                    color:issues.count == 0 ? [MVTheme dim] : [UIColor colorWithRed:1.0 green:0.75 blue:0.2 alpha:1.0]];
         [row addArrangedSubview:detail];
         UIStackView *buttons = [UIStackView new];
         buttons.axis = UILayoutConstraintAxisHorizontal;
@@ -628,6 +684,14 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     ]];
     UILabel *title = [MVTheme label:hit[@"title"] ?: @"Unknown" font:[MVTheme font:16 weight:UIFontWeightBold] color:UIColor.whiteColor];
     [stack addArrangedSubview:title];
+    NSString *gameVersion = MVGameVersionForProfile();
+    NSArray *compatVersions = hit[@"versions"];
+    BOOL compatible = ![compatVersions isKindOfClass:NSArray.class] || compatVersions.count == 0 || [compatVersions containsObject:gameVersion];
+    UILabel *compatBadge = MVBadge([NSString stringWithFormat:@"%@ %@", compatible ? @"Compatible" : @"Check compatibility", gameVersion],
+                                   compatible ? [MVTheme green] : [UIColor colorWithRed:1.0 green:0.75 blue:0.2 alpha:1.0]);
+    UIStackView *badgeRow = [[UIStackView alloc] initWithArrangedSubviews:@[compatBadge, [UIView new]]];
+    badgeRow.axis = UILayoutConstraintAxisHorizontal;
+    [stack addArrangedSubview:badgeRow];
     NSString *author = hit[@"author"] ?: @"unknown";
     NSNumber *downloads = hit[@"downloads"] ?: @0;
     UILabel *meta = [MVTheme label:[NSString stringWithFormat:@"by %@  •  %@ downloads", author, downloads]
@@ -666,9 +730,14 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     ]];
     UILabel *title = [MVTheme label:item[@"title"] ?: item[@"file"] font:[MVTheme font:14 weight:UIFontWeightSemibold] color:UIColor.whiteColor];
     [stack addArrangedSubview:title];
-    UILabel *state = [MVTheme label:([item[@"enabled"] boolValue] ? @"Enabled" : @"Disabled") font:[MVTheme font:12 weight:UIFontWeightRegular] color:([item[@"enabled"] boolValue] ? [MVTheme green] : [MVTheme dim])];
+    UILabel *state = [MVTheme label:([item[@"enabled"] boolValue] ? @"Enabled" : @"Disabled (isolated)")
+                                     font:[MVTheme font:12 weight:UIFontWeightRegular] color:([item[@"enabled"] boolValue] ? [MVTheme green] : [MVTheme dim])];
     [stack addArrangedSubview:state];
-    UIButton *toggle = [MVTheme glassButton:[item[@"enabled"] boolValue] ? @"Disable" : @"Enable" symbol:@"power"];
+    UILabel *compat = MVBadge([NSString stringWithFormat:@"Target %@ • %@", MVGameVersionForProfile(), MVLoaderForProfile().capitalizedString], [MVTheme purple]);
+    UIStackView *compatRow = [[UIStackView alloc] initWithArrangedSubviews:@[compat, [UIView new]]];
+    compatRow.axis = UILayoutConstraintAxisHorizontal;
+    [stack addArrangedSubview:compatRow];
+    UIButton *toggle = [MVTheme glassButton:[item[@"enabled"] boolValue] ? @"Disable / Isolate" : @"Enable" symbol:@"power"];
     toggle.accessibilityIdentifier = item[@"file"];
     [toggle addTarget:self action:@selector(toggleInstalled:) forControlEvents:UIControlEventTouchUpInside];
     UIButton *remove = [MVTheme glassButton:@"Remove" symbol:@"trash"];
@@ -856,6 +925,13 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     UIStackView *stack = nil;
     MVScrollContainer(self.view, &stack);
     [stack addArrangedSubview:[MVTheme label:@"HUD STUDIO" font:[MVTheme font:22 weight:UIFontWeightHeavy] color:UIColor.whiteColor]];
+
+    UISegmentedControl *studioTabs = [[UISegmentedControl alloc] initWithItems:@[@"HUD", @"Touch Controls", @"Renderer"]];
+    studioTabs.selectedSegmentIndex = 0;
+    studioTabs.selectedSegmentTintColor = [MVTheme purple];
+    [studioTabs setTitleTextAttributes:@{NSForegroundColorAttributeName: UIColor.whiteColor} forState:UIControlStateNormal];
+    [studioTabs addTarget:self action:@selector(studioTabChanged:) forControlEvents:UIControlEventValueChanged];
+    [stack addArrangedSubview:studioTabs];
 
     UISegmentedControl *presets = [[UISegmentedControl alloc] initWithItems:@[@"Minimal", @"Competitive", @"Clean"]];
     NSString *preset = self.state[@"preset"];
@@ -1136,8 +1212,18 @@ static void MVPresentModal(UIViewController *vc, UIViewController *present) {
     [self presentViewController:vc animated:YES completion:nil];
 }
 
+- (void)studioTabChanged:(UISegmentedControl *)sender {
+    if (sender.selectedSegmentIndex == 1) {
+        sender.selectedSegmentIndex = 0;
+        [self openTouchControls];
+    } else if (sender.selectedSegmentIndex == 2) {
+        sender.selectedSegmentIndex = 0;
+        [self openRenderer];
+    }
+}
+
 - (void)openRenderer {
-    MVPresentModal(self, [LauncherPreferencesViewController new]);
+    MVPresentModal(self, [MinevexRendererViewController new]);
 }
 
 - (void)reloadData {

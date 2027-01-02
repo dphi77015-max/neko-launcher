@@ -10,7 +10,7 @@
 #import "authenticator/BaseAuthenticator.h"
 
 static NSString *const kMVIndexFormat = @"https://api.modrinth.com/v2/";
-static NSString *const kMVUserAgent = @"NekoLauncher-iOS/1.0 (https://github.com/dphi77015-max/neko-launcher)";
+static NSString *const kMVUserAgent = @"MinevexClient-iOS/1.0 (https://github.com/dphi77015-max/neko-launcher)";
 
 static NSString *MVURLEncode(NSString *value) {
     NSCharacterSet *set = [NSCharacterSet URLQueryAllowedCharacterSet];
@@ -1105,6 +1105,43 @@ static NSTimer *gMVProgressTimer;
     });
 }
 
++ (void)reportProgress:(void (^)(NSString *))progress text:(NSString *)text {
+    if (!progress) return;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        progress(text);
+    });
+}
+
+// Runs on a background queue. Repairs files once when preflight reports damage.
++ (NSDictionary *)runPreflightWithProgress:(void (^)(NSString *))progress {
+    if ([MVHiiroRender isSafeMode]) {
+        [self reportProgress:progress text:@"Safe Mode: isolating mods and shaders..."];
+        NSArray *isolated = [MVPreflight applySafeModeIsolation];
+        [self reportProgress:progress text:[NSString stringWithFormat:@"Safe Mode: isolated %ld file(s)", (long)isolated.count]];
+    }
+    [self reportProgress:progress text:@"Preflight: checking Java, version files, libraries, natives, assets..."];
+    NSDictionary *preflight = [MVPreflight runWithProgress:progress];
+    if ([preflight[@"needsRepair"] boolValue] && (getPrefBool(@"video.auto_repair") || getPrefBool(@"video.safe_retry"))) {
+        [self reportProgress:progress text:@"Repair: missing or corrupt files found, repairing..."];
+        NSString *versionId = preflight[@"versionId"] ?: MVVersionIdForProfile();
+        __block BOOL repairFinished = NO;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [MVVersionsManager repairVersion:versionId completion:^(BOOL ok, NSString *message) {
+                (void)ok;
+                (void)message;
+                repairFinished = YES;
+            }];
+        });
+        NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:240];
+        while (!repairFinished && deadline.timeIntervalSinceNow > 0) {
+            usleep(200 * 1000);
+        }
+        [self reportProgress:progress text:@"Preflight: verifying files after repair..."];
+        preflight = [MVPreflight runWithProgress:progress];
+    }
+    return preflight;
+}
+
 + (void)launchSelectedProfileFromVC:(UIViewController *)vc progress:(void (^)(NSString *))progress completion:(void (^)(BOOL, NSString *))completion {
     if (BaseAuthenticator.current == nil) {
         NSString *selected = [MVAccountsManager selectedAccountName];
@@ -1122,50 +1159,72 @@ static NSTimer *gMVProgressTimer;
         return;
     }
     void (^start)(void) = ^{
-        NSString *versionId = MVVersionIdForProfile();
-        NSDictionary *version = (NSDictionary *)[MinecraftResourceUtils findVersion:versionId inList:remoteVersionList];
-        if (!version) version = @{@"id": versionId, @"type": @"custom"};
-        gMVLaunchTask = [MinecraftResourceDownloadTask new];
-        __weak MinecraftResourceDownloadTask *weakTask = gMVLaunchTask;
-        gMVLaunchTask.handleError = ^{
-            dispatch_async(dispatch_get_main_queue(), ^{
-                [gMVProgressTimer invalidate];
-                gMVProgressTimer = nil;
-                gMVLaunchTask = nil;
-                completion(NO, @"Download failed. Check the log and your connection.");
-            });
-        };
         dispatch_async(dispatch_get_global_queue(0, 0), ^{
-            [weakTask downloadVersion:version];
-        });
-        dispatch_async(dispatch_get_main_queue(), ^{
-            [gMVProgressTimer invalidate];
-            gMVProgressTimer = [NSTimer scheduledTimerWithTimeInterval:0.4 repeats:YES block:^(NSTimer *timer) {
-                MinecraftResourceDownloadTask *task = gMVLaunchTask;
-                if (!task) {
-                    [timer invalidate];
+            // Preflight: Java, version.json, client.jar, libraries, natives, assets, permissions, locks, RAM.
+            NSDictionary *preflight = @{@"ok": @YES, @"issues": @[]};
+            if (getPrefBool(@"video.auto_preflight")) {
+                preflight = [self runPreflightWithProgress:progress];
+                if (![preflight[@"ok"] boolValue]) {
+                    NSArray *issues = preflight[@"issues"];
+                    NSString *message = [NSString stringWithFormat:@"Preflight failed: %@", [issues componentsJoinedByString:@"; "] ?: @"unknown error"];
+                    [MVHiiroRender logRender:[NSString stringWithFormat:@"PREFLIGHT failed: %@", message]];
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        gMVLaunchTask = nil;
+                        if (completion) completion(NO, message);
+                    });
                     return;
                 }
-                NSProgress *p = task.progress;
-                NSString *text = p.localizedAdditionalDescription ?: @"Preparing...";
-                if (progress) progress(text);
-                if (p.finished) {
-                    [timer invalidate];
-                    gMVProgressTimer = nil;
-                    NSDictionary *metadata = task.metadata;
-                    gMVLaunchTask = nil;
-                    if (!metadata) {
-                        completion(NO, @"Version files are incomplete");
+            }
+            // Hiiro MC Render is the only renderer; write hiiro_render.json values + env before launch.
+            [MVHiiroRender applyToEnvironment];
+            NSString *hiiroNote = [MVHiiroRender isSafeMode] ? @"Running in Safe Mode" : @"Hiiro MC Render ready";
+            [self reportProgress:progress text:[NSString stringWithFormat:@"Launch: %@", hiiroNote]];
+            dispatch_async(dispatch_get_main_queue(), ^{
+                NSString *versionId = MVVersionIdForProfile();
+                NSDictionary *version = (NSDictionary *)[MinecraftResourceUtils findVersion:versionId inList:remoteVersionList];
+                if (!version) version = @{@"id": versionId, @"type": @"custom"};
+                gMVLaunchTask = [MinecraftResourceDownloadTask new];
+                __weak MinecraftResourceDownloadTask *weakTask = gMVLaunchTask;
+                gMVLaunchTask.handleError = ^{
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        [gMVProgressTimer invalidate];
+                        gMVProgressTimer = nil;
+                        gMVLaunchTask = nil;
+                        if (completion) completion(NO, @"Download failed. Check the log and your connection.");
+                    });
+                };
+                dispatch_async(dispatch_get_global_queue(0, 0), ^{
+                    [weakTask downloadVersion:version];
+                });
+                [gMVProgressTimer invalidate];
+                gMVProgressTimer = [NSTimer scheduledTimerWithTimeInterval:0.4 repeats:YES block:^(NSTimer *timer) {
+                    MinecraftResourceDownloadTask *task = gMVLaunchTask;
+                    if (!task) {
+                        [timer invalidate];
                         return;
                     }
-                    progress(@"Starting Minecraft...");
-                    [self invokeAfterJITEnabled:^{
-                        UIWindow *window = vc.view.window ?: UIApplication.sharedApplication.windows.firstObject;
-                        UIKit_launchMinecraftSurfaceVC(window, metadata);
-                        completion(YES, @"Minecraft launched");
-                    }];
-                }
-            }];
+                    NSProgress *p = task.progress;
+                    NSString *text = p.localizedAdditionalDescription ?: @"Preparing...";
+                    if (progress) progress([NSString stringWithFormat:@"Download: %@", text]);
+                    if (p.finished) {
+                        [timer invalidate];
+                        gMVProgressTimer = nil;
+                        NSDictionary *metadata = task.metadata;
+                        gMVLaunchTask = nil;
+                        if (!metadata) {
+                            if (completion) completion(NO, @"Version files are incomplete");
+                            return;
+                        }
+                        if (progress) progress(@"Launch: starting Minecraft...");
+                        [self invokeAfterJITEnabled:^{
+                            UIWindow *window = vc.view.window ?: UIApplication.sharedApplication.windows.firstObject;
+                            UIKit_launchMinecraftSurfaceVC(window, metadata);
+                            if (progress) progress(@"Running");
+                            if (completion) completion(YES, @"Minecraft launched with Hiiro MC Render");
+                        }];
+                    }
+                }];
+            });
         });
     };
     if (remoteVersionList.count > 2) {

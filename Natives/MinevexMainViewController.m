@@ -144,7 +144,7 @@
         [self.input.heightAnchor constraintEqualToConstant:42]
     ]];
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Done" style:UIBarButtonItemStyleDone target:self action:@selector(close)];
-    [self printLine:@"Neko Launcher terminal. Type 'help' for commands."];
+    [self printLine:@"Minevex Client terminal. Type 'help' for commands."];
 }
 - (void)close { [self dismissViewControllerAnimated:YES completion:nil]; }
 - (void)printLine:(NSString *)line {
@@ -162,7 +162,7 @@
     [self printLine:[NSString stringWithFormat:@"$ %@", command]];
     NSString *lower = command.lowercaseString;
     if ([lower isEqualToString:@"help"]) {
-        [self printLine:@"help | versions | mods | accounts | clean | hud | export | refresh"];
+        [self printLine:@"help | versions | mods | accounts | clean | hud | render | crash | safe on|off | export | refresh"];
     } else if ([lower isEqualToString:@"versions"]) {
         for (NSDictionary *v in [MVVersionsManager installedVersions]) {
             [self printLine:[NSString stringWithFormat:@"%@ (%@)%@", v[@"id"], v[@"type"], [v[@"active"] boolValue] ? @" [active]" : @""]];
@@ -179,6 +179,19 @@
         [self printLine:[NSString stringWithFormat:@"Cleaned %ld file(s)", (long)removed]];
     } else if ([lower isEqualToString:@"hud"]) {
         [self printLine:[NSString stringWithFormat:@"HUD state: %@", [MVHudManager statePath]]];
+    } else if ([lower isEqualToString:@"render"]) {
+        [self printLine:[NSString stringWithFormat:@"Hiiro MC Render: %@", [MVHiiroRender summaryForConfig:[MVHiiroRender effectiveConfig]]]];
+        NSDictionary *t = [MVHiiroRender telemetry];
+        [self printLine:[t[@"available"] boolValue] ? [NSString stringWithFormat:@"FPS %@ | 1%% low %@ | frametime %@ ms", t[@"fps"], t[@"low1"], t[@"frametime"]] : (t[@"reason"] ?: @"No telemetry")];
+    } else if ([lower isEqualToString:@"crash"]) {
+        NSDictionary *info = [MVCrashParser classifyLog:[MVCrashParser latestLogText] exitCode:-3];
+        [self printLine:[NSString stringWithFormat:@"category=%@ reason=%@", info[@"category"], info[@"reason"]]];
+        for (NSString *line in info[@"errorLines"]) [self printLine:[MVCrashParser maskedText:line]];
+    } else if ([lower isEqualToString:@"safe on"] || [lower isEqualToString:@"safe off"]) {
+        BOOL enable = [lower isEqualToString:@"safe on"];
+        [MVHiiroRender setSafeMode:enable];
+        if (!enable) [MVPreflight restoreSafeModeIsolation];
+        [self printLine:[NSString stringWithFormat:@"Safe Mode %@", enable ? @"enabled" : @"disabled"]];
     } else if ([lower isEqualToString:@"export"]) {
         [self printLine:[NSString stringWithFormat:@"Config exported to %@", [self exportConfig]]];
     } else if ([lower isEqualToString:@"refresh"]) {
@@ -190,10 +203,16 @@
 }
 - (NSString *)exportConfig {
     NSDictionary *prefs = [NSDictionary dictionaryWithContentsOfFile:[@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"launcher_preferences_v2.plist"]] ?: @{};
-    NSDictionary *export = @{@"preferences": prefs ?: @{}, @"profile": PLProfiles.current.selectedProfile ?: @{}};
-    NSString *path = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"neko_config.json"];
-    NSData *data = [NSJSONSerialization dataWithJSONObject:export options:NSJSONWritingPrettyPrinted error:nil];
-    [data writeToFile:path atomically:YES];
+    NSDictionary *export = @{
+        @"preferences": prefs ?: @{},
+        @"profile": PLProfiles.current.selectedProfile ?: @{},
+        @"hiiro_render": [MVHiiroRender loadConfig],
+        @"hud": [MVHudManager loadState]
+    };
+    NSString *path = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"minevex_config.json"];
+    NSData *data = [NSJSONSerialization dataWithJSONObject:export options:NSJSONWritingPrettyPrinted | NSJSONWritingSortedKeys error:nil];
+    NSString *text = data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"{}";
+    [[MVCrashParser maskedText:text] writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:nil];
     return path;
 }
 @end
@@ -261,7 +280,7 @@
     UIImageView *logo = [[UIImageView alloc] initWithImage:[MVTheme logoImage:34]];
     logo.translatesAutoresizingMaskIntoConstraints = NO;
     [self.topBar addSubview:logo];
-    UILabel *title = [MVTheme label:@"NEKO LAUNCHER" font:[MVTheme font:15 weight:UIFontWeightHeavy] color:UIColor.whiteColor];
+    UILabel *title = [MVTheme label:@"MINEVEX CLIENT" font:[MVTheme font:15 weight:UIFontWeightHeavy] color:UIColor.whiteColor];
     title.translatesAutoresizingMaskIntoConstraints = NO;
     title.adjustsFontSizeToFitWidth = YES;
     title.minimumScaleFactor = 0.7;
@@ -404,15 +423,14 @@
 - (void)refreshAccountChip {
     NSString *name = [MVAccountsManager selectedAccountName];
     if (name.length == 0) name = @"No account";
-    BOOL online = BaseAuthenticator.current != nil;
-    NSString *status = @"Offline";
-    NSString *user = name;
+    NSString *token = BaseAuthenticator.current.authData[@"accessToken"];
+    BOOL online = [token isKindOfClass:NSString.class] && token.length > 0;
+    NSString *status = online ? @"Online" : @"Offline";
     if ([name isEqualToString:@"No account"]) {
-        [self.accountLabel setTitle:@"No account" forState:UIControlStateNormal];
+        [self.accountLabel setTitle:@"No account  ·  Offline" forState:UIControlStateNormal];
     } else {
-        [self.accountLabel setTitle:[NSString stringWithFormat:@"%@  ·  %@", user, status] forState:UIControlStateNormal];
+        [self.accountLabel setTitle:[NSString stringWithFormat:@"%@  ·  %@", name, status] forState:UIControlStateNormal];
     }
-    (void)online;
 }
 
 - (UIViewController *)screenForName:(NSString *)name {
@@ -425,6 +443,7 @@
     else if ([name isEqualToString:@"HUD"]) vc = [MinevexHudViewController new];
     else if ([name isEqualToString:@"Skins"]) vc = [MinevexSkinsViewController new];
     else if ([name isEqualToString:@"Accounts"]) vc = [MinevexAccountsViewController new];
+    else if ([name isEqualToString:@"Settings"]) vc = [MinevexSettingsViewController new];
     if (vc) self.screens[name] = vc;
     return vc;
 }
@@ -455,13 +474,7 @@
 
 - (void)leftButtonTapped:(MVNavButton *)sender {
     NSString *key = sender.accessibilityIdentifier;
-    if ([key isEqualToString:@"settings"]) {
-        UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:[LauncherPreferencesViewController new]];
-        nav.modalPresentationStyle = UIModalPresentationPageSheet;
-        [self presentViewController:nav animated:YES completion:nil];
-        return;
-    }
-    NSString *name = @{@"home": @"Home", @"versions": @"Versions", @"mods": @"Mods", @"accounts": @"Accounts"}[key];
+    NSString *name = @{@"home": @"Home", @"versions": @"Versions", @"mods": @"Mods", @"accounts": @"Accounts", @"settings": @"Settings"}[key];
     if (name) [self showScreen:name];
 }
 
@@ -505,7 +518,7 @@
     self.recording = !self.recording;
     self.recButton.tintColor = self.recording ? [UIColor systemRedColor] : UIColor.whiteColor;
     self.recButton.backgroundColor = self.recording ? [[UIColor systemRedColor] colorWithAlphaComponent:0.25] : [UIColor colorWithWhite:1 alpha:0.08];
-    NSString *path = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"neko_recording.log"];
+    NSString *path = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"minevex_recording.log"];
     NSString *line = [NSString stringWithFormat:@"[%@] %@\n", NSDate.date, self.recording ? @"Recording started" : @"Recording stopped"];
     NSFileHandle *handle = [NSFileHandle fileHandleForWritingAtPath:path];
     if (!handle) {
@@ -523,15 +536,18 @@
     NSArray *candidates = @[
         [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"logs/latest.log"],
         [MVProfileDir() stringByAppendingPathComponent:@"logs/latest.log"],
-        [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"neko_recording.log"]
+        [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"neko_recording.log"],
+        [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"render.log"]
     ];
     for (NSString *path in candidates) {
         NSString *content = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil];
         if (content.length > 0) {
-            [log appendFormat:@"===== %@ =====\n%@\n", path.lastPathComponent, content];
+            [log appendFormat:@"===== %@ =====\n%@\n", path.lastPathComponent, [MVCrashParser maskedText:content]];
         }
     }
     if (log.length == 0) log = [@"No log files found yet. Launch the game once to create a log." mutableCopy];
+    NSDictionary *crashInfo = [MVCrashParser classifyLog:log exitCode:-3];
+    [log insertString:[NSString stringWithFormat:@"Crash filter: category=%@ | reason=%@\n\n", crashInfo[@"category"], crashInfo[@"reason"]] atIndex:0];
     UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:[[MinevexTextViewerViewController alloc] initWithTitle:@"Log" text:log]];
     nav.modalPresentationStyle = UIModalPresentationPageSheet;
     [self presentViewController:nav animated:YES completion:nil];
@@ -539,15 +555,21 @@
 
 - (void)exportConfig {
     NSDictionary *prefs = [NSDictionary dictionaryWithContentsOfFile:[@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"launcher_preferences_v2.plist"]] ?: @{};
-    NSDictionary *export = @{@"preferences": prefs ?: @{}, @"profile": PLProfiles.current.selectedProfile ?: @{}};
-    NSString *path = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"neko_config.json"];
-    NSData *data = [NSJSONSerialization dataWithJSONObject:export options:NSJSONWritingPrettyPrinted error:nil];
-    [data writeToFile:path atomically:YES];
+    NSDictionary *export = @{
+        @"preferences": prefs ?: @{},
+        @"profile": PLProfiles.current.selectedProfile ?: @{},
+        @"hiiro_render": [MVHiiroRender loadConfig],
+        @"hud": [MVHudManager loadState]
+    };
+    NSString *path = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"minevex_config.json"];
+    NSData *data = [NSJSONSerialization dataWithJSONObject:export options:NSJSONWritingPrettyPrinted | NSJSONWritingSortedKeys error:nil];
+    NSString *text = data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"{}";
+    [[MVCrashParser maskedText:text] writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:nil];
 }
 
 - (void)showConfig {
     [self exportConfig];
-    NSString *path = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"neko_config.json"];
+    NSString *path = [@(getenv("POJAV_HOME")) stringByAppendingPathComponent:@"minevex_config.json"];
     NSString *text = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil] ?: @"{}";
     UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:[[MinevexTextViewerViewController alloc] initWithTitle:@"Config" text:text]];
     nav.modalPresentationStyle = UIModalPresentationPageSheet;

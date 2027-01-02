@@ -221,6 +221,8 @@ add_executable(AngelAuraAmethyst
   MinevexTheme.m
   MinevexManagers.m
   MinevexScreens.m
+  MinevexHiiroRender.m
+  MinevexHiiroUI.m
   MinevexMainViewController.m
   LauncherSplitViewController.m
   MinecraftResourceDownloadTask.m
