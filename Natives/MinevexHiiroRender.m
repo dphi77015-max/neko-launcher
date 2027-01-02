@@ -226,7 +226,7 @@ static BOOL MVBool(id value, BOOL fallback) {
 + (void)logRender:(NSString *)line {
     if (line.length == 0) return;
     NSString *path = [self renderLogPath];
-    NSString *stamped = [NSString stringWithFormat:@"[%@] %@\n", NSISO8601DateFormatter.new.stringFromDate(NSDate.date), line];
+    NSString *stamped = [NSString stringWithFormat:@"[%@] %@\n", [NSISO8601DateFormatter.new stringFromDate:NSDate.date], line];
     NSData *data = [stamped dataUsingEncoding:NSUTF8StringEncoding];
     if (![NSFileManager.defaultManager fileExistsAtPath:path]) {
         [data writeToFile:path atomically:YES];
@@ -365,7 +365,7 @@ static BOOL MVBool(id value, BOOL fallback) {
     [self clearShaderCache];
     NSDictionary *config = [self loadConfig];
     NSDictionary *manifest = @{
-        @"rebuiltAt": NSISO8601DateFormatter.new.stringFromDate(NSDate.date),
+        @"rebuiltAt": [NSISO8601DateFormatter.new stringFromDate:NSDate.date],
         @"gpu": [ZinkConfig deviceGPUGenerationName] ?: @"Unknown",
         @"config": config
     };
@@ -594,7 +594,7 @@ static BOOL MVBool(id value, BOOL fallback) {
         }
     }
     NSString *record = [MVHomeDir() stringByAppendingPathComponent:@"safe_mode_isolated.json"];
-    NSData *data = [NSJSONSerialization dataWithJSONObject:@{@"files": moved, @"at": NSISO8601DateFormatter.new.stringFromDate(NSDate.date)} options:NSJSONWritingPrettyPrinted error:nil];
+    NSData *data = [NSJSONSerialization dataWithJSONObject:@{@"files": moved, @"at": [NSISO8601DateFormatter.new stringFromDate:NSDate.date]} options:NSJSONWritingPrettyPrinted error:nil];
     [data writeToFile:record atomically:YES];
     [[MVHiiroRender class] logRender:[NSString stringWithFormat:@"SAFE MODE isolated %ld mod/shader file(s)", (long)moved.count]];
     return moved;
@@ -750,7 +750,7 @@ static BOOL MVBool(id value, BOOL fallback) {
     NSDictionary *info = [self classifyLog:raw exitCode:code];
     NSMutableString *report = [NSMutableString new];
     [report appendFormat:@"Minevex Client diagnostic report\n"];
-    [report appendFormat:@"Generated: %@\n", NSISO8601DateFormatter.new.stringFromDate(NSDate.date)];
+    [report appendFormat:@"Generated: %@\n", [NSISO8601DateFormatter.new stringFromDate:NSDate.date]];
     [report appendFormat:@"Exit code: %d\nCategory: %@\nReason: %@\nSuggested action: %@\n", code, info[@"category"], info[@"reason"], info[@"action"]];
     [report appendFormat:@"Version: %@ | Loader: %@ | Java major: %d\n", MVVersionIdForProfile(), MVLoaderForProfile(), [MVPreflight requiredJavaMajorForVersion:nil]];
     [report appendFormat:@"Hiiro Render: %@\n", [MVHiiroRender summaryForConfig:[MVHiiroRender effectiveConfig]]];

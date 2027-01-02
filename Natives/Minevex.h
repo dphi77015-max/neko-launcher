@@ -87,6 +87,8 @@ NSString *MVGameVersionForProfile(void);
 @interface MVLaunchManager : NSObject
 + (void)launchSelectedProfileFromVC:(UIViewController *)vc progress:(void (^)(NSString *text))progress completion:(void (^)(BOOL ok, NSString *message))completion;
 + (void)invokeAfterJITEnabled:(void (^)(void))handler;
++ (void)reportProgress:(void (^)(NSString *text))progress text:(NSString *)text;
++ (NSDictionary *)runPreflightWithProgress:(void (^)(NSString *text))progress;
 @end
 
 // MARK: - Hiiro MC Render
